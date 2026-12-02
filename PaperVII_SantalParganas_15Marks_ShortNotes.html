@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a2a23">
+<title>Paper-VII: Santal Parganas — 15 Marks Exam Short Notes (Units 1–13)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+<style>
+
+    :root {
+      --paper: #fbf8f1;
+      --card: #fffdf8;
+      --surface-soft: #f2ead9;
+      --ink: #1e2823;
+      --ink-soft: #3d4a42;
+      --muted: #5a6860;
+      --line: #e4dac8;
+      --green: #22382e;
+      --green-2: #315443;
+      --gold: #b88c46;
+      --note-bg: #fcf6e8;
+      --highlight-bg: #edf5ef;
+      --table-head-bg: #233a2f;
+      --table-head-ink: #fffaf0;
+      --table-stripe: #faf5eb;
+      --hero-bg: linear-gradient(135deg, #1a2a23 0%, #2f4d3f 68%, #475f47 100%);
+      --footer-bg: #1a2a23;
+      --shadow: 0 10px 28px rgba(28, 40, 34, .07);
+      --radius: 16px;
+      --content: 1180px;
+      --prose-measure: 70ch;
+      --prose-size: 1.0625rem;
+      --prose-lh: 1.85;
+      --font-sans: "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-serif: "Noto Serif Devanagari", "Noto Sans Devanagari", "Nirmala UI", Georgia, serif;
+    }
+    html[data-theme="clean"] {
+      --paper: #f6f8f7; --card: #ffffff; --surface-soft: #ebf1ed;
+      --ink: #17211c; --ink-soft: #334039; --muted: #56645d; --line: #dce4df;
+      --green: #1b3428; --green-2: #2b5440; --gold: #ad7e33;
+      --note-bg: #fffbeb; --highlight-bg: #eef7f1;
+      --table-head-bg: #1b3428; --table-head-ink: #ffffff; --table-stripe: #f8fbf9;
+    }
+    html[data-theme="dark"] {
+      --paper: #111613; --card: #19211d; --surface-soft: #222d27;
+      --ink: #e8eee9; --ink-soft: #c4d0c8; --muted: #98a89e; --line: #2b3831;
+      --green: #9dd4b5; --green-2: #75b792; --gold: #dfc07c;
+      --note-bg: #222017; --highlight-bg: #18271f;
+      --table-head-bg: #23382d; --table-head-ink: #f3f7f4; --table-stripe: #1d2621;
+      --hero-bg: linear-gradient(135deg, #131e19 0%, #1f332a 70%, #2c4134 100%);
+      --footer-bg: #0c110e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5.2rem; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(circle at 8% 0%, rgba(184, 140, 70, .09), transparent 30rem), var(--paper);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.75;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--green-2); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px;
+    }
+    .page-shell { width: min(100% - 2rem, var(--content)); margin-inline: auto; }
+
+    /* Top Sticky Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 120;
+      background: #1a2a23; border-bottom: 3px solid var(--gold);
+      box-shadow: 0 4px 16px rgba(0,0,0,.24);
+    }
+    .topbar-inner {
+      max-width: var(--content); margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: .6rem; padding: .55rem 1rem;
+    }
+    .topbar-left { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: .35rem;
+      padding: .42rem .78rem; border-radius: 9px;
+      border: 1.5px solid rgba(255,255,255,.26);
+      background: rgba(255,255,255,.07); color: #fffaf0;
+      text-decoration: none; font: 700 .86rem/1.3 var(--font-sans);
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .nav-pill:hover { background: rgba(255,255,255,.16); color: #fffaf0; }
+    .nav-pill.active { background: var(--gold); border-color: var(--gold); color: #16211c; }
+    .reader-tools { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+    .tool-btn {
+      border: 1.5px solid rgba(255,255,255,.24); background: rgba(255,255,255,.07);
+      color: #fffaf0; border-radius: 8px; padding: .38rem .6rem;
+      font: 600 .82rem/1.2 var(--font-sans); cursor: pointer;
+    }
+    .tool-btn:hover { background: rgba(255,255,255,.16); }
+    .unit-jump-select {
+      max-width: 195px; border: 1.5px solid rgba(255,255,255,.26);
+      background: #23372e; color: #fffaf0; border-radius: 8px;
+      padding: .36rem .5rem; font: 600 .82rem/1.3 var(--font-sans);
+    }
+    .progress-track { height: 3px; width: 100%; background: rgba(255,255,255,.1); }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #e7c67e, #8fd4ae); }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden; color: #fffaf0;
+      background: var(--hero-bg);
+      padding: clamp(1.8rem, 4.5vw, 3.3rem) 0;
+      border-bottom: 5px solid var(--gold);
+    }
+    .eyebrow { margin: 0 0 .5rem; color: #e8cb91; font: 700 .84rem/1.4 var(--font-sans); letter-spacing: .06em; }
+    .hero h1 { margin: 0 0 .55rem; font-size: clamp(1.65rem, 3.8vw, 2.55rem); line-height: 1.32; max-width: 850px; }
+    .subtitle { margin: 0 0 1.15rem; color: #e6eee8; max-width: 740px; font-size: clamp(.96rem, 1.7vw, 1.08rem); line-height: 1.7; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .meta-chip {
+      display: inline-flex; align-items: center; padding: .3rem .78rem;
+      border: 1px solid rgba(255,255,255,.25); border-radius: 999px;
+      background: rgba(255,255,255,.09); color: #fffaf0; font: 600 .82rem/1.4 var(--font-sans);
+    }
+
+    main { padding-block: clamp(1.4rem, 3vw, 2.4rem); }
+    .notes-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.75rem; align-items: start; }
+
+    /* Sticky Sidebar */
+    .toc-sidebar {
+      position: sticky; top: 4.9rem; background: var(--card);
+      border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 1rem;
+      max-height: calc(100vh - 6rem); display: flex; flex-direction: column; gap: .6rem;
+    }
+    .toc-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+    .toc-head h2 { margin: 0; font-size: .95rem; color: var(--green); }
+    .toc-btn {
+      border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink);
+      border-radius: 8px; padding: .24rem .55rem; font: 600 .74rem/1.3 var(--font-sans); cursor: pointer;
+    }
+    .toc-filter {
+      width: 100%; padding: .42rem .65rem; border: 1px solid var(--line);
+      border-radius: 8px; background: var(--paper); color: var(--ink); font: 500 .84rem/1.3 var(--font-sans);
+    }
+    .toc-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .25rem; }
+    .toc-list a {
+      display: flex; align-items: flex-start; gap: .48rem; padding: .4rem .55rem;
+      border-radius: 8px; text-decoration: none; color: var(--ink-soft);
+      font-size: .83rem; line-height: 1.42; border-left: 3px solid transparent;
+    }
+    .toc-list a:hover { background: var(--surface-soft); color: var(--ink); }
+    .toc-list a.is-active { background: var(--highlight-bg); color: var(--green); font-weight: 700; border-left-color: var(--gold); }
+    .toc-num { font-size: .74rem; font-weight: 700; color: var(--muted); flex-shrink: 0; margin-top: .1rem; }
+    .toc-list li[hidden] { display: none; }
+
+    .notes-content { min-width: 0; }
+    .intro-banner {
+      margin-bottom: 1.4rem; padding: 1rem 1.2rem;
+      border: 1px solid var(--line); border-left: 4px solid var(--gold);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      background: var(--note-bg); color: var(--ink-soft);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem;
+    }
+    .intro-banner p { margin: 0; max-width: 64ch; font-size: .95rem; line-height: 1.7; }
+    .cta-link {
+      display: inline-flex; align-items: center; gap: .35rem;
+      padding: .48rem .85rem; border-radius: 9px;
+      background: var(--green-2); color: #fffaf0; text-decoration: none;
+      font: 700 .84rem/1.3 var(--font-sans); white-space: nowrap;
+    }
+    .cta-link:hover { background: var(--green); color: #fffaf0; }
+
+    /* Master Index Grid */
+    .index-card {
+      padding: clamp(1rem, 2.5vw, 1.4rem); border: 1px solid var(--line);
+      border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow);
+      margin-bottom: 1.65rem;
+    }
+    .index-card h2 { margin: 0 0 .25rem; color: var(--green); font-size: 1.35rem; }
+    .index-card > p { margin: 0 0 1rem; color: var(--muted); font-size: .92rem; }
+    .index-list {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .65rem; margin: 0; padding: 0; list-style: none;
+    }
+    .index-list a {
+      display: grid; grid-template-columns: 2.1rem minmax(0, 1fr) auto;
+      align-items: center; gap: .6rem; padding: .7rem .8rem;
+      border: 1px solid var(--line); border-radius: 11px;
+      background: var(--paper); color: var(--ink); text-decoration: none;
+      font-size: .9rem; font-weight: 600; line-height: 1.45;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .index-list a:hover { border-color: var(--gold); transform: translateY(-2px); background: var(--surface-soft); }
+    .idx-num {
+      display: grid; place-items: center; width: 1.95rem; height: 1.95rem;
+      border-radius: 8px; background: #2d4e3e; color: #fffaf0;
+      font: 700 .78rem/1 var(--font-sans);
+    }
+    .idx-arrow { color: var(--gold); font-weight: 700; }
+
+    /* Unit 15-Mark Cards */
+    .unit-card {
+      margin-top: 1.6rem; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--card); box-shadow: var(--shadow); overflow: hidden;
+      scroll-margin-top: 5.2rem;
+    }
+    .unit-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: .7rem; padding: .95rem clamp(1rem, 3vw, 1.65rem);
+      background: var(--surface-soft); border-bottom: 1px solid var(--line);
+    }
+    .unit-head-left { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+    .unit-badge {
+      padding: .22rem .68rem; border-radius: 999px;
+      background: var(--table-head-bg); color: var(--table-head-ink);
+      font: 700 .76rem/1.3 var(--font-sans);
+    }
+    .marks-badge {
+      padding: .2rem .6rem; border-radius: 999px;
+      background: var(--note-bg); border: 1px solid var(--gold); color: var(--green);
+      font: 700 .74rem/1.3 var(--font-sans);
+    }
+    .unit-head h2 { margin: 0; color: var(--green); font-size: 1.08rem; line-height: 1.45; }
+    .unit-actions { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+    .unit-btn {
+      padding: .28rem .62rem; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--card); color: var(--ink-soft); text-decoration: none;
+      font: 600 .77rem/1.3 var(--font-sans); cursor: pointer;
+    }
+    .unit-btn:hover { border-color: var(--gold); color: var(--ink); }
+
+    .unit-body {
+      padding: clamp(1.15rem, 3vw, 1.9rem) clamp(1.1rem, 3.2vw, 2rem);
+      font-size: var(--prose-size); line-height: var(--prose-lh); color: var(--ink);
+    }
+    .unit-body[hidden] { display: none; }
+    .unit-body > * { max-width: var(--prose-measure); }
+    .unit-body > .table-wrap { max-width: 100%; }
+
+    .exam-q-box {
+      padding: .95rem 1.15rem; margin-bottom: 1.25rem;
+      border: 1px solid var(--line); border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0; background: var(--note-bg);
+    }
+    .exam-q-title { font-family: var(--font-serif); font-size: 1.08em; font-weight: 700; color: var(--green); margin: 0 0 .45rem; }
+    .exam-outline { margin: 0; font-size: .92em; color: var(--ink-soft); line-height: 1.65; }
+
+    .unit-body h3 {
+      font-size: 1.13em; line-height: 1.5; color: var(--green);
+      margin: 1.45rem 0 .6rem; padding-left: .7rem; border-left: 3.5px solid var(--gold);
+    }
+    .unit-body p { margin: 0 0 .95em; }
+    .unit-body ul { margin: 0 0 1rem; padding-left: 1.45em; }
+    .unit-body ul ul { margin-top: .35em; margin-bottom: .35em; }
+    .unit-body li { margin-bottom: .45em; }
+    .unit-body li::marker { color: var(--green-2); font-weight: 700; }
+
+    .table-wrap {
+      width: 100%; overflow-x: auto; margin: 1.15rem 0;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+    }
+    .unit-body table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: .92em; line-height: 1.58; }
+    .unit-body thead th {
+      background: var(--table-head-bg); color: var(--table-head-ink);
+      font-weight: 700; text-align: left; padding: .65rem .85rem; border-bottom: 2px solid var(--gold);
+    }
+    .unit-body tbody td { padding: .6rem .85rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .unit-body tbody tr:nth-child(even) { background: var(--table-stripe); }
+    .unit-body tbody tr:last-child td { border-bottom: 0; }
+
+    .unit-foot {
+      margin-top: 1.2rem; padding-top: .85rem; border-top: 1px dashed var(--line);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem;
+      font-size: .86rem; color: var(--muted);
+    }
+
+    footer {
+      margin-top: 2.5rem; padding: 2rem 0; color: #dce6de;
+      background: var(--footer-bg); border-top: 4px solid var(--gold);
+    }
+    footer p { margin: 0 0 .5rem; font-size: .92rem; }
+    footer a { color: #f0d7a5; }
+
+    .fab-top {
+      position: fixed; right: 1.1rem; bottom: 1.2rem; z-index: 110;
+      width: 2.7rem; height: 2.7rem; border: 2px solid var(--gold); border-radius: 999px;
+      background: #1a2a23; color: #fffaf0; font: 700 1.1rem/1 var(--font-sans);
+      cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .18s ease;
+    }
+    .fab-top.visible { opacity: 1; pointer-events: auto; }
+
+    @media (max-width: 1120px) {
+      .notes-layout { grid-template-columns: 1fr; }
+      .toc-sidebar { display: none; }
+    }
+    @media (max-width: 720px) {
+      .page-shell { width: min(100% - 1rem, var(--content)); }
+      .index-list { grid-template-columns: 1fr; }
+      .topbar-inner { padding: .5rem .65rem; }
+      .unit-jump-select { max-width: 48vw; }
+    }
+    @media print {
+      body { background: #fff !important; color: #111 !important; }
+      .topbar, .toc-sidebar, .unit-actions, .fab-top, .cta-link, .unit-foot { display: none !important; }
+      .unit-body[hidden] { display: block !important; }
+      .notes-layout { display: block; }
+      .hero, footer { background: #fff !important; color: #111 !important; border-color: #666 !important; }
+      .hero h1, .hero .subtitle, .hero .eyebrow, .meta-chip, footer p { color: #111 !important; }
+      .unit-card, .index-card { box-shadow: none; border-color: #bbb; }
+      .unit-card { break-inside: avoid-page; }
+    }
+
+</style>
+</head>
+<body id="top">
+
+<nav class="topbar" aria-label="मुख्य नेविगेशन और पठन नियंत्रण">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <a class="nav-pill" href="PaperVII_SantalParganas_QA_Notes_Combined.html">← Q&amp;A + विस्तृत नोट्स</a>
+      <span class="nav-pill active">⚡ 15-Marks Short Notes (13 इकाइयाँ)</span>
+    </div>
+    <div class="reader-tools">
+      <select id="unit-jump" class="unit-jump-select" aria-label="इकाई चुनें">
+        <option value="">इकाई चुनें (01–13)…</option>
+          <option value="unit1">इकाई 1 · अकबर की विजय और राजा मान सिंह का अभियान</option>
+          <option value="unit2">इकाई 2 · खेतौरी राज्यों का उदय</option>
+          <option value="unit3">इकाई 3 · मुग़ल काल में सामाजिक एवं सांस्कृतिक जीवन</option>
+          <option value="unit4">इकाई 4 · जहाँगीर, शाहजहाँ और शाह शुजा</option>
+          <option value="unit5">इकाई 5 · ब्रिटिश शासन और प्रारम्भिक विरोध</option>
+          <option value="unit6">इकाई 6 · ब्रुक, ब्राउन और क्लीवलैंड की व्यवस्थाएँ</option>
+          <option value="unit7">इकाई 7 · संतालों का प्रवासन और दामिन-इ-कोह</option>
+          <option value="unit8">इकाई 8 · संताल विद्रोह (1855–56 ई.)</option>
+          <option value="unit9">इकाई 9 · संताल परगना ज़िला और गैर-विनियमन प्रशासन</option>
+          <option value="unit10">इकाई 10 · बंदोबस्त अधिनियम 1872 व राजस्व बंदोबस्त</option>
+          <option value="unit11">इकाई 11 · हिंदू धर्म और शिव-शक्ति उपासना</option>
+          <option value="unit12">इकाई 12 · साफ़ाहोड़ आंदोलन</option>
+          <option value="unit13">इकाई 13 · क्षेत्रीय कला एवं स्थापत्य</option>
+      </select>
+      <button type="button" class="tool-btn" onclick="applyFontIdx(fontIdx - 1)" title="फ़ॉन्ट छोटा करें">A-</button>
+      <button type="button" class="tool-btn" onclick="applyFontIdx(fontIdx + 1)" title="फ़ॉन्ट बड़ा करें">A+</button>
+      <button type="button" id="theme-toggle" class="tool-btn" onclick="cycleTheme()">📜 पेपर</button>
+      <button type="button" class="tool-btn" onclick="window.print()">🖨️ प्रिंट</button>
+    </div>
+  </div>
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="read-progress"></div></div>
+</nav>
+
+<header class="hero">
+  <div class="page-shell">
+    <p class="eyebrow">SKMU दुमका · M.A. इतिहास सेमेस्टर–II · त्वरित परीक्षा संस्करण</p>
+    <h1>Paper-VII: संताल परगना का इतिहास — 15 अंक परीक्षा-उपयोगी संक्षिप्त नोट्स</h1>
+    <p class="subtitle">
+      परीक्षार्थियों का समय बचाने के लिए सभी 13 इकाइयों को 15-अंकीय विश्वविद्यालय परीक्षा उत्तर की मानक शब्द-सीमा,
+      स्पष्ट रूपरेखा, प्रमुख तिथियों, तुलनात्मक तालिकाओं और निष्कर्ष के साथ संक्षिप्त एवं सटीक रूप में तैयार किया गया है।
+    </p>
+    <div class="hero-meta">
+      <span class="meta-chip">सत्र: 2025–27</span>
+      <span class="meta-chip">1556–1947 ई.</span>
+      <span class="meta-chip">सभी 13 इकाइयाँ (15 अंक प्रारूप)</span>
+      <span class="meta-chip">त्वरित रिवीज़न</span>
+    </div>
+  </div>
+</header>
+
+<main class="page-shell">
+  <div class="notes-layout">
+    <aside class="toc-sidebar" aria-label="त्वरित इकाई नेविगेशन">
+      <div class="toc-head">
+        <h2>इकाइयाँ (13)</h2>
+        <button type="button" class="toc-btn" id="toc-collapse-all">सभी समेटें</button>
+      </div>
+      <input id="toc-filter" class="toc-filter" type="search" placeholder="इकाई खोजें…" aria-label="इकाई खोजें">
+      <ul class="toc-list">
+          <li><a href="#unit1"><span class="toc-num">01</span><span>अकबर की विजय और राजा मान सिंह का अभियान</span></a></li>
+          <li><a href="#unit2"><span class="toc-num">02</span><span>खेतौरी राज्यों का उदय</span></a></li>
+          <li><a href="#unit3"><span class="toc-num">03</span><span>मुग़ल काल में सामाजिक एवं सांस्कृतिक जीवन</span></a></li>
+          <li><a href="#unit4"><span class="toc-num">04</span><span>जहाँगीर, शाहजहाँ और शाह शुजा</span></a></li>
+          <li><a href="#unit5"><span class="toc-num">05</span><span>ब्रिटिश शासन और प्रारम्भिक विरोध</span></a></li>
+          <li><a href="#unit6"><span class="toc-num">06</span><span>ब्रुक, ब्राउन और क्लीवलैंड की व्यवस्थाएँ</span></a></li>
+          <li><a href="#unit7"><span class="toc-num">07</span><span>संतालों का प्रवासन और दामिन-इ-कोह</span></a></li>
+          <li><a href="#unit8"><span class="toc-num">08</span><span>संताल विद्रोह (1855–56 ई.)</span></a></li>
+          <li><a href="#unit9"><span class="toc-num">09</span><span>संताल परगना ज़िला और गैर-विनियमन प्रशासन</span></a></li>
+          <li><a href="#unit10"><span class="toc-num">10</span><span>बंदोबस्त अधिनियम 1872 व राजस्व बंदोबस्त</span></a></li>
+          <li><a href="#unit11"><span class="toc-num">11</span><span>हिंदू धर्म और शिव-शक्ति उपासना</span></a></li>
+          <li><a href="#unit12"><span class="toc-num">12</span><span>साफ़ाहोड़ आंदोलन</span></a></li>
+          <li><a href="#unit13"><span class="toc-num">13</span><span>क्षेत्रीय कला एवं स्थापत्य</span></a></li>
+      </ul>
+    </aside>
+
+    <div class="notes-content">
+      <div class="intro-banner">
+        <p><strong>परीक्षा उपयोग निर्देश:</strong> प्रत्येक इकाई में <strong>संभावित 15-अंकीय प्रश्न</strong>, <strong>उत्तर-रूपरेखा</strong>, मुख्य ऐतिहासिक तथ्य, <strong>त्वरित तालिका</strong> और <strong>निष्कर्ष</strong> दिए गए हैं। गहन संदर्भ या लंबे विवरण के लिए आप मूल विस्तृत पृष्ठ पर जा सकते हैं।</p>
+        <a class="cta-link" href="PaperVII_SantalParganas_QA_Notes_Combined.html">📚 विस्तृत नोट्स व Q&amp;A पृष्ठ खोलें</a>
+      </div>
+
+      <section class="index-card" id="master-index" aria-labelledby="master-index-h">
+        <h2 id="master-index-h">15-अंकीय संक्षिप्त नोट्स — विषय-सूची</h2>
+        <p>किसी भी इकाई पर सीधे जाने के लिए शीर्षक पर क्लिक करें।</p>
+        <ol class="index-list">
+          <li><a href="#unit1"><span class="idx-num">01</span><span>अकबर की विजय और राजा मान सिंह का अभियान</span><span class="idx-arrow">↗</span></a></li>
+          <li><a href="#unit2"><span class="idx-num">02</span><span>खेतौरी राज्यों का उदय</span><span class="idx-arrow">↗</span></a></li>
+          <li><a href="#unit3"><span class="idx-num">03</span><span>मुग़ल काल में सामाजिक एवं सांस्कृतिक जीवन</span><span class="idx-arrow">↗</span></a></li>
+          <li><a href="#unit4"><span class="idx-num">04</span><span>जहाँगीर, शाहजहाँ और शाह शुजा</span><span class="idx-arrow">↗</span></a></li>
+          <li><a href="#unit5"><span class="idx-num">05</span><span>ब्रिटिश शासन और प्रारम्भिक विरोध</span><span class="idx-arrow">↗</span></a></li>
+          <li><a href="#unit6"><span class="idx-num">06</span><span>ब्रुक, ब्राउन और क्लीवलैंड की व्यवस्थाएँ</span><span class="idx-arrow">↗</span></a></li>
+          <li><a href="#unit7"><span class="idx-num">07</span><span>संतालों का प्रवासन और दामिन-इ-कोह</span><span class="idx-arrow">↗</span></a></li>
+          <li><a href="#unit8"><span class="idx-num">08</span><span>संताल विद्रोह (1855–56 ई.)</span><span class="idx-arrow">↗</span></a></li>
+          <li><a href="#unit9"><span class="idx-num">09</span><span>संताल परगना ज़िला और गैर-विनियमन प्रशासन</span><span class="idx-arrow">↗</span></a></li>
+          <li><a href="#unit10"><span class="idx-num">10</span><span>बंदोबस्त अधिनियम 1872 व राजस्व बंदोबस्त</span><span class="idx-arrow">↗</span></a></li>
+          <li><a href="#unit11"><span class="idx-num">11</span><span>हिंदू धर्म और शिव-शक्ति उपासना</span><span class="idx-arrow">↗</span></a></li>
+          <li><a href="#unit12"><span class="idx-num">12</span><span>साफ़ाहोड़ आंदोलन</span><span class="idx-arrow">↗</span></a></li>
+          <li><a href="#unit13"><span class="idx-num">13</span><span>क्षेत्रीय कला एवं स्थापत्य</span><span class="idx-arrow">↗</span></a></li>
+        </ol>
+      </section>
+
+      <article class="unit-card" id="unit1" aria-labelledby="unit1-title">
+        <div class="unit-head">
+          <div class="unit-head-left">
+            <span class="unit-badge">इकाई 01</span>
+            <span class="marks-badge">15 अंक आदर्श उत्तर</span>
+            <h2 id="unit1-title">अकबर की विजय और राजा मान सिंह का अभियान</h2>
+          </div>
+          <div class="unit-actions">
+            <a class="unit-btn" href="#master-index">↑ सूची</a>
+            <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit1-body">समेटें</button>
+          </div>
+        </div>
+        <div class="unit-body" id="unit1-body">
+          <div class="exam-q-box">
+            <p class="exam-q-title">🎯 संभावित 15-अंकीय प्रश्न: अकबर के शासनकाल में संताल परगना क्षेत्र पर मुग़ल विजय, अफ़ग़ान विद्रोह के दमन तथा राजा मानसिंह के अभियानों की विवेचना कीजिए।</p>
+            <p class="exam-outline"><strong>उत्तर-रूपरेखा:</strong> 1. भूमिका एवं भौगोलिक-सामरिक महत्त्व → 2. मुग़ल-अफ़ग़ान संघर्ष के चरण (1574–76 ई.) → 3. राजमहल का युद्ध (1576 ई.) → 4. राजा मानसिंह का अभियान व राजमहल को राजधानी बनाना (~1592 ई.) → 5. आलोचनात्मक मूल्यांकन एवं इतिहासलेखन → 6. निष्कर्ष।</p>
+          </div>
+<h3>1. भूमिका एवं क्षेत्रीय सामरिक महत्त्व</h3>
+          <p>16वीं शताब्दी में वर्तमान संताल परगना किसी अलग जिले के रूप में अस्तित्व में नहीं था, किंतु बंगाल और बिहार के बीच स्थित होने के कारण यह क्षेत्र अत्यधिक सामरिक महत्त्व रखता था। गंगा नदी के किनारे स्थित <strong>राजमहल की पहाड़ियाँ</strong> और <strong>तेलियागढ़ी दर्रा</strong> (‘बंगाल का प्रवेश-द्वार’) पूर्वी भारत में प्रवेश, सैन्य आवाजाही और नदी-व्यापार को नियंत्रित करते थे। उपजाऊ भूमि और व्यापारिक समृद्धि के कारण मुग़ल सम्राट अकबर के लिए बंगाल की स्वतंत्र अफ़ग़ान कर्रानी सत्ता को समाप्त करना राजनीतिक और आर्थिक दृष्टि से आवश्यक था।</p>
+
+          <h3>2. अकबर के बंगाल अभियान के प्रमुख चरण (1574–1576 ई.)</h3>
+          <ul>
+            <li><strong>पृष्ठभूमि (सुलेमान व दाऊद ख़ाँ कर्रानी):</strong> सुलेमान कर्रानी ने व्यवहारतः स्वायत्त सत्ता बनाए रखी, किंतु उसके पुत्र <strong>दाऊद ख़ाँ कर्रानी</strong> ने मुग़ल प्रभुत्व को खुली चुनौती दी।</li>
+            <li><strong>बिहार अभियान (1574 ई.):</strong> अकबर ने बिहार पर मुग़ल नियंत्रण सुदृढ़ कर बंगाल की ओर बढ़ने का सुरक्षित आधार तैयार किया।</li>
+            <li><strong>तुकरोई का युद्ध एवं कटका की संधि (3 मार्च 1575 ई.):</strong> पराजय के बाद दाऊद ने बिहार-बंगाल पर दावा छोड़ा, परंतु मुग़ल सूबेदार मुनिम ख़ाँ की मृत्यु के बाद दाऊद पुनः सक्रिय हो गया।</li>
+          </ul>
+
+          <h3>3. राजमहल का युद्ध (12 जुलाई 1576 ई.)</h3>
+          <p>12 जुलाई 1576 ई. को राजमहल के निकट <strong>ख़ान-ए-जहाँ हुसैन कुली ख़ाँ</strong> के नेतृत्व में मुग़ल सेना और दाऊद ख़ाँ कर्रानी के बीच निर्णायक युद्ध हुआ। दाऊद पराजित होकर मारा गया और बंगाल में स्वतंत्र कर्रानी अफ़ग़ान राजसत्ता का अंत हो गया। <em>(ऐतिहासिक सावधानी: 1576 ई. का राजमहल युद्ध मानसिंह के नेतृत्व में नहीं लड़ा गया था; मानसिंह की भूमिका बाद की सूबेदारी से जुड़ी है।)</em></p>
+
+          <h3>4. अफ़ग़ान विद्रोह का दमन एवं राजा मानसिंह का अभियान</h3>
+          <ul>
+            <li><strong>क्रमिक नियंत्रण:</strong> राजमहल विजय के बाद भी अफ़ग़ान सरदारों व स्थानीय ज़मींदारों का प्रतिरोध बिहार, बंगाल और उड़ीसा में जारी रहा।</li>
+            <li><strong>मानसिंह की सूबेदारी और राजमहल (अकबरनगर):</strong> लगभग <strong>1592 ई.</strong> में राजा मानसिंह ने बंगाल के सूबेदार के रूप में अफ़ग़ान विद्रोहियों का दमन किया और <strong>राजमहल (अकबरनगर)</strong> को बंगाल सूबे की राजधानी बनाया। यहाँ से प्रशासन, राजस्व, नदी-चौकियों और पहाड़ी-सीमांत नियंत्रण को सुव्यवस्थित किया गया (लगभग 1608 ई. तक राजधानी का महत्त्व बना रहा, बाद में ढाका स्थानांतरित हुई)।</li>
+          </ul>
+
+          <div class="table-wrap"><table>
+            <thead><tr><th>वर्ष</th><th>प्रमुख घटना</th><th>ऐतिहासिक महत्त्व</th></tr></thead>
+            <tbody>
+              <tr><td>1574 ई.</td><td>बिहार पर मुग़ल अभियान</td><td>बंगाल विजय हेतु सैन्य व रसद आधार तैयार</td></tr>
+              <tr><td>3 मार्च 1575 ई.</td><td>तुकरोई युद्ध व कटका संधि</td><td>दाऊद कर्रानी की अस्थायी पराजय</td></tr>
+              <tr><td>12 जुलाई 1576 ई.</td><td>राजमहल का युद्ध (ख़ान-ए-जहाँ)</td><td>स्वतंत्र कर्रानी अफ़ग़ान सत्ता का निर्णायक अंत</td></tr>
+              <tr><td>~1592 ई.</td><td>राजा मानसिंह की सूबेदारी</td><td>राजमहल (अकबरनगर) बंगाल की राजधानी बना व प्रशासनिक सुदृढ़ीकरण</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>5. आलोचनात्मक मूल्यांकन एवं स्रोत</h3>
+          <p>अबुल फ़ज़ल के <em>अकबरनामा</em> से शाही अभियानों का विवरण मिलता है, जबकि ओ’मैली के गज़ेटियर स्थानीय भूगोल को स्पष्ट करते हैं। यद्यपि मुग़लों ने सामरिक मार्गों और मैदानी प्रशासन को नियंत्रित किया, परंतु राजमहल की पहाड़ियों के दुर्गम इलाकों में स्थानीय समुदायों पर प्रत्यक्ष नियंत्रण सीमित और क्रमिक रहा।</p>
+
+          <h3>6. निष्कर्ष</h3>
+          <p>1576 ई. का राजमहल युद्ध और राजा मानसिंह के अभियान इस क्षेत्र के मुग़ल एकीकरण के दो प्रमुख चरण थे, जिन्होंने राजमहल को पूर्वी भारत की राजनीति, सैन्य सुरक्षा और प्रशासन का प्रमुख केंद्र बनाया।</p>
+          <div class="unit-foot">
+            <span>⏱️ त्वरित रिवीज़न: इकाई 1 (15 अंक मानक उत्तर)</span>
+            <a href="PaperVII_SantalParganas_QA_Notes_Combined.html#unit1">📖 इस इकाई के विस्तृत मास्टर नोट्स देखें →</a>
+          </div>
+        </div>
+      </article>
+      <article class="unit-card" id="unit2" aria-labelledby="unit2-title">
+        <div class="unit-head">
+          <div class="unit-head-left">
+            <span class="unit-badge">इकाई 02</span>
+            <span class="marks-badge">15 अंक आदर्श उत्तर</span>
+            <h2 id="unit2-title">खेतौरी राज्यों का उदय</h2>
+          </div>
+          <div class="unit-actions">
+            <a class="unit-btn" href="#master-index">↑ सूची</a>
+            <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit2-body">समेटें</button>
+          </div>
+        </div>
+        <div class="unit-body" id="unit2-body">
+          <div class="exam-q-box">
+            <p class="exam-q-title">🎯 संभावित 15-अंकीय प्रश्न: संताल परगना क्षेत्र में खेतौरी राज्यों के उदय, मुग़ल मनसबदारी-जागीरदारी संबंधों तथा उनके ऐतिहासिक पतन का परीक्षण कीजिए।</p>
+            <p class="exam-outline"><strong>उत्तर-रूपरेखा:</strong> 1. भूमिका एवं अर्थ → 2. खेतौरी शक्ति के उदय के कारण → 3. मनसबदारी-जागीरदारी और स्थानीय जमींदारी → 4. पहाड़िया समुदाय, अंबर एवं सुल्तानाबाद से संबंध → 5. पतन एवं स्रोतों की सीमाएँ → 6. निष्कर्ष।</p>
+          </div>
+<h3>1. भूमिका एवं खेतौरी शक्ति का स्वरूप</h3>
+          <p>मध्यकाल में संताल परगना के विभिन्न भागों में <strong>खेतौरी (Khetauri)</strong> नामक स्थानीय शासक व जागीरदार परिवारों का उल्लेख जिला गज़ेटियरों और क्षेत्रीय परंपराओं में मिलता है। आधुनिक इतिहासलेखन में इन्हें पूर्णतः स्वतंत्र बड़े राज्यों के बजाय <strong>मुग़ल सीमांत प्रशासन से जुड़ी स्थानीय सत्ता और अर्ध-स्वायत्त जागीरदार इकाइयों</strong> के रूप में समझना अधिक उपयुक्त है।</p>
+
+          <h3>2. खेतौरी शक्ति के उदय के प्रमुख कारण</h3>
+          <ul>
+            <li><strong>भौगोलिक एवं सीमांत स्थिति:</strong> राजमहल की पहाड़ियों, जंगलों और दर्रों वाले सीमांत क्षेत्र में मुग़ल केंद्र से सीधा व स्थायी नियंत्रण कठिन था; अतः स्थानीय शक्तियों को मध्यस्थ की भूमिका मिली।</li>
+            <li><strong>मुग़ल राजनीतिक समन्वय:</strong> मुग़ल सत्ता ने शांति-व्यवस्था, मार्गों की सुरक्षा और राजस्व वसूली के लिए स्थानीय सरदारों और खेतौरी प्रमुखों को <strong>मनसब-जागीर</strong> या स्थानीय अधिकार प्रदान किए।</li>
+            <li><strong>स्थानीय कृषि व जनसमर्थन:</strong> उपजाऊ घाटियों पर नियंत्रण और पारंपरिक सामाजिक प्रतिष्ठा ने खेतौरी परिवारों की आर्थिक-सैन्य स्थिति को मजबूत किया।</li>
+          </ul>
+
+          <h3>3. प्रशासनिक स्वरूप, पहाड़िया संबंध व अंबर-सुल्तानाबाद</h3>
+          <ul>
+            <li><strong>मनसबदारी बनाम स्थानीय जमींदारी:</strong> खेतौरी प्रमुखों का अधिकार शाही सेवा के साथ-साथ वंशगत प्रतिष्ठा, किलों और स्थानीय लगान-संग्रह पर टिका था।</li>
+            <li><strong>पहाड़िया समुदायों से संबंध:</strong> राजमहल पहाड़ियों के माल पहाड़िया व मालेर समुदायों के साथ उनके संबंध कभी सहयोग, कभी कर-विवाद और कभी संघर्ष के रहे।</li>
+            <li><strong>अंबर और सुल्तानाबाद:</strong> पाकुड़ क्षेत्र से जुड़े स्रोतों में <strong>अंबर</strong> और <strong>सुल्तानाबाद</strong> (जो बाद में पाकुड़ राज व महेशपुर राज के रूप में जाने गए) जैसी स्थानीय जमींदारियों का विकास भी क्षेत्रीय सत्ता-संरचना का हिस्सा था।</li>
+          </ul>
+
+          <div class="table-wrap"><table>
+            <thead><tr><th>सत्ता/संस्था</th><th>ऐतिहासिक आधार</th><th>सीमा एवं स्वरूप</th></tr></thead>
+            <tbody>
+              <tr><td><strong>मुग़ल प्रशासन</strong></td><td>प्रांतीय-सैन्य सर्वोच्चता (राजमहल केंद्र)</td><td>पहाड़ी भीतरी क्षेत्रों में प्रत्यक्ष नियंत्रण सीमित</td></tr>
+              <tr><td><strong>खेतौरी परिवार</strong></td><td>मनसब-जागीर परंपरा व स्थानीय प्रतिष्ठा</td><td>अर्ध-स्वायत्त क्षेत्रीय शक्ति; विस्तृत अभिलेख सीमित</td></tr>
+              <tr><td><strong>अंबर व सुल्तानाबाद</strong></td><td>पाकुड़-महेशपुर से जुड़ी स्थानीय जमींदारियाँ</td><td>औपनिवेशिक काल में राजवंशीय जमींदारी में रूपांतरण</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>4. खेतौरी शक्ति का पतन एवं आलोचनात्मक सावधानी</h3>
+          <p>मुग़ल केंद्रीय सत्ता के कमजोर होने, अंबर-सुल्तानाबाद जैसी जमींदारियों के उभार, पहाड़िया प्रतिरोध तथा 1765 ई. के बाद ईस्ट इंडिया कंपनी की दीवानी व 1793 के स्थायी बंदोबस्त जैसी नई राजस्व नीतियों के दबाव में खेतौरी प्रभाव सिमटता गया। चूँकि मुख्य स्रोत बाद के गज़ेटियर (ओ’मैली आदि) और स्थानीय वंशावलियाँ हैं, इसलिए इनकी सीमाओं का स्वतंत्र ऐतिहासिक परीक्षण आवश्यक है।</p>
+
+          <h3>5. निष्कर्ष</h3>
+          <p>खेतौरी राज्यों का उदय यह दर्शाता है कि मुग़ल काल में संताल परगना का शासन केवल शाही सूबेदारों से नहीं, बल्कि स्थानीय मध्यस्थ शक्तियों, जमींदारियों और जनजातीय समुदायों के जटिल संतुलन से चलता था।</p>
+          <div class="unit-foot">
+            <span>⏱️ त्वरित रिवीज़न: इकाई 2 (15 अंक मानक उत्तर)</span>
+            <a href="PaperVII_SantalParganas_QA_Notes_Combined.html#unit2">📖 इस इकाई के विस्तृत मास्टर नोट्स देखें →</a>
+          </div>
+        </div>
+      </article>
+      <article class="unit-card" id="unit3" aria-labelledby="unit3-title">
+        <div class="unit-head">
+          <div class="unit-head-left">
+            <span class="unit-badge">इकाई 03</span>
+            <span class="marks-badge">15 अंक आदर्श उत्तर</span>
+            <h2 id="unit3-title">मुग़ल काल में सामाजिक एवं सांस्कृतिक जीवन</h2>
+          </div>
+          <div class="unit-actions">
+            <a class="unit-btn" href="#master-index">↑ सूची</a>
+            <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit3-body">समेटें</button>
+          </div>
+        </div>
+        <div class="unit-body" id="unit3-body">
+          <div class="exam-q-box">
+            <p class="exam-q-title">🎯 संभावित 15-अंकीय प्रश्न: मुग़ल काल में संताल परगना क्षेत्र के सामाजिक, आर्थिक एवं सांस्कृतिक जीवन का विश्लेषणात्मक वर्णन कीजिए।</p>
+            <p class="exam-outline"><strong>उत्तर-रूपरेखा:</strong> 1. भूमिका → 2. सामाजिक संरचना (मैदानी व पहाड़ी विविधता) → 3. कृषि, राजस्व और व्यापार → 4. धार्मिक व सांस्कृतिक समन्वय → 5. स्थापत्य, भाषा और साहित्य → 6. आलोचनात्मक मूल्यांकन एवं निष्कर्ष।</p>
+          </div>
+<h3>1. भूमिका</h3>
+          <p>मुग़ल काल (16वीं–18वीं सदी) में संताल परगना क्षेत्र का सामाजिक-सांस्कृतिक जीवन गंगा घाटी के मैदानी समाज, राजमहल की पहाड़ियों के आदिवासी समुदायों और मुग़ल प्रशासनिक केंद्रों के परस्पर संपर्क से निर्मित हुआ। यद्यपि राजमहल राजनीतिक राजधानी के रूप में उभरा, किंतु संपूर्ण क्षेत्र एकरूप न होकर भौगोलिक व सांस्कृतिक विविधता से युक्त था।</p>
+
+          <h3>2. सामाजिक संरचना: मैदानी और पहाड़ी समाज</h3>
+          <ul>
+            <li><strong>ग्रामीण व नगरीय वर्ग:</strong> मैदानी इलाकों में कृषक, कारीगर, व्यापारी और स्थानीय जमींदार प्रमुख थे; जबकि राजमहल जैसे प्रशासनिक केंद्र में मनसबदार, सैनिक, मुंशी और उलेमा वर्ग सक्रिय था।</li>
+            <li><strong>पहाड़िया समुदाय:</strong> राजमहल की पहाड़ियों में <em>मालेर</em> व <em>माल पहाड़िया</em> समुदाय वन-संसाधनों, झूम/सीमित खेती और स्थानीय सरदारी व्यवस्था पर आधारित स्वायत्त जीवन जीते थे। <em>(ध्यातव्य: संतालों का बड़े पैमाने पर प्रवास मुख्यतः 18वीं–19वीं सदी में हुआ।)</em></li>
+          </ul>
+
+          <h3>3. अर्थव्यवस्था, कृषि एवं व्यापार</h3>
+          <ul>
+            <li><strong>कृषि एवं मुग़ल राजस्व:</strong> मैदानी भागों में धान व अन्य फसलों की खेती होती थी; जहाँ मुग़ल प्रशासन की पहुँच थी वहाँ ज़ब्ती या स्थानीय जमींदारों के माध्यम से राजस्व वसूला जाता था।</li>
+            <li><strong>व्यापार एवं आवागमन:</strong> गंगा नदी और राजमहल-तेलियागढ़ी मार्ग के कारण नाव-यातायात, अनाज, वस्त्र, वन-उपज और स्थानीय हाटों के माध्यम से बंगाल व बिहार के बीच सक्रिय व्यापार होता था।</li>
+          </ul>
+
+          <h3>4. धार्मिक जीवन, भाषा एवं सांस्कृतिक समन्वय</h3>
+          <ul>
+            <li><strong>धार्मिक बहुलता:</strong> क्षेत्र में हिंदू (विशेषतः देवघर का शैव-शाक्त प्रभाव), इस्लाम (सूफी व मस्जिद परंपराएँ, अकबरी मस्जिद व जामा मस्जिद), तथा पहाड़ी समुदायों की पारंपरिक प्रकृति-उपासना साथ-साथ विद्यमान थीं।</li>
+            <li><strong>भाषा व साहित्य:</strong> प्रशासन में फ़ारसी का प्रयोग होता था, जबकि जनसामान्य में बंगाली, मैथिली/अंगिका, भोजपुरी-मगही प्रभाव वाली बोलियाँ तथा मौखिक लोकगीत व कथाएँ प्रचलित थीं।</li>
+          </ul>
+
+          <div class="table-wrap"><table>
+            <thead><tr><th>आयाम</th><th>मैदानी व नगरीय क्षेत्र (राजमहल आदि)</th><th>पहाड़ी व वन क्षेत्र</th></tr></thead>
+            <tbody>
+              <tr><td><strong>प्रशासन</strong></td><td>मुग़ल सूबेदार, फौजदार, जमींदार</td><td>स्थानीय पहाड़िया सरदार और सामुदायिक नियम</td></tr>
+              <tr><td><strong>अर्थव्यवस्था</strong></td><td>स्थायी कृषि, नदी-व्यापार, शिल्प</td><td>वन-उपज, शिकार, पहाड़ी खेती व स्थानीय विनिमय</td></tr>
+              <tr><td><strong>संस्कृति व भाषा</strong></td><td>फ़ारसी प्रशासन, हिंदू-इस्लामी स्थापत्य</td><td>प्रकृति-पूजा और समृद्ध मौखिक परंपराएँ</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>5. आलोचनात्मक मूल्यांकन एवं स्रोत</h3>
+          <p><em>आइने-अकबरी</em> और <em>अकबरनामा</em> प्रशासनिक और राजस्व आँकड़े देते हैं, परंतु उनमें ग्रामीण व पहाड़ी समाजों के आंतरिक जीवन का विवरण बहुत कम मिलता है। इस अंतर को बाद के गज़ेटियरों, स्थापत्य अवशेषों और नृवंशशास्त्रीय परंपराओं से पूरा किया जाता है।</p>
+
+          <h3>6. निष्कर्ष</h3>
+          <p>मुग़ल काल में संताल परगना केवल युद्ध-भूमि न रहकर प्रशासनिक, व्यापारिक और बहु-सांस्कृतिक अंतःक्रिया का क्षेत्र था, जहाँ मैदानी राजकीय संस्कृति और पहाड़ी सामुदायिक जीवन समानांतर विकसित हुए।</p>
+          <div class="unit-foot">
+            <span>⏱️ त्वरित रिवीज़न: इकाई 3 (15 अंक मानक उत्तर)</span>
+            <a href="PaperVII_SantalParganas_QA_Notes_Combined.html#unit3">📖 इस इकाई के विस्तृत मास्टर नोट्स देखें →</a>
+          </div>
+        </div>
+      </article>
+      <article class="unit-card" id="unit4" aria-labelledby="unit4-title">
+        <div class="unit-head">
+          <div class="unit-head-left">
+            <span class="unit-badge">इकाई 04</span>
+            <span class="marks-badge">15 अंक आदर्श उत्तर</span>
+            <h2 id="unit4-title">जहाँगीर, शाहजहाँ और शाह शुजा</h2>
+          </div>
+          <div class="unit-actions">
+            <a class="unit-btn" href="#master-index">↑ सूची</a>
+            <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit4-body">समेटें</button>
+          </div>
+        </div>
+        <div class="unit-body" id="unit4-body">
+          <div class="exam-q-box">
+            <p class="exam-q-title">🎯 संभावित 15-अंकीय प्रश्न: जहाँगीर और शाहजहाँ के शासनकाल में संताल परगना क्षेत्र के इतिहास, शाह शुजा की सूबेदारी तथा 1657–59 ई. के मुग़ल उत्तराधिकार युद्ध की विवेचना कीजिए।</p>
+            <p class="exam-outline"><strong>उत्तर-रूपरेखा:</strong> 1. भूमिका → 2. जहाँगीर व शाहजहाँ का काल एवं राजमहल → 3. शाह शुजा की सूबेदारी → 4. 1657–59 ई. उत्तराधिकार युद्ध (बहादुरपुर, खजवा व मीर जुमला का अभियान) → 5. मूल्यांकन व निष्कर्ष।</p>
+          </div>
+<h3>1. भूमिका</h3>
+          <p>17वीं शताब्दी में जहाँगीर (1605–1627 ई.) और शाहजहाँ (1628–1658 ई.) के शासनकाल में बंगाल और बिहार की राजनीति में राजमहल एक अत्यंत संवेदनशील सामरिक केंद्र बना रहा। शाहजहाँ के दूसरे पुत्र <strong>शाह शुजा</strong> ने राजमहल को अपनी सूबेदारी का मुख्य केंद्र बनाकर 1657–1659 ई. के ऐतिहासिक मुग़ल उत्तराधिकार युद्ध में पूर्वी भारत से प्रमुख भूमिका निभाई।</p>
+
+          <h3>2. जहाँगीर और शाहजहाँ के काल में क्षेत्रीय स्थिति</h3>
+          <ul>
+            <li><strong>जहाँगीर (1605–1627 ई.):</strong> यद्यपि लगभग 1608 ई. में बंगाल की राजधानी ढाका स्थानांतरित हो गई, किंतु 1624 ई. के आसपास विद्रोह के दौरान शाहजहाँ ने स्वयं राजमहल और बंगाल क्षेत्र में सैन्य गतिविधियाँ चलाईं, जिससे इस मार्ग का सामरिक महत्त्व पुनः सिद्ध हुआ।</li>
+            <li><strong>शाहजहाँ और शाह शुजा की सूबेदारी:</strong> शाहजहाँ ने अपने पुत्र <strong>शाह शुजा</strong> को बंगाल का सूबेदार नियुक्त किया। शाह शुजा ने <strong>राजमहल</strong> को अपना प्रमुख प्रशासनिक व आवासीय केंद्र बनाया, जहाँ कई राजकीय इमारतों का निर्माण हुआ और पूर्वी भारत का राजस्व व सैन्य संगठन केंद्रित रहा।</li>
+          </ul>
+
+          <h3>3. 1657 ई. का संकट और उत्तराधिकार युद्ध (1657–1659 ई.)</h3>
+          <p>1657 ई. में शाहजहाँ के बीमार पड़ने पर चारों पुत्रों—दारा शिकोह, शाह शुजा, औरंगज़ेब और मुराद बख़्श—के बीच सिंहासन के लिए संघर्ष छिड़ गया।</p>
+          <ul>
+            <li><strong>बहादुरपुर का युद्ध (फरवरी 1658 ई.):</strong> शाह शुजा ने राजमहल से विशाल सेना लेकर आगरा की ओर कूच किया और स्वयं को सम्राट घोषित किया, किंतु वाराणसी के निकट बहादुरपुर में दारा के पुत्र <strong>सुलेमान शिकोह</strong> और राजा जयसिंह ने उसे पराजित कर बंगाल लौटने को बाध्य किया।</li>
+            <li><strong>खजवा का युद्ध (5 जनवरी 1659 ई.):</strong> धर्मत व सामूगढ़ के बाद औरंगज़ेब के सम्राट बनने पर शाह शुजा पुनः दिल्ली की ओर बढ़ा, परंतु इलाहाबाद के निकट खजवा के युद्ध में औरंगज़ेब की सेना ने उसे निर्णायक रूप से परास्त किया।</li>
+            <li><strong>मीर जुमला का अभियान व शुजा का अंत:</strong> औरंगज़ेब के सेनापति <strong>मीर जुमला</strong> ने शाह शुजा का पीछा राजमहल, तेलियागढ़ी और ढाका तक किया। अंततः शुजा को अराकान (वर्तमान म्यांमार क्षेत्र) की ओर भागना पड़ा, जहाँ उसकी मृत्यु हो गई।</li>
+          </ul>
+
+          <div class="table-wrap"><table>
+            <thead><tr><th>तिथि / वर्ष</th><th>घटना</th><th>प्रभाव</th></tr></thead>
+            <tbody>
+              <tr><td>1639–1657 ई.</td><td>शाह शुजा की बंगाल सूबेदारी</td><td>राजमहल प्रमुख प्रशासनिक व स्थापत्य केंद्र बना</td></tr>
+              <tr><td>फरवरी 1658 ई.</td><td>बहादुरपुर का युद्ध</td><td>सुलेमान शिकोह द्वारा शाह शुजा की पराजय</td></tr>
+              <tr><td>5 जनवरी 1659 ई.</td><td>खजवा का युद्ध</td><td>औरंगज़ेब की निर्णायक जीत; शुजा की बंगाल वापसी</td></tr>
+              <tr><td>1659–1660 ई.</td><td>मीर जुमला का अभियान</td><td>राजमहल पर औरंगज़ेब का अधिकार; शुजा का पतन</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>4. मूल्यांकन एवं स्रोत</h3>
+          <p><em>आलमगीरनामा</em>, <em>मआसिर-ए-आलमगीरी</em> तथा बर्नियर व टैवर्नियर जैसे यूरोपीय यात्रियों के विवरण इस संघर्ष पर प्रकाश डालते हैं। दरबारी स्रोतों में विजेता औरंगज़ेब के पक्ष की वैधता पर अधिक बल मिलता है। इस युद्ध ने राजमहल क्षेत्र में सैन्य अस्थिरता बढ़ाई और पूर्वी भारत को औरंगज़ेब के प्रत्यक्ष नियंत्रण में ला दिया।</p>
+
+          <h3>5. निष्कर्ष</h3>
+          <p>शाह शुजा की सूबेदारी और उत्तराधिकार युद्ध ने संताल परगना के राजमहल क्षेत्र को 17वीं सदी की अखिल भारतीय मुग़ल राजनीति के केंद्र में ला खड़ा किया।</p>
+          <div class="unit-foot">
+            <span>⏱️ त्वरित रिवीज़न: इकाई 4 (15 अंक मानक उत्तर)</span>
+            <a href="PaperVII_SantalParganas_QA_Notes_Combined.html#unit4">📖 इस इकाई के विस्तृत मास्टर नोट्स देखें →</a>
+          </div>
+        </div>
+      </article>
+      <article class="unit-card" id="unit5" aria-labelledby="unit5-title">
+        <div class="unit-head">
+          <div class="unit-head-left">
+            <span class="unit-badge">इकाई 05</span>
+            <span class="marks-badge">15 अंक आदर्श उत्तर</span>
+            <h2 id="unit5-title">ब्रिटिश शासन और प्रारम्भिक विरोध</h2>
+          </div>
+          <div class="unit-actions">
+            <a class="unit-btn" href="#master-index">↑ सूची</a>
+            <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit5-body">समेटें</button>
+          </div>
+        </div>
+        <div class="unit-body" id="unit5-body">
+          <div class="exam-q-box">
+            <p class="exam-q-title">🎯 संभावित 15-अंकीय प्रश्न: संताल परगना में ब्रिटिश शासन की स्थापना तथा ज़मींदारों एवं पहाड़िया समुदायों के प्रारंभिक प्रतिरोध का आलोचनात्मक वर्णन कीजिए।</p>
+            <p class="exam-outline"><strong>उत्तर-रूपरेखा:</strong> 1. भूमिका → 2. ब्रिटिश सत्ता का प्रवेश (1757–1765 दीवानी) → 3. ज़मींदारों का प्रतिरोध → 4. पहाड़िया विद्रोह के कारण व स्वरूप → 5. ब्रिटिश दमन से समझौता नीति (क्लीवलैंड) → 6. निष्कर्ष।</p>
+          </div>
+<h3>1. भूमिका एवं ब्रिटिश शासन का प्रवेश</h3>
+          <p>1757 ई. के प्लासी युद्ध और 1764 ई. के बक्सर युद्ध के बाद <strong>1765 ई. की इलाहाबाद संधि</strong> द्वारा ईस्ट इंडिया कंपनी को बंगाल, बिहार और उड़ीसा के <strong>दीवानी अधिकार</strong> प्राप्त हुए। राजमहल-तेलियागढ़ी का सामरिक मार्ग कलकत्ता को पटना व उत्तर भारत से जोड़ता था; अतः कंपनी के लिए इस क्षेत्र पर राजस्व और कानून-व्यवस्था का नियंत्रण स्थापित करना आवश्यक हो गया।</p>
+
+          <h3>2. ज़मींदारों का प्रारंभिक प्रतिरोध</h3>
+          <ul>
+            <li><strong>अधिकारों पर संकट:</strong> कंपनी की कठोर राजस्व मांग, सर्वेक्षण, इजारेदारी और पारंपरिक राजनीतिक स्वायत्तता में हस्तक्षेप ने अंबर, सुल्तानाबाद व आसपास की स्थानीय ज़मींदारियों में असंतोष पैदा किया।</li>
+            <li><strong>1770 का अकाल व संघर्ष:</strong> 1770 ई. के भीषण बंगाल अकाल के बाद भी राजस्व वसूली के दबाव से अनेक ज़मींदारों ने लगान देने से इनकार किया, कंपनी के अमलों का विरोध किया और कई बार पहाड़िया सरदारों को भी अप्रत्यक्ष सहयोग दिया।</li>
+          </ul>
+
+          <h3>3. पहाड़िया समुदायों का विद्रोह (1770 का दशक)</h3>
+          <p>राजमहल की पहाड़ियों में रहने वाले <strong>पहाड़िया (सौरिया व माल पहाड़िया)</strong> समुदायों ने 1770 के दशक में ब्रिटिश सत्ता के विरुद्ध तीव्र प्रतिरोध किया।</p>
+          <ul>
+            <li><strong>प्रमुख कारण:</strong> (1) 1770 के अकाल से उत्पन्न जीविका संकट, (2) जंगलों, पहाड़ी रास्तों व पारंपरिक अधिकारों में औपनिवेशिक हस्तक्षेप, (3) मैदानी ज़मींदारों व कंपनी अधिकारियों से टकराव, तथा (4) सामुदायिक स्वायत्तता की रक्षा।</li>
+            <li><strong>रणनीति एवं प्रभाव:</strong> पहाड़िया योद्धाओं ने छापामार पद्धति से डाक-व्यवस्था, सैनिक टुकड़ियों व मैदानी मार्गों पर हमले किए, जिससे कलकत्ता-भागलपुर संपर्क बाधित हुआ।</li>
+          </ul>
+
+          <h3>4. ब्रिटिश नीति के चरण: दमन से समझौते की ओर</h3>
+          <ul>
+            <li><strong>सैन्य दमन (रॉबर्ट ब्रुक व जेम्स ब्राउन):</strong> प्रारंभ में कैप्टन रॉबर्ट ब्रुक (1772–74) और कैप्टन जेम्स ब्राउन (1774–78) ने सैन्य बल से पहाड़ी मार्गों को सुरक्षित करने का प्रयास किया, किंतु दुर्गम भूगोल के कारण पूर्ण सफलता नहीं मिली।</li>
+            <li><strong>समझौता एवं भत्ता नीति (ऑगस्टस क्लीवलैंड, 1779–1784):</strong> भागलपुर के कलेक्टर क्लीवलैंड ने बल के साथ-साथ <strong>सरदारों (सरदार, नाइब, मांझी) को नकद भत्ता</strong>, पहाड़िया बटालियन (<em>Bhagalpur Hill Rangers</em>) में भर्ती तथा परंपरागत हिल असेंबली द्वारा न्याय की नीति अपनाई।</li>
+          </ul>
+
+          <div class="table-wrap"><table>
+            <thead><tr><th>प्रतिरोधी पक्ष</th><th>मुख्य कारण</th><th>ब्रिटिश प्रतिक्रिया</th></tr></thead>
+            <tbody>
+              <tr><td><strong>स्थानीय ज़मींदार</strong></td><td>बढ़ा हुआ राजस्व व अधिकार-कटौती</td><td>दमन व बाद में 1793 के स्थायी बंदोबस्त में समायोजन</td></tr>
+              <tr><td><strong>पहाड़िया समुदाय</strong></td><td>अकाल, वन-भूमि व स्वायत्तता पर दबाव</td><td>ब्रुक-ब्राउन का दमन → क्लीवलैंड की भत्ता व हिल असेंबली नीति</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>5. आलोचनात्मक मूल्यांकन एवं निष्कर्ष</h3>
+          <p>यद्यपि औपनिवेशिक इतिहासकारों ने पहाड़िया प्रतिरोध को ‘लूटपाट’ और क्लीवलैंड को ‘शांतिदूत’ बताया, आधुनिक इतिहासलेखन इसे स्वायत्तता और संसाधनों की रक्षा के संघर्ष तथा भत्ता नीति को औपनिवेशिक नियंत्रण के सूक्ष्म औज़ार के रूप में देखता है। आगे चलकर इसी से <strong>Regulation I of 1796</strong> तथा गैर-विनियमन प्रशासन और 1832–33 में दामिन-इ-कोह में संताल बसावट की पृष्ठभूमि बनी।</p>
+          <div class="unit-foot">
+            <span>⏱️ त्वरित रिवीज़न: इकाई 5 (15 अंक मानक उत्तर)</span>
+            <a href="PaperVII_SantalParganas_QA_Notes_Combined.html#unit5">📖 इस इकाई के विस्तृत मास्टर नोट्स देखें →</a>
+          </div>
+        </div>
+      </article>
+      <article class="unit-card" id="unit6" aria-labelledby="unit6-title">
+        <div class="unit-head">
+          <div class="unit-head-left">
+            <span class="unit-badge">इकाई 06</span>
+            <span class="marks-badge">15 अंक आदर्श उत्तर</span>
+            <h2 id="unit6-title">ब्रुक, ब्राउन और क्लीवलैंड की व्यवस्थाएँ</h2>
+          </div>
+          <div class="unit-actions">
+            <a class="unit-btn" href="#master-index">↑ सूची</a>
+            <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit6-body">समेटें</button>
+          </div>
+        </div>
+        <div class="unit-body" id="unit6-body">
+          <div class="exam-q-box">
+            <p class="exam-q-title">🎯 संभावित 15-अंकीय प्रश्न: राजमहल की पहाड़ियों में ब्रुक, ब्राउन और क्लीवलैंड की प्रशासनिक व्यवस्थाओं का तुलनात्मक विश्लेषण कीजिए तथा गैर-विनियमन प्रशासन से उनका संबंध स्पष्ट कीजिए।</p>
+            <p class="exam-outline"><strong>उत्तर-रूपरेखा:</strong> 1. भूमिका एवं पृष्ठभूमि → 2. कैप्टन रॉबर्ट ब्रुक की नीति → 3. कैप्टन जेम्स ब्राउन की योजना → 4. ऑगस्टस क्लीवलैंड की व्यवस्था → 5. तुलनात्मक सारणी एवं 1796 रेगुलेशन → 6. आलोचनात्मक मूल्यांकन व निष्कर्ष।</p>
+          </div>
+<h3>1. भूमिका एवं ऐतिहासिक पृष्ठभूमि</h3>
+          <p>1765 ई. की दीवानी और 1770 ई. के अकाल के बाद राजमहल की पहाड़ियों में पहाड़िया विद्रोह के कारण ईस्ट इंडिया कंपनी का प्रशासन और संचार संकट में पड़ गया। इस चुनौती से निपटने के लिए कंपनी अधिकारियों—<strong>कैप्टन रॉबर्ट ब्रुक</strong>, <strong>कैप्टन जेम्स ब्राउन</strong> और <strong>ऑगस्टस क्लीवलैंड</strong>—ने 1772 से 1784 ई. के बीच क्रमिक रूप से एक ऐसी नीति विकसित की जिसने आगे चलकर संताल परगना के <strong>गैर-विनियमन प्रशासन (Non-Regulation System)</strong> की नींव रखी।</p>
+
+          <h3>2. तीनों अधिकारियों की नीतियों के क्रमिक चरण</h3>
+          <ul>
+            <li><strong>कैप्टन रॉबर्ट ब्रुक (1772–1774 ई.):</strong> वॉरेन हेस्टिंग्स के निर्देश पर ब्रुक ने ‘जंगल तराई’ क्षेत्रों में कठोर सैन्य अभियान चलाया। उन्होंने पहाड़ी रास्तों की घेराबंदी कर प्रतिरोध को कुचलने के साथ-साथ कुछ सरदारों को अधीनता स्वीकार करने तथा मैदानी भागों में बसाने का प्रयास किया। यह मुख्यतः <em>सैन्य-दबाव आधारित प्रारंभिक चरण</em> था।</li>
+            <li><strong>कैप्टन जेम्स ब्राउन (1774–1778 ई.):</strong> ब्राउन ने महसूस किया कि केवल सैन्य बल से पहाड़ियों पर नियंत्रण संभव नहीं है। उन्होंने जमींदारों व पहाड़ी सरदारों के बीच <strong>सनद (Sanads)</strong> द्वारा समझौते की रूपरेखा बनाई, घाटवाल/चौकी व्यवस्था को संगठित किया और पहाड़ी प्रशासन के लिए स्थायी नियम बनाने की अनुशंसा की।</li>
+            <li><strong>ऑगस्टस क्लीवलैंड (1779–1784 ई.):</strong> भागलपुर के कलेक्टर क्लीवलैंड ने ब्रुक के दमन और ब्राउन के अनुभवों को एक सुव्यवस्थित <em>समझौता व संरक्षण प्रणाली</em> में बदला:
+              <ul>
+                <li>पहाड़िया प्रमुखों (सरदार, नाइब, मांझी) को शांति बनाए रखने के बदले <strong>मासिक नकद भत्ता (Stipend)</strong> दिया गया।</li>
+                <li>पहाड़िया युवकों को लेकर <strong>‘पहाड़िया तीरंदाज़ दल’ (Bhagalpur Hill Rangers)</strong> का गठन किया गया।</li>
+                <li>सामान्य दीवानी व फौजदारी अदालतों से अलग, सरदारों की <strong>हिल असेंबली (Hill Assembly)</strong> द्वारा स्थानीय रीति-रिवाजों के अनुसार न्याय की व्यवस्था की गई।</li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="table-wrap"><table>
+            <thead><tr><th>अधिकारी</th><th>कार्यकाल</th><th>मुख्य रणनीति</th><th>परिणाम</th></tr></thead>
+            <tbody>
+              <tr><td><strong>कैप्टन ब्रुक</strong></td><td>~1772–1774 ई.</td><td>सैन्य दमन, दर्रों की सुरक्षा</td><td>अल्पकालिक भय, पर स्थायी शांति नहीं</td></tr>
+              <tr><td><strong>कैप्टन ब्राउन</strong></td><td>1774–1778 ई.</td><td>सनद द्वारा समझौता व घाटवाल योजना</td><td>समझौतावादी नीति की प्रशासनिक रूपरेखा तैयार</td></tr>
+              <tr><td><strong>ऑगस्टस क्लीवलैंड</strong></td><td>1779–1784 ई.</td><td>सरदार भत्ता, हिल असेंबली, हिल रेंजर्स</td><td>शांति स्थापना; <strong>Regulation I of 1796</strong> का आधार</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>3. गैर-विनियमन प्रशासन से संबंध</h3>
+          <p>क्लीवलैंड द्वारा अपनाए गए विशेष नियमों को गवर्नर-जनरल ने <strong>1796 ई. के Regulation I</strong> के रूप में वैधानिक मान्यता दी, जिसके तहत पहाड़िया क्षेत्र को बंगाल के सामान्य विनियमों से अलग रखा गया (तथा 1823 ई. में सरकार ने पहाड़ी भूमि पर राजकीय स्वामित्व घोषित किया)। यही परंपरा 1855 के अधिनियम XXXVII के गैर-विनियमन प्रशासन की पूर्ववर्ती कड़ी बनी।</p>
+
+          <h3>4. आलोचनात्मक मूल्यांकन एवं निष्कर्ष</h3>
+          <p>औपनिवेशिक गजेटियर क्लीवलैंड को ‘आदिवासियों का मित्र’ बताते हैं, जबकि आधुनिक इतिहासकार (जैसे संजय नाथ आदि) स्पष्ट करते हैं कि भत्ता और हिल रेंजर्स की नीति सरदारों को कंपनी पर आर्थिक रूप से निर्भर बनाकर औपनिवेशिक वर्चस्व कायम करने का कुशल माध्यम भी थी। निष्कर्षतः, ब्रुक के दमन, ब्राउन की योजना और क्लीवलैंड के समझौते ने मिलकर राजमहल की पहाड़ियों में ब्रिटिश प्रशासन को स्थायित्व प्रदान किया।</p>
+          <div class="unit-foot">
+            <span>⏱️ त्वरित रिवीज़न: इकाई 6 (15 अंक मानक उत्तर)</span>
+            <a href="PaperVII_SantalParganas_QA_Notes_Combined.html#unit6">📖 इस इकाई के विस्तृत मास्टर नोट्स देखें →</a>
+          </div>
+        </div>
+      </article>
+      <article class="unit-card" id="unit7" aria-labelledby="unit7-title">
+        <div class="unit-head">
+          <div class="unit-head-left">
+            <span class="unit-badge">इकाई 07</span>
+            <span class="marks-badge">15 अंक आदर्श उत्तर</span>
+            <h2 id="unit7-title">संतालों का प्रवासन और दामिन-इ-कोह</h2>
+          </div>
+          <div class="unit-actions">
+            <a class="unit-btn" href="#master-index">↑ सूची</a>
+            <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit7-body">समेटें</button>
+          </div>
+        </div>
+        <div class="unit-body" id="unit7-body">
+          <div class="exam-q-box">
+            <p class="exam-q-title">🎯 संभावित 15-अंकीय प्रश्न: संतालों के प्रवास के कारणों तथा दामिन-इ-कोह की स्थापना, संरचना एवं औपनिवेशिक अंतर्विरोधों का परीक्षण कीजिए।</p>
+            <p class="exam-outline"><strong>उत्तर-रूपरेखा:</strong> 1. भूमिका एवं दामिन-इ-कोह का अर्थ → 2. संतालों के प्रवास के कारण → 3. सीमांकन और बसावट (1824–1833 ई.) → 4. तीव्र जनसंख्या-विस्तार व आर्थिक संरचना → 5. औपनिवेशिक अंतर्विरोध व 1855 हूल से संबंध → 6. निष्कर्ष।</p>
+          </div>
+<h3>1. भूमिका एवं ‘दामिन-इ-कोह’ का अर्थ</h3>
+          <p>फ़ारसी शब्द <strong>‘दामिन-इ-कोह’</strong> का शाब्दिक अर्थ है—<em>‘पहाड़ियों का दामन / आँचल’ (Skirts of the Hills)</em>। 19वीं सदी के पूर्वार्ध में ब्रिटिश सरकार ने राजमहल की पहाड़ियों के निचले, जंगली व बंजर तराई क्षेत्र का सीमांकन कर इसे सरकारी जागीर (Government Estate) घोषित किया और यहाँ कृषि विस्तार के लिए बड़ी संख्या में <strong>संताल</strong> किसानों को बसाया।</p>
+
+          <h3>2. संतालों के प्रवास के प्रमुख कारण</h3>
+          <ul>
+            <li><strong>मूल क्षेत्रों में दबाव (धकेलने वाले कारक):</strong> बीरभूम, बांकुड़ा, मेदिनीपुर, मानभूम, हज़ारीबाग़ और सिंहभूम क्षेत्रों में 1793 ई. के स्थायी बंदोबस्त, बढ़े हुए लगान, ज़मींदारी बेदखली और महाजनी शोषण ने संतालों को नई भूमि की तलाश हेतु पलायन के लिए विवश किया।</li>
+            <li><strong>औपनिवेशिक प्रोत्साहन (आकर्षित करने वाले कारक):</strong> पहाड़िया समुदाय द्वारा स्थायी हल-आधारित खेती न अपनाने के कारण कंपनी ने जंगल साफ कर राजस्व बढ़ाने हेतु परिश्रमी संतालों को कम शुरुआती लगान पर भूमि देकर बसाया।</li>
+          </ul>
+
+          <h3>3. सीमांकन एवं बसावट की प्रक्रिया (1824–1851 ई.)</h3>
+          <p>1823 ई. के सरकारी निर्णय के बाद <strong>जॉन पेटी वार्ड (John Petty Ward)</strong> और कैप्टन टैनर के सर्वेक्षणों के तहत <strong>1832–1833 ई.</strong> में पत्थर के खंभे गाड़कर लगभग 1,366 वर्ग मील क्षेत्र में दामिन-इ-कोह का सीमांकन पूरा हुआ। बाद में 1837 ई. से जेम्स पोंटेट (James Pontet) को इसका सुपरिंटेंडेंट नियुक्त किया गया।</p>
+
+          <div class="table-wrap"><table>
+            <thead><tr><th>सूचक</th><th>~1838 ई.</th><th>~1851 ई.</th><th>ऐतिहासिक प्रभाव</th></tr></thead>
+            <tbody>
+              <tr><td><strong>संताल गाँव</strong></td><td>लगभग 40</td><td>लगभग 1,473–1,478</td><td>जंगल से कृषि-क्षेत्र में तीव्र रूपांतरण</td></tr>
+              <tr><td><strong>संताल जनसंख्या</strong></td><td>लगभग 3,000</td><td>82,000 से अधिक</td><td>संताल बहुल क्षेत्रीय पहचान का निर्माण</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>4. दामिन-इ-कोह में औपनिवेशिक नीति के अंतर्विरोध</h3>
+          <ul>
+            <li><strong>बढ़ता राजस्व व महाजनी जाल:</strong> संतालों द्वारा भूमि उपजाऊ बनाते ही लगान में भारी वृद्धि हुई। नकद लगान चुकाने के लिए वे बाहरी महाजनों/साहूकारों (<em>दिकू</em>) से ऊँचे ब्याज (50% से 500%) पर कर्ज लेने को बाध्य हुए।</li>
+            <li><strong>प्रशासनिक व न्यायिक उपेक्षा:</strong> पोंटेट तथा दरोगा-अदालत तंत्र महाजनों और ज़मींदारों का पक्ष लेते थे; अपनी ही साफ की गई भूमि से संताल बेदखल होने लगे।</li>
+            <li><strong>पहाड़िया-संताल तनाव:</strong> तराई में संतालों के बसने से पहाड़िया समुदाय के साथ भी भूमि व वन-उपयोग को लेकर तनाव बढ़ा।</li>
+          </ul>
+
+          <h3>5. निष्कर्ष</h3>
+          <p>औपनिवेशिक अभिलेख दामिन-इ-कोह को राजस्व और कृषि विकास की सफलता बताते हैं, किंतु आधुनिक इतिहासलेखन इसे शोषणकारी औपनिवेशिक तंत्र की प्रयोगशाला मानता है। इन्हीं अंतर्विरोधों ने 1855–56 ई. के ऐतिहासिक <strong>संताल हूल</strong> को जन्म दिया।</p>
+          <div class="unit-foot">
+            <span>⏱️ त्वरित रिवीज़न: इकाई 7 (15 अंक मानक उत्तर)</span>
+            <a href="PaperVII_SantalParganas_QA_Notes_Combined.html#unit7">📖 इस इकाई के विस्तृत मास्टर नोट्स देखें →</a>
+          </div>
+        </div>
+      </article>
+      <article class="unit-card" id="unit8" aria-labelledby="unit8-title">
+        <div class="unit-head">
+          <div class="unit-head-left">
+            <span class="unit-badge">इकाई 08</span>
+            <span class="marks-badge">15 अंक आदर्श उत्तर</span>
+            <h2 id="unit8-title">संताल विद्रोह (1855–56 ई.)</h2>
+          </div>
+          <div class="unit-actions">
+            <a class="unit-btn" href="#master-index">↑ सूची</a>
+            <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit8-body">समेटें</button>
+          </div>
+        </div>
+        <div class="unit-body" id="unit8-body">
+          <div class="exam-q-box">
+            <p class="exam-q-title">🎯 संभावित 15-अंकीय प्रश्न: 1855–56 ई. के संताल विद्रोह (हूल) के कारणों, घटनाक्रम, स्वरूप एवं ऐतिहासिक प्रभावों का आलोचनात्मक विश्लेषण कीजिए।</p>
+            <p class="exam-outline"><strong>उत्तर-रूपरेखा:</strong> 1. भूमिका ('हूल' का अर्थ) → 2. विद्रोह के प्रमुख कारण → 3. नेतृत्व एवं घटनाक्रम (जून 1855–1856 ई.) → 4. विद्रोह का स्वरूप → 5. ऐतिहासिक प्रभाव एवं 1857 से तुलना → 6. निष्कर्ष।</p>
+          </div>
+<h3>1. भूमिका</h3>
+          <p>1855–56 ई. का संताल विद्रोह—जिसे संताली परंपरा में <strong>‘संताल हूल’</strong> (क्रांति/मुक्ति संघर्ष) कहा जाता है—19वीं सदी के भारत का सबसे संगठित और व्यापक आदिवासी-कृषक विद्रोह था। दामिन-इ-कोह और आसपास के क्षेत्रों में औपनिवेशिक शोषण के विरुद्ध उठा यह आंदोलन भारतीय प्रतिरोध के इतिहास में मील का पत्थर है।</p>
+
+          <h3>2. संताल विद्रोह के प्रमुख कारण</h3>
+          <ul>
+            <li><strong>महाजनी शोषण एवं ऋणग्रस्तता:</strong> बाहरी महाजनों (‘दिकू’) द्वारा मनमाना ब्याज, झूठे बहीखाते और <em>कमियाती</em> (बंधुआ मजदूरी) द्वारा संतालों का जीवन नरक बना दिया गया।</li>
+            <li><strong>ज़मींदारी व राजस्व दबाव:</strong> जिस भूमि को संतालों ने जंगल साफ कर उपजाऊ बनाया था, उस पर लगान बढ़ा दिया गया और भूमि से बेदखली होने लगी।</li>
+            <li><strong>पुलिस, अदालत व रेल-ठेकेदारों का उत्पीड़न:</strong> भागलपुर-बर्दवान रेलवे निर्माण में बेगार व दुर्व्यवहार तथा दरोगा-अदालत तंत्र के पक्षपात से न्याय के सभी रास्ते बंद हो गए।</li>
+            <li><strong>तात्कालिक कारण व आध्यात्मिक प्रेरणा:</strong> <em>ठाकुर</em> (ईश्वर) के दैवीय संदेश द्वारा सिद्धू-कान्हू ने न्याय और ‘संताल राज’ की स्थापना का आह्वान किया।</li>
+          </ul>
+
+          <h3>3. नेतृत्व एवं प्रमुख घटनाक्रम</h3>
+          <ul>
+            <li><strong>नेतृत्व:</strong> भगनाडीह (भोगनाडीह) के चार मुर्मू भाइयों—<strong>सिद्धू, कान्हू, चाँद और भैरव</strong>—तथा उनकी बहनों <strong>फूलों और झानो</strong> एवं हजारों ग्रामीणों ने नेतृत्व किया।</li>
+            <li><strong>घटनाक्रम:</strong> <strong>30 जून 1855 ई.</strong> को भोगनाडीह की विशाल सभा (लगभग 10,000 संताल) में हूल की घोषणा हुई। विद्रोहियों ने महाजनों, पुलिस थानों और रेलवे ठिकानों पर हमले किए, प्रारंभ में बरहेट व पियालापुर में कंपनी सेना को छकाया, परंतु मार्शल लॉ (नवंबर 1855), आधुनिक बंदूकों और क्रूर सैन्य दमन के आगे 1856 ई. के आरंभ तक आंदोलन कुचल दिया गया। सिद्धू और कान्हू पकड़े गए व फाँसी पर चढ़ाए गए।</li>
+          </ul>
+
+          <h3>4. विद्रोह का स्वरूप एवं प्रभाव</h3>
+          <p>इतिहासकार इसे केवल कानून-व्यवस्था की समस्या न मानकर एक साथ <strong>औपनिवेशिक-विरोधी, कृषक-आर्थिक और आदिवासी स्वायत्तता का आंदोलन</strong> मानते हैं (के.के. दत्ता, रणजीत गुहा)।</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>प्रभाव का क्षेत्र</th><th>प्रमुख परिणाम</th></tr></thead>
+            <tbody>
+              <tr><td><strong>प्रशासनिक पुनर्गठन</strong></td><td><strong>Act XXXVII of 1855</strong> द्वारा अलग <strong>संताल परगना ज़िला</strong> व गैर-विनियमन प्रशासन</td></tr>
+              <tr><td><strong>भूमि व कानून</strong></td><td>ग्राम-प्रधान (मांझी) व्यवस्था को मान्यता व आगे <strong>Regulation III of 1872</strong> का निर्माण</td></tr>
+              <tr><td><strong>ऐतिहासिक विरासत</strong></td><td>1857 से पूर्व बड़ा जन-विद्रोह; साफ़ाहोड़ व बिरसा जैसे आंदोलनों की प्रेरणा</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>5. निष्कर्ष</h3>
+          <p>यद्यपि संताल हूल सैन्य रूप से दबा दिया गया, किंतु इसने ब्रिटिश नीतियों की विफलता उजागर कर संताल परगना की विशिष्ट प्रशासनिक और भूमि-सुरक्षा पहचान की नींव रखी।</p>
+          <div class="unit-foot">
+            <span>⏱️ त्वरित रिवीज़न: इकाई 8 (15 अंक मानक उत्तर)</span>
+            <a href="PaperVII_SantalParganas_QA_Notes_Combined.html#unit8">📖 इस इकाई के विस्तृत मास्टर नोट्स देखें →</a>
+          </div>
+        </div>
+      </article>
+      <article class="unit-card" id="unit9" aria-labelledby="unit9-title">
+        <div class="unit-head">
+          <div class="unit-head-left">
+            <span class="unit-badge">इकाई 09</span>
+            <span class="marks-badge">15 अंक आदर्श उत्तर</span>
+            <h2 id="unit9-title">संताल परगना ज़िला और गैर-विनियमन प्रशासन</h2>
+          </div>
+          <div class="unit-actions">
+            <a class="unit-btn" href="#master-index">↑ सूची</a>
+            <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit9-body">समेटें</button>
+          </div>
+        </div>
+        <div class="unit-body" id="unit9-body">
+          <div class="exam-q-box">
+            <p class="exam-q-title">🎯 संभावित 15-अंकीय प्रश्न: 1855 ई. के अधिनियम XXXVII के अंतर्गत संताल परगना जिले के गठन तथा गैर-विनियमन प्रशासन की प्रमुख विशेषताओं एवं सीमाओं का मूल्यांकन कीजिए।</p>
+            <p class="exam-outline"><strong>उत्तर-रूपरेखा:</strong> 1. भूमिका → 2. जिले के गठन की पृष्ठभूमि व Act XXXVII of 1855 → 3. गैर-विनियमन प्रशासन की मुख्य विशेषताएँ → 4. सामान्य बनाम गैर-विनियमन प्रशासन → 5. लाभ, सीमाएँ व बाद के कानून (1857, 1872) → 6. निष्कर्ष।</p>
+          </div>
+<h3>1. भूमिका एवं जिले के गठन की पृष्ठभूमि</h3>
+          <p>1855–56 ई. के संताल हूल ने ब्रिटिश प्रशासन को यह विश्वास दिला दिया कि भागलपुर और बीरभूम जिलों के जटिल, महँगे और सामान्य विनियमन कानून संताल क्षेत्र के लिए अनुपयुक्त हैं। अतः विद्रोह के बीच ही <strong>22 दिसंबर 1855 ई.</strong> को <strong>Sonthal Parganas Act, 1855 (Act XXXVII of 1855)</strong> पारित कर भागलपुर व बीरभूम के हिस्से अलग कर एक नया ज़िला <strong>संताल परगना</strong> बनाया गया।</p>
+
+          <h3>2. गैर-विनियमन प्रशासन (Non-Regulation System) की प्रमुख विशेषताएँ</h3>
+          <ul>
+            <li><strong>सामान्य कानूनों से पृथक्करण:</strong> बंगाल प्रेसीडेंसी के सामान्य दीवानी-फौजदारी विनियम यहाँ स्वतः लागू नहीं होते थे; केवल सरकार द्वारा विशेष रूप से अधिसूचित कानून ही प्रभावी थे।</li>
+            <li><strong>एकीकृत प्रशासनिक व न्यायिक अधिकार:</strong> भागलपुर कमिश्नर के अधीन एक डिप्टी कमिश्नर व सहायक कमिश्नर नियुक्त किए गए, जिनके पास कार्यकारी, राजस्व और न्यायिक तीनों शक्तियाँ केंद्रित थीं।</li>
+            <li><strong>सरल प्रक्रिया एवं प्रत्यक्ष संवाद:</strong> जटिल अदालती प्रक्रिया, महँगी स्टांप ड्यूटी और वकीलों-बिचौलियों की भूमिका सीमित कर मौखिक शिकायत और त्वरित न्याय का आदर्श रखा गया।</li>
+            <li><strong>1856 के पुलिस व प्रशासनिक नियम (यूल नियम):</strong> स्थानीय ग्राम-प्रमुखों (मांझी/प्रधान) के माध्यम से ग्राम स्तर पर पुलिस व विवाद समाधान की व्यवस्था अपनाई गई।</li>
+          </ul>
+
+          <div class="table-wrap"><table>
+            <thead><tr><th>तुलना का आधार</th><th>सामान्य विनियमन प्रशासन</th><th>संताल परगना का गैर-विनियमन प्रशासन</th></tr></thead>
+            <tbody>
+              <tr><td><strong>कानूनी ढाँचा</strong></td><td>बंगाल के सामान्य विनियम स्वतः लागू</td><td>Act XXXVII (1855) के तहत विशेष अधिसूचना अनिवार्य</td></tr>
+              <tr><td><strong>अधिकार-विभाजन</strong></td><td>न्याय व कार्यपालिका अपेक्षाकृत पृथक</td><td>डिप्टी कमिश्नर में राजस्व, प्रशासन व न्याय केंद्रित</td></tr>
+              <tr><td><strong>न्याय प्रक्रिया</strong></td><td>औपचारिक, वकील व स्टांप-आधारित</td><td>सरल, प्रत्यक्ष संवाद व पारंपरिक ग्राम-प्रधान भूमिका</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>3. लाभ, अंतर्विरोध एवं बाद के विकास</h3>
+          <p>इस प्रणाली ने प्रारंभ में वकीलों और बाहरी दिकुओं के न्यायिक शोषण से कुछ राहत दी, परंतु इसके गंभीर अंतर्विरोध भी थे: (1) शक्तियों के केंद्रीकरण से अधिकारी अत्यधिक शक्तिशाली हो गए, (2) भूमि-बेदखली व महाजनी कर्ज पूर्णतः नहीं रुका, और (3) क्षेत्र को ‘पिछड़ा’ मानकर अलग-थलग रखने की औपनिवेशिक नीति बनी। इन्हीं कमियों के कारण <strong>1857 का अधिनियम X</strong> (क्षेत्रीय सीमा संशोधन), 1870 का अधिनियम XXXIII तथा अंततः <strong>1872 का सेटलमेंट रेगुलेशन III</strong> लाना पड़ा।</p>
+
+          <h3>4. निष्कर्ष</h3>
+          <p>संताल परगना का गठन और गैर-विनियमन प्रशासन संताल हूल का प्रत्यक्ष संस्थागत परिणाम था, जिसने स्थानीय रीति-रिवाजों को सीमित संरक्षण देते हुए भी इस क्षेत्र पर मजबूत औपनिवेशिक नियंत्रण कायम रखा।</p>
+          <div class="unit-foot">
+            <span>⏱️ त्वरित रिवीज़न: इकाई 9 (15 अंक मानक उत्तर)</span>
+            <a href="PaperVII_SantalParganas_QA_Notes_Combined.html#unit9">📖 इस इकाई के विस्तृत मास्टर नोट्स देखें →</a>
+          </div>
+        </div>
+      </article>
+      <article class="unit-card" id="unit10" aria-labelledby="unit10-title">
+        <div class="unit-head">
+          <div class="unit-head-left">
+            <span class="unit-badge">इकाई 10</span>
+            <span class="marks-badge">15 अंक आदर्श उत्तर</span>
+            <h2 id="unit10-title">बंदोबस्त अधिनियम 1872 व राजस्व बंदोबस्त</h2>
+          </div>
+          <div class="unit-actions">
+            <a class="unit-btn" href="#master-index">↑ सूची</a>
+            <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit10-body">समेटें</button>
+          </div>
+        </div>
+        <div class="unit-body" id="unit10-body">
+          <div class="exam-q-box">
+            <p class="exam-q-title">🎯 संभावित 15-अंकीय प्रश्न: संताल परगना सेटलमेंट रेगुलेशन, 1872 (Regulation III) के प्रमुख प्रावधानों तथा वुड, मैकफर्सन और गैंटज़र के राजस्व बंदोबस्तों का तुलनात्मक विवरण दीजिए।</p>
+            <p class="exam-outline"><strong>उत्तर-रूपरेखा:</strong> 1. भूमिका → 2. Regulation III of 1872 के प्रमुख प्रावधान → 3. ब्राउन वुड (1873–79) व क्रेवन (1888–94) → 4. एच. मैकफर्सन (1898–1905) → 5. जे.एफ. गैंटज़र (1922–35) → 6. तुलनात्मक सारणी व निष्कर्ष।</p>
+          </div>
+<h3>1. भूमिका</h3>
+          <p>1855 के बाद भी संताल परगना में लगान वृद्धि, भूमि-हस्तांतरण और ग्राम-प्रधानों की बेदखली का संकट बना रहा। 1871–72 के असंतोष के बाद औपनिवेशिक सरकार ने भूमि अधिकारों को अभिलेखित करने और लगान तय करने हेतु <strong>संताल परगना सेटलमेंट रेगुलेशन, 1872 (Regulation III of 1872)</strong> लागू किया, जिसके अंतर्गत वुड, मैकफर्सन और गैंटज़र के ऐतिहासिक सर्वेक्षण एवं बंदोबस्त हुए।</p>
+
+          <h3>2. संताल परगना सेटलमेंट रेगुलेशन, 1872 (लागू: 1 मई 1872)</h3>
+          <ul>
+            <li><strong>कानूनों का निर्धारण:</strong> स्पष्ट किया गया कि संताल परगना में केवल अनुसूचित कानून ही लागू होंगे।</li>
+            <li><strong>अधिकार-अभिलेख (Record of Rights):</strong> रैयतों (किसानों), ग्राम-प्रधानों (मांझी/मुस्तजिर) और जमींदारों के अधिकार व लगान दर्ज करने का कानूनी आधार बना।</li>
+            <li><strong>ब्याज व भूमि-सुरक्षा:</strong> महाजनी ऋण पर ब्याज की सीमा (दमदुपट सिद्धांत—मूलधन से अधिक ब्याज नहीं) तथा गैर-आदिवासियों को भूमि हस्तांतरण पर प्रतिबंध की दिशा में सुरक्षात्मक प्रावधान किए गए।</li>
+          </ul>
+
+          <h3>3. प्रमुख राजस्व बंदोबस्त (1873–1935 ई.)</h3>
+          <ul>
+            <li><strong>ब्राउन वुड का बंदोबस्त (1873–1879 ई.):</strong> 1872 के विनियमन के बाद पहला व्यापक बंदोबस्त। इसमें जमीनों का मापन, लगान-दर निर्धारण, रैयतों की बेदखली रोकना और ग्राम-प्रधानों के अधिकार दर्ज किए गए।</li>
+            <li><strong>क्रेवन का पुनर्बंदोबस्त (1888–1894 ई.):</strong> वुड और मैकफर्सन के बीच की कड़ी (~1,579 वर्ग मील क्षेत्र में जमींदारी व भू-अभिलेखों का अद्यतन)।</li>
+            <li><strong>एच. मैकफर्सन का बंदोबस्त (~1898–1905 ई.):</strong> अत्यंत वैज्ञानिक व विस्तृत कैडस्ट्रल सर्वेक्षण। इसमें भूमि-हस्तांतरण पर रोक (धारा 27 की सख्ती), पहाड़िया-संताल अधिकार और ग्राम-स्तरीय रिकॉर्ड को सुदृढ़ किया गया (शेष भाग एलेंसन द्वारा ~1906–1910 में पूरा हुआ)।</li>
+            <li><strong>जे. एफ. गैंटज़र का पुनरीक्षण सर्वेक्षण एवं बंदोबस्त (1922–1935 ई., रिपोर्ट 1936):</strong> 20वीं सदी का अंतिम बड़ा औपनिवेशिक पुनरीक्षण बंदोबस्त। इसने भूमि श्रेणियों, बंटाईदारी/हस्तांतरण और बढ़े हुए दबावों के बीच अभिलेखों का विस्तृत पुनरीक्षण किया।</li>
+          </ul>
+
+          <div class="table-wrap"><table>
+            <thead><tr><th>बंदोबस्त</th><th>अवधि</th><th>मुख्य विशेषता</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ब्राउन वुड</strong></td><td>1873–1879 ई.</td><td>1872 रेगुलेशन के बाद पहला व्यापक बंदोबस्त; ग्राम-प्रधान व रैयत अधिकार दर्ज</td></tr>
+              <tr><td><strong>एच. मैकफर्सन</strong></td><td>~1898–1905 ई.</td><td>विस्तृत सर्वेक्षण, भूमि हस्तांतरण रोक व अधिकार-अभिलेख की मजबूती</td></tr>
+              <tr><td><strong>जे. एफ. गैंटज़र</strong></td><td>1922–1935 ई. (रिपोर्ट 1936)</td><td>पुराने अभिलेखों का अंतिम औपनिवेशिक पुनरीक्षण व राजस्व संशोधन</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>4. आलोचनात्मक मूल्यांकन एवं निष्कर्ष</h3>
+          <p>इन बंदोबस्तों ने रैयतों और ग्राम-प्रधानों को कानूनी सुरक्षा और <em>Santhal Parganas Tenancy Act</em> जैसी भावी व्यवस्था का आधार दिया; किंतु दूसरी ओर नियमित सर्वेक्षणों से औपनिवेशिक राजस्व में भारी वृद्धि भी हुई और कई जटिल स्थानीय रीतियाँ कागज़ी श्रेणियों में सिमट गईं।</p>
+          <div class="unit-foot">
+            <span>⏱️ त्वरित रिवीज़न: इकाई 10 (15 अंक मानक उत्तर)</span>
+            <a href="PaperVII_SantalParganas_QA_Notes_Combined.html#unit10">📖 इस इकाई के विस्तृत मास्टर नोट्स देखें →</a>
+          </div>
+        </div>
+      </article>
+      <article class="unit-card" id="unit11" aria-labelledby="unit11-title">
+        <div class="unit-head">
+          <div class="unit-head-left">
+            <span class="unit-badge">इकाई 11</span>
+            <span class="marks-badge">15 अंक आदर्श उत्तर</span>
+            <h2 id="unit11-title">हिंदू धर्म और शिव-शक्ति उपासना</h2>
+          </div>
+          <div class="unit-actions">
+            <a class="unit-btn" href="#master-index">↑ सूची</a>
+            <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit11-body">समेटें</button>
+          </div>
+        </div>
+        <div class="unit-body" id="unit11-body">
+          <div class="exam-q-box">
+            <p class="exam-q-title">🎯 संभावित 15-अंकीय प्रश्न: मुग़ल काल में हिंदू धर्म के विकास तथा बैद्यनाथ धाम एवं बासुकीनाथ धाम के विशेष संदर्भ में संताल परगना की शिव-शक्ति परंपरा की विवेचना कीजिए।</p>
+            <p class="exam-outline"><strong>उत्तर-रूपरेखा:</strong> 1. भूमिका → 2. मुग़ल काल में हिंदू धर्म का क्षेत्रीय विकास → 3. बैद्यनाथ धाम (देवघर): शिव-शक्ति समन्वय व संरक्षण → 4. बासुकीनाथ धाम (दुमका) → 5. तुलनात्मक सारणी व स्रोत सावधानी → 6. निष्कर्ष।</p>
+          </div>
+<h3>1. भूमिका</h3>
+          <p>मुग़ल काल (16वीं–18वीं सदी) में संताल परगना क्षेत्र केवल राजनीतिक संघर्ष का स्थल नहीं था, बल्कि हिंदू धार्मिक परंपराओं—विशेषतः <strong>शिव और शक्ति (शैव-शाक्त)</strong> उपासना—के सशक्त विकास का केंद्र भी था। इस परंपरा के दो सबसे प्रमुख तीर्थ हैं—देवघर स्थित <strong>बाबा बैद्यनाथ धाम</strong> और दुमका जिले में स्थित <strong>बासुकीनाथ धाम</strong>।</p>
+
+          <h3>2. मुग़ल काल में हिंदू धर्म का विकास</h3>
+          <ul>
+            <li><strong>सांस्कृतिक निरंतरता व स्थानीय संरक्षण:</strong> अकबर की सुलह-ए-कुल नीति और क्षेत्रीय राजवंशों/जमींदारों (जैसे गिद्धौर राजपरिवार, खेतौरी व स्थानीय जमींदार) के संरक्षण में मंदिरों, मठों, तीर्थयात्राओं और भक्ति-तांत्रिक परंपराओं का विकास हुआ।</li>
+            <li><strong>शिव-शक्ति समन्वय:</strong> संताल परगना की धार्मिक पहचान की विशेषता यह है कि यहाँ शैव और शाक्त परंपराएँ अलग-थलग नहीं, बल्कि एक ही तीर्थ-परिसर और पूजा-पद्धति में गहराई से जुड़ी हुई हैं।</li>
+          </ul>
+
+          <h3>3. बैद्यनाथ धाम (देवघर) एवं बासुकीनाथ धाम (दुमका)</h3>
+          <ul>
+            <li><strong>बैद्यनाथ धाम (देवघर):</strong> इसे द्वादश ज्योतिर्लिंगों (कामनामय लिंग) में गिना जाता है तथा शक्ति-पीठ की परंपरा (सती के हृदय-पीठ से जुड़ाव, जय दुर्गा मंदिर) के कारण यह <strong>शिव-शक्ति समन्वय</strong> का अद्वितीय उदाहरण है। मंदिर-निर्माण परंपरा में गिद्धौर के राजा <strong>पूरन मल</strong> का नाम 1596 ई. के कुछ सामने के निर्माण कार्यों से जोड़ा जाता है, यद्यपि पूरे तीर्थ की परंपरा अत्यंत प्राचीन मानी जाती है। पंडा-पुरोहित व्यवस्था और श्रावणी मेला इसकी सामाजिक-आर्थिक रीढ़ हैं।</li>
+            <li><strong>बासुकीनाथ धाम (जरमुंडी, दुमका):</strong> देवघर से जुड़े इस प्रमुख क्षेत्रीय शिव तीर्थ की उत्पत्ति स्थानीय किंवदंती (बासु नामक भक्त व वन में शिवलिंग की प्राप्ति) से मानी जाती है। परंपरागत मान्यता में बैद्यनाथ दर्शन के बाद बासुकीनाथ दर्शन को तीर्थ की पूर्णता माना जाता है। यहाँ भी शिव के साथ पार्वती-शक्ति मंदिरों और स्थानीय लोक-अनुष्ठानों का गहरा संबंध है।</li>
+          </ul>
+
+          <div class="table-wrap"><table>
+            <thead><tr><th>तुलना का आधार</th><th>बैद्यनाथ धाम</th><th>बासुकीनाथ धाम</th></tr></thead>
+            <tbody>
+              <tr><td><strong>स्थान</strong></td><td>देवघर, झारखंड</td><td>जरमुंडी (दुमका), झारखंड</td></tr>
+              <tr><td><strong>धार्मिक पहचान</strong></td><td>द्वादश ज्योतिर्लिंग एवं शक्ति-पीठ परंपरा</td><td>प्रमुख क्षेत्रीय शिव-शक्ति तीर्थ (बैद्यनाथ यात्रा का पूरक)</td></tr>
+              <tr><td><strong>परिसर विशेषता</strong></td><td>मुख्य शिव मंदिर, जय दुर्गा (शक्ति) व अन्य मंदिर</td><td>शिव मंदिर, पार्वती/शक्ति स्थल एवं स्थानीय लोक-जुड़ाव</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>4. इतिहासलेखन की सावधानी एवं निष्कर्ष</h3>
+          <p>पौराणिक आख्यान (जैसे रावण-कथा) तीर्थ की आध्यात्मिक प्रतिष्ठा तो दर्शाते हैं, किंतु मंदिरों के वास्तविक निर्माण-काल के लिए शिलालेखों, स्थापत्य विश्लेषण और गज़ेटियरों का समालोचनात्मक अध्ययन आवश्यक है। निष्कर्षतः, बैद्यनाथ धाम और बासुकीनाथ धाम ने मुग़ल काल और उसके बाद भी संताल परगना की धार्मिक-सांस्कृतिक एकता को जीवंत बनाए रखा।</p>
+          <div class="unit-foot">
+            <span>⏱️ त्वरित रिवीज़न: इकाई 11 (15 अंक मानक उत्तर)</span>
+            <a href="PaperVII_SantalParganas_QA_Notes_Combined.html#unit11">📖 इस इकाई के विस्तृत मास्टर नोट्स देखें →</a>
+          </div>
+        </div>
+      </article>
+      <article class="unit-card" id="unit12" aria-labelledby="unit12-title">
+        <div class="unit-head">
+          <div class="unit-head-left">
+            <span class="unit-badge">इकाई 12</span>
+            <span class="marks-badge">15 अंक आदर्श उत्तर</span>
+            <h2 id="unit12-title">साफ़ाहोड़ आंदोलन</h2>
+          </div>
+          <div class="unit-actions">
+            <a class="unit-btn" href="#master-index">↑ सूची</a>
+            <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit12-body">समेटें</button>
+          </div>
+        </div>
+        <div class="unit-body" id="unit12-body">
+          <div class="exam-q-box">
+            <p class="exam-q-title">🎯 संभावित 15-अंकीय प्रश्न: संताल परगना में साफ़ाहोड़ (Sapha Hor) आंदोलन के उद्भव, सामाजिक-धार्मिक सुधार, औपनिवेशिक प्रतिरोध एवं ऐतिहासिक महत्व का विश्लेषण कीजिए।</p>
+            <p class="exam-outline"><strong>उत्तर-रूपरेखा:</strong> 1. भूमिका एवं पृष्ठभूमि (1855 हूल के बाद) → 2. उद्भव व भागीरथ मांझी का नेतृत्व → 3. सामाजिक-धार्मिक सुधार व उद्देश्य → 4. औपनिवेशिक प्रतिरोध व चरण → 5. तुलनात्मक दृष्टि (हूल व बिरसा आंदोलन) एवं निष्कर्ष।</p>
+          </div>
+<h3>1. भूमिका एवं पृष्ठभूमि</h3>
+          <p>1855–56 ई. के संताल हूल के दमन के बाद भी संताल समाज में लगान, महाजनी कर्ज और सांस्कृतिक विघटन की समस्याएँ समाप्त नहीं हुईं। इन्हीं परिस्थितियों में 19वीं सदी के उत्तरार्ध में संताल परगना में <strong>साफ़ाहोड़ (Sapha Hor — ‘शुद्ध मनुष्य’)</strong> अथवा <strong>खेरवार आंदोलन</strong> का उदय हुआ, जो आंतरिक नैतिक-धार्मिक सुधार के माध्यम से सामुदायिक एकता और आत्मसम्मान जगाने वाला महत्वपूर्ण आंदोलन था।</p>
+
+          <h3>2. उद्भव एवं प्रमुख नेतृत्व (भागीरथ मांझी)</h3>
+          <p>स्रोतों में इसके आरंभ की तिथियाँ <strong>1868 ई.</strong> या <strong>1871 ई.</strong> के आसपास मिलती हैं। इसका प्रमुख नेतृत्व <strong>भागीरथ मांझी</strong> (तलडीहा क्षेत्र) ने किया। उन्होंने संताल समाज की दुर्दशा का कारण नैतिक पतन और एकता का अभाव बताया और शुद्ध आचरण पर आधारित नवजागरण का आह्वान किया।</p>
+
+          <h3>3. प्रमुख सामाजिक-धार्मिक सुधार एवं राजनीतिक आयाम</h3>
+          <ul>
+            <li><strong>नैतिक एवं धार्मिक शुद्धि:</strong> एक ईश्वर (<em>सिंगबोंगा / राम</em>) की उपासना, दैनिक स्नान-ध्यान, मांसाहार व मद्यपान (हड़िया/शराब) का त्याग, तथा झूठ व अनैतिकता से दूर रहने पर बल दिया गया।</li>
+            <li><strong>आंतरिक एकता व पुनर्गठन:</strong> प्राचीन ‘खेरवार’ पहचान का स्मरण कर समाज को जातिगत-व्यक्तिगत कमजोरी से उबारना।</li>
+            <li><strong>औपनिवेशिक प्रतिरोध:</strong> अनेक चरणों में यह आंदोलन केवल धार्मिक नहीं रहा—अकाल व लगान के दबाव में लगान न देने, न्यायपूर्ण ‘संताल राज’ की कल्पना करने और बाद में 20वीं सदी में भारतीय राष्ट्रीय आंदोलन (जैसे 1942 के भारत छोड़ो आंदोलन) से जुड़ने के प्रमाण भी मिलते हैं।</li>
+          </ul>
+
+          <div class="table-wrap"><table>
+            <thead><tr><th>आंदोलन</th><th>काल व मुख्य नेता</th><th>मुख्य स्वरूप</th></tr></thead>
+            <tbody>
+              <tr><td><strong>संताल हूल</strong></td><td>1855–56 ई. (सिद्धू-कान्हू)</td><td>व्यापक सशस्त्र औपनिवेशिक-विरोधी व कृषक विद्रोह</td></tr>
+              <tr><td><strong>साफ़ाहोड़ (खेरवार)</strong></td><td>~1868–71 ई. से (भागीरथ मांझी)</td><td>नैतिक-धार्मिक पुनर्जागरण + अहिंसक/सामुदायिक प्रतिरोध</td></tr>
+              <tr><td><strong>बिरसा आंदोलन</strong></td><td>1890–1900 ई. (बिरसा मुंडा)</td><td>मुंडा समाज का धार्मिक सुधार + उलगुलान (सशस्त्र प्रतिरोध)</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>4. इतिहासलेखन एवं निष्कर्ष</h3>
+          <p>औपनिवेशिक अभिलेख इसे ‘हिंदूकरण’ या ‘संदिग्ध राजनीतिक अशांति’ के रूप में देखते हैं, जबकि आधुनिक इतिहासकार इसे संतालों की स्वतंत्र सांस्कृतिक सक्रियता और नैतिक संसार के पुनर्निर्माण के रूप में पढ़ते हैं। निष्कर्षतः, साफ़ाहोड़ आंदोलन ने हूल के बाद निराश संताल समाज को आत्मगौरव, नशा-मुक्ति, अनुशासन और संगठित प्रतिरोध की नई चेतना प्रदान की।</p>
+          <div class="unit-foot">
+            <span>⏱️ त्वरित रिवीज़न: इकाई 12 (15 अंक मानक उत्तर)</span>
+            <a href="PaperVII_SantalParganas_QA_Notes_Combined.html#unit12">📖 इस इकाई के विस्तृत मास्टर नोट्स देखें →</a>
+          </div>
+        </div>
+      </article>
+      <article class="unit-card" id="unit13" aria-labelledby="unit13-title">
+        <div class="unit-head">
+          <div class="unit-head-left">
+            <span class="unit-badge">इकाई 13</span>
+            <span class="marks-badge">15 अंक आदर्श उत्तर</span>
+            <h2 id="unit13-title">क्षेत्रीय कला एवं स्थापत्य</h2>
+          </div>
+          <div class="unit-actions">
+            <a class="unit-btn" href="#master-index">↑ सूची</a>
+            <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit13-body">समेटें</button>
+          </div>
+        </div>
+        <div class="unit-body" id="unit13-body">
+          <div class="exam-q-box">
+            <p class="exam-q-title">🎯 संभावित 15-अंकीय प्रश्न: राजमहल, मलूटी, बैद्यनाथ धाम तथा बासुकीनाथ धाम के कला एवं स्थापत्य अवशेषों की प्रमुख विशेषताओं और ऐतिहासिक महत्व का वर्णन कीजिए।</p>
+            <p class="exam-outline"><strong>उत्तर-रूपरेखा:</strong> 1. भूमिका → 2. राजमहल के मुग़ल स्थापत्य अवशेष → 3. मलूटी के टेराकोटा मंदिर (दुमका) → 4. बैद्यनाथ धाम व बासुकीनाथ धाम मंदिर स्थापत्य → 5. तुलनात्मक सारणी व संरक्षण → 6. निष्कर्ष।</p>
+          </div>
+<h3>1. भूमिका</h3>
+          <p>संताल परगना क्षेत्र के कला एवं स्थापत्य अवशेष केवल सौंदर्य की वस्तुएँ नहीं, बल्कि इस क्षेत्र के राजनीतिक, धार्मिक और सामाजिक इतिहास के जीवंत भौतिक साक्ष्य हैं। <strong>राजमहल</strong> का मुग़ल स्थापत्य, <strong>मलूटी</strong> की टेराकोटा मंदिर कला और <strong>देवघर–बासुकीनाथ</strong> का मंदिर स्थापत्य इस क्षेत्र की बहुस्तरीय सांस्कृतिक विरासत को दर्शाते हैं।</p>
+
+          <h3>2. राजमहल के कला एवं स्थापत्य अवशेष (साहिबगंज)</h3>
+          <p>राजा मानसिंह (1592 ई.) और शाह शुजा की सूबेदारी के कारण राजमहल में मुग़ल प्रांतीय स्थापत्य का विकास हुआ:</p>
+          <ul>
+            <li><strong>सिंघी दलान:</strong> गंगा किनारे स्थित महलनुमा अवशेष, जिसका संबंध राजा मानसिंह और शाह शुजा के प्रशासनिक-आवासीय परिसर से जोड़ा जाता है।</li>
+            <li><strong>मस्जिदें व मकबरे:</strong> <strong>अकबरी मस्जिद</strong>, मंगलहाट की <strong>जामा मस्जिद</strong>, <strong>मैनाबीबी का मकबरा</strong>, <strong>मीरान का मकबरा</strong> और <strong>बारादरी</strong>—जिनमें मुग़ल मेहराब, गुंबद और ईंट-चूने की प्रांतीय बंगाली-मुग़ल शैली दिखाई देती है।</li>
+          </ul>
+
+          <h3>3. मलूटी के टेराकोटा मंदिर (दुमका)</h3>
+          <ul>
+            <li><strong>बंगाल शैली (रत्न एवं चाला):</strong> दुमका जिले के मलूटी गाँव में ननकार राजवंश (बाज बसंत परंपरा) के संरक्षण में छोटे-छोटे मंदिरों का निर्माण हुआ। परंपरा में 108 मंदिरों का उल्लेख है, जिनमें आज लगभग 72 अवशेष रूप में सुरक्षित हैं।</li>
+            <li><strong>टेराकोटा पट्टिकाएँ एवं मौलिक्षा मंदिर:</strong> मंदिरों की दीवारों पर पकी हुई मिट्टी (टेराकोटा) की सूक्ष्म नक्काशी में रामायण, महाभारत, कृष्ण-लीला, महिषासुरमर्दिनी और समकालीन सामाजिक दृश्य अंकित हैं। यहाँ का <strong>मौलिक्षा मंदिर</strong> स्थानीय शाक्त आस्था का केंद्र है।</li>
+          </ul>
+
+          <h3>4. बैद्यनाथ धाम और बासुकीनाथ धाम का मंदिर स्थापत्य</h3>
+          <p>देवघर स्थित <strong>बैद्यनाथ धाम</strong> पूर्वी भारतीय नागर/रेखा-देउल शिखर शैली से प्रभावित मुख्य मंदिर तथा विशाल प्रांगण में स्थित 22 देवी-देवताओं के मंदिरों का जटिल परिसर है। वहीं <strong>बासुकीनाथ धाम</strong> में शिव व पार्वती मंदिरों सहित स्थानीय वास्तुकला व तीर्थ-परंपरा का सहज समन्वय दिखाई देता है।</p>
+
+          <div class="table-wrap"><table>
+            <thead><tr><th>स्थल</th><th>प्रमुख अवशेष</th><th>शैली व ऐतिहासिक संदर्भ</th></tr></thead>
+            <tbody>
+              <tr><td><strong>राजमहल</strong></td><td>सिंघी दलान, जामा मस्जिद, अकबरी मस्जिद, मकबरे</td><td>प्रांतीय मुग़ल स्थापत्य (मानसिंह व शाह शुजा काल)</td></tr>
+              <tr><td><strong>मलूटी</strong></td><td>लगभग 72 टेराकोटा मंदिर, मौलिक्षा मंदिर</td><td>बंगाल चाला/रत्न शैली; ननकार स्थानीय संरक्षण</td></tr>
+              <tr><td><strong>बैद्यनाथ व बासुकीनाथ</strong></td><td>रेखा-शिखर मंदिर परिसर एवं सहायक देवालय</td><td>पूर्वी भारतीय शैव-शाक्त मंदिर स्थापत्य</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>5. संरक्षण की चुनौतियाँ एवं निष्कर्ष</h3>
+          <p>बाढ़-कटाव (राजमहल), प्राकृतिक क्षरण, अतिक्रमण और अनियोजित मरम्मत इन धरोहरों के लिए गंभीर संकट हैं; अतः वैज्ञानिक संरक्षण और सामुदायिक भागीदारी आवश्यक है। निष्कर्षतः, ये स्थापत्य अवशेष संताल परगना को मुग़ल राजनीति, स्थानीय राजवंशीय कला और हिंदू-लोक आस्था के संगम के रूप में प्रमाणित करते हैं।</p>
+          <div class="unit-foot">
+            <span>⏱️ त्वरित रिवीज़न: इकाई 13 (15 अंक मानक उत्तर)</span>
+            <a href="PaperVII_SantalParganas_QA_Notes_Combined.html#unit13">📖 इस इकाई के विस्तृत मास्टर नोट्स देखें →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="page-shell">
+    <p><strong>SKMU M.A. History Sem-II · Paper VII: History of Santal Parganas (1556–1947 A.D.)</strong></p>
+    <p>त्वरित परीक्षा अध्ययन हेतु 15-अंकीय संक्षिप्त संस्करण | <a href="PaperVII_SantalParganas_QA_Notes_Combined.html">मूल विस्तृत नोट्स व Q&amp;A पृष्ठ पर वापस जाएँ</a> | <a href="#top">↑ शीर्ष पर जाएँ</a></p>
+  </div>
+</footer>
+
+<button type="button" id="fab-top" class="fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="शीर्ष पर जाएँ">↑</button>
+
+<script>
+
+const THEME_CYCLE = ['paper', 'clean', 'dark'];
+const THEME_LABELS = { paper: '📜 पेपर', clean: '☀️ साफ़', dark: '🌙 डार्क' };
+const FONT_STEPS = [0.94, 1.0, 1.0625, 1.15, 1.25];
+let fontIdx = 2;
+
+function applyTheme(theme) {
+  if (!THEME_CYCLE.includes(theme)) theme = 'paper';
+  document.documentElement.setAttribute('data-theme', theme);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) btn.textContent = THEME_LABELS[theme];
+  try { localStorage.setItem('sp_p7_theme', theme); } catch (_) {}
+}
+function cycleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') || 'paper';
+  applyTheme(THEME_CYCLE[(THEME_CYCLE.indexOf(cur) + 1) % THEME_CYCLE.length]);
+}
+function applyFontIdx(idx) {
+  fontIdx = Math.max(0, Math.min(FONT_STEPS.length - 1, idx));
+  document.documentElement.style.setProperty('--prose-size', FONT_STEPS[fontIdx] + 'rem');
+  try { localStorage.setItem('sp_p7_font', String(fontIdx)); } catch (_) {}
+}
+function setExpanded(card, expanded) {
+  const btn = card.querySelector('.unit-toggle');
+  const body = card.querySelector('.unit-body');
+  if (!btn || !body) return;
+  btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  btn.textContent = expanded ? 'समेटें' : 'खोलें';
+  body.hidden = !expanded;
+}
+function updateProgress() {
+  const bar = document.getElementById('read-progress');
+  const fab = document.getElementById('fab-top');
+  const top = window.scrollY || document.documentElement.scrollTop;
+  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  if (bar) bar.style.width = Math.min(100, (top / max) * 100).toFixed(1) + '%';
+  if (fab) fab.classList.toggle('visible', top > 400);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const t = localStorage.getItem('sp_p7_theme'); if (t) applyTheme(t);
+    const f = localStorage.getItem('sp_p7_font'); if (f !== null) applyFontIdx(parseInt(f, 10));
+  } catch (_) {}
+
+  const jump = document.getElementById('unit-jump');
+  if (jump) {
+    jump.addEventListener('change', () => {
+      if (!jump.value) return;
+      const el = document.getElementById(jump.value);
+      if (el) { setExpanded(el, true); el.scrollIntoView({ behavior: 'smooth' }); }
+      jump.value = '';
+    });
+  }
+  document.querySelectorAll('.unit-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.unit-card');
+      setExpanded(card, btn.getAttribute('aria-expanded') !== 'true');
+    });
+  });
+  document.querySelectorAll('a[href^="#unit"]').forEach(a => {
+    a.addEventListener('click', () => {
+      const card = document.getElementById(a.getAttribute('href').slice(1));
+      if (card) setExpanded(card, true);
+    });
+  });
+  const collapseAll = document.getElementById('toc-collapse-all');
+  if (collapseAll) {
+    let collapsed = false;
+    collapseAll.addEventListener('click', () => {
+      collapsed = !collapsed;
+      document.querySelectorAll('.unit-card').forEach(c => setExpanded(c, !collapsed));
+      collapseAll.textContent = collapsed ? 'सभी खोलें' : 'सभी समेटें';
+    });
+  }
+  const tocFilter = document.getElementById('toc-filter');
+  if (tocFilter) {
+    tocFilter.addEventListener('input', () => {
+      const q = tocFilter.value.trim().toLowerCase();
+      document.querySelectorAll('.toc-list li').forEach(li => {
+        li.hidden = q && !li.textContent.toLowerCase().includes(q);
+      });
+    });
+  }
+  const tocLinks = new Map();
+  document.querySelectorAll('.toc-list a[href^="#unit"]').forEach(a => tocLinks.set(a.getAttribute('href').slice(1), a));
+  if ('IntersectionObserver' in window && tocLinks.size) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(a => a.classList.remove('is-active'));
+          const active = tocLinks.get(entry.target.id);
+          if (active) active.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-18% 0px -70% 0px' });
+    document.querySelectorAll('.unit-card').forEach(c => io.observe(c));
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+});
+
+</script>
+</body>
+</html>
