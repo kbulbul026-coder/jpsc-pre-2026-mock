@@ -1,125 +1,547 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" data-theme="paper">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#24352d">
+<meta name="theme-color" content="#1a2a23">
 <title>Paper-VII: Santal Parganas — Question-Answer + Notes (Combined)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
 <style>
 
     :root {
-      --ink: #202a25;
-      --muted: #657169;
-      --green: #24352d;
-      --green-2: #355445;
-      --gold: #bd9655;
       --paper: #fbf8f1;
       --card: #fffdf8;
-      --line: #e6dece;
-      --soft: #f1eadb;
-      --shadow: 0 12px 32px rgba(32, 42, 37, .08);
-      --radius: 18px;
-      --content: 1080px;
+      --surface-soft: #f2ead9;
+      --ink: #1e2823;
+      --ink-soft: #3d4a42;
+      --muted: #5a6860;
+      --line: #e4dac8;
+      --green: #22382e;
+      --green-2: #315443;
+      --gold: #b88c46;
+      --gold-soft: #f7eedb;
+      --note-bg: #fcf6e8;
+      --highlight-bg: #edf5ef;
+      --quote-bg: #f5f0e6;
+      --table-head-bg: #233a2f;
+      --table-head-ink: #fffaf0;
+      --table-stripe: #faf5eb;
+      --hero-bg: linear-gradient(135deg, #1a2a23 0%, #2f4d3f 68%, #475f47 100%);
+      --footer-bg: #1a2a23;
+      --shadow: 0 10px 28px rgba(28, 40, 34, .07);
+      --radius: 16px;
+      --content: 1180px;
+      --prose-measure: 70ch;
+      --prose-size: 1.0625rem;
+      --prose-lh: 1.85;
+      --font-sans: "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-serif: "Noto Serif Devanagari", "Noto Sans Devanagari", "Nirmala UI", Georgia, serif;
+    }
+
+    html[data-theme="clean"] {
+      --paper: #f6f8f7;
+      --card: #ffffff;
+      --surface-soft: #ebf1ed;
+      --ink: #17211c;
+      --ink-soft: #334039;
+      --muted: #56645d;
+      --line: #dce4df;
+      --green: #1b3428;
+      --green-2: #2b5440;
+      --gold: #ad7e33;
+      --gold-soft: #fef3c7;
+      --note-bg: #fffbeb;
+      --highlight-bg: #eef7f1;
+      --quote-bg: #f2f5f3;
+      --table-head-bg: #1b3428;
+      --table-head-ink: #ffffff;
+      --table-stripe: #f8fbf9;
+      --shadow: 0 8px 24px rgba(20, 33, 27, .06);
+    }
+
+    html[data-theme="dark"] {
+      --paper: #111613;
+      --card: #19211d;
+      --surface-soft: #222d27;
+      --ink: #e8eee9;
+      --ink-soft: #c4d0c8;
+      --muted: #98a89e;
+      --line: #2b3831;
+      --green: #9dd4b5;
+      --green-2: #75b792;
+      --gold: #dfc07c;
+      --gold-soft: #2d281b;
+      --note-bg: #222017;
+      --highlight-bg: #18271f;
+      --quote-bg: #1e2722;
+      --table-head-bg: #23382d;
+      --table-head-ink: #f3f7f4;
+      --table-stripe: #1d2621;
+      --hero-bg: linear-gradient(135deg, #131e19 0%, #1f332a 70%, #2c4134 100%);
+      --footer-bg: #0c110e;
+      --shadow: 0 12px 30px rgba(0, 0, 0, .35);
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 1.25rem; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.25rem;
+    }
     body {
       margin: 0;
       color: var(--ink);
       background:
-        radial-gradient(circle at 8% 0%, rgba(189,150,85,.10), transparent 28rem),
+        radial-gradient(circle at 8% 0%, rgba(184, 140, 70, .09), transparent 30rem),
         var(--paper);
-      font-family: "Noto Serif Devanagari", "Nirmala UI", "Mangal", Georgia, serif;
+      font-family: var(--font-sans);
+      font-size: 16px;
       line-height: 1.75;
       overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    a { color: var(--green-2); }
-    a:focus-visible {
+
+    a { color: var(--green-2); text-underline-offset: 3px; }
+    a:hover { color: var(--green); }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
       outline: 3px solid var(--gold);
-      outline-offset: 4px;
-      border-radius: 4px;
+      outline-offset: 2px;
+      border-radius: 6px;
     }
-    .page-shell { width: min(100% - 2rem, var(--content)); margin-inline: auto; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 999;
+      padding: .65rem 1rem;
+      background: var(--gold);
+      color: #141c18;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: .75rem; top: .75rem; }
+
+    .page-shell {
+      width: min(100% - 2rem, var(--content));
+      margin-inline: auto;
+    }
+
+    /* ===== Top Sticky Navigation + Reading Controls ===== */
+    .c-tabs {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: #1a2a23;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .24);
+    }
+    .c-tabs-inner {
+      max-width: var(--content);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .6rem;
+      padding: .55rem 1rem;
+    }
+    .c-tab-group {
+      display: flex;
+      flex: 1 1 360px;
+      gap: .5rem;
+    }
+    .c-tab-btn {
+      flex: 1;
+      border: 1.5px solid rgba(255, 255, 255, .24);
+      background: rgba(255, 255, 255, .04);
+      color: #fffaf0;
+      border-radius: 10px;
+      padding: .48rem .65rem;
+      font: 700 .95rem/1.35 var(--font-sans);
+      cursor: pointer;
+      text-align: center;
+      transition: background .16s ease, color .16s ease, border-color .16s ease;
+    }
+    .c-tab-btn small {
+      display: block;
+      font-size: .72rem;
+      font-weight: 500;
+      opacity: .84;
+    }
+    .c-tab-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #16211c;
+    }
+    .c-tab-btn.active small { opacity: .9; color: #1d2b24; }
+    .c-tab-btn:not(.active):hover { background: rgba(255, 255, 255, .11); }
+
+    .reader-tools {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      flex-wrap: wrap;
+    }
+    .tool-btn {
+      border: 1.5px solid rgba(255, 255, 255, .24);
+      background: rgba(255, 255, 255, .07);
+      color: #fffaf0;
+      border-radius: 8px;
+      padding: .4rem .62rem;
+      font: 600 .84rem/1.2 var(--font-sans);
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .tool-btn:hover { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .42); }
+    .unit-jump-select {
+      max-width: 195px;
+      border: 1.5px solid rgba(255, 255, 255, .26);
+      background: #23372e;
+      color: #fffaf0;
+      border-radius: 8px;
+      padding: .38rem .5rem;
+      font: 600 .82rem/1.3 var(--font-sans);
+      cursor: pointer;
+    }
+    .unit-jump-select[hidden] { display: none; }
+
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background: rgba(255, 255, 255, .1);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e7c67e, #8fd4ae);
+      transition: width .08s linear;
+    }
+
+    .c-panel { display: none; }
+    .c-panel.active { display: block; animation: c-fade .22s ease; }
+    @keyframes c-fade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ===== TAB 1: QA SECTION ===== */
+    .qa-scope {
+      background: var(--paper);
+      color: var(--ink);
+      min-height: calc(100vh - 64px);
+    }
+    .qa-scope .header {
+      background: var(--hero-bg);
+      color: #fffaf0;
+      padding: 2.5rem 1.25rem 4rem;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+    .qa-scope .header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, .12);
+      color: #f3d79b;
+      border: 1px solid rgba(255, 255, 255, .25);
+      padding: .35rem .9rem;
+      border-radius: 999px;
+      font-size: .84rem;
+      font-weight: 700;
+      margin-bottom: .85rem;
+    }
+    .qa-scope .header h1 {
+      margin: 0 auto .55rem;
+      max-width: 820px;
+      font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+      line-height: 1.35;
+    }
+    .qa-scope .header p {
+      margin: 0 auto;
+      max-width: 680px;
+      opacity: .92;
+      font-size: .98rem;
+    }
+    .qa-scope .container {
+      max-width: 960px;
+      margin: -2.15rem auto 2.5rem;
+      padding: 0 1rem;
+    }
+    .qa-search-wrap {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: .75rem 1rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+    }
+    .qa-search-wrap input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: 500 .98rem/1.4 var(--font-sans);
+      outline: none;
+    }
+    .qa-search-count {
+      color: var(--muted);
+      font-size: .82rem;
+      white-space: nowrap;
+    }
+    .qa-scope .section-label {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--green);
+      margin: 1.85rem 0 .85rem;
+      padding: .2rem 0 .2rem .85rem;
+      border-left: 4px solid var(--gold);
+    }
+    .qa-scope .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1rem;
+    }
+    .qa-scope .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--green-2);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 1.15rem 1.15rem 1rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+    .qa-scope .card:hover {
+      transform: translateY(-3px);
+      border-top-color: var(--gold);
+      box-shadow: 0 12px 26px rgba(34, 56, 46, .14);
+    }
+    .qa-scope .card .qnum {
+      display: inline-block;
+      background: var(--highlight-bg);
+      color: var(--green);
+      border: 1px solid var(--line);
+      font-weight: 700;
+      font-size: .78rem;
+      padding: .22rem .7rem;
+      border-radius: 999px;
+      margin-bottom: .7rem;
+      align-self: flex-start;
+    }
+    .qa-scope .card h3 {
+      margin: 0 0 .5rem;
+      font-size: 1.04rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .qa-scope .card p {
+      margin: 0 0 .85rem;
+      font-size: .88rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .qa-scope .card .card-cta {
+      margin-top: auto;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--green-2);
+    }
+    .qa-scope .card[hidden] { display: none; }
+    .qa-scope .footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.2rem;
+      color: var(--muted);
+      font-size: .86rem;
+      border-top: 1px solid var(--line);
+    }
+
+    /* ===== TAB 2: NOTES HERO & LAYOUT ===== */
     .hero {
       position: relative;
       overflow: hidden;
       color: #fffaf0;
-      background: linear-gradient(130deg, #1d2c25, #355445 72%, #52694f);
-      padding: clamp(2.2rem, 7vw, 5rem) 0 3.2rem;
+      background: var(--hero-bg);
+      padding: clamp(2rem, 5vw, 3.8rem) 0 clamp(2rem, 4vw, 3rem);
       border-bottom: 5px solid var(--gold);
     }
     .hero::after {
       content: "इतिहास";
       position: absolute;
       right: max(1rem, calc((100vw - var(--content)) / 2));
-      bottom: -2.2rem;
-      color: rgba(255,255,255,.055);
-      font-size: clamp(4rem, 14vw, 10rem);
+      bottom: -1.8rem;
+      color: rgba(255, 255, 255, .055);
+      font-size: clamp(3.8rem, 12vw, 8.5rem);
       font-weight: 800;
       line-height: 1;
       pointer-events: none;
     }
     .eyebrow {
-      margin: 0 0 .6rem;
+      margin: 0 0 .55rem;
       color: #e8cb91;
-      font: 700 .82rem/1.5 system-ui, sans-serif;
-      letter-spacing: .12em;
-      text-transform: uppercase;
+      font: 700 .84rem/1.5 var(--font-sans);
+      letter-spacing: .08em;
     }
-    h1, h2, h3, p { margin-top: 0; }
-    h1 {
-      max-width: 850px;
-      margin-bottom: .75rem;
-      font-size: clamp(1.8rem, 5vw, 3.25rem);
-      line-height: 1.35;
-      letter-spacing: -.025em;
+    h1, h2, h3, h4, p { margin-top: 0; }
+    .hero h1 {
+      max-width: 820px;
+      margin-bottom: .6rem;
+      font-size: clamp(1.75rem, 4.2vw, 2.85rem);
+      line-height: 1.3;
+      letter-spacing: -.02em;
     }
     .subtitle {
-      max-width: 760px;
-      margin-bottom: 1.4rem;
-      color: #e7eee8;
-      font-size: clamp(1rem, 2.3vw, 1.2rem);
+      max-width: 720px;
+      margin-bottom: 1.25rem;
+      color: #e6eee8;
+      font-size: clamp(.98rem, 1.8vw, 1.12rem);
+      line-height: 1.7;
     }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: .55rem; }
     .meta-chip {
       display: inline-flex;
       align-items: center;
-      border: 1px solid rgba(255,255,255,.25);
+      border: 1px solid rgba(255, 255, 255, .25);
       border-radius: 999px;
-      padding: .35rem .8rem;
-      background: rgba(255,255,255,.08);
+      padding: .32rem .82rem;
+      background: rgba(255, 255, 255, .09);
       color: #fffaf0;
-      font: 600 .86rem/1.5 system-ui, sans-serif;
+      font: 600 .84rem/1.4 var(--font-sans);
     }
-    main { padding-block: clamp(1.5rem, 4vw, 3rem); }
+
+    main.notes-main { padding-block: clamp(1.4rem, 3.5vw, 2.5rem); }
+
+    .notes-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    /* Sticky Sidebar TOC (Desktop) */
+    .toc-sidebar {
+      position: sticky;
+      top: 4.9rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem;
+      max-height: calc(100vh - 6rem);
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+    }
+    .toc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+    }
+    .toc-head h2 {
+      margin: 0;
+      font-size: .96rem;
+      color: var(--green);
+    }
+    .toc-collapse-all {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: .25rem .55rem;
+      font: 600 .75rem/1.3 var(--font-sans);
+      cursor: pointer;
+    }
+    .toc-collapse-all:hover { border-color: var(--gold); }
+    .toc-filter {
+      width: 100%;
+      padding: .45rem .65rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font: 500 .84rem/1.3 var(--font-sans);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: .25rem;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: flex-start;
+      gap: .5rem;
+      padding: .42rem .55rem;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: .83rem;
+      line-height: 1.42;
+      border-left: 3px solid transparent;
+      transition: background .14s ease, color .14s ease, border-color .14s ease;
+    }
+    .toc-list a:hover {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    .toc-list a.is-active {
+      background: var(--highlight-bg);
+      color: var(--green);
+      font-weight: 700;
+      border-left-color: var(--gold);
+    }
+    .toc-num {
+      flex-shrink: 0;
+      font-size: .74rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: .1rem;
+    }
+    .toc-list li[hidden] { display: none; }
+
+    .notes-content { min-width: 0; }
+
     .intro {
       margin-bottom: 1.4rem;
-      padding: 1rem 1.15rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--line);
       border-left: 4px solid var(--gold);
       border-radius: 0 var(--radius) var(--radius) 0;
-      background: #f4eedf;
-      color: #455148;
+      background: var(--note-bg);
+      color: var(--ink-soft);
+      font-size: .96rem;
+      line-height: 1.75;
     }
-    .section-heading { margin-bottom: 1.2rem; }
+    .section-heading { margin-bottom: 1rem; }
     .section-heading h2 {
       margin-bottom: .25rem;
       color: var(--green);
-      font-size: clamp(1.45rem, 3vw, 2rem);
-      line-height: 1.45;
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      line-height: 1.4;
     }
-    .section-heading p { margin-bottom: 0; color: var(--muted); }
+    .section-heading p { margin-bottom: 0; color: var(--muted); font-size: .95rem; }
+
     .index-card {
-      padding: clamp(1rem, 3vw, 1.7rem);
+      padding: clamp(1rem, 2.5vw, 1.5rem);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--card);
       box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
     }
     .index-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: .75rem;
+      gap: .7rem;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -128,147 +550,391 @@
     .index-list li { min-width: 0; counter-increment: units; }
     .index-list a {
       display: grid;
-      grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+      grid-template-columns: 2.15rem minmax(0, 1fr) auto;
       align-items: center;
-      gap: .7rem;
+      gap: .65rem;
       min-height: 100%;
-      padding: .85rem .9rem;
+      padding: .75rem .85rem;
       border: 1px solid var(--line);
       border-radius: 12px;
       color: var(--ink);
       text-decoration: none;
-      background: #fffefa;
-      transition: border-color .18s ease, transform .18s ease, background .18s ease;
+      background: var(--paper);
+      font-size: .93rem;
+      transition: border-color .16s ease, transform .16s ease, background .16s ease;
     }
     .index-list a::before {
       content: counter(units, decimal-leading-zero);
       display: grid;
       place-items: center;
-      width: 2.15rem;
-      height: 2.15rem;
-      border-radius: 9px;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
       color: #fffaf0;
-      background: var(--green-2);
-      font: 700 .8rem/1 system-ui, sans-serif;
+      background: #2d4e3e;
+      font: 700 .78rem/1 var(--font-sans);
     }
     .index-list a::after {
       content: "↗";
       color: var(--gold);
-      font: 700 1rem/1 system-ui, sans-serif;
+      font: 700 .95rem/1 var(--font-sans);
     }
     .index-list a:hover {
       border-color: var(--gold);
-      background: #fbf5e8;
+      background: var(--surface-soft);
       transform: translateY(-2px);
     }
-    .index-list a span { font-weight: 650; line-height: 1.5; }
-    .range { color: var(--muted); font-size: .88em; font-weight: 400; }
-    .placeholder-note {
-      margin-top: 1.2rem;
-      padding: .9rem 1rem;
-      border: 1px dashed #c9b58f;
-      border-radius: 12px;
-      background: #fbf5e8;
-      color: #66583f;
-      font-family: system-ui, sans-serif;
-      font-size: .9rem;
-    }
+    .index-list a span { font-weight: 600; line-height: 1.5; }
+
+    /* ===== UNIT SHELL & LONG-FORM PROSE READABILITY ===== */
     .unit-shell {
-      margin-top: 1.2rem;
-      padding: 1.25rem;
+      margin-top: 1.65rem;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: rgba(255,253,248,.75);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      scroll-margin-top: 5.2rem;
     }
-    .unit-shell h2 { margin-bottom: .25rem; color: var(--green); font-size: 1.2rem; }
-    .unit-shell p { margin-bottom: 0; color: var(--muted); }
-    footer {
-      margin-top: 2rem;
-      padding: 2.4rem 0 1.5rem;
+    .unit-shell-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      padding: 1rem clamp(1rem, 3vw, 1.75rem);
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--line);
+    }
+    .unit-shell-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .6rem;
+      min-width: 0;
+    }
+    .unit-badge {
+      display: inline-block;
+      padding: .22rem .65rem;
+      border-radius: 999px;
+      background: var(--table-head-bg);
+      color: var(--table-head-ink);
+      font: 700 .76rem/1.3 var(--font-sans);
+      letter-spacing: .03em;
+      white-space: nowrap;
+    }
+    .unit-shell-header h2 {
+      margin: 0;
+      color: var(--green);
+      font-size: 1.06rem;
+      line-height: 1.45;
+    }
+    .unit-actions {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      flex-shrink: 0;
+    }
+    .unit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      padding: .3rem .65rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--ink-soft);
+      text-decoration: none;
+      font: 600 .78rem/1.3 var(--font-sans);
+      cursor: pointer;
+    }
+    .unit-btn:hover { border-color: var(--gold); color: var(--ink); }
+
+    .unit-section {
+      padding: clamp(1.25rem, 3.2vw, 2.2rem) clamp(1.1rem, 3.5vw, 2.25rem);
+      font-size: var(--prose-size);
+      line-height: var(--prose-lh);
+      color: var(--ink);
+    }
+    .unit-section[hidden] { display: none; }
+
+    /* Constrain prose blocks for comfortable reading measure, allow tables full width */
+    .unit-section > h2,
+    .unit-section > h3,
+    .unit-section > h4,
+    .unit-section > p,
+    .unit-section > ul,
+    .unit-section > ol,
+    .unit-section > blockquote,
+    .unit-section > .note-card,
+    .unit-section > .highlight-box,
+    .unit-section > hr {
+      max-width: var(--prose-measure);
+    }
+
+    .unit-section > h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.32rem, 2.4vw, 1.68rem);
+      line-height: 1.45;
+      color: var(--green);
+      margin: 0 0 1.15rem;
+      padding-bottom: .7rem;
+      border-bottom: 2px solid var(--line);
+    }
+    .unit-section > h3 {
+      font-size: 1.18em;
+      line-height: 1.5;
+      color: var(--green);
+      margin: 1.95rem 0 .8rem;
+      padding-left: .78rem;
+      border-left: 4px solid var(--gold);
+    }
+    .unit-section h4 {
+      font-size: 1.05em;
+      line-height: 1.55;
+      color: var(--green-2);
+      margin: 1.4rem 0 .55rem;
+      font-weight: 700;
+    }
+    .unit-section p {
+      margin: 0 0 1.12em;
+      color: var(--ink);
+    }
+    .unit-section strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .unit-section ul,
+    .unit-section ol {
+      margin: 0 0 1.2rem;
+      padding-left: 1.55em;
+      color: var(--ink);
+    }
+    .unit-section li {
+      margin-bottom: .52em;
+      padding-left: .15em;
+    }
+    .unit-section li::marker {
+      color: var(--green-2);
+      font-weight: 700;
+    }
+    .unit-section hr {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), var(--line), transparent);
+      margin: 1.6rem 0;
+    }
+
+    /* Callout cards & blockquotes inside units */
+    .note-card {
+      margin: 1.4rem 0;
+      padding: 1.05rem 1.25rem;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      background: var(--note-bg);
+    }
+    .note-card h3, .note-card h4 {
+      margin-top: 0;
+      margin-bottom: .55rem;
+      padding-left: 0;
+      border-left: 0;
+      color: var(--green);
+      font-size: 1.06em;
+    }
+    .note-card p:last-child, .note-card ul:last-child, .note-card ol:last-child { margin-bottom: 0; }
+
+    .highlight-box {
+      margin: 1.4rem 0;
+      padding: 1.05rem 1.25rem;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--green-2);
+      border-radius: 0 12px 12px 0;
+      background: var(--highlight-bg);
+    }
+    .highlight-box h3, .highlight-box h4 {
+      margin-top: 0;
+      margin-bottom: .55rem;
+      padding-left: 0;
+      border-left: 0;
+      color: var(--green);
+      font-size: 1.06em;
+    }
+    .highlight-box p:last-child, .highlight-box ul:last-child, .highlight-box ol:last-child { margin-bottom: 0; }
+
+    .unit-section blockquote {
+      margin: 1.4rem 0;
+      padding: .95rem 1.2rem;
+      border-left: 4px solid var(--muted);
+      border-radius: 0 10px 10px 0;
+      background: var(--quote-bg);
+      color: var(--ink-soft);
+    }
+    .unit-section blockquote p:last-child { margin-bottom: 0; }
+
+    /* Responsive Accessible Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.4rem 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      -webkit-overflow-scrolling: touch;
+    }
+    .unit-section table {
+      width: 100%;
+      min-width: 540px;
+      border-collapse: collapse;
+      font-size: .92em;
+      line-height: 1.6;
+    }
+    .unit-section thead th {
+      background: var(--table-head-bg);
+      color: var(--table-head-ink);
+      font-weight: 700;
+      text-align: left;
+      padding: .72rem .9rem;
+      border-bottom: 2px solid var(--gold);
+      vertical-align: bottom;
+    }
+    .unit-section tbody td {
+      padding: .68rem .9rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--ink);
+    }
+    .unit-section tbody tr:nth-child(even) { background: var(--table-stripe); }
+    .unit-section tbody tr:hover { background: var(--surface-soft); }
+    .unit-section tbody tr:last-child td { border-bottom: 0; }
+
+    /* ===== FOOTER ===== */
+    footer.notes-footer {
+      margin-top: 2.5rem;
+      padding: 2.4rem 0 2rem;
       color: #edf1ec;
-      background: #1d2c25;
+      background: var(--footer-bg);
       border-top: 4px solid var(--gold);
     }
-    footer h2 { color: #f0d7a5; font-size: 1.45rem; }
-    footer p, footer li { color: #e0e8e1; }
-    .reading-list { padding-left: 1.35rem; }
+    footer.notes-footer h2 { color: #f0d7a5; font-size: 1.4rem; margin-bottom: .5rem; }
+    footer.notes-footer p, footer.notes-footer li { color: #dce6de; font-size: .96rem; line-height: 1.75; }
+    .reading-list { padding-left: 1.4rem; max-width: var(--prose-measure); }
     .reading-list li { margin-bottom: .55rem; }
     .footer-note {
-      margin-top: 1.8rem;
+      margin-top: 1.6rem;
       padding-top: 1rem;
-      border-top: 1px solid rgba(255,255,255,.18);
-      color: #bfcac1;
-      font: .84rem/1.7 system-ui, sans-serif;
+      border-top: 1px solid rgba(255, 255, 255, .18);
+      color: #b7c4ba;
+      font: .84rem/1.7 var(--font-sans);
     }
     .back-top {
       display: inline-block;
-      margin-top: 1rem;
+      margin-top: .85rem;
       color: #f0d7a5;
+      font-weight: 600;
       text-decoration-thickness: 1px;
       text-underline-offset: 4px;
     }
-    @media (max-width: 680px) {
-      .page-shell { width: min(100% - 1.1rem, var(--content)); }
+
+    /* Floating Back-to-Top FAB */
+    .fab-top {
+      position: fixed;
+      right: 1.1rem;
+      bottom: 1.2rem;
+      z-index: 110;
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      background: #1a2a23;
+      color: #fffaf0;
+      font: 700 1.1rem/1 var(--font-sans);
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .18s ease, transform .18s ease;
+    }
+    .fab-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1120px) {
+      .notes-layout { grid-template-columns: 1fr; }
+      .toc-sidebar { display: none; }
+    }
+    @media (max-width: 720px) {
+      .page-shell { width: min(100% - 1rem, var(--content)); }
       .index-list { grid-template-columns: 1fr; }
-      .hero { padding-top: 2.3rem; }
-      .index-list a { padding: .8rem; }
-      .unit-shell { padding: 1rem; }
+      .c-tabs-inner { padding: .5rem .65rem; }
+      .c-tab-group { flex-basis: 100%; }
+      .reader-tools { width: 100%; justify-content: space-between; }
+      .unit-jump-select { max-width: 52vw; flex: 1; }
+      .unit-shell-header { padding: .85rem .95rem; }
+      .unit-section { padding: 1.05rem .95rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
     @media print {
-      body { background: #fff; color: #111; }
-      .hero, footer { color: #111; background: #fff; border-color: #777; }
+      body { background: #fff !important; color: #111 !important; }
+      .c-tabs, .toc-sidebar, .unit-actions, .fab-top, .qa-search-wrap, .back-top { display: none !important; }
+      .c-panel { display: block !important; }
+      .unit-section[hidden] { display: block !important; }
+      .notes-layout { display: block; }
+      .hero, footer.notes-footer { color: #111 !important; background: #fff !important; border-color: #666 !important; }
       .hero h1, .hero .subtitle, .hero .eyebrow, .meta-chip,
-      footer h2, footer p, footer li, .footer-note { color: #111; }
-      .hero::after, .back-top { display: none; }
-      .index-card, .unit-shell { box-shadow: none; break-inside: avoid; }
+      footer.notes-footer h2, footer.notes-footer p, footer.notes-footer li, .footer-note { color: #111 !important; }
+      .hero::after { display: none; }
+      .index-card, .unit-shell { box-shadow: none; border-color: #bbb; }
+      .note-card, .highlight-box, blockquote, tr { break-inside: avoid; }
+      .table-wrap { overflow: visible; border: 0; }
       a { color: #111; }
     }
-  
-/* ===== QA section styles (scoped, original QA file design preserved) ===== */
-.qa-scope { --primary:#355445; --dark:#1d2c25; --light:#e7eee8; --border:#c9d8ce; }
-.qa-scope { font-family: system-ui, -apple-system, "Noto Sans Devanagari", "Mangal", sans-serif; background:#f6f8f6; color:#1a241f; margin:0; line-height:1.8; }
-.qa-scope .header { background: linear-gradient(130deg, var(--dark), var(--primary)); color:#fff; padding:40px 20px 60px; text-align:center; }
-.qa-scope .header .badge { display:inline-block; background:var(--light); color:#24352d; border:1px solid var(--border); padding:6px 14px; border-radius:999px; font-size:.85rem; font-weight:bold; margin-bottom:12px; }
-.qa-scope .header h1 { margin:0; font-size:1.7rem; line-height:1.4; }
-.qa-scope .header p { opacity:.9; margin:10px 0 0; font-size:.95rem; }
-.qa-scope .container { max-width:900px; margin:-40px auto 40px; padding:0 16px; }
-.qa-scope .section-label { font-size:1.05rem; font-weight:bold; color:var(--dark); margin:30px 4px 12px; padding-left:12px; border-left:4px solid var(--primary); }
-.qa-scope .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:14px; }
-.qa-scope .card { background:#fff; border-radius:12px; box-shadow:0 4px 16px rgba(53,84,69,.10); border-top:4px solid var(--primary); padding:18px; text-decoration:none; color:inherit; transition:transform .15s ease, box-shadow .15s ease; display:flex; flex-direction:column; }
-.qa-scope .card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(53,84,69,.18); }
-.qa-scope .card .qnum { display:inline-block; background:var(--light); color:var(--primary); font-weight:bold; font-size:.8rem; padding:3px 10px; border-radius:999px; margin-bottom:10px; align-self:flex-start; }
-.qa-scope .card h3 { margin:0 0 6px; font-size:1rem; color:#1a241f; }
-.qa-scope .card p { margin:0; font-size:.85rem; color:#6b7a6f; }
-.qa-scope .footer { text-align:center; padding:24px; color:#6b7a6f; font-size:.85rem; }
-/* ===== combined page: tab navigation ===== */
-.c-tabs{position:sticky;top:0;z-index:100;background:#1d2c25;border-bottom:4px solid #bd9655;box-shadow:0 4px 14px rgba(0,0,0,.25);}
-.c-tabs-inner{max-width:1080px;margin:0 auto;display:flex;gap:.6rem;padding:.65rem 1rem;}
-.c-tab-btn{flex:1;border:2px solid rgba(255,255,255,.25);background:transparent;color:#fffaf0;border-radius:12px;padding:.65rem .5rem;font:700 1.02rem/1.4 system-ui,"Noto Sans Devanagari",sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease;}
-.c-tab-btn small{display:block;font-size:.75rem;font-weight:600;opacity:.85;}
-.c-tab-btn.active{background:#bd9655;border-color:#bd9655;color:#1d2c25;}
-.c-tab-btn:not(.active):hover{background:rgba(255,255,255,.08);}
-.c-panel{display:none;}
-.c-panel.active{display:block;animation:c-fade .25s ease;}
-@keyframes c-fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
-@media print{.c-tabs{display:none;}.c-panel{display:block !important;}}
 
 </style>
 </head>
 <body id="top">
+<a class="skip-link" href="#main-content">मुख्य सामग्री पर जाएँ</a>
 
-<nav class="c-tabs" aria-label="Sections">
+<nav class="c-tabs" aria-label="अनुभाग और पठन नियंत्रण">
   <div class="c-tabs-inner">
-    <button class="c-tab-btn active" data-ctab="qa" onclick="showCTab('qa')">❓ Question&ndash;Answer<small>12 prashn-cards &middot; 4 khand</small></button>
-    <button class="c-tab-btn" data-ctab="notes" onclick="showCTab('notes')">📝 Notes<small>13 vistrit इकाइयाँ &middot; sampoorn adhyayan-samagri</small></button>
+    <div class="c-tab-group" role="tablist" aria-label="अध्ययन अनुभाग">
+      <button type="button" class="c-tab-btn active" role="tab" aria-selected="true" aria-controls="c-panel-qa" data-ctab="qa" onclick="showCTab('qa')">❓ Question&ndash;Answer<small>12 प्रश्न-कार्ड &middot; 4 खंड</small></button>
+      <button type="button" class="c-tab-btn" role="tab" aria-selected="false" aria-controls="c-panel-notes" data-ctab="notes" onclick="showCTab('notes')">📝 Notes<small>13 विस्तृत इकाइयाँ &middot; संपूर्ण अध्ययन-सामग्री</small></button>
+    </div>
+    <div class="reader-tools" aria-label="पठन सुविधाएँ">
+      <select id="unit-jump" class="unit-jump-select" aria-label="सीधे किसी इकाई पर जाएँ" hidden>
+        <option value="">इकाई चुनें (01–13)…</option>
+          <option value="unit1">इकाई 1 · अकबर की विजय और राजा मान सिंह का अभियान</option>
+          <option value="unit2">इकाई 2 · खेतौरी राज्यों का उदय</option>
+          <option value="unit3">इकाई 3 · मुग़ल काल में सामाजिक एवं सांस्कृतिक जीवन</option>
+          <option value="unit4">इकाई 4 · जहाँगीर, शाहजहाँ और शाह शुजा</option>
+          <option value="unit5">इकाई 5 · ब्रिटिश शासन और प्रारम्भिक विरोध</option>
+          <option value="unit6">इकाई 6 · ब्रुक, ब्राउन और क्लीवलैंड की व्यवस्थाएँ</option>
+          <option value="unit7">इकाई 7 · संतालों का प्रवासन और दामिन-इ-कोह</option>
+          <option value="unit8">इकाई 8 · संताल विद्रोह</option>
+          <option value="unit9">इकाई 9 · संताल परगना ज़िला और गैर-विनियमन प्रशासन</option>
+          <option value="unit10">इकाई 10 · बंदोबस्त अधिनियम और राजस्व बंदोबस्त</option>
+          <option value="unit11">इकाई 11 · हिंदू धर्म और शिव-शक्ति उपासना</option>
+          <option value="unit12">इकाई 12 · साफ़ाहोड़ आंदोलन</option>
+          <option value="unit13">इकाई 13 · क्षेत्रीय कला एवं स्थापत्य</option>
+      </select>
+      <button type="button" class="tool-btn" onclick="applyFontIdx(fontIdx - 1)" title="फ़ॉन्ट छोटा करें" aria-label="फ़ॉन्ट छोटा करें">A-</button>
+      <button type="button" class="tool-btn" onclick="applyFontIdx(fontIdx + 1)" title="फ़ॉन्ट बड़ा करें" aria-label="फ़ॉन्ट बड़ा करें">A+</button>
+      <button type="button" id="theme-toggle" class="tool-btn" onclick="cycleTheme()" title="पठन थीम बदलें" aria-label="पठन थीम बदलें">📜 पेपर</button>
+    </div>
   </div>
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="read-progress"></div></div>
 </nav>
 
-<!-- ================= TAB 1 : QUESTION-ANSWER (original QA file, unchanged) ================= -->
-<div class="c-panel active" id="c-panel-qa">
+<div id="main-content">
+<!-- ================= TAB 1 : QUESTION-ANSWER ================= -->
+<div class="c-panel active" id="c-panel-qa" role="tabpanel">
 <div class="qa-scope">
 <div class="header">
   <div class="badge">🏹 SKMU M.A. History Sem-2 • Paper-VII</div>
@@ -278,6 +944,13 @@
 
 <div class="container">
 
+<div class="qa-search-wrap" role="search">
+  <span aria-hidden="true">🔍</span>
+  <input id="qa-search" type="search" placeholder="प्रश्न या विषय खोजें (जैसे: राजमहल, दामिन, सिद्धू, क्लीवलैंड)..." aria-label="प्रश्न खोजें">
+  <span class="qa-search-count" id="qa-search-count">12/12 प्रश्न</span>
+</div>
+
+
 <div class="section-label">📜 खंड 1: मुगल काल (Q1–Q3)</div>
 <div class="grid">
 
@@ -285,89 +958,100 @@
 
 
 
- <a class="card" href="ma7_1.html"
-
+ <a class="card" href="ma7_1.html">
     <span class="qnum">प्रश्न 1</span>
     <h3>संताल परगना पर मुगलों के आक्रमण एवं मुगल विजय का वर्णन</h3>
     <p>तैलीयागढ़ी की लड़ाई, मान सिंह, मुगल शासन व्यवस्था</p>
+      <span class="card-cta" aria-hidden="true">उत्तर पढ़ें →</span>
   </a>
 
- <a class="card" href="ma7_2.html"
+ <a class="card" href="ma7_2.html">
     <span class="qnum">प्रश्न 2</span>
     <h3>संताल परगना में खेतौरी राज्यों के उदय का वर्णन</h3>
     <p>मुगल कालीन स्थानीय राजसत्ता</p>
+      <span class="card-cta" aria-hidden="true">उत्तर पढ़ें →</span>
   </a>
 
- <a class="card" href="ma7_3.html"
+ <a class="card" href="ma7_3.html">
     <span class="qnum">प्रश्न 3</span>
     <h3>मुगल काल में संताल परगना की सामाजिक एवं आर्थिक स्थिति</h3>
     <p>समाज, कृषि, व्यापार, भूमि-व्यवस्था</p>
+      <span class="card-cta" aria-hidden="true">उत्तर पढ़ें →</span>
   </a>
 </div>
 
 <div class="section-label">⚔️ खंड 2: अंग्रेजी शासन की स्थापना (Q4–Q7)</div>
 <div class="grid">
 
- <a class="card" href="ma7_4.html"
+ <a class="card" href="ma7_4.html">
     <span class="qnum">प्रश्न 4</span>
     <h3>संताल परगना में अंग्रेजी शासन की स्थापना का वर्णन</h3>
     <p>प्लासी से दीवानी, अंग्रेजी प्रशासन का विस्तार</p>
+      <span class="card-cta" aria-hidden="true">उत्तर पढ़ें →</span>
   </a>
 
- <a class="card" href="ma7_5.html"
+ <a class="card" href="ma7_5.html">
     <span class="qnum">प्रश्न 5</span>
     <h3>अंग्रेजों के खिलाफ पहाड़ियों एवं जमींदारों के विद्रोह</h3>
     <p>पहाड़िया विद्रोह, जमींदारी प्रतिरोध</p>
+      <span class="card-cta" aria-hidden="true">उत्तर पढ़ें →</span>
   </a>
 
- <a class="card" href="ma7_6.html"
+ <a class="card" href="ma7_6.html">
     <span class="qnum">प्रश्न 6</span>
     <h3>संताल परगना में ब्रुक, ब्राउन और क्लीवलैंड के प्रशासनिक सुधार</h3>
     <p>औपनिवेशिक प्रशासनिक सुधार</p>
+      <span class="card-cta" aria-hidden="true">उत्तर पढ़ें →</span>
   </a>
 
- <a class="card" href="ma7_7.html"
+ <a class="card" href="ma7_7.html">
     <span class="qnum">प्रश्न 7</span>
     <h3>दामिन-ए-कोह पर निबंध</h3>
     <p>संतालों का बसाव, भूमि एवं प्रशासन</p>
+      <span class="card-cta" aria-hidden="true">उत्तर पढ़ें →</span>
   </a>
 </div>
 
 <div class="section-label">🔥 खंड 3: विद्रोह और प्रशासनिक परिवर्तन (Q8–Q10)</div>
 <div class="grid">
 
- <a class="card" href="ma7_8.html"
+ <a class="card" href="ma7_8.html">
     <span class="qnum">प्रश्न 8</span>
     <h3>संताल विद्रोह के कारण एवं प्रभाव</h3>
     <p>संताल हूल 1855–56, सिद्धू-कान्हू</p>
+      <span class="card-cta" aria-hidden="true">उत्तर पढ़ें →</span>
   </a>
 
- <a class="card" href="ma7_9.html"
+ <a class="card" href="ma7_9.html">
     <span class="qnum">प्रश्न 9</span>
     <h3>संताल परगना में जिले के गठन का वर्णन</h3>
     <p>अधिनियम XXXVII, 1855, चार उपजिले</p>
+      <span class="card-cta" aria-hidden="true">उत्तर पढ़ें →</span>
   </a>
 
- <a class="card" href="ma7_10.html"
+ <a class="card" href="ma7_10.html">
     <span class="qnum">प्रश्न 10</span>
     <h3>संताल परगना अधिनियम, 1872 का वर्णन</h3>
     <p>सेटलमेंट रेगुलेशन III, भूमि-बंदोबस्त</p>
+      <span class="card-cta" aria-hidden="true">उत्तर पढ़ें →</span>
   </a>
 </div>
 
 <div class="section-label">🛕 खंड 4: धर्म, संस्कृति और आंदोलन (Q11–Q12)</div>
 <div class="grid">
 
- <a class="card" href="ma7_11.html"
+ <a class="card" href="ma7_11.html">
     <span class="qnum">प्रश्न 11</span>
     <h3>बाबा बैद्यनाथ धाम एवं बासुकीनाथ का उदय एवं विकास</h3>
     <p>शिव-शक्ति संप्रदाय, तीर्थ-परंपरा</p>
+      <span class="card-cta" aria-hidden="true">उत्तर पढ़ें →</span>
   </a>
 
- <a class="card" href="ma7_12.html"
+ <a class="card" href="ma7_12.html">
     <span class="qnum">प्रश्न 12</span>
     <h3>साफाहोड़ आंदोलन पर निबंध</h3>
     <p>सामाजिक-धार्मिक पुनर्जागरण, भागीरथ मांझी</p>
+      <span class="card-cta" aria-hidden="true">उत्तर पढ़ें →</span>
   </a>
 </div>
 
@@ -376,10 +1060,10 @@
 </div>
 </div>
 
-<!-- ================= TAB 2 : NOTES (original Notes file, unchanged) ================= -->
-<div class="c-panel" id="c-panel-notes">
-<header class="hero">
-    <div class="page-shell">
+<!-- ================= TAB 2 : NOTES ================= -->
+<div class="c-panel" id="c-panel-notes" role="tabpanel">
+  <header class="hero">
+<div class="page-shell">
       <p class="eyebrow">स्नातकोत्तर इतिहास विभाग · अध्ययन-सामग्री</p>
       <h1>SKMU दुमका</h1>
       <p class="subtitle">
@@ -396,15 +1080,40 @@
     </div>
   </header>
 
-  <main class="page-shell">
-    <div class="intro">
-      <strong>पाठ्यक्रम-सीमा:</strong> नीचे दी गई मास्टर विषय-सूची उपलब्ध P.G. History CBCS
-      पाठ्यक्रम में Paper VII के अंतर्गत सूचीबद्ध तेरह विषयों पर आधारित है। इस प्रारूप में
-      इकाइयों का विस्तृत अध्ययन-विवरण जानबूझकर शामिल नहीं किया गया है।
-    </div>
+  <main class="page-shell notes-main">
+    <div class="notes-layout">
+      <aside class="toc-sidebar" aria-label="त्वरित इकाई नेविगेशन">
+        <div class="toc-head">
+          <h2>इकाइयाँ (13)</h2>
+          <button type="button" class="toc-collapse-all" id="toc-collapse-all">सभी समेटें</button>
+        </div>
+        <input id="toc-filter" class="toc-filter" type="search" placeholder="इकाई फ़िल्टर करें…" aria-label="इकाई फ़िल्टर करें">
+        <ul class="toc-list">
+            <li><a href="#unit1"><span class="toc-num">01</span><span>अकबर की विजय और राजा मान सिंह का अभियान</span></a></li>
+            <li><a href="#unit2"><span class="toc-num">02</span><span>खेतौरी राज्यों का उदय</span></a></li>
+            <li><a href="#unit3"><span class="toc-num">03</span><span>मुग़ल काल में सामाजिक एवं सांस्कृतिक जीवन</span></a></li>
+            <li><a href="#unit4"><span class="toc-num">04</span><span>जहाँगीर, शाहजहाँ और शाह शुजा</span></a></li>
+            <li><a href="#unit5"><span class="toc-num">05</span><span>ब्रिटिश शासन और प्रारम्भिक विरोध</span></a></li>
+            <li><a href="#unit6"><span class="toc-num">06</span><span>ब्रुक, ब्राउन और क्लीवलैंड की व्यवस्थाएँ</span></a></li>
+            <li><a href="#unit7"><span class="toc-num">07</span><span>संतालों का प्रवासन और दामिन-इ-कोह</span></a></li>
+            <li><a href="#unit8"><span class="toc-num">08</span><span>संताल विद्रोह</span></a></li>
+            <li><a href="#unit9"><span class="toc-num">09</span><span>संताल परगना ज़िला और गैर-विनियमन प्रशासन</span></a></li>
+            <li><a href="#unit10"><span class="toc-num">10</span><span>बंदोबस्त अधिनियम और राजस्व बंदोबस्त</span></a></li>
+            <li><a href="#unit11"><span class="toc-num">11</span><span>हिंदू धर्म और शिव-शक्ति उपासना</span></a></li>
+            <li><a href="#unit12"><span class="toc-num">12</span><span>साफ़ाहोड़ आंदोलन</span></a></li>
+            <li><a href="#unit13"><span class="toc-num">13</span><span>क्षेत्रीय कला एवं स्थापत्य</span></a></li>
+        </ul>
+      </aside>
 
-    <section aria-labelledby="master-index-title">
-      <div class="section-heading">
+      <div class="notes-content">
+        <div class="intro">
+          <strong>पाठ्यक्रम-सीमा:</strong> नीचे P.G. History (CBCS) पाठ्यक्रम के <strong>Paper VII</strong>
+          के अंतर्गत सभी <strong>13 इकाइयों</strong> की विस्तृत अध्ययन-सामग्री, प्रमुख अवधारणाएँ,
+          तुलनात्मक तालिकाएँ एवं अनुशंसित पठन-सूची सुव्यवस्थित रूप में संकलित की गई है।
+        </div>
+
+        <section aria-labelledby="master-index-title">
+<div class="section-heading">
         <h2 id="master-index-title">मास्टर विषय-सूची</h2>
         <p>किसी विषय पर जाने के लिए उसके शीर्षक पर क्लिक करें।</p>
       </div>
@@ -428,22 +1137,21 @@
 
         
       </nav>
-    </section>
+        </section>
 
-    <!-- YAHAN AGLA CODE PASTE KAREIN (Unit 1) -->
-
-<!-- YAHAN AGLA CODE PASTE KAREIN (Unit 2) -->
-
-
-
-
-    <!-- नीचे प्रत्येक अनुभाग भविष्य में संबंधित इकाई की विस्तृत सामग्री रखने के लिए है। -->
     <section class="unit-shell" id="unit1" aria-labelledby="unit1-title">
-      <h2 id="unit1-title">इकाई 1 · अकबर की विजय और राजा मान सिंह का अभियान</h2>
-      <p>
-<div id="unit1" class="unit-section">
-
-    <h2>Unit 1: संताल परगना में अकबर की विजय, अफ़ग़ान विद्रोह का दमन तथा राजा मानसिंह का अभियान (1556–1947 ई. के व्यापक पाठ्यक्रम के अंतर्गत)</h2>
+      <div class="unit-shell-header">
+        <div class="unit-shell-title-wrap">
+          <span class="unit-badge">इकाई 01</span>
+          <h2 id="unit1-title">इकाई 1 · अकबर की विजय और राजा मान सिंह का अभियान</h2>
+        </div>
+        <div class="unit-actions">
+          <a class="unit-btn" href="#master-index-title" title="विषय-सूची पर जाएँ">↑ सूची</a>
+          <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit1-body">संक्षिप्त करें</button>
+        </div>
+      </div>
+      <div class="unit-section" id="unit1-body">
+<h2>Unit 1: संताल परगना में अकबर की विजय, अफ़ग़ान विद्रोह का दमन तथा राजा मानसिंह का अभियान (1556–1947 ई. के व्यापक पाठ्यक्रम के अंतर्गत)</h2>
 
     <p><strong>मुख्य परीक्षा के लिए केंद्रीय प्रश्न:</strong> संताल परगना के वर्तमान भौगोलिक क्षेत्र में मुग़ल सत्ता का विस्तार किन परिस्थितियों में हुआ? बंगाल के अफ़ग़ान शासकों के प्रतिरोध को दबाने में राजमहल और तेलियागढ़ी का क्या महत्त्व था? राजा मानसिंह के अभियानों तथा राजमहल को प्रशासनिक केंद्र बनाने के क्या परिणाम हुए?</p>
 
@@ -573,7 +1281,7 @@
 
     <h3>8. मुग़ल और अफ़ग़ान सत्ता की तुलनात्मक समीक्षा</h3>
 
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>तुलना का आधार</th>
@@ -613,7 +1321,7 @@
                 <td>बंगाल का मुग़ल प्रांतीय शासन से जुड़ाव और आगे प्रशासनिक सुदृढ़ीकरण।</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
     <h3>9. समकालीन साक्ष्य, ऐतिहासिक स्रोत और उद्धरण</h3>
 
@@ -642,7 +1350,7 @@
 
     <h3>10. ऐतिहासिक घटनाक्रम: संक्षिप्त कालक्रम</h3>
 
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>वर्ष</th>
@@ -687,7 +1395,7 @@
                 <td>राजमहल की राजधानी के रूप में भूमिका सीमित हुई, हालांकि उसका क्षेत्रीय महत्त्व बना रहा।</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
     <h3>11. आलोचनात्मक मूल्यांकन और सीमाएँ</h3>
 
@@ -741,18 +1449,22 @@
     </ul>
 
     <p><strong>लेखन-सुझाव:</strong> 15–20 अंकों के उत्तर में पहले ऐतिहासिक पृष्ठभूमि, फिर बिहार-बंगाल अभियान का कालक्रम, राजमहल युद्ध, अफ़ग़ान प्रतिरोध के दमन, मानसिंह की अलग भूमिका और अंत में आलोचनात्मक मूल्यांकन प्रस्तुत करें। 1576 ई. के युद्ध और मानसिंह के बाद के प्रशासनिक कार्यों के बीच स्पष्ट अंतर अवश्य रखें।</p>
-
-</div>
-
-<!-- YAHAN AGLA CODE PASTE KAREIN (Unit 2) -->
-</p>
+      </div>
     </section>
-    <section class="unit-shell" id="unit2" aria-labelledby="unit2-title">
-      <h2 id="unit2-title">इकाई 2 · खेतौरी राज्यों का उदय</h2>
-      <p>
-<div id="unit2" class="unit-section">
 
-    <h2>Unit 2: खेतौरी राज्यों का उदय (Emergence of Khetauri States)</h2>
+    <section class="unit-shell" id="unit2" aria-labelledby="unit2-title">
+      <div class="unit-shell-header">
+        <div class="unit-shell-title-wrap">
+          <span class="unit-badge">इकाई 02</span>
+          <h2 id="unit2-title">इकाई 2 · खेतौरी राज्यों का उदय</h2>
+        </div>
+        <div class="unit-actions">
+          <a class="unit-btn" href="#master-index-title" title="विषय-सूची पर जाएँ">↑ सूची</a>
+          <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit2-body">संक्षिप्त करें</button>
+        </div>
+      </div>
+      <div class="unit-section" id="unit2-body">
+<h2>Unit 2: खेतौरी राज्यों का उदय (Emergence of Khetauri States)</h2>
 
     <p><strong>मुख्य परीक्षा प्रश्न:</strong> संताल परगना क्षेत्र में खेतौरी राज्यों अथवा खेतौरी जागीरदारी शक्ति का उदय किन परिस्थितियों में हुआ? मुग़ल सत्ता, राजमहल की सामरिक स्थिति, स्थानीय पहाड़ी समुदायों तथा क्षेत्रीय जमींदारियों के साथ इसके संबंधों का आलोचनात्मक विश्लेषण कीजिए।</p>
 
@@ -839,7 +1551,7 @@
 
     <h4>5.3 मनसबदारी और स्थानीय जमींदारी की तुलना</h4>
 
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>तुलना का आधार</th>
@@ -879,7 +1591,7 @@
                 <td>क्षेत्र में स्थानीय प्रभाव था, लेकिन वास्तविक नियंत्रण की सीमा पूरी तरह स्पष्ट नहीं है।</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
     <h3>6. खेतौरी शक्ति का भौगोलिक विस्तार</h3>
 
@@ -932,7 +1644,7 @@
 
     <h4>8.3 क्षेत्रीय सत्ता-संरचना की तुलना</h4>
 
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>शक्ति अथवा संस्था</th>
@@ -962,7 +1674,7 @@
                 <td>इनकी संरचना को केंद्रीकृत राज्य या एकसमान राजनीतिक इकाई मानना उचित नहीं।</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
     <h3>9. खेतौरी शक्ति का पतन अथवा प्रभाव का कमजोर होना</h3>
 
@@ -1063,18 +1775,22 @@
     </ul>
 
     <p><strong>15–20 अंकों के उत्तर की रूपरेखा:</strong> पहले मुग़ल पूर्वी विस्तार की पृष्ठभूमि लिखें; फिर खेतौरी परिवार की पहचान, मानसिंह के अभियान से संबंधित परंपरा और मनसब-जागीर की व्यवस्था समझाएँ; इसके बाद राजमहल-पाकुड़ क्षेत्र, पहाड़िया समुदायों और अंबर-सुल्तानाबाद जैसी स्थानीय जमींदारियों की भूमिका का विश्लेषण करें; अंत में स्रोतों की सीमाओं और इस निष्कर्ष पर चर्चा करें कि खेतौरी सत्ता का वास्तविक स्वरूप जागीरदारी, स्थानीय प्रभुत्व और सीमांत शासन के बीच स्थित था।</p>
-
-</div>
-
-<!-- YAHAN AGLA CODE PASTE KAREIN (Unit 3) -->
-</p>
+      </div>
     </section>
-    <section class="unit-shell" id="unit3" aria-labelledby="unit3-title">
-      <h2 id="unit3-title">इकाई 3 · मुग़ल काल में सामाजिक एवं सांस्कृतिक जीवन</h2>
-      <p>
-<div id="unit3" class="unit-section">
 
-    <h2>Unit 3: मुग़ल काल में संताल परगना का सामाजिक एवं सांस्कृतिक जीवन</h2>
+    <section class="unit-shell" id="unit3" aria-labelledby="unit3-title">
+      <div class="unit-shell-header">
+        <div class="unit-shell-title-wrap">
+          <span class="unit-badge">इकाई 03</span>
+          <h2 id="unit3-title">इकाई 3 · मुग़ल काल में सामाजिक एवं सांस्कृतिक जीवन</h2>
+        </div>
+        <div class="unit-actions">
+          <a class="unit-btn" href="#master-index-title" title="विषय-सूची पर जाएँ">↑ सूची</a>
+          <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit3-body">संक्षिप्त करें</button>
+        </div>
+      </div>
+      <div class="unit-section" id="unit3-body">
+<h2>Unit 3: मुग़ल काल में संताल परगना का सामाजिक एवं सांस्कृतिक जीवन</h2>
 
     <p><strong>मुख्य परीक्षा प्रश्न:</strong> मुग़ल काल में वर्तमान संताल परगना क्षेत्र के सामाजिक, आर्थिक, धार्मिक और सांस्कृतिक जीवन की प्रमुख विशेषताओं का विश्लेषण कीजिए। राजमहल के शहरी जीवन, पहाड़िया समुदायों की सामाजिक संरचना, कृषि, व्यापार, धार्मिक संपर्क तथा मुग़ल प्रशासन के प्रभाव का आलोचनात्मक मूल्यांकन कीजिए।</p>
 
@@ -1233,7 +1949,7 @@
 
     <h3>10. तुलनात्मक अध्ययन: मैदानी और पहाड़ी समाज</h3>
 
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>तुलना का आधार</th>
@@ -1273,11 +1989,11 @@
                 <td>लिखित स्रोत सीमित या बाहरी दृष्टिकोण से लिखे गए हो सकते हैं।</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
     <h3>11. तुलनात्मक अध्ययन: राजकीय स्रोत और स्थानीय इतिहास</h3>
 
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>आधार</th>
@@ -1312,7 +2028,7 @@
                 <td>पश्चदृष्टि, औपनिवेशिक पूर्वाग्रह और परंपरा तथा तथ्य में अंतर की समस्या।</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
     <h3>12. समकालीन साक्ष्य, अभिलेख और उद्धरण</h3>
 
@@ -1394,18 +2110,22 @@
     </ul>
 
     <p><strong>15–20 अंकों के उत्तर की रूपरेखा:</strong> भूमिका में मुग़लकालीन पूर्वी भारत और क्षेत्रीय विविधता की चर्चा करें। फिर राजमहल का विकास, मैदानी और पहाड़ी समाज, कृषि तथा व्यापार, धार्मिक-सांस्कृतिक संपर्क और स्थानीय समुदायों की भूमिका स्पष्ट करें। अंत में स्रोतों की सीमाओं और सामाजिक विविधता पर आधारित आलोचनात्मक मूल्यांकन प्रस्तुत करें। यह अवश्य लिखें कि वर्तमान संताल परगना की प्रशासनिक सीमाएँ और बाद के संताल समुदाय-संबंधी विवरण सीधे मुग़ल काल पर लागू नहीं किए जा सकते।</p>
-
-</div>
-
-<!-- YAHAN AGLA CODE PASTE KAREIN (Unit 4) -->
-</p>
+      </div>
     </section>
-    <section class="unit-shell" id="unit4" aria-labelledby="unit4-title">
-      <h2 id="unit4-title">इकाई 4 · जहाँगीर, शाहजहाँ और शाह शुजा</h2>
-      <p>
-<div id="unit4" class="unit-section">
 
-    <h2>Unit 4: History under Jahangir and Shahjahan – Reign of Shah Shuja and War of Succession</h2>
+    <section class="unit-shell" id="unit4" aria-labelledby="unit4-title">
+      <div class="unit-shell-header">
+        <div class="unit-shell-title-wrap">
+          <span class="unit-badge">इकाई 04</span>
+          <h2 id="unit4-title">इकाई 4 · जहाँगीर, शाहजहाँ और शाह शुजा</h2>
+        </div>
+        <div class="unit-actions">
+          <a class="unit-btn" href="#master-index-title" title="विषय-सूची पर जाएँ">↑ सूची</a>
+          <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit4-body">संक्षिप्त करें</button>
+        </div>
+      </div>
+      <div class="unit-section" id="unit4-body">
+<h2>Unit 4: History under Jahangir and Shahjahan – Reign of Shah Shuja and War of Succession</h2>
     <h3>जहाँगीर और शाहजहाँ के शासनकाल में क्षेत्रीय इतिहास, शाह शुजा का शासन तथा मुग़ल उत्तराधिकार का युद्ध</h3>
 
     <hr>
@@ -1736,7 +2456,7 @@
 
     <h3>9. प्रमुख घटनाओं का कालक्रम</h3>
 
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>वर्ष</th>
@@ -1801,7 +2521,7 @@
                 <td>उसकी सिंहासन-दावेदारी का अंत।</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
     <h3>10. समकालीन साक्ष्य और इतिहास-लेखन</h3>
 
@@ -1859,7 +2579,7 @@
 
     <h4>11.1 चारों राजकुमारों की राजनीतिक स्थिति</h4>
 
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>राजकुमार</th>
@@ -1894,11 +2614,11 @@
                 <td>प्रारंभिक सहयोगी, लेकिन अंततः सत्ता से बाहर।</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
     <h4>11.2 जहाँगीर और शाहजहाँ के काल का तुलनात्मक अध्ययन</h4>
 
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>आधार</th>
@@ -1928,7 +2648,7 @@
                 <td>बंगाल-बिहार और राजमहल का युद्ध-राजनीति से गहरा संबंध।</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
     <h3>12. आलोचनात्मक मूल्यांकन और सीमाएँ</h3>
 
@@ -2010,18 +2730,22 @@
             <a href="https://www.cambridge.org/core/books/abs/mughal-empire/war-of-succession/032A6451CCA04D405DB5485D2AC2B617">अध्याय का विवरण</a>।
         </li>
     </ol>
-
-</div>
-
-<!-- YAHAN AGLA CODE PASTE KAREIN (Unit 5) -->
-</p>
+      </div>
     </section>
-    <section class="unit-shell" id="unit5" aria-labelledby="unit5-title">
-      <h2 id="unit5-title">इकाई 5 · ब्रिटिश शासन और प्रारम्भिक विरोध</h2>
-      <p>
-<div id="unit5" class="unit-section">
 
-    <h2>Unit 5: Establishment of British Rule in the Region, Early Opposition to It – Revolt of Zamindars and Paharia</h2>
+    <section class="unit-shell" id="unit5" aria-labelledby="unit5-title">
+      <div class="unit-shell-header">
+        <div class="unit-shell-title-wrap">
+          <span class="unit-badge">इकाई 05</span>
+          <h2 id="unit5-title">इकाई 5 · ब्रिटिश शासन और प्रारम्भिक विरोध</h2>
+        </div>
+        <div class="unit-actions">
+          <a class="unit-btn" href="#master-index-title" title="विषय-सूची पर जाएँ">↑ सूची</a>
+          <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit5-body">संक्षिप्त करें</button>
+        </div>
+      </div>
+      <div class="unit-section" id="unit5-body">
+<h2>Unit 5: Establishment of British Rule in the Region, Early Opposition to It – Revolt of Zamindars and Paharia</h2>
     <h3>संताल परगना क्षेत्र में ब्रिटिश शासन की स्थापना तथा उसके विरुद्ध प्रारंभिक प्रतिरोध: जमींदारों और पहाड़िया समुदायों के विद्रोह</h3>
 
     <hr>
@@ -2421,7 +3145,7 @@
 
     <h3>8. ब्रिटिश नीति के प्रमुख चरण</h3>
 
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>चरण</th>
@@ -2456,7 +3180,7 @@
                 <td>स्थानीय जरूरतों और औपनिवेशिक हितों के बीच तनाव बना रहा।</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
     <h3>9. गैर-विनियमन प्रशासन की पृष्ठभूमि</h3>
 
@@ -2633,7 +3357,7 @@
 
     <h4>12.1 ब्रिटिश सैन्य दमन और क्लीवलैंड की समझौता नीति</h4>
 
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>आधार</th>
@@ -2668,11 +3392,11 @@
                 <td>स्थानीय नेतृत्व के माध्यम से औपनिवेशिक नियंत्रण स्थापित करने की नीति।</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
     <h4>12.2 जमींदारों का विरोध और पहाड़िया प्रतिरोध</h4>
 
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>आधार</th>
@@ -2707,7 +3431,7 @@
                 <td>औपनिवेशिक विस्तार के विरुद्ध भूमि, संसाधन और स्वायत्तता की रक्षा का उदाहरण।</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
     <h3>13. आलोचनात्मक मूल्यांकन और सीमाएँ</h3>
 
@@ -2807,18 +3531,22 @@
     </ol>
 
     <p><strong>लेखन-सुझाव:</strong> 15–20 अंकों के उत्तर में भूमिका के बाद 1765 की दीवानी, 1770 का अकाल, पहाड़िया प्रतिरोध, जमींदारों के साथ संघर्ष, क्लीवलैंड की नीति, विशेष प्रशासनिक व्यवस्था और आलोचनात्मक निष्कर्ष को क्रमवार प्रस्तुत करें। स्रोतों की सीमाएँ बताने से उत्तर का इतिहासलेखन संबंधी स्तर बेहतर होगा।</p>
-
-</div>
-
-<!-- YAHAN AGLA CODE PASTE KAREIN (Unit 6) -->
-</p>
+      </div>
     </section>
-    <section class="unit-shell" id="unit6" aria-labelledby="unit6-title">
-      <h2 id="unit6-title">इकाई 6 · ब्रुक, ब्राउन और क्लीवलैंड की व्यवस्थाएँ</h2>
-      <p>
-<div id="unit6" class="unit-section">
 
-    <h2>Unit 6: System of Brooke, Browne and Cleveland</h2>
+    <section class="unit-shell" id="unit6" aria-labelledby="unit6-title">
+      <div class="unit-shell-header">
+        <div class="unit-shell-title-wrap">
+          <span class="unit-badge">इकाई 06</span>
+          <h2 id="unit6-title">इकाई 6 · ब्रुक, ब्राउन और क्लीवलैंड की व्यवस्थाएँ</h2>
+        </div>
+        <div class="unit-actions">
+          <a class="unit-btn" href="#master-index-title" title="विषय-सूची पर जाएँ">↑ सूची</a>
+          <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit6-body">संक्षिप्त करें</button>
+        </div>
+      </div>
+      <div class="unit-section" id="unit6-body">
+<h2>Unit 6: System of Brooke, Browne and Cleveland</h2>
     <h3>ब्रुक, ब्राउन और क्लीवलैंड की प्रशासनिक व्यवस्था: राजमहल की पहाड़ियों में ब्रिटिश शासन और पहाड़िया नीति</h3>
 
     <hr>
@@ -3175,7 +3903,7 @@
 
     <h3>6. ब्रुक, ब्राउन और क्लीवलैंड की नीतियों का तुलनात्मक अध्ययन</h3>
 
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>आधार</th>
@@ -3222,7 +3950,7 @@
                 <td>भत्ता और भर्ती से सभी समुदायों की सहमति प्राप्त नहीं हुई।</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
     <h3>7. व्यवस्था के प्रमुख प्रशासनिक सिद्धांत</h3>
 
@@ -3416,7 +4144,7 @@
 
     <h3>10. तुलनात्मक विश्लेषण: औपनिवेशिक व्याख्या और आलोचनात्मक इतिहासलेखन</h3>
 
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>आधार</th>
@@ -3451,7 +4179,7 @@
                 <td>स्थानीय समुदायों की विविधता और उपलब्ध स्रोतों की सीमाओं को ध्यान में रखना आवश्यक।</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
     <h3>11. आलोचनात्मक मूल्यांकन और सीमाएँ</h3>
 
@@ -3568,18 +4296,22 @@
         अंत में यह मूल्यांकन करें कि समझौते की नीति ने स्थानीय स्वायत्तता
         को कितना सुरक्षित रखा और कंपनी के नियंत्रण को किस प्रकार बढ़ाया।
     </p>
-
-</div>
-
-<!-- YAHAN AGLA CODE PASTE KAREIN (Unit 7) -->
-</p>
+      </div>
     </section>
-    <section class="unit-shell" id="unit7" aria-labelledby="unit7-title">
-      <h2 id="unit7-title">इकाई 7 · संतालों का प्रवासन और दामिन-इ-कोह</h2>
-      <p>
-<div id="unit7" class="unit-section">
 
-  <h2>Unit 7: संतालों का प्रवास एवं बसावट — दामिन-इ-कोह की स्थापना</h2>
+    <section class="unit-shell" id="unit7" aria-labelledby="unit7-title">
+      <div class="unit-shell-header">
+        <div class="unit-shell-title-wrap">
+          <span class="unit-badge">इकाई 07</span>
+          <h2 id="unit7-title">इकाई 7 · संतालों का प्रवासन और दामिन-इ-कोह</h2>
+        </div>
+        <div class="unit-actions">
+          <a class="unit-btn" href="#master-index-title" title="विषय-सूची पर जाएँ">↑ सूची</a>
+          <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit7-body">संक्षिप्त करें</button>
+        </div>
+      </div>
+      <div class="unit-section" id="unit7-body">
+<h2>Unit 7: संतालों का प्रवास एवं बसावट — दामिन-इ-कोह की स्थापना</h2>
 
   <h3>1. प्रस्तावना एवं ऐतिहासिक पृष्ठभूमि</h3>
 
@@ -3658,7 +4390,7 @@
   <h4>5.3 गाँवों और जनसंख्या में वृद्धि</h4>
   <p>दामिन-इ-कोह की स्थापना के बाद संताल बसावट तेजी से बढ़ी। एनसीईआरटी में दिए गए आँकड़ों के अनुसार, 1838 में इस क्षेत्र में लगभग 40 संताल गाँव थे, जबकि 1851 तक इनकी संख्या बढ़कर लगभग 1,473 हो गई। इसी अवधि में संताल आबादी लगभग 3,000 से बढ़कर 82,000 से अधिक हो गई। कुछ अन्य ऐतिहासिक विवरण गाँवों की संख्या 1,478 के आसपास बताते हैं। इन आँकड़ों में मामूली अंतर संभव है, इसलिए परीक्षा में स्रोत का उल्लेख करते हुए “लगभग” लिखना उचित है।</p>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>सूचक</th>
@@ -3687,7 +4419,7 @@
         <td>जंगल से कृषि भूमि में परिवर्तन और राजस्व की वृद्धि</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p>ये आँकड़े दामिन-इ-कोह की तीव्र वृद्धि का संकेत देते हैं। फिर भी जनसंख्या या गाँवों की संख्या में वृद्धि को अपने-आप में सभी बसने वालों की समृद्धि का प्रमाण नहीं माना जा सकता। कृषि विस्तार के साथ भूमि पर अधिकार, लगान की माँग और ऋण-संबंध भी बदल रहे थे। इसलिए संख्यात्मक वृद्धि को सामाजिक-आर्थिक परिस्थितियों के साथ जोड़कर समझना आवश्यक है।</p>
 
@@ -3760,7 +4492,7 @@
 
   <h3>9. दो दृष्टिकोणों की तुलना: औपनिवेशिक व्याख्या और आधुनिक इतिहासलेखन</h3>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>तुलना का आधार</th>
@@ -3795,7 +4527,7 @@
         <td>भूमि-असुरक्षा, ऋण, शोषण, प्रशासनिक विफलता और समुदाय की राजनीतिक-सामाजिक प्रतिक्रिया के संदर्भ में अध्ययन</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p>इस तुलना से स्पष्ट होता है कि एक ही ऐतिहासिक घटना को अलग-अलग दृष्टिकोणों से समझा जा सकता है। प्रशासनिक विवरण जहाँ उत्पादन और राजस्व पर बल देते हैं, वहीं आलोचनात्मक इतिहासलेखन यह पूछता है कि इस विकास का लाभ किसे मिला, भूमि पर किसका अधिकार था और बसने वाले समुदाय को कितनी सुरक्षा प्राप्त हुई। एम.ए. स्तर के उत्तर में दोनों दृष्टिकोणों को समझाकर अपना संतुलित निष्कर्ष देना अधिक प्रभावशाली होगा।</p>
 
@@ -3852,18 +4584,22 @@
     <li><a href="https://pakur.nic.in/about-district/history/" target="_blank" rel="noopener">जिला प्रशासन, पाकुड़: इतिहास</a></li>
     <li><a href="https://www.routledge.com/The-Santal-Rebellion-1855-1856-The-Call-of-Thakur/Andersen/p/book/9781003340300" target="_blank" rel="noopener">Peter B. Andersen: The Santal Rebellion 1855–1856</a></li>
   </ul>
-
-</div>
-
-<!-- YAHAN AGLA CODE PASTE KAREIN (Unit 8) -->
-</p>
+      </div>
     </section>
-    <section class="unit-shell" id="unit8" aria-labelledby="unit8-title">
-      <h2 id="unit8-title">इकाई 8 · संताल विद्रोह</h2>
-      <p>
-<div id="unit8" class="unit-section">
 
-  <h2>Unit 8: संताल विद्रोह (1855–56) — कारण, स्वरूप एवं प्रभाव</h2>
+    <section class="unit-shell" id="unit8" aria-labelledby="unit8-title">
+      <div class="unit-shell-header">
+        <div class="unit-shell-title-wrap">
+          <span class="unit-badge">इकाई 08</span>
+          <h2 id="unit8-title">इकाई 8 · संताल विद्रोह</h2>
+        </div>
+        <div class="unit-actions">
+          <a class="unit-btn" href="#master-index-title" title="विषय-सूची पर जाएँ">↑ सूची</a>
+          <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit8-body">संक्षिप्त करें</button>
+        </div>
+      </div>
+      <div class="unit-section" id="unit8-body">
+<h2>Unit 8: संताल विद्रोह (1855–56) — कारण, स्वरूप एवं प्रभाव</h2>
 
   <h3>1. प्रस्तावना एवं ऐतिहासिक परिप्रेक्ष्य</h3>
 
@@ -3993,7 +4729,7 @@
 
   <p>सैन्य पराजय के बावजूद हूल का ऐतिहासिक महत्त्व समाप्त नहीं हुआ। इसने औपनिवेशिक शासन की स्थानीय सीमाओं को उजागर किया और प्रशासन को संतालों की शिकायतों तथा क्षेत्रीय शासन-व्यवस्था पर पुनर्विचार करने के लिए बाध्य किया।</p>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>चरण</th>
@@ -4028,7 +4764,7 @@
         <td>संताल परगना की अलग प्रशासनिक व्यवस्था के विकास की पृष्ठभूमि</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>6. संताल विद्रोह का स्वरूप</h3>
 
@@ -4060,7 +4796,7 @@
 
   <p>यह प्रश्न इतिहासलेखन में महत्त्वपूर्ण बहस का विषय रहा है। यदि भूमि, लगान और ऋण के प्रश्नों को केंद्र में रखा जाए, तो हूल को कृषक विद्रोह के रूप में समझा जा सकता है। यदि संताल पहचान, पारंपरिक संस्थाओं, धार्मिक वैधता और सामुदायिक स्वायत्तता को केंद्र में रखा जाए, तो यह आदिवासी प्रतिरोध के रूप में दिखाई देता है। दोनों दृष्टिकोण आंदोलन के वास्तविक पहलुओं को सामने लाते हैं, लेकिन किसी एक को पूर्ण व्याख्या मानना इसकी जटिलता को कम कर सकता है।</p>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>विश्लेषण का आधार</th>
@@ -4095,7 +4831,7 @@
         <td>आर्थिक शोषण और व्यापक कृषक संबंधों को कम महत्त्व देने का खतरा</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>7. समकालीन साक्ष्य, अभिलेख और उद्धरण</h3>
 
@@ -4161,7 +4897,7 @@
 
   <p>संताल हूल और 1857 का विद्रोह दोनों औपनिवेशिक भारत के महत्त्वपूर्ण प्रतिरोध थे, लेकिन इनके सामाजिक आधार, तत्कालीन संदर्भ और राजनीतिक स्वरूप में अंतर था। संताल हूल 1855 में शुरू हुआ, अर्थात 1857 के व्यापक विद्रोह से पहले। इसलिए हूल को 1857 का हिस्सा या उसका परिणाम कहना कालक्रम की दृष्टि से गलत होगा। दोनों आंदोलनों की तुलना औपनिवेशिक शासन के विरुद्ध अलग-अलग प्रकार के प्रतिरोध को समझने में सहायक है।</p>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>तुलना का आधार</th>
@@ -4201,7 +4937,7 @@
         <td>कंपनी शासन का अंत और भारत पर ब्रिटिश क्राउन का प्रत्यक्ष शासन</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p>यह तुलना स्पष्ट करती है कि औपनिवेशिक शासन के विरुद्ध प्रतिरोध के अनेक रूप थे। संताल हूल की अपनी विशिष्ट सामाजिक और राजनीतिक परिस्थितियाँ थीं, जिन्हें 1857 के विद्रोह के व्यापक संदर्भ में समाहित करके उनकी अलग पहचान मिटा देना उचित नहीं है।</p>
 
@@ -4263,18 +4999,22 @@
     <li><a href="https://researchprofiles.ku.dk/en/publications/interpreting-the-santal-rebellion-from-1855-till-the-end-of-the-n/" target="_blank" rel="noopener">Peter B. Andersen, “Interpreting the Santal Rebellion: From 1855 till the End of the Nineteenth Century”</a></li>
     <li><a href="https://southasiacommons.net/artifacts/2336111/bengal-district-gazetteers/3109576/" target="_blank" rel="noopener">O’Malley, Bengal District Gazetteers: Santal Parganas</a></li>
   </ul>
-
-</div>
-
-<!-- YAHAN AGLA CODE PASTE KAREIN (Unit 9) -->
-</p>
+      </div>
     </section>
-    <section class="unit-shell" id="unit9" aria-labelledby="unit9-title">
-      <h2 id="unit9-title">इकाई 9 · संताल परगना ज़िला और गैर-विनियमन प्रशासन</h2>
-      <p>
-<div id="unit9" class="unit-section">
 
-  <h2>Unit 9: संताल परगना जिले का गठन — गैर-विनियमन प्रशासन और उसकी विशेषताएँ</h2>
+    <section class="unit-shell" id="unit9" aria-labelledby="unit9-title">
+      <div class="unit-shell-header">
+        <div class="unit-shell-title-wrap">
+          <span class="unit-badge">इकाई 09</span>
+          <h2 id="unit9-title">इकाई 9 · संताल परगना ज़िला और गैर-विनियमन प्रशासन</h2>
+        </div>
+        <div class="unit-actions">
+          <a class="unit-btn" href="#master-index-title" title="विषय-सूची पर जाएँ">↑ सूची</a>
+          <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit9-body">संक्षिप्त करें</button>
+        </div>
+      </div>
+      <div class="unit-section" id="unit9-body">
+<h2>Unit 9: संताल परगना जिले का गठन — गैर-विनियमन प्रशासन और उसकी विशेषताएँ</h2>
 
   <h3>1. प्रस्तावना एवं ऐतिहासिक परिप्रेक्ष्य</h3>
 
@@ -4395,7 +5135,7 @@
 
   <h3>6. सामान्य विनियमन प्रशासन और गैर-विनियमन प्रशासन की तुलना</h3>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>तुलना का आधार</th>
@@ -4440,7 +5180,7 @@
         <td>अधिकारियों के विवेकाधिकार का अत्यधिक विस्तार और जवाबदेही की समस्या।</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>7. गैर-विनियमन प्रशासन के लाभ और सीमाएँ</h3>
 
@@ -4548,18 +5288,22 @@
     <li><a href="https://cmsadmin.amritmahotsav.nic.in/district-reopsitory-detail.htm?25103=" target="_blank" rel="noopener">Indian Culture Portal: संताल विद्रोह और प्रशासनिक परिवर्तन</a></li>
     <li><a href="https://tribal.gov.in/downloads/Statistics/OtherReport/BhuriaReportFinal.pdf" target="_blank" rel="noopener">Ministry of Tribal Affairs: अनुसूचित क्षेत्रों और जनजातीय प्रशासन पर रिपोर्ट</a></li>
   </ul>
-
-</div>
-
-<!-- YAHAN AGLA CODE PASTE KAREIN (Unit 10) -->
-</p>
+      </div>
     </section>
-    <section class="unit-shell" id="unit10" aria-labelledby="unit10-title">
-      <h2 id="unit10-title">इकाई 10 · बंदोबस्त अधिनियम और राजस्व बंदोबस्त</h2>
-      <p>
-<div id="unit10" class="unit-section">
 
-  <h2>Unit 10: संताल परगना सेटलमेंट रेगुलेशन, 1872 तथा वुड, मैकफर्सन और गैंटज़र के राजस्व बंदोबस्त</h2>
+    <section class="unit-shell" id="unit10" aria-labelledby="unit10-title">
+      <div class="unit-shell-header">
+        <div class="unit-shell-title-wrap">
+          <span class="unit-badge">इकाई 10</span>
+          <h2 id="unit10-title">इकाई 10 · बंदोबस्त अधिनियम और राजस्व बंदोबस्त</h2>
+        </div>
+        <div class="unit-actions">
+          <a class="unit-btn" href="#master-index-title" title="विषय-सूची पर जाएँ">↑ सूची</a>
+          <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit10-body">संक्षिप्त करें</button>
+        </div>
+      </div>
+      <div class="unit-section" id="unit10-body">
+<h2>Unit 10: संताल परगना सेटलमेंट रेगुलेशन, 1872 तथा वुड, मैकफर्सन और गैंटज़र के राजस्व बंदोबस्त</h2>
 
   <h3>1. ऐतिहासिक एवं सैद्धांतिक परिप्रेक्ष्य</h3>
 
@@ -4824,7 +5568,7 @@
     इन तीनों बंदोबस्तों की तुलना करते समय यह ध्यान रखना चाहिए कि वे एक ही समय पर हुए समान प्रकार के सर्वेक्षण नहीं थे। वुड का कार्य 1872 के विनियमन के बाद पहला व्यापक बंदोबस्त था; मैकफर्सन ने पहले के बंदोबस्तों का पुनरीक्षण किया; जबकि गैंटज़र का कार्य बीसवीं शताब्दी में पुनरीक्षण सर्वेक्षण एवं बंदोबस्त की अधिक बाद की प्रक्रिया का हिस्सा था।
   </p>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>तुलना का आधार</th>
@@ -4871,7 +5615,7 @@
         <td>1936 की अंतिम रिपोर्ट प्रशासनिक स्रोत है, स्थानीय समाज का संपूर्ण दृष्टिकोण नहीं</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>10. संताल परगना और भारत की अन्य राजस्व व्यवस्थाओं की तुलना</h3>
 
@@ -4879,7 +5623,7 @@
     संताल परगना के बंदोबस्त को समझने के लिए इसकी तुलना भारत की अन्य प्रमुख भूमि-राजस्व व्यवस्थाओं से करना उपयोगी है। यह तुलना समानता दिखाने के साथ-साथ स्थानीय विशिष्टता को भी स्पष्ट करती है।
   </p>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>व्यवस्था</th>
@@ -4914,7 +5658,7 @@
         <td>विद्रोह के बाद की विशिष्ट राजनीतिक परिस्थिति तथा आदिवासी ग्राम-संगठन की भूमिका से प्रभावित</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>11. समकालीन साक्ष्य, अभिलेख और उद्धरण</h3>
 
@@ -5028,7 +5772,7 @@
 
   <h3>15. परीक्षा के लिए प्रमुख तथ्य</h3>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>तथ्य</th>
@@ -5073,7 +5817,7 @@
         <td>भूमि-अधिकार, किराया निर्धारण, ग्राम प्रधान, ग्राम-समुदाय और अधिकार-अभिलेख</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>16. संदर्भ ग्रंथ एवं स्रोत</h3>
 
@@ -5126,19 +5870,22 @@
     <li>गैंटज़र के 1922–1935 के पुनरीक्षण सर्वेक्षण और 1936 की रिपोर्ट।</li>
     <li>तुलनात्मक मूल्यांकन, सकारात्मक पक्ष, सीमाएँ और निष्कर्ष।</li>
   </ol>
-
-  <!-- YAHAN AGLA CODE PASTE KAREIN (Unit 11) -->
-
-</div>
-</p>
+      </div>
     </section>
+
     <section class="unit-shell" id="unit11" aria-labelledby="unit11-title">
-      <h2 id="unit11-title">इकाई 11 · हिंदू धर्म और शिव-शक्ति उपासना</h2>
-      <p>HTML
-
-<div id="unit11" class="unit-section">
-
-  <h2>Unit 11: मुगल काल में हिंदू धर्म का विकास तथा संताल परगना में शिव-शक्ति संप्रदाय — बैद्यनाथ धाम और बासुकीनाथ धाम के विशेष संदर्भ में</h2>
+      <div class="unit-shell-header">
+        <div class="unit-shell-title-wrap">
+          <span class="unit-badge">इकाई 11</span>
+          <h2 id="unit11-title">इकाई 11 · हिंदू धर्म और शिव-शक्ति उपासना</h2>
+        </div>
+        <div class="unit-actions">
+          <a class="unit-btn" href="#master-index-title" title="विषय-सूची पर जाएँ">↑ सूची</a>
+          <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit11-body">संक्षिप्त करें</button>
+        </div>
+      </div>
+      <div class="unit-section" id="unit11-body">
+<h2>Unit 11: मुगल काल में हिंदू धर्म का विकास तथा संताल परगना में शिव-शक्ति संप्रदाय — बैद्यनाथ धाम और बासुकीनाथ धाम के विशेष संदर्भ में</h2>
 
   <h3>1. ऐतिहासिक एवं सैद्धांतिक परिप्रेक्ष्य</h3>
 
@@ -5358,7 +6105,7 @@
 
   <h3>7. बैद्यनाथ धाम और बासुकीनाथ धाम का तुलनात्मक अध्ययन</h3>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>तुलना का आधार</th>
@@ -5408,7 +6155,7 @@
         <td>स्थानीय किंवदंती को प्रमाणित निर्माण-इतिहास से अलग रखना चाहिए</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>8. मुगल काल और शिव-शक्ति उपासना के बीच संबंध</h3>
 
@@ -5501,7 +6248,7 @@
 
   <h3>10. धार्मिक परंपरा और ऐतिहासिक प्रमाण की तुलना</h3>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>स्रोत का प्रकार</th>
@@ -5541,7 +6288,7 @@
         <td>कथाओं के अलग-अलग रूपों और ऐतिहासिक प्रमाणों के बीच अंतर करना आवश्यक</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>11. आलोचनात्मक मूल्यांकन और सीमाएँ</h3>
 
@@ -5618,7 +6365,7 @@
 
   <h3>13. परीक्षा के लिए प्रमुख तथ्य</h3>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>विषय</th>
@@ -5663,7 +6410,7 @@
         <td>राजेंद्रलाल मित्र का देवघर मंदिरों पर अध्ययन; एल. एस. एस. ओ’मैली का जिला गजेटियर; मंदिर के शिलालेख; 1959 का सर्वोच्च न्यायालय निर्णय</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>14. संदर्भ ग्रंथ एवं उपयोगी स्रोत</h3>
 
@@ -5741,19 +6488,22 @@
     <li>शिलालेख, गजेटियर और न्यायिक अभिलेखों का ऐतिहासिक महत्व।</li>
     <li>धार्मिक आस्था और ऐतिहासिक प्रमाण के बीच अंतर स्पष्ट करते हुए आलोचनात्मक निष्कर्ष।</li>
   </ol>
-
-  <!-- YAHAN AGLA CODE PASTE KAREIN (Unit 12) -->
-
-</div>
-</p>
+      </div>
     </section>
+
     <section class="unit-shell" id="unit12" aria-labelledby="unit12-title">
-      <h2 id="unit12-title">इकाई 12 · साफ़ाहोड़ आंदोलन</h2>
-      <p>HTML
-
-<div id="unit12" class="unit-section">
-
-  <h2>Unit 12: संताल परगना में साफ़ाहोड़ (Sapha Hor) आंदोलन — उद्भव, सामाजिक-धार्मिक सुधार, औपनिवेशिक प्रतिरोध एवं ऐतिहासिक महत्व</h2>
+      <div class="unit-shell-header">
+        <div class="unit-shell-title-wrap">
+          <span class="unit-badge">इकाई 12</span>
+          <h2 id="unit12-title">इकाई 12 · साफ़ाहोड़ आंदोलन</h2>
+        </div>
+        <div class="unit-actions">
+          <a class="unit-btn" href="#master-index-title" title="विषय-सूची पर जाएँ">↑ सूची</a>
+          <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit12-body">संक्षिप्त करें</button>
+        </div>
+      </div>
+      <div class="unit-section" id="unit12-body">
+<h2>Unit 12: संताल परगना में साफ़ाहोड़ (Sapha Hor) आंदोलन — उद्भव, सामाजिक-धार्मिक सुधार, औपनिवेशिक प्रतिरोध एवं ऐतिहासिक महत्व</h2>
 
   <h3>1. ऐतिहासिक एवं सैद्धांतिक परिप्रेक्ष्य</h3>
 
@@ -6019,7 +6769,7 @@
     साफ़ाहोड़ आंदोलन की प्रकृति को समझने के लिए इसे संताल हूल (1855–56) तथा बाद के बिरसा मुंडा आंदोलन से तुलना करके देखा जा सकता है। ये आंदोलन अलग-अलग समय और सामाजिक परिस्थितियों में उभरे थे। इनके बीच धार्मिक विचार, सामुदायिक पुनर्गठन और औपनिवेशिक सत्ता के विरोध जैसे कुछ समान पहलू हैं, लेकिन इनके उद्देश्य, नेतृत्व और संघर्ष के रूप एक समान नहीं थे।
   </p>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>तुलना का आधार</th>
@@ -6072,7 +6822,7 @@
         <td>आदिवासी भूमि-अधिकार और औपनिवेशिक विरोध के इतिहास में महत्वपूर्ण आंदोलन</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>10. इतिहासलेखन: साफ़ाहोड़ आंदोलन की अलग-अलग व्याख्याएँ</h3>
 
@@ -6104,7 +6854,7 @@
     साफ़ाहोड़ आंदोलन के अध्ययन में मौखिक शिक्षाओं, स्थानीय गुरुओं और सामुदायिक स्मृति का विशेष महत्व है। लिखित नियमावली के अभाव में आंदोलन की शिक्षाएँ समय और स्थान के अनुसार अलग-अलग रूपों में आगे बढ़ सकती थीं। इसलिए इतिहासकार को औपनिवेशिक अभिलेखों, नृवंशशास्त्रीय विवरणों, आधुनिक शोध और स्थानीय मौखिक परंपराओं की तुलना करनी चाहिए।
   </p>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>इतिहासलेखन की दृष्टि</th>
@@ -6134,7 +6884,7 @@
         <td>मौखिक साक्ष्य के विभिन्न रूपों को ऐतिहासिक संदर्भ में जाँचना आवश्यक</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>11. समकालीन साक्ष्य, अभिलेख और उद्धरण</h3>
 
@@ -6174,7 +6924,7 @@
 
   <h4>11.6 स्रोतों का तुलनात्मक उपयोग</h4>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>स्रोत</th>
@@ -6209,7 +6959,7 @@
         <td>विभिन्न कथाओं का मिलान अन्य स्रोतों से करना आवश्यक</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>12. आलोचनात्मक मूल्यांकन और सीमाएँ</h3>
 
@@ -6321,7 +7071,7 @@
 
   <h3>14. परीक्षा के लिए मुख्य तथ्य</h3>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>प्रश्न / विषय</th>
@@ -6366,7 +7116,7 @@
         <td>साफ़ाहोड़ अनुयायियों की कुछ शाखाओं का बीसवीं शताब्दी के औपनिवेशिक विरोधी आंदोलनों से संबंध</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>15. निष्कर्ष</h3>
 
@@ -6387,19 +7137,22 @@
     <li>हिंदूकरण की बहस, मौखिक परंपरा और आंदोलन की सीमाओं का आलोचनात्मक मूल्यांकन।</li>
     <li>संताल पहचान, सांस्कृतिक गरिमा और स्वतंत्रता संघर्ष में बाद की विरासत का निष्कर्ष।</li>
   </ol>
-
-  <!-- YAHAN AGLA CODE PASTE KAREIN (Unit 13) -->
-
-</div>
-</p>
+      </div>
     </section>
+
     <section class="unit-shell" id="unit13" aria-labelledby="unit13-title">
-      <h2 id="unit13-title">इकाई 13 · क्षेत्रीय कला एवं स्थापत्य</h2>
-      <p>HTML
-
-<div id="unit13" class="unit-section">
-
-  <h2>Unit 13: राजमहल, मलूटी तथा बैद्यनाथ धाम और बासुकीनाथ धाम के कला एवं स्थापत्य अवशेष</h2>
+      <div class="unit-shell-header">
+        <div class="unit-shell-title-wrap">
+          <span class="unit-badge">इकाई 13</span>
+          <h2 id="unit13-title">इकाई 13 · क्षेत्रीय कला एवं स्थापत्य</h2>
+        </div>
+        <div class="unit-actions">
+          <a class="unit-btn" href="#master-index-title" title="विषय-सूची पर जाएँ">↑ सूची</a>
+          <button type="button" class="unit-btn unit-toggle" aria-expanded="true" aria-controls="unit13-body">संक्षिप्त करें</button>
+        </div>
+      </div>
+      <div class="unit-section" id="unit13-body">
+<h2>Unit 13: राजमहल, मलूटी तथा बैद्यनाथ धाम और बासुकीनाथ धाम के कला एवं स्थापत्य अवशेष</h2>
 
   <h3>1. ऐतिहासिक एवं सैद्धांतिक परिप्रेक्ष्य</h3>
 
@@ -6827,7 +7580,7 @@
     चारों स्थलों की ऐतिहासिक प्रकृति अलग-अलग है। राजमहल का प्रमुख महत्व राजनीतिक और प्रशासनिक इतिहास से जुड़ा है; मलूटी स्थानीय राजवंशीय संरक्षण और टेराकोटा मंदिर स्थापत्य के लिए प्रसिद्ध है; बैद्यनाथ धाम राष्ट्रीय स्तर पर प्रतिष्ठित शिव तीर्थ है; और बासुकीनाथ धाम क्षेत्रीय तीर्थयात्रा तथा बैद्यनाथ धाम से संबंध के कारण महत्वपूर्ण है। तुलना से इन स्थलों की विशिष्टता और परस्पर संबंध दोनों स्पष्ट होते हैं।
   </p>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>तुलना का आधार</th>
@@ -6888,7 +7641,7 @@
         <td>क्षेत्रीय धार्मिक एकता और संयुक्त तीर्थयात्रा</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>8. स्थापत्य शैलियों की तुलनात्मक व्याख्या</h3>
 
@@ -6912,7 +7665,7 @@
     इस तुलना का अर्थ यह नहीं है कि दोनों स्थापत्य परंपराएँ एक-दूसरे से पूरी तरह अलग और स्थिर थीं। भारतीय उपमहाद्वीप में निर्माण-सामग्री, कारीगरों, तकनीकों और स्थानीय कलात्मक रूपों का परस्पर आदान-प्रदान होता रहा। फिर भी प्रत्येक स्मारक का अध्ययन उसके विशिष्ट धार्मिक उपयोग और ऐतिहासिक संदर्भ में करना आवश्यक है।
   </p>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>विशेषता</th>
@@ -6947,7 +7700,7 @@
         <td>स्थानीय नामकरण और बाद की मरम्मत को मूल निर्माण-तिथि का स्वतः प्रमाण नहीं मानना चाहिए</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>9. समकालीन साक्ष्य, अभिलेख और ऐतिहासिक स्रोत</h3>
 
@@ -6991,7 +7744,7 @@
 
   <h4>9.6 स्रोतों की तुलनात्मक उपयोगिता</h4>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>स्रोत का प्रकार</th>
@@ -7026,7 +7779,7 @@
         <td>सर्वेक्षण की सीमा और उपलब्ध भौतिक प्रमाणों पर निर्भर</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>10. स्थापत्य अवशेषों से सामाजिक और सांस्कृतिक इतिहास का पुनर्निर्माण</h3>
 
@@ -7232,7 +7985,7 @@
 
   <h3>15. परीक्षा के लिए महत्वपूर्ण तथ्य</h3>
 
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr>
         <th>प्रश्न / विषय</th>
@@ -7285,7 +8038,7 @@
         <td>वैज्ञानिक सर्वेक्षण, उपयुक्त मरम्मत, अभिलेखों का दस्तावेजीकरण और स्थानीय समुदाय की भागीदारी आवश्यक।</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>16. एम.ए. मुख्य परीक्षा में 15–20 अंकों का उत्तर लिखने की रूपरेखा</h3>
 
@@ -7307,16 +8060,14 @@
   <p>
     राजमहल, मलूटी, बैद्यनाथ धाम और बासुकीनाथ धाम के कला एवं स्थापत्य अवशेष संताल परगना के इतिहास को बहुआयामी रूप में प्रस्तुत करते हैं। राजमहल की मस्जिदें, मकबरे और महलनुमा संरचनाएँ मुगलकालीन प्रशासन, राजनीतिक संपर्क और इस्लामी स्थापत्य की क्षेत्रीय उपस्थिति को दर्शाती हैं। मलूटी के टेराकोटा मंदिर स्थानीय राजवंशीय संरक्षण, बंगाल की स्थापत्य परंपरा, कारीगरों के कौशल और धार्मिक आख्यानों की कलात्मक अभिव्यक्ति के महत्वपूर्ण उदाहरण हैं। बैद्यनाथ धाम और बासुकीनाथ धाम धार्मिक आस्था, शिव-शक्ति परंपरा, तीर्थयात्रा और स्थानीय अर्थव्यवस्था के परस्पर संबंधों को उजागर करते हैं। इन स्मारकों का महत्व केवल अतीत की सुंदरता में नहीं, बल्कि उस ऐतिहासिक जानकारी में है जो वे सत्ता, समाज, धर्म, कला और सांस्कृतिक संपर्कों के बारे में प्रदान करते हैं। साथ ही, प्राकृतिक क्षरण, अनुचित मरम्मत और अनियोजित विकास इन धरोहरों के संरक्षण के लिए गंभीर चुनौतियाँ उत्पन्न करते हैं। इसलिए वैज्ञानिक दस्तावेजीकरण, अभिलेखीय शोध, उपयुक्त संरक्षण तकनीक और स्थानीय समुदाय की भागीदारी आवश्यक है। इन स्थापत्य अवशेषों का समग्र अध्ययन संताल परगना को केवल एक भौगोलिक क्षेत्र नहीं, बल्कि विविध राजनीतिक परंपराओं, धार्मिक संस्थाओं और कलात्मक अभिव्यक्तियों से निर्मित ऐतिहासिक-सांस्कृतिक क्षेत्र के रूप में समझने में सहायता करता है।
   </p>
-
-  <!-- YAHAN AGLA CODE PASTE KAREIN (Unit 14) -->
-
-</div>
-</p>
+      </div>
     </section>
+      </div>
+    </div>
   </main>
 
-  <footer>
-    <div class="page-shell">
+  <footer class="notes-footer">
+<div class="page-shell">
       <h2>अनुशंसित प्रामाणिक पुस्तकें (Suggested Readings)</h2>
       <p>नीचे दी गई सूची उपलब्ध विश्वविद्यालयीय पाठ्यक्रम में Paper VII के साथ दी गई पठन-सामग्री पर आधारित है।</p>
       <ol class="reading-list">
@@ -7343,14 +8094,187 @@
     </div>
   </footer>
 </div>
+</div>
+
+<button type="button" id="fab-top" class="fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="शीर्ष पर जाएँ" aria-label="पृष्ठ के शीर्ष पर जाएँ">↑</button>
 
 <script>
 
-function showCTab(name){
-  document.querySelectorAll('.c-tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.ctab===name));
-  document.querySelectorAll('.c-panel').forEach(p=>p.classList.toggle('active',p.id==='c-panel-'+name));
-  window.scrollTo({top:0,behavior:'smooth'});
+const THEME_CYCLE = ['paper', 'clean', 'dark'];
+const THEME_LABELS = { paper: '📜 पेपर', clean: '☀️ साफ़', dark: '🌙 डार्क' };
+const FONT_STEPS = [0.94, 1.0, 1.0625, 1.15, 1.25];
+let fontIdx = 2;
+
+function applyTheme(theme) {
+  if (!THEME_CYCLE.includes(theme)) theme = 'paper';
+  document.documentElement.setAttribute('data-theme', theme);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) btn.textContent = THEME_LABELS[theme];
+  try { localStorage.setItem('sp_p7_theme', theme); } catch (_) {}
 }
+
+function cycleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') || 'paper';
+  const next = THEME_CYCLE[(THEME_CYCLE.indexOf(cur) + 1) % THEME_CYCLE.length];
+  applyTheme(next);
+}
+
+function applyFontIdx(idx) {
+  fontIdx = Math.max(0, Math.min(FONT_STEPS.length - 1, idx));
+  document.documentElement.style.setProperty('--prose-size', FONT_STEPS[fontIdx] + 'rem');
+  try { localStorage.setItem('sp_p7_font', String(fontIdx)); } catch (_) {}
+}
+
+function showCTab(name, skipScroll) {
+  document.querySelectorAll('.c-tab-btn').forEach(btn => {
+    const active = btn.dataset.ctab === name;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  document.querySelectorAll('.c-panel').forEach(panel => {
+    panel.classList.toggle('active', panel.id === 'c-panel-' + name);
+  });
+  const jump = document.getElementById('unit-jump');
+  if (jump) jump.hidden = (name !== 'notes');
+  if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  updateProgress();
+}
+
+function updateProgress() {
+  const bar = document.getElementById('read-progress');
+  const fab = document.getElementById('fab-top');
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  if (bar) bar.style.width = Math.min(100, (scrollTop / maxScroll) * 100).toFixed(1) + '%';
+  if (fab) fab.classList.toggle('visible', scrollTop > 420);
+}
+
+function setUnitExpanded(shell, expanded) {
+  const btn = shell.querySelector('.unit-toggle');
+  const body = shell.querySelector('.unit-section');
+  if (!btn || !body) return;
+  btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  btn.textContent = expanded ? 'संक्षिप्त करें' : 'खोलें';
+  body.hidden = !expanded;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const savedTheme = localStorage.getItem('sp_p7_theme');
+    if (savedTheme) applyTheme(savedTheme);
+    const savedFont = localStorage.getItem('sp_p7_font');
+    if (savedFont !== null) applyFontIdx(parseInt(savedFont, 10));
+  } catch (_) {}
+
+  // If URL hash points to a unit or notes section, open Notes tab automatically
+  if (location.hash && /^#unit\d+$|^#master-index-title$/.test(location.hash)) {
+    showCTab('notes', true);
+    const target = document.querySelector(location.hash);
+    if (target) setTimeout(() => target.scrollIntoView(), 40);
+  } else {
+    showCTab('qa', true);
+  }
+
+  // Unit jump dropdown
+  const jump = document.getElementById('unit-jump');
+  if (jump) {
+    jump.addEventListener('change', () => {
+      if (!jump.value) return;
+      showCTab('notes', true);
+      const target = document.getElementById(jump.value);
+      if (target) {
+        setUnitExpanded(target, true);
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+      jump.value = '';
+    });
+  }
+
+  // Per-unit collapse toggles
+  document.querySelectorAll('.unit-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const shell = btn.closest('.unit-shell');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      setUnitExpanded(shell, !expanded);
+    });
+  });
+
+  // Ensure clicking any unit link expands target unit if collapsed
+  document.querySelectorAll('a[href^="#unit"]').forEach(link => {
+    link.addEventListener('click', () => {
+      const id = link.getAttribute('href').slice(1);
+      const shell = document.getElementById(id);
+      if (shell) setUnitExpanded(shell, true);
+    });
+  });
+
+  // Collapse / Expand all units
+  const collapseAllBtn = document.getElementById('toc-collapse-all');
+  if (collapseAllBtn) {
+    let allCollapsed = false;
+    collapseAllBtn.addEventListener('click', () => {
+      allCollapsed = !allCollapsed;
+      document.querySelectorAll('.unit-shell').forEach(s => setUnitExpanded(s, !allCollapsed));
+      collapseAllBtn.textContent = allCollapsed ? 'सभी खोलें' : 'सभी समेटें';
+    });
+  }
+
+  // Sidebar unit filter
+  const tocFilter = document.getElementById('toc-filter');
+  if (tocFilter) {
+    tocFilter.addEventListener('input', () => {
+      const q = tocFilter.value.trim().toLowerCase();
+      document.querySelectorAll('.toc-list li').forEach(li => {
+        li.hidden = q && !li.textContent.toLowerCase().includes(q);
+      });
+    });
+  }
+
+  // QA card filter
+  const qaSearch = document.getElementById('qa-search');
+  const qaCount = document.getElementById('qa-search-count');
+  if (qaSearch) {
+    qaSearch.addEventListener('input', () => {
+      const q = qaSearch.value.trim().toLowerCase();
+      const cards = document.querySelectorAll('#c-panel-qa .card');
+      let shown = 0;
+      cards.forEach(card => {
+        const match = !q || card.textContent.toLowerCase().includes(q);
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      document.querySelectorAll('#c-panel-qa .grid').forEach(grid => {
+        const anyVisible = Array.from(grid.querySelectorAll('.card')).some(c => !c.hidden);
+        grid.hidden = !anyVisible;
+        if (grid.previousElementSibling && grid.previousElementSibling.classList.contains('section-label')) {
+          grid.previousElementSibling.hidden = !anyVisible;
+        }
+      });
+      if (qaCount) qaCount.textContent = `${shown}/${cards.length} प्रश्न`;
+    });
+  }
+
+  // ScrollSpy for desktop TOC
+  const tocLinks = new Map();
+  document.querySelectorAll('.toc-list a[href^="#unit"]').forEach(a => {
+    tocLinks.set(a.getAttribute('href').slice(1), a);
+  });
+  if ('IntersectionObserver' in window && tocLinks.size) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(a => a.classList.remove('is-active'));
+          const active = tocLinks.get(entry.target.id);
+          if (active) active.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-18% 0px -70% 0px' });
+    document.querySelectorAll('.unit-shell').forEach(sec => io.observe(sec));
+  }
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+});
 
 </script>
 </body>
