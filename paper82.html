@@ -153,6 +153,93 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
   .unit-section,.index-card{box-shadow:none}
 }
 
+
+/* ---------- 2024 PYQ Quick Nav & Answer Cards ---------- */
+.topbar-actions{margin-left:auto;display:flex;align-items:center;gap:.45rem;flex-shrink:0}
+.topbar-pill{display:inline-flex;align-items:center;gap:.3rem;padding:.38rem .72rem;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);color:#fff;text-decoration:none;font-family:'Hind',sans-serif;font-size:.82rem;font-weight:600;transition:.18s;white-space:nowrap}
+.topbar-pill:hover{background:var(--gold);border-color:var(--gold);color:#2c0f16}
+.topbar-pill.gold{background:var(--gold);border-color:var(--gold);color:#2c0f16}
+.topbar-pill.gold:hover{background:#f5d67b;border-color:#f5d67b}
+
+.pyq-banner{background:linear-gradient(135deg,var(--maroon) 0%,var(--maroon-d) 70%,#3f0d18 100%);color:#fff;border-radius:var(--radius);padding:1.7rem 1.65rem;margin:0 0 1.6rem;border-bottom:4px solid var(--gold);box-shadow:var(--shadow-lg)}
+.pyq-badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fce9b5;padding:.24rem .82rem;border-radius:999px;font-family:'Hind',sans-serif;font-size:.8rem;font-weight:700;margin-bottom:.55rem}
+.pyq-banner h2{font-family:'Hind',sans-serif;font-size:clamp(1.32rem,3vw,1.75rem);line-height:1.38;color:#fff;margin-bottom:.45rem}
+.pyq-banner p{font-size:.96rem;opacity:.92;line-height:1.65;margin-bottom:.9rem}
+.pyq-quick-bar{display:flex;flex-wrap:wrap;gap:.55rem}
+.pyq-jump-btn{display:inline-flex;align-items:center;gap:.3rem;padding:.45rem .88rem;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-family:'Hind',sans-serif;font-size:.86rem;font-weight:600;transition:.18s}
+.pyq-jump-btn:hover{background:var(--gold);border-color:var(--gold);color:#2c0f16}
+
+.pyq-toc-box{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--radius);padding:1.35rem 1.4rem;margin-bottom:1.8rem;box-shadow:var(--shadow-sm)}
+.pyq-search-wrap{display:flex;align-items:center;gap:.65rem;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:.6rem .95rem;margin-bottom:1rem}
+.pyq-search-wrap input{width:100%;border:0;background:transparent;outline:none;font-family:'Hind',sans-serif;font-size:.96rem;color:var(--ink)}
+.pyq-search-count{font-family:'Hind',sans-serif;font-size:.82rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.pyq-toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.55rem}
+.pyq-toc-pill{display:block;padding:.55rem .8rem;border:1px solid var(--line);border-left:4px solid var(--maroon);border-radius:10px;background:#fbf9f5;color:var(--ink);text-decoration:none;font-family:'Hind',sans-serif;font-size:.86rem;line-height:1.45;transition:.18s}
+.pyq-toc-pill strong{color:var(--maroon)}
+.pyq-toc-pill:hover{background:#fdf3e3;border-color:var(--gold);transform:translateX(3px)}
+
+.pyq-group-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;background:#fdf8ee;border:1px solid var(--line);border-left:5px solid var(--maroon);border-radius:12px;padding:.9rem 1.15rem;margin:2rem 0 1.1rem}
+.pyq-group-head h3{font-family:'Hind',sans-serif;font-size:1.22rem;color:var(--maroon-d);margin:0}
+.pyq-marks-badge{background:var(--maroon);color:#fff;padding:.25rem .78rem;border-radius:999px;font-family:'Hind',sans-serif;font-size:.8rem;font-weight:700;white-space:nowrap}
+
+.vsa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1rem;margin-bottom:1.8rem}
+.vsa-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--maroon);border-radius:14px;padding:1.15rem 1.2rem;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:.55rem}
+.vsa-card[hidden]{display:none}
+.vsa-tag{display:inline-block;align-self:flex-start;background:var(--gold-soft);color:var(--maroon-d);border:1px solid #e6c982;padding:.18rem .68rem;border-radius:999px;font-family:'Hind',sans-serif;font-size:.76rem;font-weight:700}
+.vsa-card h4{font-family:'Hind',sans-serif;font-size:1.03rem;line-height:1.48;color:var(--maroon-d);margin:0}
+.vsa-card p{font-size:.96rem;line-height:1.72;color:var(--ink);margin:0;text-align:left}
+.vsa-cue{margin-top:auto;padding:.45rem .72rem;border-radius:9px;background:#fbf8f0;border:1px solid var(--line);font-family:'Hind',sans-serif;font-size:.83rem;line-height:1.5;color:var(--muted)}
+.vsa-cue strong{color:var(--maroon)}
+
+.pyq-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-bottom:1.85rem;overflow:hidden;position:relative}
+.pyq-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--maroon),var(--gold))}
+.pyq-card[hidden]{display:none}
+.pyq-card-head{background:#fbf8f2;border-bottom:1px solid var(--line);padding:1.15rem 1.5rem .95rem;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.7rem}
+.pyq-card-head-left{max-width:740px}
+.pyq-qnum{display:inline-block;background:var(--maroon);color:#fff;padding:.2rem .74rem;border-radius:999px;font-family:'Hind',sans-serif;font-size:.77rem;font-weight:700;margin-bottom:.42rem}
+.pyq-card-head h4{font-family:'Hind',sans-serif;font-size:clamp(1.12rem,2.3vw,1.34rem);line-height:1.45;color:var(--maroon-d);margin:0}
+.pyq-unit-link{display:inline-flex;align-items:center;gap:.25rem;padding:.34rem .74rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--teal);text-decoration:none;font-family:'Hind',sans-serif;font-size:.81rem;font-weight:600;white-space:nowrap}
+.pyq-unit-link:hover{border-color:var(--gold);background:#fdf8ee}
+
+.pyq-card-body{padding:1.35rem 1.55rem 1.55rem}
+.pyq-card-body h5{font-family:'Hind',sans-serif;font-size:1.08rem;color:#0f4c5c;margin:1.25rem 0 .5rem;padding-left:.65rem;border-left:4px solid var(--gold);line-height:1.45}
+.pyq-card-body p{margin-bottom:.85rem;text-align:justify}
+.pyq-card-body ul,.pyq-card-body ol{margin:.5rem 0 1rem 1.4rem;padding-left:.35rem}
+.pyq-card-body li{margin-bottom:.42rem;text-align:justify}
+.pyq-card-body li::marker{color:var(--maroon);font-weight:700}
+
+.grasp-box{background:linear-gradient(135deg,#fff8e6 0%,#fdf3dd 100%);border:1px solid var(--gold);border-left:5px solid var(--maroon);border-radius:12px;padding:1rem 1.2rem;margin:0 0 1.2rem}
+.grasp-title{font-family:'Hind',sans-serif;font-weight:700;font-size:.95rem;color:var(--maroon-d);margin-bottom:.42rem}
+.grasp-box ul{margin:0 0 0 1.2rem;padding:0}
+.grasp-box li{margin-bottom:.3rem;font-size:.94rem;line-height:1.58;text-align:left}
+
+.exam-tip{background:#eef7f5;border:1px solid #b5ded7;border-left:5px solid var(--teal);border-radius:10px;padding:.82rem 1.1rem;margin-top:1.1rem;font-family:'Hind',sans-serif;font-size:.9rem;line-height:1.55;color:#134e4a}
+.exam-tip strong{color:#0f766e}
+
+.pyq-card-body .table-wrap{margin:1rem 0}
+.pyq-card-body table{width:100%;border-collapse:collapse;font-size:.91rem;min-width:480px}
+.pyq-card-body thead th{background:linear-gradient(135deg,var(--maroon),var(--maroon-d));color:#fff;padding:.72rem .9rem;text-align:left;font-family:'Hind',sans-serif}
+.pyq-card-body td{padding:.65rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+.pyq-card-body tbody tr:nth-child(even){background:#faf7f0}
+
+.drawer-pyq-list{list-style:none;margin:0 0 1.1rem;padding:0}
+.drawer-pyq-list li{margin-bottom:.4rem}
+.drawer-pyq-list a{display:block;padding:.5rem .75rem;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none;font-family:'Hind',sans-serif;font-size:.86rem;line-height:1.4;transition:.18s}
+.drawer-pyq-list a:hover,.drawer-pyq-list a.active{background:var(--maroon);border-color:var(--maroon);color:#fff}
+
+@media(max-width:640px){
+  .topbar-actions{gap:.3rem}
+  .topbar-pill{padding:.32rem .55rem;font-size:.75rem}
+  .vsa-grid{grid-template-columns:1fr}
+  .pyq-card-head{padding:1rem 1.05rem .85rem}
+  .pyq-card-body{padding:1.05rem 1.05rem 1.2rem}
+  .pyq-banner{padding:1.25rem 1.05rem}
+}
+@media print{
+  .topbar-actions,.pyq-toc-box,.pyq-quick-bar{display:none}
+  .pyq-card,.vsa-card{box-shadow:none;break-inside:avoid}
+}
+
 </style>
 </head>
 <body>
@@ -162,6 +249,10 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
   <div class="topbar-inner">
     <button class="menu-btn" onclick="openNav()" aria-label="विषय-सूची खोलें">&#9776; <span>इंडेक्स</span></button>
     <div class="topbar-title">भारतीय इतिहास में लिंग <small>M.A. HISTORY &bull; SEMESTER-2 &bull; PAPER VIII</small></div>
+    <div class="topbar-actions">
+      <a class="topbar-pill gold" href="#pyq-2024">📝 2024 हल</a>
+      <a class="topbar-pill" href="#unit1">📚 इकाइयाँ (1–9)</a>
+    </div>
   </div>
   <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
 </div>
@@ -175,6 +266,23 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
     <p>नौ इकाइयाँ &bull; परीक्षा-उपयोगी सामग्री</p>
   </div>
   <div class="drawer-body">
+
+        <section class="index-card" style="padding:.85rem .9rem;margin-bottom:1rem;border-top-color:var(--gold);">
+          <h2 style="font-size:1.05rem;margin-bottom:.65rem;">📝 वर्ष 2024 पेपर–8 हल (PYQ)</h2>
+          <ul class="drawer-pyq-list">
+            <li><a href="#pyq-2024">📌 2024 प्रश्नपत्र मुख्य पृष्ठ</a></li>
+            <li><a href="#pyq-2024-group-a">✍️ Group A : 10 अति लघु (2 अंक)</a></li>
+            <li><a href="#pyq-2024-b-a">2(A) स्वतंत्रोत्तर स्त्री आंदोलन</a></li>
+            <li><a href="#pyq-2024-b-b">2(B) बौद्ध धर्म में महिलाओं की स्थिति</a></li>
+            <li><a href="#pyq-2024-b-c">2(C) महिलाओं के इतिहास के स्रोत</a></li>
+            <li><a href="#pyq-2024-b-d">2(D) क्रांतिकारी आंदोलन में महिलाएँ</a></li>
+            <li><a href="#pyq-2024-b-e">2(E) समाज सुधार आंदोलन की भूमिका</a></li>
+            <li><a href="#pyq-2024-b-f">2(F) औपनिवेशिक कानूनी व संवैधानिक स्थिति</a></li>
+            <li><a href="#pyq-2024-b-g">2(G) प्राचीन काल में स्त्रियों के अधिकार</a></li>
+            <li><a href="#pyq-2024-b-h">2(H) स्वतंत्रता बाद महिला शिक्षा विकास</a></li>
+          </ul>
+        </section>
+
 <section class="index-card" id="master-index">
             <h2>मास्टर विषय-सूची (Master Index)</h2>
             <ul class="index-list">
@@ -274,6 +382,558 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
         
 
 
+
+
+
+<!-- ======= 2024 QUESTION PAPER SOLVED (PAPER VIII) ======= -->
+<section id="pyq-2024" aria-label="M.A. History Paper-8 वर्ष 2024 प्रश्नोत्तर">
+  <div class="pyq-banner">
+    <span class="pyq-badge">🎯 M.A. History Paper–8 • वर्ष 2024 परीक्षा प्रश्नपत्र संपूर्ण हल</span>
+    <h2>वर्ष 2024 : सभी 18 प्रश्नों के सरल, बिंदुवार एवं परीक्षा-उपयोगी उत्तर</h2>
+    <p><strong>Group A (अति लघु):</strong> सभी 10 प्रश्न (2 अंक प्रत्येक) — कम शब्दों में सटीक तथ्य | <strong>Group B (दीर्घ उत्तरीय):</strong> सभी 8 प्रश्न (14 अंक प्रत्येक, परीक्षा में किन्हीं 4 के उत्तर लिखने होते हैं) — तुरंत याद होने वाले <em>30-सेकंड सार-बॉक्स</em> और तालिकाओं सहित।</p>
+    <div class="pyq-quick-bar">
+      <a class="pyq-jump-btn" href="#pyq-2024-group-a">✍️ Group A (10 अति लघु)</a>
+      <a class="pyq-jump-btn" href="#pyq-2024-group-b">📚 Group B (8 दीर्घ उत्तर)</a>
+      <a class="pyq-jump-btn" href="#unit1">📖 सीधे इकाई 1–9 नोट्स पर जाएँ ↓</a>
+    </div>
+  </div>
+
+  <div class="pyq-toc-box">
+    <div class="pyq-search-wrap" role="search">
+      <span aria-hidden="true">🔍</span>
+      <input id="pyqSearch" type="search" placeholder="2024 के प्रश्न खोजें (जैसे: सावित्रीबाई, समानता, जेंडर, हिंदू कोड, स्त्रीधन, कर्वे, कल्पना, अनुजा, थेरीगाथा, आदिवासी)..." aria-label="2024 प्रश्न खोजें">
+      <span class="pyq-search-count" id="pyqSearchCount">18/18 प्रश्न</span>
+    </div>
+    <div class="pyq-toc-grid">
+      <a class="pyq-toc-pill" href="#pyq-2024-group-a"><strong>Group A (A–J):</strong> सभी 10 अति लघु प्रश्न (2 अंक)</a>
+      <a class="pyq-toc-pill" href="#pyq-2024-b-a"><strong>Group B (A):</strong> स्वतंत्रोत्तर भारत में स्त्री आंदोलन</a>
+      <a class="pyq-toc-pill" href="#pyq-2024-b-b"><strong>Group B (B):</strong> बौद्ध धर्म में महिलाओं की स्थिति</a>
+      <a class="pyq-toc-pill" href="#pyq-2024-b-c"><strong>Group B (C):</strong> महिलाओं के इतिहास संबंधी स्रोत</a>
+      <a class="pyq-toc-pill" href="#pyq-2024-b-d"><strong>Group B (D):</strong> क्रांतिकारी आंदोलन में महिलाएँ</a>
+      <a class="pyq-toc-pill" href="#pyq-2024-b-e"><strong>Group B (E):</strong> समाज सुधार आंदोलन की भूमिका</a>
+      <a class="pyq-toc-pill" href="#pyq-2024-b-f"><strong>Group B (F):</strong> औपनिवेशिक कानूनी व संवैधानिक स्थिति</a>
+      <a class="pyq-toc-pill" href="#pyq-2024-b-g"><strong>Group B (G):</strong> प्राचीन काल में स्त्रियों के अधिकार</a>
+      <a class="pyq-toc-pill" href="#pyq-2024-b-h"><strong>Group B (H):</strong> स्वतंत्रता पश्चात् महिला शिक्षा विकास</a>
+    </div>
+  </div>
+
+  <!-- GROUP A (2 MARKS EACH) -->
+  <div class="pyq-group-head" id="pyq-2024-group-a">
+    <h3>✍️ Group – A (अति लघु-उत्तरीय प्रश्न) — A से J सभी 10 प्रश्नों के उत्तर</h3>
+    <span class="pyq-marks-badge">2 अंक प्रत्येक • सटीक एवं याद रखने योग्य</span>
+  </div>
+
+  <div class="vsa-grid">
+    <article class="vsa-card pyq-item" id="pyq-2024-a-a">
+      <span class="vsa-tag">Group A (A) • 2 अंक</span>
+      <h4>A) सावित्रीबाई फुले कौन थी?</h4>
+      <p><strong>सावित्रीबाई फुले (1831–1897 ई.)</strong> आधुनिक भारत की <strong>प्रथम महिला शिक्षिका</strong>, समाज-सुधारिका, कवयित्री एवं स्त्री-शिक्षा आंदोलन की अग्रदूत थीं। उन्होंने अपने पति ज्योतिबा फुले के साथ मिलकर <strong>1848 ई. में पुणे (भिडेवाड़ा)</strong> में भारत का पहला बालिका विद्यालय खोला। उन्होंने सत्यशोधक समाज (1873), विधवा पुनर्विवाह, बाल-हत्या प्रतिबंधक गृह तथा <em>'काव्यफुले'</em> जैसी रचनाओं से दलित-स्त्री मुक्ति की नींव रखी।</p>
+      <div class="vsa-cue"><strong>🎯 याद रखें:</strong> प्रथम महिला शिक्षिका · 1848 पुणे बालिका विद्यालय · ज्योतिबा फुले व सत्यशोधक समाज।</div>
+    </article>
+
+    <article class="vsa-card pyq-item" id="pyq-2024-a-b">
+      <span class="vsa-tag">Group A (B) • 2 अंक</span>
+      <h4>B) समानता की ओर रिपोर्ट पर संक्षिप्त टिप्पणी लिखें.</h4>
+      <p><strong>'समानता की ओर' (Towards Equality, 1974)</strong> भारत सरकार द्वारा गठित <em>'महिला स्थिति समिति'</em> (CSWI — अध्यक्षा: डॉ. फूलरेणु गुहा, सदस्य-सचिव: डॉ. वीना मजूमदार) की ऐतिहासिक रिपोर्ट है। इसने आँकड़ों सहित उजागर किया कि स्वतंत्रता के बाद भी भारत में घटता लिंगानुपात, निरक्षरता, बेरोजगारी व महिला हिंसा बढ़ी है। इसी रिपोर्ट ने <strong>1970 के दशक के स्वायत्त महिला आंदोलन</strong> और 'महिला अध्ययन' को जन्म दिया।</p>
+      <div class="vsa-cue"><strong>🎯 याद रखें:</strong> वर्ष 1974 · वीना मजूमदार/फूलरेणु गुहा · लिंगानुपात व लैंगिक असमानता का पहला सरकारी खुलासा।</div>
+    </article>
+
+    <article class="vsa-card pyq-item" id="pyq-2024-a-c">
+      <span class="vsa-tag">Group A (C) • 2 अंक</span>
+      <h4>C) जेंडर शब्द से आप क्या समझते हैं?</h4>
+      <p><strong>'जेंडर' (Gender / सामाजिक लिंग)</strong> का आशय स्त्री और पुरुष के बीच <strong>समाज, संस्कृति, धर्म और सत्ता द्वारा निर्मित</strong> भूमिकाओं, व्यवहारों, अधिकारों और असमानताओं से है—न कि केवल जैविक अंतर (<em>Sex / जैविक लिंग</em>) से। जहाँ 'सेक्स' जन्मजात व प्राकृतिक है, वहीं 'जेंडर' एक सामाजिक संरचना है जो देश, काल और वर्ग के साथ बदलती है। इतिहासकार जोआन स्कॉट के अनुसार जेंडर सामाजिक शक्ति-संबंधों को समझने की मुख्य कसौटी है।</p>
+      <div class="vsa-cue"><strong>🎯 याद रखें:</strong> Sex = जैविक/प्राकृतिक अंतर, Gender = समाज द्वारा निर्मित भूमिकाएँ व शक्ति-संबंध।</div>
+    </article>
+
+    <article class="vsa-card pyq-item" id="pyq-2024-a-d">
+      <span class="vsa-tag">Group A (D) • 2 अंक</span>
+      <h4>D) हिंदू कोड बिल पर संक्षिप्त टिप्पणी लिखें.</h4>
+      <p><strong>हिंदू कोड बिल</strong> स्वतंत्र भारत में हिंदू व्यक्तिगत कानूनों (विवाह, तलाक, उत्तराधिकार, गोद लेना) के आधुनिकीकरण हेतु <strong>डॉ. बी. आर. अंबेडकर</strong> द्वारा लाया गया ऐतिहासिक विधेयक था। रूढ़िवादी विरोध के कारण 1951 में अंबेडकर ने इस्तीफा दिया, पर बाद में इसे 1955–56 में चार अधिनियमों—<strong>हिंदू विवाह अधिनियम (1955), हिंदू उत्तराधिकार, दत्तक-भरणपोषण और अल्पसंख्यक-संरक्षकता अधिनियम (1956)</strong>—के रूप में पारित कर महिलाओं को तलाक, एकविवाह और संपत्ति-अधिकार मिले।</p>
+      <div class="vsa-cue"><strong>🎯 याद रखें:</strong> डॉ. अंबेडकर · 1955–56 में 4 कानूनों के रूप में पारित · तलाक व संपत्ति अधिकार की नींव।</div>
+    </article>
+
+    <article class="vsa-card pyq-item" id="pyq-2024-a-e">
+      <span class="vsa-tag">Group A (E) • 2 अंक</span>
+      <h4>E) स्त्रीधन से आप क्या समझते हैं?</h4>
+      <p><strong>'स्त्रीधन' (Stridhana)</strong> प्राचीन हिंदू धर्मशास्त्रों (मनुस्मृति, याज्ञवल्क्य स्मृति, मिताक्षरा) में वर्णित वह चल-अचल संपत्ति है, जो स्त्री को <strong>विवाह के समय या उसके पूर्व/पश्चात् माता-पिता, पति या ससुराल-पक्ष से उपहार, आभूषण व भेंट</strong> के रूप में मिलती है। इस पर स्त्री का <strong>एकमात्र व पूर्ण स्वामित्व</strong> माना जाता था; पति आपातकाल के सिवा इसे खर्च नहीं कर सकता था और स्त्री के बाद यह उसकी पुत्रियों को मिलता था।</p>
+      <div class="vsa-cue"><strong>🎯 याद रखें:</strong> विवाह/मायके-ससुराल से मिले उपहार-आभूषण · स्त्री का एकमात्र वैधानिक अधिकार।</div>
+    </article>
+
+    <article class="vsa-card pyq-item" id="pyq-2024-a-f">
+      <span class="vsa-tag">Group A (F) • 2 अंक</span>
+      <h4>F) डी.के.कर्वे कौन थे?</h4>
+      <p><strong>महर्षि धोंडो केशव कर्वे (D. K. Karve, 1858–1962 ई.)</strong> महाराष्ट्र के महान समाज-सुधारक और भारत में <strong>स्त्री-शिक्षा व विधवा पुनर्विवाह</strong> के अग्रदूत थे (1958 में <strong>भारत रत्न</strong> से सम्मानित)। उन्होंने स्वयं एक विधवा (गोदूबाई) से विवाह किया, <strong>1893 में विधवा विवाह उत्तेजक मंडली</strong> व <strong>1896 में पुणे में विधवा आश्रम (हिंगणे)</strong> खोला, तथा <strong>1916 ई. में भारत के प्रथम महिला विश्वविद्यालय (SNDT महिला विश्वविद्यालय)</strong> की स्थापना की।</p>
+      <div class="vsa-cue"><strong>🎯 याद रखें:</strong> 1896 विधवा आश्रम (पुणे) · 1916 प्रथम महिला विश्वविद्यालय (SNDT) · भारत रत्न (1958)।</div>
+    </article>
+
+    <article class="vsa-card pyq-item" id="pyq-2024-a-g">
+      <span class="vsa-tag">Group A (G) • 2 अंक</span>
+      <h4>G) कल्पना दत्त पर संक्षिप्त टिप्पणी लिखें.</h4>
+      <p><strong>कल्पना दत्त / जोशी (1913–1995 ई.)</strong> बंगाल के सशस्त्र क्रांतिकारी आंदोलन की प्रमुख वीरांगना थीं। वे <strong>मास्टरदा सूर्यसेन</strong> की <em>इंडियन रिपब्लिकन आर्मी</em> (<strong>चटगाँव शस्त्रागार कांड, 1930</strong>) की सक्रिय सदस्य थीं। उन्होंने क्रांतिकारियों के लिए बम बनाने, गुप्त संदेश पहुँचाने व यूरोपीय क्लब पर हमले की योजना में भाग लिया। 1933 में गिरफ्तारी के बाद उन्हें आजीवन कारावास मिला; उन्होंने प्रसिद्ध संस्मरण <em>'Chittagong Armoury Raiders'</em> लिखा।</p>
+      <div class="vsa-cue"><strong>🎯 याद रखें:</strong> चटगाँव शस्त्रागार कांड (1930) · सूर्यसेन की सहयोगी · आजीवन कारावास।</div>
+    </article>
+
+    <article class="vsa-card pyq-item" id="pyq-2024-a-h">
+      <span class="vsa-tag">Group A (H) • 2 अंक</span>
+      <h4>H) अनुजा सेन कौन थी?</h4>
+      <p><strong>अनुजा सेन (1914–1930 ई.)</strong> बंगाल की <em>युगांतर / अनुशीलन</em> धारा से जुड़ी अत्यंत कम उम्र की साहसी महिला क्रांतिकारी थीं। <strong>25 अगस्त 1930 ई.</strong> को कलकत्ता के <strong>डलहौजी स्क्वायर</strong> में ब्रिटिश पुलिस कमिश्नर <strong>चार्ल्स टेगार्ट</strong> की कार पर बम फेंकने वाले क्रांतिकारी दल (दिनेश मजूमदार आदि के साथ) में वे शामिल थीं। मात्र <strong>16 वर्ष</strong> की आयु में बम विस्फोट एवं पुलिस कार्रवाई में घटनास्थल पर ही वे <strong>शहीद</strong> हो गईं।</p>
+      <div class="vsa-cue"><strong>🎯 याद रखें:</strong> 25 अगस्त 1930 · डलहौजी स्क्वायर (टेगार्ट पर हमला) · 16 वर्ष की आयु में शहादत।</div>
+    </article>
+
+    <article class="vsa-card pyq-item" id="pyq-2024-a-i">
+      <span class="vsa-tag">Group A (I) • 2 अंक</span>
+      <h4>I) बौद्ध महिलाओं के संबंध में थेरीगाथा किस प्रकार एक महत्वपूर्ण ऐतिहासिक स्रोत है?</h4>
+      <p><strong>'थेरीगाथा'</strong> पालि त्रिपिटक के <em>खुद्दक निकाय</em> का प्राचीन ग्रंथ है, जिसमें लगभग <strong>73 प्रबुद्ध बौद्ध भिक्षुणियों (थेरी)</strong> द्वारा रचित <strong>522 गाथाएँ</strong> संकलित हैं। यह विश्व का प्राचीनतम <strong>महिला-रचित आत्मकथात्मक साहित्य</strong> है, जो राजकुमारी, दासी, गणिका व गृहस्थ स्त्रियों (जैसे अम्बपाली, किसा गौतमी, मुक्ता) के व्यक्तिगत दुःख, गृहस्थ बंधन से मुक्ति और बौद्ध संघ में समान आध्यात्मिक अनुभव का प्रत्यक्ष प्रमाण देता है।</p>
+      <div class="vsa-cue"><strong>🎯 याद रखें:</strong> खुद्दक निकाय (पालि) · 73 भिक्षुणियों की 522 गाथाएँ · महिला-रचित प्रत्यक्ष आत्मकथा स्रोत।</div>
+    </article>
+
+    <article class="vsa-card pyq-item" id="pyq-2024-a-j">
+      <span class="vsa-tag">Group A (J) • 2 अंक</span>
+      <h4>J) आदिवासी महिलाओं की शैक्षणिक स्थिति पर संक्षिप्त टिप्पणी लिखें.</h4>
+      <p>पारंपरिक समाज में आर्थिक रूप से सक्रिय होने के बावजूद आदिवासी महिलाएँ <strong>औपचारिक शिक्षा</strong> में पिछड़ी रही हैं। औपनिवेशिक काल में ईसाई मिशनरियों ने सीमित शिक्षा शुरू की, पर स्वतंत्रता के बाद भी गरीबी, दूरस्थ वन-क्षेत्र, मातृभाषा की शिक्षण-कमी व बालिका ड्रॉप-आउट से साक्षरता दर कम रही (2011 में कुल महिला साक्षरता 65.46% के मुकाबले ST महिला साक्षरता ~49.35% रही)। अब कस्तूरबा गांधी विद्यालय, आश्रम शालाओं व छात्रवृत्तियों से सुधार हो रहा है।</p>
+      <div class="vsa-cue"><strong>🎯 याद रखें:</strong> 2011 ST महिला साक्षरता ~49.35% · बाधाएँ: गरीबी, भाषा, दूरी · सुधार: आश्रम शाला/KGBV।</div>
+    </article>
+  </div>
+
+  <!-- GROUP B (14 MARKS EACH) -->
+  <div class="pyq-group-head" id="pyq-2024-group-b">
+    <h3>📚 Group – B (दीर्घ-उत्तरीय प्रश्न) — A से H सभी 8 प्रश्नों के संपूर्ण हल</h3>
+    <span class="pyq-marks-badge">14 अंक प्रत्येक • परीक्षा में किन्हीं 4 के उत्तर दें</span>
+  </div>
+
+  <!-- Group B (A) -->
+  <article class="pyq-card pyq-item" id="pyq-2024-b-a">
+    <div class="pyq-card-head">
+      <div class="pyq-card-head-left">
+        <span class="pyq-qnum">Group B (A) • 14 अंक • स्वतंत्रोत्तर भारत</span>
+        <h4>A) स्वतंत्रयोत्तर भारत में स्त्री आंदोलन का आलोचनात्मक परीक्षण करें।</h4>
+      </div>
+      <a class="pyq-unit-link" href="#unit7">📖 विस्तृत नोट्स: इकाई–7 →</a>
+    </div>
+    <div class="pyq-card-body">
+      <div class="grasp-box">
+        <div class="grasp-title">⚡ 30-सेकंड में समझें (Quick Grasp)</div>
+        <ul>
+          <li><strong>1947–1970 (संस्थागत/शांत चरण):</strong> संविधान ने समानता दी, AIWC जैसे संगठन कल्याणकारी रहे, मुख्य जीत: <strong>हिंदू कोड बिल (1955–56)</strong>।</li>
+          <li><strong>1970 का दशक (उग्र व स्वायत्त पुनर्जागरण):</strong> SEWA (1972), चिपको आंदोलन (1973–74), <strong>'समानता की ओर' रिपोर्ट (1974)</strong> व <strong>मथुरा बलात्कार कांड</strong> ने स्वायत्त महिला संगठनों को जन्म दिया।</li>
+          <li><strong>1980–90 का दशक (कानूनी सुधार):</strong> दहेज विरोधी कानून, सती निरोधक अधिनियम (1987, रूपकुंवर), <strong>विशाखा दिशानिर्देश (1997)</strong>, 73वाँ–74वाँ संविधान संशोधन (1992 — 33% पंचायत आरक्षण)।</li>
+          <li><strong>आलोचनात्मक पक्ष:</strong> शहरी-मध्यवर्गीय नेतृत्व का दबदबा, दलित-आदिवासी महिलाओं के मुद्दे देर से जुड़ना और कानूनों के कमजोर क्रियान्वयन की समस्या।</li>
+        </ul>
+      </div>
+
+      <h5>1. प्रस्तावना</h5>
+      <p>1947 में स्वतंत्रता के बाद भारतीय संविधान ने अनुच्छेद 14, 15 व 16 द्वारा महिलाओं को कानूनी समानता और सार्वभौमिक मताधिकार दिया। इससे प्रारंभिक वर्षों में यह भ्रम पैदा हुआ कि 'स्त्री-प्रश्न' हल हो चुका है। किंतु शीघ्र ही सामाजिक-आर्थिक असमानता और बढ़ती हिंसा ने सिद्ध किया कि केवल कानूनी अधिकार पर्याप्त नहीं हैं। इसी पृष्ठभूमि में स्वतंत्रोत्तर भारत के स्त्री आंदोलन ने कई चरणों में विकास किया।</p>
+
+      <h5>2. स्वतंत्रोत्तर स्त्री आंदोलन के प्रमुख चरण</h5>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr><th>चरण / काल</th><th>प्रमुख घटनाएँ व संगठन</th><th>मुख्य मुद्दे एवं उपलब्धियाँ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>प्रथम चरण (1947–1970)</strong><br>संस्थागत एवं कल्याणकारी</td><td>AIWC, महिला रक्षा समिति; 1955–56 का हिंदू कोड बिल</td><td>कल्याणकारी योजनाएँ, शिक्षा व विवाह-संपत्ति कानून में सुधार; परंतु आंदोलन राज्य-सहयोगी व शांत रहा।</td></tr>
+          <tr><td><strong>द्वितीय चरण (1970–1980)</strong><br>स्वायत्त आंदोलन का उदय</td><td>SEWA (इला भट्ट, 1972), शाहदा/नवनिर्माण, चिपको (गौरा देवी), 'समानता की ओर' (1974), मथुरा कांड</td><td>महँगाई, श्रम, वन-अधिकार, बलात्कार कानून सुधार; सहेली, स्त्री शक्ति संगठन, मानुषी जैसे स्वायत्त संगठन बने।</td></tr>
+          <tr><td><strong>तृतीय चरण (1980–2000)</strong><br>हिंसा-विरोधी व राजनीतिक</td><td>दहेज विरोधी आंदोलन, रूपकुंवर सती कांड (1987), शाहबानो विवाद (1985), भंवरी देवी व विशाखा केस (1997)</td><td>IPC 498A, बलात्कार कानून संशोधन (1983), सती निरोधक कानून (1987), 73वाँ–74वाँ संशोधन (1992: 33% आरक्षण)।</td></tr>
+          <tr><td><strong>चतुर्थ चरण (2000 से अब तक)</strong><br>नए विमर्श व डिजिटल युग</td><td>निर्भया आंदोलन (2012), #MeToo, पिंजरा तोड़, दलित-क्वीर नारीवाद</td><td>घरेलू हिंसा अधिनियम (2005), कार्यस्थल यौन उत्पीड़न कानून (2013), तीन तलाक कानून (2019), नारी शक्ति वंदन अधिनियम (2023)।</td></tr>
+        </tbody>
+      </table></div>
+
+      <h5>3. आंदोलन की प्रमुख उपलब्धियाँ</h5>
+      <ul>
+        <li><strong>'निजी ही राजनीतिक है' (Personal is Political):</strong> घरेलू हिंसा, दहेज हत्या और वैवाहिक उत्पीड़न को 'पारिवारिक मामला' मानने की सोच को तोड़कर उन्हें सार्वजनिक अपराध और राजनीतिक मुद्दा बनाया गया।</li>
+        <li><strong>मजबूत कानूनी ढाँचा:</strong> 1983 से 2013 के बीच बलात्कार, दहेज, घरेलू हिंसा व कार्यस्थल सुरक्षा के कई कठोर कानून आंदोलन के दबाव में ही बने।</li>
+        <li><strong>जमीनी सशक्तिकरण:</strong> 73वें–74वें संशोधन के बाद लगभग 14–15 लाख महिलाएँ पंचायतों और नगर निकायों में निर्वाचित हुईं।</li>
+      </ul>
+
+      <h5>4. आलोचनात्मक परीक्षण एवं सीमाएँ</h5>
+      <ul>
+        <li><strong>शहरी और सवर्ण/मध्यवर्गीय प्रभुत्व:</strong> 1970–80 के दशक के स्वायत्त आंदोलनों का नेतृत्व मुख्यतः शहरी शिक्षित मध्यवर्गीय महिलाओं के हाथ में रहा; जिससे दलित, आदिवासी और ग्रामीण श्रमिक महिलाओं के जाति-वर्ग आधारित मुद्दे शुरू में हाशिए पर रहे (बाद में <em>नेशनल फेडरेशन ऑफ दलित वीमेन</em> जैसी आवाजों ने इसे चुनौती दी)।</li>
+        <li><strong>कानून बनाम जमीनी हकीकत:</strong> कठोर कानूनों के बावजूद सजा की दर (Conviction Rate) कम रहना, कन्या भ्रूण हत्या, गिरता बाल लिंगानुपात, असमान वेतन और ऑनर किलिंग आज भी गंभीर समस्याएँ हैं।</li>
+        <li><strong>NGO-करण और राज्य पर निर्भरता:</strong> 1990 के बाद कई जन-संगठनों का एनजीओ (NGO) में बदल जाना, जिससे जमीनी राजनीतिक संघर्ष की धार कुछ कम हुई।</li>
+        <li><strong>सांप्रदायिकता एवं व्यक्तिगत कानूनों का टकराव:</strong> शाहबानो केस के बाद समान नागरिक संहिता और धार्मिक पहचान की राजनीति ने महिला अधिकारों को उलझा दिया।</li>
+      </ul>
+
+      <h5>5. निष्कर्ष</h5>
+      <p>स्वतंत्रोत्तर भारतीय स्त्री आंदोलन ने लोकतंत्र को घर की देहरी के भीतर तक पहुँचाया है। यद्यपि वर्ग, जाति, धर्म और ग्रामीण-शहरी अंतर की चुनौतियाँ बनी हुई हैं, फिर भी आज का बहुलतावादी (Intersectional) नारीवादी आंदोलन अधिक समावेशी और जुझारू बनकर उभरा है।</p>
+      <div class="exam-tip"><strong>✍️ परीक्षा हॉल टिप:</strong> 4 चरणों की तालिका बनाएं, <em>'समानता की ओर (1974)'</em>, <em>मथुरा कांड</em>, <em>विशाखा दिशानिर्देश</em> और <em>आलोचना (शहरी मध्यवर्गीय वर्चस्व व NGO-करण)</em> को स्पष्ट लिखें।</div>
+    </div>
+  </article>
+
+  <!-- Group B (B) -->
+  <article class="pyq-card pyq-item" id="pyq-2024-b-b">
+    <div class="pyq-card-head">
+      <div class="pyq-card-head-left">
+        <span class="pyq-qnum">Group B (B) • 14 अंक • धर्म एवं लिंग</span>
+        <h4>B) बौद्ध धर्म में महिलाओं की स्थिति का वर्णन करें।</h4>
+      </div>
+      <a class="pyq-unit-link" href="#unit3">📖 विस्तृत नोट्स: इकाई–3 →</a>
+    </div>
+    <div class="pyq-card-body">
+      <div class="grasp-box">
+        <div class="grasp-title">⚡ 30-सेकंड में समझें (Quick Grasp)</div>
+        <ul>
+          <li><strong>क्रांतिकारी मोड़:</strong> वैदिक-ब्राह्मणवादी व्यवस्था में स्त्रियों को वेद-अध्ययन व मोक्ष से वंचित रखने के विपरीत, बुद्ध ने माना कि <strong>स्त्रियाँ भी निर्वाण (अर्हत्व) की पूर्ण अधिकारी हैं</strong>।</li>
+          <li><strong>भिक्षुणी संघ की स्थापना:</strong> प्रारंभिक संकोच के बाद आनंद और मौसी <strong>महाप्रजापति गौतमी</strong> के आग्रह पर वैशाली में भिक्षुणी संघ बना।</li>
+          <li><strong>सकारात्मक उपलब्धियाँ:</strong> शिक्षा, स्वतंत्रता, आत्मअभिव्यक्ति (<strong>थेरीगाथा</strong>—73 भिक्षुणियाँ) और धनी उपासिकाओं (विशाखा, अम्बपाली) की प्रतिष्ठा।</li>
+          <li><strong>सीमाएँ (पितृसत्तात्मक नियंत्रण):</strong> <strong>अष्ट गुरुधम्म (8 कठोर नियम)</strong> लागू हुए, जिनसे भिक्षुणी संघ हमेशा भिक्षु संघ के अधीन रहा।</li>
+        </ul>
+      </div>
+
+      <h5>1. प्रस्तावना</h5>
+      <p>छठी शताब्दी ईसा पूर्व में बौद्ध धर्म का उदय उत्तर-वैदिक समाज के जटिल कर्मकांडों, जाति-भेद और स्त्रियों की घटती सामाजिक स्थिति के विरुद्ध एक सुधारवादी विकल्प के रूप में हुआ। बौद्ध धर्म ने स्त्री के अस्तित्व, आध्यात्मिक क्षमता और सामाजिक स्वतंत्रता को नई दृष्टि दी, यद्यपि मठीय नियमों में तत्कालीन पितृसत्तात्मक प्रभाव पूरी तरह समाप्त नहीं हुए।</p>
+
+      <h5>2. भिक्षुणी संघ की स्थापना और आध्यात्मिक समानता</h5>
+      <ul>
+        <li><strong>महाप्रजापति गौतमी का संघर्ष:</strong> प्रारंभ में महात्मा बुद्ध संघ में स्त्रियों के प्रवेश के पक्ष में नहीं थे (संभवतः सामाजिक प्रतिक्रिया और मठीय अनुशासन के कारण)। परंतु उनकी विमाता <strong>महाप्रजापति गौतमी</strong> ने सैकड़ों शाक्य स्त्रियों के साथ पैदल यात्रा कर वैशाली में आग्रह किया और प्रिय शिष्य <strong>आनंद</strong> के समर्थन से बुद्ध ने स्त्रियों को भिक्षुणी संघ में प्रवेश की अनुमति दी।</li>
+        <li><strong>निर्वाण का समान अधिकार:</strong> बुद्ध ने स्पष्ट स्वीकार किया कि आध्यात्मिक साधना में स्त्री और पुरुष के बीच कोई जैविक बाधा नहीं है; महिलाएँ भी <em>'अर्हत्'</em> पद और निर्वाण प्राप्त कर सकती हैं।</li>
+      </ul>
+
+      <h5>3. बौद्ध धर्म में महिलाओं की स्थिति के सकारात्मक पहलू</h5>
+      <ul>
+        <li><strong>घरेलू बंधनों से मुक्ति एवं स्वतंत्रता:</strong> भिक्षुणी संघ ने अनेक ऐसी स्त्रियों को सम्मानजनक आश्रय व स्वतंत्रता दी जो वैधव्य, बाल-विवाह, गरीबी या प्रताड़ना से त्रस्त थीं (जैसे पटाचारा, किसा गौतमी, दासी पुण्णा)।</li>
+        <li><strong>शिक्षा, शास्त्रार्थ एवं 'थेरीगाथा':</strong> मठों में स्त्रियों ने पालि व दर्शन की उच्च शिक्षा पाई। <strong>थेरीगाथा</strong> की 522 गाथाओं में अम्बपाली, खेमा, उप्पलवण्णा, सुमेधा, मित्तकाली जैसी भिक्षुणियों ने अपनी आध्यात्मिक विजय और पितृसत्ता से मुक्ति का उद्घोष किया है।</li>
+        <li><strong>उपासिकाओं (गृहस्थ महिलाओं) का उच्च सम्मान:</strong> विशाखा (मृगारमाता), मल्लिका, सुजाता और सम्राट अशोक की पुत्री <strong>संघमित्रा</strong> (जिन्होंने श्रीलंका में भिक्षुणी संघ की स्थापना की) बौद्ध धर्म के प्रचार व दान-परंपरा की स्तंभ रहीं।</li>
+        <li><strong>जाति व वर्ग से मुक्ति:</strong> नगरवधू <strong>अम्बपाली</strong> (आम्रपाली) को भी बुद्ध ने सम्मानपूर्वक भिक्षा स्वीकार कर संघ में स्थान दिया।</li>
+      </ul>
+
+      <h5>4. सीमाएँ एवं पितृसत्तात्मक प्रतिबंध</h5>
+      <ul>
+        <li><strong>अष्ट गुरुधम्म (Eight Garudhammas):</strong> भिक्षुणी संघ की स्थापना के समय बुद्ध ने 8 कठोर शर्तें रखीं—जैसे <em>100 वर्ष की वरिष्ठ भिक्षुणी को भी उसी दिन दीक्षित नवयुवक भिक्षु को झुककर प्रणाम करना होगा</em>; भिक्षुणियाँ भिक्षुओं की आलोचना नहीं कर सकतीं; उनकी दीक्षा व अनुशासन भिक्षु संघ की सहमति पर निर्भर था।</li>
+        <li><strong>गृहस्थ जीवन की तुलना में संन्यास पर जोर:</strong> कई जातक कथाओं और परवर्ती बौद्ध ग्रंथों में स्त्रियों को काम-वासना और 'माया' के रूप में चित्रित कर भिक्षुओं को उनसे सावधान रहने का उपदेश दिया गया।</li>
+        <li><strong>सामाजिक कानूनों में कम बदलाव:</strong> बौद्ध धर्म ने संघ के भीतर आध्यात्मिक समानता दी, पर सामान्य समाज में विवाह व संपत्ति संबंधी कानून मुख्यतः परंपरागत ही बने रहे।</li>
+      </ul>
+
+      <h5>5. निष्कर्ष</h5>
+      <p>इतिहासकार <strong>उमा चक्रवर्ती</strong> व <strong>आई. बी. हॉर्नर</strong> के अनुसार, अष्ट गुरुधम्म जैसी संस्थागत सीमाओं के बावजूद बौद्ध धर्म ने प्राचीन भारत में पहली बार स्त्रियों को धार्मिक एजेंसी, बौद्धिक स्वायत्तता और <em>थेरीगाथा</em> जैसा अमर साहित्यिक मंच प्रदान किया। ब्राह्मणवादी धर्मशास्त्रों की तुलना में यह स्त्रियों के लिए एक बड़ा प्रगतिशील कदम था।</p>
+      <div class="exam-tip"><strong>✍️ परीक्षा हॉल टिप:</strong> <strong>महाप्रजापति गौतमी + आनंद</strong>, <strong>थेरीगाथा</strong> (अम्बपाली, किसा गौतमी), <strong>संघमित्रा</strong> और सीमाओं में <strong>अष्ट गुरुधम्म</strong> का उल्लेख करना न भूलें।</div>
+    </div>
+  </article>
+
+  <!-- Group B (C) -->
+  <article class="pyq-card pyq-item" id="pyq-2024-b-c">
+    <div class="pyq-card-head">
+      <div class="pyq-card-head-left">
+        <span class="pyq-qnum">Group B (C) • 14 अंक • इतिहास-लेखन एवं स्रोत</span>
+        <h4>C) महिलाओं के इतिहास संबंधी स्रोतों पर प्रकाश डालें.</h4>
+      </div>
+      <a class="pyq-unit-link" href="#unit1">📖 विस्तृत नोट्स: इकाई–1 व 2 →</a>
+    </div>
+    <div class="pyq-card-body">
+      <div class="grasp-box">
+        <div class="grasp-title">⚡ 30-सेकंड में समझें (Quick Grasp)</div>
+        <ul>
+          <li><strong>स्रोत-समस्या:</strong> पारंपरिक इतिहास राजाओं, युद्धों व पुरुषों तक सीमित रहा ('His-story'); नारीवादी इतिहासकारों (गर्दा लर्नर, जोआन स्कॉट, उमा चक्रवर्ती, तनिका सरकार) ने नए स्रोतों की खोज की।</li>
+          <li><strong>अभिलेखीय/लिखित स्रोत:</strong> सरकारी जनगणना, गजेटियर, कोर्ट-रिकॉर्ड (सती/तलाक), शिलालेख, प्राचीन ग्रंथ, स्त्री-आत्मकथाएँ (<em>आमार जीवन</em>, <em>स्त्री-पुरुष तुलना</em>) व पत्रिकाएँ।</li>
+          <li><strong>गैर-अभिलेखीय स्रोत:</strong> लोकगीत (सोहर, झूमर, संताल गीत), मौखिक इतिहास, लोककथाएँ, भित्तिचित्र (मधुबनी/सोहराय), आभूषण व कलाकृतियाँ।</li>
+          <li><strong>मुख्य सावधानी:</strong> सरकारी अभिलेखों में उच्चवर्गीय झुकाव है, इसलिए आम, दलित व आदिवासी स्त्रियों की आवाज जानने हेतु गैर-अभिलेखीय स्रोतों का समन्वय जरूरी है।</li>
+        </ul>
+      </div>
+
+      <h5>1. प्रस्तावना: महिला इतिहास में स्रोतों की चुनौती</h5>
+      <p>लंबे समय तक इतिहास-लेखन केवल राजनीतिक सत्ता, राजवंशों और युद्धों का विवरण रहा, जहाँ महिलाएँ लगभग अदृश्य रहीं। 1970–80 के दशक में जेंडर इतिहासकारों ने दिखाया कि स्रोतों की कमी नहीं थी, बल्कि पारंपरिक इतिहासकारों की दृष्टि पुरुष-केंद्रित थी। महिलाओं के वास्तविक अनुभवों को पुनर्गठित करने के लिए स्रोतों को मुख्यतः दो श्रेणियों—<strong>अभिलेखीय (Archival/Literary)</strong> एवं <strong>गैर-अभिलेखीय (Non-Archival)</strong>—में बाँटा जाता है।</p>
+
+      <h5>2. अभिलेखीय एवं लिखित स्रोत (Archival & Literary Sources)</h5>
+      <ul>
+        <li><strong>राजकीय व औपनिवेशिक अभिलेख:</strong> ब्रिटिश शासन द्वारा संकलित जनगणना (Census 1871 से), जिला गजेटियर, पुलिस-थानों के रिकॉर्ड, सती व बाल-विवाह के आँकड़े, जेल-रजिस्टर और विधायी बहसें (1829 सती कानून, 1856 विधवा पुनर्विवाह, 1891 एज ऑफ कंसेंट)।</li>
+        <li><strong>न्यायिक अभिलेख (Court Records):</strong> दीवानी व फौजदारी मुकदमों की फाइलें (जैसे <em>रुक्माबाई केस 1884</em>) महिलाओं के संपत्ति, भरण-पोषण और वैवाहिक संघर्ष को उजागर करती हैं।</li>
+        <li><strong>प्राचीन व मध्यकालीन साहित्य तथा शिलालेख:</strong> वैदिक सूक्त, स्मृतियाँ, बौद्ध <em>थेरीगाथा</em>, जैन आगम, कौटिल्य का अर्थशास्त्र; सातवाहन रानी नयनिका व वाकाटक प्रभावती गुप्ता के ताम्रपत्र; तथा गुलबदन बेगम का <em>हुमायूँनामा</em> व जहाँआरा के पत्र।</li>
+        <li><strong>आधुनिक महिलाओं का स्व-लेखन (आत्मकथाएँ, डायरियाँ व पत्रिकाएँ):</strong> 19वीं–20वीं सदी में स्त्रियों ने स्वयं कलम उठाई—जैसे <strong>राससुंदरी देवी</strong> की प्रथम बंगाली आत्मकथा <em>'आमार जीवन' (1876)</em>, <strong>ताराबाई शिंदे</strong> की <em>'स्त्री-पुरुष तुलना' (1882)</em>, पंडिता रमाबाई की <em>'द हाई कास्ट हिंदू वुमन'</em>, तथा <em>बामबोधिनी</em>, <em>स्त्री दर्पण</em> व <em>तहज़ीब-ए-निस्वाँ</em> जैसी पत्रिकाएँ।</li>
+      </ul>
+
+      <h5>3. गैर-अभिलेखीय स्रोत (Non-Archival Sources)</h5>
+      <p>गरीब, निरक्षर, ग्रामीण, दलित और आदिवासी महिलाएँ लिखित अभिलेखों में बहुत कम मिलती हैं। उनके इतिहास के लिए गैर-अभिलेखीय स्रोत अमूल्य हैं:</p>
+      <ul>
+        <li><strong>मौखिक इतिहास एवं साक्षात्कार (Oral History):</strong> विभाजन (1947) की त्रासदी, तेलंगाना आंदोलन, चिपको या संताल हूल में स्त्रियों के अनुभवों को जानने हेतु उर्वशी बुटालिया (<em>The Other Side of Silence</em>) व रितु मेनन ने मौखिक इतिहास का प्रयोग किया।</li>
+        <li><strong>लोकगीत एवं लोककथाएँ:</strong> सोहर, विवाह-गीत, जंतसार (चक्की पीसने के गीत), विरह गीत तथा झारखण्ड के करम, सोहराय व हूल-गीत स्त्रियों की पीड़ा, प्रेम और विद्रोह को सजीव रखते हैं।</li>
+        <li><strong>भौतिक संस्कृति एवं लोककला:</strong> वस्त्र, आभूषण, रसोई के उपकरण तथा पारंपरिक भित्तिचित्र (मधुबनी, सोहराय, कोहबर, अल्पना) महिलाओं की रचनात्मकता व विश्वदृष्टि दर्शाते हैं।</li>
+        <li><strong>पुरातत्त्व एवं मूर्तिकला:</strong> हड़प्पा की मातृदेवी मूर्तियाँ, अजंता-खजुराहो की शिल्पकला व सती-स्तंभ (Sati Stones) तत्कालीन सामाजिक भूमिकाओं के साक्षी हैं।</li>
+      </ul>
+
+      <h5>4. स्रोतों की तुलना एवं मूल्यांकन</h5>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr><th>स्रोत का प्रकार</th><th>प्रमुख उदाहरण</th><th>सीमाएँ एवं सावधानी</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>अभिलेखीय / सरकारी</strong></td><td>जनगणना, कोर्ट फाइलें, गजेटियर</td><td>औपनिवेशिक व पुरुषवादी दृष्टिकोण; निम्न वर्ग की उपेक्षा</td></tr>
+          <tr><td><strong>साहित्यिक / आत्मकथा</strong></td><td>थेरीगाथा, हुमायूँनामा, आमार जीवन</td><td>अधिकांशतः शिक्षित एवं उच्चवर्गीय महिलाओं तक सीमित</td></tr>
+          <tr><td><strong>गैर-अभिलेखीय / मौखिक</strong></td><td>लोकगीत, साक्षात्कार, कला, मूर्तियाँ</td><td>निश्चित तिथि-क्रम (Chronology) का अभाव; स्मृति में बदलाव</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>निष्कर्ष:</strong> महिलाओं का समग्र इतिहास केवल सरकारी फाइलों से नहीं लिखा जा सकता। इतिहासकार को अभिलेखीय दस्तावेजों को 'विपरीत दिशा में पढ़कर' (Reading against the grain) तथा लोकगीतों, आत्मकथाओं व मौखिक परंपराओं से जोड़कर ही स्त्री-इतिहास की सच्ची तस्वीर गढ़नी होती है।</p>
+      <div class="exam-tip"><strong>✍️ परीक्षा हॉल टिप:</strong> स्रोतों को 2 भागों—<strong>अभिलेखीय/लिखित</strong> और <strong>गैर-अभिलेखीय/मौखिक</strong>—में बाँटकर <em>आमार जीवन</em>, <em>स्त्री-पुरुष तुलना</em>, <em>थेरीगाथा</em> और <em>उर्वशी बुटालिया (मौखिक इतिहास)</em> का नाम अवश्य लिखें।</div>
+    </div>
+  </article>
+
+  <!-- Group B (D) -->
+  <article class="pyq-card pyq-item" id="pyq-2024-b-d">
+    <div class="pyq-card-head">
+      <div class="pyq-card-head-left">
+        <span class="pyq-qnum">Group B (D) • 14 अंक • क्रांतिकारी राष्ट्रवाद</span>
+        <h4>D) औपनिवेशिक काल के दौरान क्रांतिकारी आंदोलन में महिलाओं की भूमिका का विवेचना करें.</h4>
+      </div>
+      <a class="pyq-unit-link" href="#unit8">📖 विस्तृत नोट्स: इकाई–8 →</a>
+    </div>
+    <div class="pyq-card-body">
+      <div class="grasp-box">
+        <div class="grasp-title">⚡ 30-सेकंड में समझें (Quick Grasp)</div>
+        <ul>
+          <li><strong>दोहरी भूमिका:</strong> महिलाएँ न केवल क्रांतिकारियों की 'आश्रयदाता व संदेशवाहक' थीं, बल्कि 1930 के दशक तक उन्होंने <strong>स्वयं पिस्तौल व बम उठाकर प्रत्यक्ष हमले</strong> किए।</li>
+          <li><strong>प्रारंभिक चरण (1905–1925):</strong> सरला देवी चौधुरानी, मादाम भीकाजी कामा (1907 स्टुटगार्ट ध्वज), ननिबाला देवी (प्रथम महिला राजबंदी)।</li>
+          <li><strong>उग्र क्रांतिकारी नायिकाएँ (1928–1934):</strong> दुर्गा भाभी (HSRA), <strong>अनुजा सेन (1930)</strong>, <strong>शांति घोष व सुनीति चौधरी (1931)</strong>, <strong>बीना दास (1932)</strong>, <strong>प्रीतिलता वाड्डेदार (1932)</strong>, <strong>कल्पना दत्त (चटगाँव)</strong>।</li>
+          <li><strong>सैन्य उत्कर्ष (1943):</strong> नेताजी सुभाषचंद्र बोस की INA में <strong>कैप्टन लक्ष्मी सहगल</strong> के नेतृत्व में <strong>'रानी झाँसी रेजिमेंट'</strong>।</li>
+        </ul>
+      </div>
+
+      <h5>1. प्रस्तावना</h5>
+      <p>भारतीय स्वतंत्रता संग्राम में जहाँ गाँधीवादी अहिंसक आंदोलनों ने महिलाओं को जन-सत्याग्रह से जोड़ा, वहीं बंगाल, पंजाब, उत्तर भारत और महाराष्ट्र के <strong>सशस्त्र क्रांतिकारी आंदोलनों</strong> ने भी स्त्रियों की अदम्य वीरता को उजागर किया। प्रारंभ में क्रांतिकारी संगठन महिलाओं को केवल सहायक (आश्रय देने, हथियार छिपाने, संदेश ले जाने) भूमिका में रखते थे, परंतु 1930 के दशक में महिलाओं ने स्वयं प्रत्यक्ष सशस्त्र कार्रवाइयों का नेतृत्व कर औपनिवेशिक सत्ता को हिला दिया।</p>
+
+      <h5>2. प्रारंभिक क्रांतिकारी चरण एवं सहायक भूमिका</h5>
+      <ul>
+        <li><strong>स्वदेशी से 1920 के दशक तक:</strong> सरला देवी चौधुरानी ने बंगाल में व्यायामशालाओं व 'वीराष्टमी' उत्सवों से क्रांतिकारी चेतना जगाई। <strong>मादाम भीकाजी कामा</strong> ने यूरोप से क्रांतिकारी साहित्य (<em>वन्दे मातरम्</em>) व हथियार भेजे और 1907 में स्टुटगार्ट में प्रथम भारतीय तिरंगा फहराया।</li>
+        <li><strong>ननिबाला देवी एवं दुकोरीबाला देवी:</strong> युगांतर दल की <em>ननिबाला देवी</em> (1917) हथियार छिपाने व आश्रय देने के आरोप में पकड़ी जाने वाली प्रथम महिला राजबंदियों में थीं।</li>
+        <li><strong>उत्तर भारत में HSRA की महिलाएँ:</strong> <strong>दुर्गा भाभी (दुर्गावती देवी)</strong> ने सांडर्स वध (1928) के बाद भगत सिंह को लाहौर से सुरक्षित निकालने में निर्णायक भूमिका निभाई, बॉम्बे में लेमिंग्टन रोड पर पुलिस पर गोली चलाई तथा चंद्रशेखर आजाद को पिस्तौल पहुँचाई। <em>सुशीला दीदी</em> व <em>प्रकाशवती</em> भी बम-निर्माण और गुप्त नेटवर्क की धुरी थीं।</li>
+      </ul>
+
+      <h5>3. प्रत्यक्ष सशस्त्र क्रांतिकारी कार्रवाइयाँ (1930–1934)</h5>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr><th>क्रांतिकारी वीरांगना</th><th>वर्ष व घटना</th><th>ऐतिहासिक भूमिका</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>अनुजा सेन</strong></td><td>25 अगस्त 1930 (कलकत्ता)</td><td>डलहौजी स्क्वायर में पुलिस कमिश्नर चार्ल्स टेगार्ट की कार पर बम हमले में 16 वर्ष की उम्र में शहादत।</td></tr>
+          <tr><td><strong>शांति घोष व सुनीति चौधरी</strong></td><td>14 दिसंबर 1931 (कोमिल्ला)</td><td>मात्र 14–15 वर्ष की आयु में जिला मजिस्ट्रेट चार्ल्स स्टीवंस को गोली मारकर वध किया।</td></tr>
+          <tr><td><strong>बीना दास</strong></td><td>6 फरवरी 1932 (कलकत्ता)</td><td>कलकत्ता विश्वविद्यालय के दीक्षांत समारोह में बंगाल के गवर्नर स्टैनली जैक्सन पर गोली चलाई।</td></tr>
+          <tr><td><strong>प्रीतिलता वाड्डेदार</strong></td><td>24 सितंबर 1932 (चटगाँव)</td><td>पहाड़तली यूरोपीय क्लब पर हमले का नेतृत्व किया ('Dogs and Indians not allowed' के विरुद्ध); पकड़े जाने से बचने हेतु पोटेशियम साइनाइड खाकर शहीद हुईं।</td></tr>
+          <tr><td><strong>कल्पना दत्त</strong></td><td>1930–1933 (चटगाँव)</td><td>सूर्यसेन के साथ चटगाँव शस्त्रागार कांड में बम-निर्माण व गुप्त अभियानों में सक्रिय; आजीवन कारावास हुआ।</td></tr>
+        </tbody>
+      </table></div>
+
+      <h5>4. 1942 का भारत छोड़ो व आजाद हिंद फौज (INA)</h5>
+      <ul>
+        <li><strong>1942 के भूमिगत व स्थानीय संघर्ष:</strong> <strong>मातंगिनी हाजरा</strong> (73 वर्ष) ने तामलुक में तिरंगा थामे गोलियाँ खाकर शहादत दी; <strong>अरुणा आसफ अली</strong> व <strong>उषा मेहता</strong> (गुप्त कांग्रेस रेडियो) ने भूमिगत क्रांति की कमान संभाली।</li>
+        <li><strong>रानी झाँसी रेजिमेंट (1943):</strong> सुभाषचंद्र बोस ने आजाद हिंद फौज में <strong>कैप्टन लक्ष्मी सहगल (स्वामीनाथन)</strong> के नेतृत्व में एशिया की प्रथम पूर्ण महिला सैन्य रेजिमेंट गठित की, जिसमें महिलाओं ने नियमित युद्ध प्रशिक्षण लेकर बर्मा मोर्चे पर भाग लिया।</li>
+      </ul>
+
+      <h5>5. मूल्यांकन एवं निष्कर्ष</h5>
+      <p>क्रांतिकारी आंदोलन में महिलाओं की भूमिका ने यह पारंपरिक मिथक तोड़ दिया कि स्त्रियाँ केवल अहिंसा, त्याग और गृहस्थी की ही प्रतीक हैं। यद्यपि कुछ क्रांतिकारी दलों में पहले महिलाओं को लेने में संकोच था और बाद में कई क्रांतिकारी महिलाएँ वामपंथी/लोकतांत्रिक आंदोलनों से जुड़ गईं, तथापि अनुजा सेन, प्रीतिलता वाड्डेदार, कल्पना दत्त, दुर्गा भाभी और लक्ष्मी सहगल का साहस भारतीय स्वाधीनता इतिहास का स्वर्णिम अध्याय है।</p>
+      <div class="exam-tip"><strong>✍️ परीक्षा हॉल टिप:</strong> Group A में पूछे गए <strong>अनुजा सेन</strong> व <strong>कल्पना दत्त</strong> के साथ-साथ <em>प्रीतिलता, शांति-सुनीति, बीना दास, दुर्गा भाभी</em> और <em>रानी झाँसी रेजिमेंट</em> की तालिका जरूर बनाएं।</div>
+    </div>
+  </article>
+
+  <!-- Group B (E) -->
+  <article class="pyq-card pyq-item" id="pyq-2024-b-e">
+    <div class="pyq-card-head">
+      <div class="pyq-card-head-left">
+        <span class="pyq-qnum">Group B (E) • 14 अंक • सामाजिक-धार्मिक सुधार</span>
+        <h4>E) औपनिवेशिक काल के दौरान महिलाओं के उत्थान में समाज सुधार आंदोलन की भूमिका का विश्लेषण करें.</h4>
+      </div>
+      <a class="pyq-unit-link" href="#unit6">📖 विस्तृत नोट्स: इकाई–6 →</a>
+    </div>
+    <div class="pyq-card-body">
+      <div class="grasp-box">
+        <div class="grasp-title">⚡ 30-सेकंड में समझें (Quick Grasp)</div>
+        <ul>
+          <li><strong>मुख्य प्रेरणा:</strong> 19वीं सदी में औपनिवेशिक आलोचना और भारतीय नवजागरण ने 'स्त्री-प्रश्न' (सती, बाल विवाह, विधवा दमन, अशिक्षा) को समाज सुधार के केंद्र में ला दिया।</li>
+          <li><strong>प्रमुख नायक:</strong> राजा राममोहन राय (सती अंत, 1829), ईश्वरचंद्र विद्यासागर (विधवा पुनर्विवाह, 1856), ज्योतिबा व सावित्रीबाई फुले (प्रथम बालिका स्कूल, 1848), डी. के. कर्वे, पंडिता रमाबाई, दयानंद सरस्वती, बेगम रुकैया।</li>
+          <li><strong>दो चरण:</strong> 19वीं सदी में पुरुष सुधारकों का नेतृत्व → 19वीं अंत व 20वीं सदी में स्वयं स्त्रियों (पंडिता रमाबाई, ताराबाई शिंदे, रमाबाई रानाडे, AIWC) का नेतृत्व।</li>
+          <li><strong>आलोचनात्मक सीमा:</strong> अधिकांश सुधार उच्च जाति/मध्यवर्गीय दायरे तक सीमित रहे और लक्ष्य 'आदर्श शिक्षित गृहिणी' गढ़ना था; फिर भी इसने आधुनिक नारी चेतना की नींव रखी।</li>
+        </ul>
+      </div>
+
+      <h5>1. प्रस्तावना</h5>
+      <p>19वीं शताब्दी का भारतीय सामाजिक-धार्मिक सुधार आंदोलन मुख्यतः <strong>'स्त्री-उत्थान'</strong> के इर्द-गिर्द केंद्रित था। जेम्स मिल जैसे औपनिवेशिक लेखकों ने भारतीय महिलाओं की दयनीय दशा का हवाला देकर ब्रिटिश शासन को 'सभ्य बनाने का मिशन' बताया। इसके उत्तर में भारतीय सुधारकों ने शास्त्रों, तर्क और मानवीय करुणा के आधार पर कुप्रथाओं को मिटाने और स्त्री-शिक्षा बढ़ाने का व्यापक अभियान चलाया।</p>
+
+      <h5>2. प्रमुख सुधार आंदोलनों एवं सुधारकों की भूमिका</h5>
+      <ul>
+        <li><strong>राजा राममोहन राय एवं ब्रह्म समाज (1828):</strong> उन्होंने वेदों-उपनिषदों का प्रमाण देकर सिद्ध किया कि सती प्रथा धर्मसम्मत नहीं है। उनके अनवरत संघर्ष से लॉर्ड विलियम बेंटिंक ने <strong>1829 ई. (नियम XVII)</strong> द्वारा सती प्रथा अवैध घोषित की।</li>
+        <li><strong>ईश्वरचंद्र विद्यासागर:</strong> संस्कृत शास्त्रों के बल पर उन्होंने विधवा पुनर्विवाह के पक्ष में आंदोलन चलाया, जिससे <strong>हिंदू विधवा पुनर्विवाह अधिनियम, 1856</strong> पारित हुआ। साथ ही उन्होंने बंगाल में 35 से अधिक बालिका विद्यालय खोले।</li>
+        <li><strong>ज्योतिबा फुले एवं सावित्रीबाई फुले (सत्यशोधक समाज, 1873):</strong> इन्होंने सुधार को केवल उच्च जातियों तक सीमित न रखकर जाति और पितृसत्ता दोनों पर प्रहार किया—<strong>1848 में पुणे में प्रथम बालिका विद्यालय</strong>, अछूत लड़कियों की शिक्षा और विधवाओं के लिए <em>बालहत्या प्रतिबंधक गृह</em> स्थापित किए।</li>
+        <li><strong>पश्चिमी भारत में प्रार्थना समाज, रमाबाई एवं डी. के. कर्वे:</strong> एम. जी. रानाडे, <strong>पंडिता रमाबाई</strong> (<em>आर्य महिला समाज</em>, <em>शारदा सदन</em>) तथा <strong>महर्षि डी. के. कर्वे</strong> (1896 हिंगणे विधवा आश्रम; <strong>1916 प्रथम महिला विश्वविद्यालय SNDT</strong>) ने विधवाओं और स्त्रियों को स्वावलंबी बनाया।</li>
+        <li><strong>आर्य समाज (स्वामी दयानंद सरस्वती, 1875):</strong> वैदिक समानता की बात करते हुए बाल-विवाह का विरोध किया और कन्या गुरुकुलों (जैसे जालंधर कन्या महाविद्यालय) द्वारा स्त्री-शिक्षा को बढ़ावा दिया।</li>
+        <li><strong>मुस्लिम व पारसी समाज सुधार:</strong> <strong>मुमताज अली</strong>, <strong>सर सैयद</strong> व विशेषतः <strong>बेगम रुकैया सखावत हुसैन</strong> (<em>सुल्ताना'ज़ ड्रीम</em>, सखावत मेमोरियल गर्ल्स स्कूल) ने पर्दा प्रथा का विरोध व मुस्लिम स्त्री-शिक्षा का विस्तार किया। पारसी समाज में <strong>बेहरामजी मालाबारी</strong> के प्रयासों से <em>एज ऑफ कंसेंट एक्ट (1891)</em> बना।</li>
+      </ul>
+
+      <h5>3. समाज सुधार आंदोलनों का आलोचनात्मक विश्लेषण (सीमाएँ)</h5>
+      <ul>
+        <li><strong>पितृसत्तात्मक संरक्षण का दायरा:</strong> सुमित सरकार और पार्थ चटर्जी के अनुसार अनेक पुरुष सुधारकों का लक्ष्य स्त्रियों को पूर्ण स्वायत्तता देना नहीं, बल्कि उन्हें शिक्षित कर आधुनिक मध्यवर्गीय परिवार की <em>'अच्छी पत्नी व योग्य माता'</em> बनाना था।</li>
+        <li><strong>वर्गीय एवं जातिगत सीमा:</strong> ब्रह्म समाज व प्रार्थना समाज जैसे आंदोलन मुख्यतः शहरी, उच्च जाति और मध्यवर्गीय स्त्रियों तक सीमित रहे (सिवाय फुले दंपती के); श्रमिक, दलित और आदिवासी स्त्रियों के मुद्दे प्रायः अनदेखे रहे।</li>
+        <li><strong>विधवा पुनर्विवाह का सीमित प्रभाव:</strong> कानून बनने के बाद भी सामाजिक बहिष्कार के भय से उच्च जातियों में विधवा विवाह बहुत कम हुए, जबकि कई निम्न जातियों में यह पहले से प्रचलित था।</li>
+        <li><strong>कानून बनाम व्यवहार:</strong> शारदा अधिनियम (1929) जैसे कानूनों के बावजूद समाज में बाल विवाह जारी रहे।</li>
+      </ul>
+
+      <h5>4. निष्कर्ष</h5>
+      <p>अपनी वर्गीय व वैचारिक सीमाओं के बावजूद 19वीं सदी के समाज सुधार आंदोलनों ने सदियों की जड़ता तोड़ी। इन्हीं प्रयासों से शिक्षित स्त्रियों की पहली पीढ़ी—आनंदीबाई जोशी, कादंबिनी गांगुली, ताराबाई शिंदे, पंडिता रमाबाई व सरोजिनी नायडू—उभरीं, जिन्होंने 20वीं सदी में स्वाधीनता व महिला आंदोलन का नेतृत्व संभाला।</p>
+      <div class="exam-tip"><strong>✍️ परीक्षा हॉल टिप:</strong> दोनों पक्ष संतुलित लिखें—उपलब्धियों में <em>राममोहन, विद्यासागर, फुले दंपती, कर्वे, रमाबाई, बेगम रुकैया</em> और सीमाओं में <em>पार्थ चटर्जी/सुमित सरकार का मध्यवर्गीय विश्लेषण</em>।</div>
+    </div>
+  </article>
+
+  <!-- Group B (F) -->
+  <article class="pyq-card pyq-item" id="pyq-2024-b-f">
+    <div class="pyq-card-head">
+      <div class="pyq-card-head-left">
+        <span class="pyq-qnum">Group B (F) • 14 अंक • औपनिवेशिक कानून व संविधान</span>
+        <h4>F) औपनिवेशिक काल के दौरान स्त्रियों के संवैधानिक एवं कानूनी स्थिति का आलोचनात्मक मूल्यांकन करें.</h4>
+      </div>
+      <a class="pyq-unit-link" href="#unit5">📖 विस्तृत नोट्स: इकाई–5 →</a>
+    </div>
+    <div class="pyq-card-body">
+      <div class="grasp-box">
+        <div class="grasp-title">⚡ 30-सेकंड में समझें (Quick Grasp)</div>
+        <ul>
+          <li><strong>दोहरी ब्रिटिश नीति:</strong> एक तरफ कुप्रथाओं पर <strong>सुधारवादी कानून</strong> (1829 सती, 1856 विधवा विवाह, 1891 एज ऑफ कंसेंट, 1929 शारदा एक्ट, 1937 संपत्ति अधिकार), दूसरी तरफ व्यक्तिगत कानूनों को धर्म के नाम पर <strong>रूढ़ (Rigid)</strong> बनाना।</li>
+          <li><strong>प्रथागत अधिकारों का ह्रास:</strong> जनाकी नायर व तनिका सरकार के अनुसार, धर्मशास्त्र व शरीयत के संहिताकरण से निम्न जातियों/मातृवंशीय समुदायों के लचीले पारंपरिक अधिकार भी छिन गए।</li>
+          <li><strong>संवैधानिक एवं मताधिकार विकास:</strong> 1917 सरोजिनी नायडू शिष्टमंडल → 1919 अधिनियम के बाद प्रांतों में सीमित मताधिकार (1921 मद्रास प्रथम; 1926 मुत्तुलक्ष्मी रेड्डी प्रथम विधायक) → <strong>1935 अधिनियम</strong> में आरक्षित सीटें।</li>
+          <li><strong>मूल्यांकन:</strong> कानून ने सुधार की राह खोली, पर क्रियान्वयन कमजोर रहा और मताधिकार संपत्ति/शिक्षा आधारित होने से आम महिलाएँ वंचित रहीं।</li>
+        </ul>
+      </div>
+
+      <h5>1. प्रस्तावना</h5>
+      <p>औपनिवेशिक भारत में स्त्रियों की कानूनी और संवैधानिक स्थिति विरोधाभासों से भरी थी। ब्रिटिश शासन ने स्वयं को 'सामाजिक सुधारक' के रूप में प्रस्तुत करते हुए कई प्रगतिशील कानून पारित किए, किंतु प्रशासनिक सुविधा और रूढ़िवादी वर्गों को संतुष्ट रखने के लिए व्यक्तिगत कानूनों (Personal Laws) को धार्मिक ग्रंथों से जोड़कर कठोर बना दिया।</p>
+
+      <h5>2. औपनिवेशिक काल के प्रमुख सामाजिक एवं कानूनी अधिनियम</h5>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr><th>अधिनियम एवं वर्ष</th><th>प्रमुख प्रावधान</th><th>प्रभाव एवं सीमा</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>सती निषेध नियम XVII (1829)</strong></td><td>सती प्रथा को दंडनीय अपराध घोषित किया</td><td>कानूनी रोक लगी, पर परोक्ष घटनाएँ व विधवा दमन जारी रहा</td></tr>
+          <tr><td><strong>हिंदू विधवा पुनर्विवाह अधिनियम (1856)</strong></td><td>विधवा विवाह को वैधता मिली</td><td>पुनर्विवाह पर पहले पति की संपत्ति से अधिकार छिनने की शर्त ने कई निम्न-जाति स्त्रियों का नुकसान किया</td></tr>
+          <tr><td><strong>एज ऑफ कंसेंट एक्ट (1891)</strong></td><td>लड़कियों की सहमति आयु 10 से 12 वर्ष की गई</td><td>तिलक आदि रूढ़िवादियों का विरोध; व्यवहार में जाँच कठिन थी</td></tr>
+          <tr><td><strong>शारदा अधिनियम (1929)</strong></td><td>विवाह की न्यूनतम आयु: लड़की 14, लड़का 18 वर्ष</td><td>लागू होने से पहले ही लाखों बाल-विवाह हो गए; दंड अत्यंत हल्का था</td></tr>
+          <tr><td><strong>हिंदू महिला संपत्ति अधिकार अधिनियम (1937)</strong></td><td>विधवा को पति की संपत्ति में सीमित आजीवन अधिकार</td><td>केवल जीवनपर्यंत उपभोग का अधिकार (पूर्ण स्वामित्व नहीं)</td></tr>
+          <tr><td><strong>मुस्लिम शरीयत (1937) एवं विवाह विच्छेद (1939)</strong></td><td>शरीयत लागू; मुस्लिम स्त्रियों को तलाक (ख़ुला/न्यायिक) के आधार मिले</td><td>प्रथागत संपत्ति अधिकार सीमित हुए, पर 1939 के एक्ट से तलाक में राहत मिली</td></tr>
+        </tbody>
+      </table></div>
+
+      <h5>3. स्त्रियों की संवैधानिक एवं राजनीतिक स्थिति (मताधिकार आंदोलन)</h5>
+      <ul>
+        <li><strong>1917 का ऐतिहासिक शिष्टमंडल:</strong> सरोजिनी नायडू, एनी बेसेंट और मार्गरेट कजिन्स के नेतृत्व में <em>WIA</em> के प्रतिनिधिमंडल ने मॉन्टैग्यू–चेम्सफोर्ड से महिलाओं के मताधिकार की माँग की।</li>
+        <li><strong>1919 का भारत शासन अधिनियम:</strong> यद्यपि अधिनियम ने सीधे मताधिकार नहीं दिया, पर प्रांतीय विधानमंडलों को निर्णय का अधिकार दिया। <strong>मद्रास (1921)</strong> महिलाओं को मताधिकार देने वाला प्रथम प्रांत बना; शीघ्र ही बंबई व अन्य प्रांतों ने भी सीमित मताधिकार दिया। 1926 में <strong>डॉ. मुत्तुलक्ष्मी रेड्डी</strong> मद्रास विधान परिषद की प्रथम महिला सदस्या बनीं।</li>
+        <li><strong>1935 का भारत शासन अधिनियम:</strong> इसमें महिलाओं के लिए केंद्रीय व प्रांतीय विधानमंडलों में कुछ सीटें आरक्षित की गईं और लगभग 60 लाख महिलाओं को मताधिकार मिला (1937 के चुनाव में विजयलक्ष्मी पंडित कैबिनेट मंत्री बनीं), परंतु यह मताधिकार संपत्ति, कर और पति की योग्यता पर आधारित था—सार्वभौमिक नहीं।</li>
+      </ul>
+
+      <h5>4. आलोचनात्मक मूल्यांकन</h5>
+      <ul>
+        <li><strong>व्यक्तिगत कानूनों का कठोरीकरण:</strong> इतिहासकार <strong>जनाकी नायर</strong> और <strong>फ्लैविया एग्नेस</strong> के अनुसार, ब्रिटिश अदालतों ने ब्राह्मणवादी व उलेमा व्याख्याओं को ही एकमात्र कानून मानकर लचीली लोक-परंपराओं (जहाँ तलाक व पुनर्विवाह आसान थे) को नष्ट किया।</li>
+        <li><strong>कमजोर क्रियान्वयन:</strong> 1870 के कन्या शिशु हत्या एक्ट या 1929 के शारदा एक्ट का ग्रामीण स्तर पर प्रभाव सीमित रहा।</li>
+        <li><strong>सकारात्मक विरासत:</strong> इसके बावजूद, औपनिवेशिक कानूनी बहसों और AIWC के संघर्षों ने महिलाओं को 'नागरिक' और 'विधिक व्यक्ति' के रूप में पहचान दिलाई, जो स्वतंत्र भारत के संविधान (1950) व हिंदू कोड बिल की सीधी पृष्ठभूमि बनी।</li>
+      </ul>
+      <div class="exam-tip"><strong>✍️ परीक्षा हॉल टिप:</strong> केवल अधिनियमों की सूची न लिखें; <strong>कानूनी व संवैधानिक (1919/1935 मताधिकार)</strong> दोनों पहलुओं को कवर करें और <em>जनाकी नायर</em> का आलोचनात्मक तर्क अवश्य दें।</div>
+    </div>
+  </article>
+
+  <!-- Group B (G) -->
+  <article class="pyq-card pyq-item" id="pyq-2024-b-g">
+    <div class="pyq-card-head">
+      <div class="pyq-card-head-left">
+        <span class="pyq-qnum">Group B (G) • 14 अंक • प्राचीन भारत</span>
+        <h4>G) प्राचीन काल के दौरान स्त्रियों के अधिकारों पर प्रकाश डालें।</h4>
+      </div>
+      <a class="pyq-unit-link" href="#unit5">📖 विस्तृत नोट्स: इकाई–4 व 5 →</a>
+    </div>
+    <div class="pyq-card-body">
+      <div class="grasp-box">
+        <div class="grasp-title">⚡ 30-सेकंड में समझें (Quick Grasp)</div>
+        <ul>
+          <li><strong>क्रमिक बदलाव:</strong> प्राचीन भारत में स्त्रियों के अधिकार एक जैसे नहीं रहे—<strong>ऋग्वैदिक काल</strong> में सर्वाधिक स्वतंत्रता व सम्मान, जबकि <strong>उत्तर-वैदिक व स्मृति काल</strong> में अधिकारों में भारी गिरावट आई।</li>
+          <li><strong>वैदिक अधिकार:</strong> शिक्षा (उपनयन), मंत्र रचना (लोपामुद्रा, घोषा, अपाला), सभा-विदथ में भागीदारी, वयस्क विवाह व विधवा पुनर्विवाह (नियोग)।</li>
+          <li><strong>स्मृति काल की गिरावट:</strong> मनुस्मृति द्वारा आजीवन अधीनता, बाल-विवाह, शिक्षा से वंचन और गुप्त काल में सती प्रथा (एरण अभिलेख, 510 ई.)।</li>
+          <li><strong>संपत्ति अधिकार (अपवाद):</strong> <strong>स्त्रीधन</strong> पर पूर्ण स्वामित्व तथा <em>याज्ञवल्क्य स्मृति</em> व <em>अर्थशास्त्र</em> में विधवा उत्तराधिकार व तलाक (मोक्ष) के अपेक्षाकृत उदार नियम।</li>
+        </ul>
+      </div>
+
+      <h5>1. प्रस्तावना</h5>
+      <p>प्राचीन भारतीय इतिहास (हड़प्पा व वैदिक काल से गुप्तोत्तर काल तक) में स्त्रियों के सामाजिक, शैक्षणिक, धार्मिक, आर्थिक और राजनीतिक अधिकारों में निरंतर उतार-चढ़ाव देखा गया। इतिहासकार <strong>ए. एस. अल्टेकर</strong> तथा नारीवादी विद्वानों <strong>उमा चक्रवर्ती व कुमकुम रॉय</strong> ने स्पष्ट किया है कि राज्य-निर्माण, निजी संपत्ति और वर्ण-व्यवस्था के सुदृढ़ होने के साथ-साथ स्त्रियों के अधिकार सीमित होते गए।</p>
+
+      <h5>2. कालानुसार स्त्रियों के अधिकारों का विश्लेषण</h5>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr><th>काल / परंपरा</th><th>शैक्षणिक व धार्मिक अधिकार</th><th>विवाह, संपत्ति व राजनीतिक अधिकार</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>ऋग्वैदिक काल (1500–1000 ई.पू.)</strong></td><td>उपनयन संस्कार व वेदाध्ययन; लोपामुद्रा, घोषा, अपाला, विश्ववारा द्वारा ऋचा रचना; यज्ञ में सहभागिता</td><td>वयस्क विवाह, स्वयंवर, विधवा विवाह (नियोग), सती/पर्दा का अभाव; 'सभा' व 'विदथ' में उपस्थिति</td></tr>
+          <tr><td><strong>उत्तर-वैदिक काल (1000–600 ई.पू.)</strong></td><td>उपनयन में कटौती, पर गार्गी व मैत्रेयी जैसी विदुषियाँ विद्यमान; ऐतरेय ब्राह्मण में पुत्री को 'कृपण' (दुःख का स्रोत) कहा गया</td><td>विवाह की आयु घटनी शुरू हुई; राजनीतिक सभाओं (सभा/समिति) से स्त्रियों को बाहर किया गया</td></tr>
+          <tr><td><strong>बौद्ध एवं जैन काल (6वीं सदी ई.पू.)</strong></td><td>भिक्षुणी संघ व जैन संघ में दीक्षा; निर्वाण/मोक्ष की पात्रता; थेरीगाथा की रचना</td><td>धार्मिक स्वतंत्रता मिली, पर संघ में अष्ट गुरुधम्म जैसी मर्यादाएँ भी लागू रहीं</td></tr>
+          <tr><td><strong>मौर्य व अर्थशास्त्र काल</strong></td><td>अर्थशास्त्र में स्त्रियों की आजीविका (कताई-बुनाई, गुप्तचर, अंगरक्षिका) का उल्लेख</td><td>कौटिल्य ने कुछ परिस्थितियों में स्त्री को विवाह-विच्छेद (मोक्ष) व पुनर्विवाह का अधिकार दिया; स्त्रीधन की रक्षा</td></tr>
+          <tr><td><strong>स्मृति एवं गुप्तोत्तर काल</strong></td><td>वेदाध्ययन पूर्णतः निषिद्ध; "न स्त्री स्वातन्त्र्यमर्हति" (मनुस्मृति); केवल उच्च घरानों में ललित कला शिक्षा</td><td>बाल-विवाह प्रबल, विधवा विवाह निषिद्ध, 510 ई. एरण अभिलेख में सती का प्रथम अभिलेखीय साक्ष्य; अपवाद: नयनिका, प्रभावती गुप्ता, दिद्दा शासिका रहीं</td></tr>
+        </tbody>
+      </table></div>
+
+      <h5>3. आर्थिक एवं संपत्ति संबंधी अधिकार: 'स्त्रीधन' और उत्तराधिकार</h5>
+      <ul>
+        <li><strong>स्त्रीधन पर पूर्ण अधिकार:</strong> मनु, कौटिल्य और याज्ञवल्क्य—सभी ने स्वीकार किया कि विवाह के समय व बाद में मिले उपहार व आभूषण (स्त्रीधन) पर केवल स्त्री का स्वामित्व है और सामान्यतः पति भी उसे नहीं ले सकता।</li>
+        <li><strong>विधवा का उत्तराधिकार:</strong> प्रारंभिक धर्मसूत्रों में विधवा को पैतृक संपत्ति में हिस्सा नहीं मिलता था, किंतु <strong>याज्ञवल्क्य स्मृति</strong> तथा परवर्ती भाष्यकार <strong>विज्ञानेश्वर (मिताक्षरा)</strong> और <strong>जीमूतवाहन (दायभाग)</strong> ने पुत्रहीन विधवा को पति की संपत्ति में उत्तराधिकार व भरण-पोषण का अधिकार प्रदान किया।</li>
+        <li><strong>भूमि-दान के अभिलेखीय अधिकार:</strong> सातवाहन रानी <strong>नयनिका</strong> (नानाघाट अभिलेख), वाकाटक रानी <strong>प्रभावती गुप्ता</strong> (पुणे ताम्रपत्र) तथा चोल रानियों (जैसे सेम्बियन महादेवी) के स्वतंत्र भूमि-दान और प्रशासनिक आदेश यह दर्शाते हैं कि राजपरिवार की स्त्रियों को वास्तविक संपत्ति व राजनीतिक अधिकार प्राप्त थे।</li>
+      </ul>
+
+      <h5>4. निष्कर्ष</h5>
+      <p>निष्कर्षतः, प्राचीन भारत को न तो स्त्रियों का पूर्ण 'स्वर्णयुग' कहा जा सकता है और न ही पूर्णतः अधिकारहीन युग। ऋग्वैदिक काल की व्यापक स्वतंत्रता उत्तर-वैदिक और स्मृति काल में वर्ण-जाति व संपत्ति-रक्षा के कारण सिकुड़ गई; फिर भी <em>स्त्रीधन</em>, <em>बौद्ध संघ</em>, <em>अर्थशास्त्र</em> के उदार विवाह नियम और राजवंशीय रानियों के अधिकार यह सिद्ध करते हैं कि प्राचीन काल में स्त्रियों के अधिकार बहुस्तरीय और परिवर्तनशील थे।</p>
+      <div class="exam-tip"><strong>✍️ परीक्षा हॉल टिप:</strong> कालानुसार बदलाव (ऋग्वैदिक → उत्तर-वैदिक → मौर्य/अर्थशास्त्र → स्मृति/गुप्त) को स्पष्ट तालिका में दिखाएँ और <strong>स्त्रीधन, याज्ञवल्क्य, प्रभावती गुप्ता व एरण अभिलेख (510 ई.)</strong> का उल्लेख जरूर करें।</div>
+    </div>
+  </article>
+
+  <!-- Group B (H) -->
+  <article class="pyq-card pyq-item" id="pyq-2024-b-h">
+    <div class="pyq-card-head">
+      <div class="pyq-card-head-left">
+        <span class="pyq-qnum">Group B (H) • 14 अंक • आधुनिक शिक्षा एवं महिलाएँ</span>
+        <h4>H) स्वतंत्रता प्राप्ति के पश्चात शिक्षा के क्षेत्र में महिलाओं के विकास का मूल्यांकन करें।</h4>
+      </div>
+      <a class="pyq-unit-link" href="#unit4">📖 विस्तृत नोट्स: इकाई–4 →</a>
+    </div>
+    <div class="pyq-card-body">
+      <div class="grasp-box">
+        <div class="grasp-title">⚡ 30-सेकंड में समझें (Quick Grasp)</div>
+        <ul>
+          <li><strong>ऐतिहासिक छलाँग:</strong> 1951 में महिला साक्षरता मात्र <strong>8.86%</strong> थी, जो 2011 की जनगणना में बढ़कर <strong>65.46%</strong> हुई (~7.4 गुना वृद्धि)।</li>
+          <li><strong>प्रमुख समितियाँ व नीतियाँ:</strong> दुर्गाबाई देशमुख समिति (1958–59), हंसा मेहता समिति (1962 — समान पाठ्यक्रम), कोठारी आयोग (1964–66), NPE 1986 ('महिला समाख्या'), RTE 2009 व NEP 2020।</li>
+          <li><strong>उच्च शिक्षा में उपलब्धि:</strong> विश्वविद्यालयों-कॉलेजों (AISHE) में महिला नामांकन ~48–49% तक पहुँचा; विज्ञान, चिकित्सा, प्रशासन व शोध में भारी उपस्थिति।</li>
+          <li><strong>चुनौतियाँ:</strong> ग्रामीण-शहरी व क्षेत्रीय असमानता, SC/ST महिला साक्षरता अंतराल (ST ~49.35%), माध्यमिक स्तर पर ड्रॉप-आउट और STEM में कम प्रतिनिधित्व।</li>
+        </ul>
+      </div>
+
+      <h5>1. प्रस्तावना</h5>
+      <p>1947 में स्वतंत्रता प्राप्ति के समय भारत को औपनिवेशिक शासन से अत्यंत पिछड़ी शैक्षणिक व्यवस्था विरासत में मिली थी—1951 की जनगणना में कुल महिला साक्षरता मात्र <strong>8.86%</strong> थी (जबकि पुरुष साक्षरता 27.16% थी)। स्वतंत्र भारत ने शिक्षा को लैंगिक समानता और राष्ट्र निर्माण का मुख्य आधार माना, जिसके परिणामस्वरूप संवैधानिक प्रावधानों, आयोगों और योजनाओं के माध्यम से महिला शिक्षा में अभूतपूर्व विस्तार हुआ।</p>
+
+      <h5>2. संवैधानिक आधार तथा प्रमुख आयोग एवं नीतियाँ</h5>
+      <ul>
+        <li><strong>संवैधानिक प्रावधान:</strong> अनुच्छेद 15(3) राज्यों को महिलाओं-बालिकाओं के लिए विशेष शैक्षणिक प्रावधान की शक्ति देता है; अनुच्छेद 45 एवं 86वें संशोधन (अनुच्छेद 21A / RTE 2009) ने 6–14 वर्ष की सभी बालिकाओं हेतु निःशुल्क व अनिवार्य शिक्षा सुनिश्चित की।</li>
+        <li><strong>दुर्गाबाई देशमुख समिति (1958–59):</strong> राष्ट्रीय महिला शिक्षा समिति ने लड़कियों की शिक्षा को 'विशेष समस्या' मानकर अलग बजट, छात्रावास, महिला शिक्षक और छात्रवृत्तियों की सिफारिश की।</li>
+        <li><strong>हंसा मेहता समिति (1962):</strong> इन्होंने इस रूढ़िवादी सोच को खारिज किया कि लड़कियों के लिए केवल गृहविज्ञान पढ़ाया जाए; समिति ने लड़कों और लड़कियों के लिए <strong>समान पाठ्यक्रम (Common Curriculum)</strong> की वकालत की।</li>
+        <li><strong>कोठारी आयोग (1964–66) एवं राष्ट्रीय शिक्षा नीति (1986):</strong> 1986 की नीति ने <em>'महिला सशक्तिकरण के लिए शिक्षा'</em> का दृष्टिकोण अपनाया और 1988–89 में <strong>'महिला समाख्या'</strong> कार्यक्रम शुरू किया।</li>
+        <li><strong>विशेष सरकारी योजनाएँ:</strong> सर्व शिक्षा अभियान (2001), <strong>कस्तूरबा गांधी बालिका विद्यालय (KGBV, 2004 — विशेषकर SC/ST/अल्पसंख्यक बालिकाओं हेतु)</strong>, <em>बेटी बचाओ बेटी पढ़ाओ (2015)</em>, एवं <strong>राष्ट्रीय शिक्षा नीति (NEP 2020)</strong> में <em>जेंडर इनक्लूजन फंड (Gender Inclusion Fund)</em>।</li>
+      </ul>
+
+      <h5>3. मात्रात्मक एवं गुणात्मक विकास (आँकड़े एक नज़र में)</h5>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr><th>जनगणना वर्ष</th><th>महिला साक्षरता दर</th><th>पुरुष साक्षरता दर</th><th>लैंगिक अंतराल (Gap)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1951</strong></td><td>8.86%</td><td>27.16%</td><td>18.30%</td></tr>
+          <tr><td><strong>1981</strong></td><td>29.76%</td><td>56.38%</td><td>26.62%</td></tr>
+          <tr><td><strong>2001</strong></td><td>53.67%</td><td>75.26%</td><td>21.59%</td></tr>
+          <tr><td><strong>2011</strong></td><td>65.46%</td><td>82.14%</td><td>16.68%</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>उच्च एवं व्यावसायिक शिक्षा:</strong> उच्च शिक्षा में लड़कियों की हिस्सेदारी 1950–51 में ~10% से बढ़कर वर्तमान में लगभग 48–49% तक पहुँच चुकी है। चिकित्सा, कानून, प्रबंधन, सिविल सेवा और अंतरिक्ष विज्ञान (ISRO) में महिलाएँ शीर्ष भूमिकाएँ निभा रही हैं।</li>
+      </ul>
+
+      <h5>4. मूल्यांकन: उपलब्धियाँ बनाम शेष चुनौतियाँ</h5>
+      <ul>
+        <li><strong>क्षेत्रीय व सामाजिक अंतराल:</strong> जहाँ केरल (92%+) आगे है, वहीं बिहार, राजस्थान व झारखण्ड (2011 में कुल महिला साक्षरता ~55.4% और ST महिला ~46.2%) में अभी भी काफी अंतर है।</li>
+        <li><strong>माध्यमिक स्तर पर ड्रॉप-आउट:</strong> गरीबी, घरेलू श्रम, कम उम्र में विवाह, स्कूलों की दूरी, सुरक्षा व अलग शौचालय के अभाव के कारण प्राथमिक के बाद बड़ी संख्या में लड़कियाँ पढ़ाई छोड़ देती हैं।</li>
+        <li><strong>विषयों का लैंगिक विभाजन:</strong> आज भी पारिवारिक दबाव के कारण लड़कियों को कला/शिक्षण की ओर और लड़कों को इंजीनियरिंग/STEM की ओर मोड़ने की प्रवृत्ति दिखती है।</li>
+        <li><strong>डिजिटल डिवाइड:</strong> कोविड काल और आधुनिक युग में स्मार्टफोन, इंटरनेट व तकनीकी कौशल तक लड़कियों की पहुँच लड़कों की तुलना में कम रही है।</li>
+      </ul>
+
+      <h5>5. निष्कर्ष</h5>
+      <p>स्वतंत्रता के बाद महिला शिक्षा में 8.86% से 65.46%+ की यात्रा निश्चय ही ऐतिहासिक उपलब्धि है, जिसने महिलाओं को आर्थिक आत्मनिर्भरता और सामाजिक नेतृत्व दिया। अब आवश्यकता केवल 'साक्षरता' बढ़ाने की नहीं, बल्कि ग्रामीण, दलित व आदिवासी बालिकाओं की <strong>उच्च व तकनीकी शिक्षा (STEM), सुरक्षित परिसर और डिजिटल सशक्तिकरण</strong> सुनिश्चित करने की है।</p>
+      <div class="exam-tip"><strong>✍️ परीक्षा हॉल टिप:</strong> 1951 से 2011 तक की साक्षरता तालिका बनाएं और <strong>दुर्गाबाई देशमुख समिति (1958), हंसा मेहता समिति (1962), KGBV तथा NEP 2020</strong> का नाम अवश्य लिखें।</div>
+    </div>
+  </article>
+</section>
 
 
 <div id="unit1" class="unit-section">
@@ -1670,6 +2330,22 @@ window.addEventListener("scroll",function(){
   document.getElementById("toTop").classList.toggle("show",h.scrollTop>600);
 },{passive:true});
 document.querySelectorAll(".index-list a").forEach(function(a){a.addEventListener("click",closeNav);});
+document.querySelectorAll(".drawer-pyq-list a").forEach(function(a){a.addEventListener("click",closeNav);});
+var pyqSearch=document.getElementById("pyqSearch");
+var pyqCount=document.getElementById("pyqSearchCount");
+if(pyqSearch){
+  pyqSearch.addEventListener("input",function(){
+    var q=pyqSearch.value.trim().toLowerCase();
+    var items=document.querySelectorAll("#pyq-2024 .pyq-item");
+    var shown=0;
+    items.forEach(function(item){
+      var ok=!q||item.textContent.toLowerCase().indexOf(q)!==-1;
+      item.hidden=!ok;
+      if(ok)shown++;
+    });
+    if(pyqCount)pyqCount.textContent=shown+"/"+items.length+" प्रश्न";
+  });
+}
 var links=Array.prototype.slice.call(document.querySelectorAll(".index-list a"));
 var secs=links.map(function(a){return document.querySelector(a.getAttribute("href"));}).filter(Boolean);
 var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id);});}});},{rootMargin:"-30% 0px -60% 0px"});
