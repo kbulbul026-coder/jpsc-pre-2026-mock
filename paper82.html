@@ -236,11 +236,19 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
   .pyq-banner{padding:1.25rem 1.05rem}
 }
 @media print{
-  .topbar-actions,.pyq-toc-box,.pyq-quick-bar,.footer-visit-wrap{display:none}
+  .topbar-actions,.pyq-toc-box,.pyq-quick-bar,.footer-visit-wrap,.footer-support-card{display:none}
   .pyq-card,.vsa-card{box-shadow:none;break-inside:avoid}
 }
 
-.footer-visit-wrap{display:flex;justify-content:center;margin-top:1.75rem}
+.footer-support-card{margin-top:1.75rem;padding:1.15rem 1.3rem;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(201,154,46,.5);text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.footer-support-title{font-family:'Hind',sans-serif;font-size:1.05rem;font-weight:700;color:#f7ead0;margin-bottom:.45rem}
+.footer-support-text{font-family:'Hind',sans-serif;font-size:.9rem;line-height:1.65;color:#e9e2d4;max-width:740px;margin:0 auto .85rem}
+.footer-support-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.65rem}
+.footer-support-num{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .95rem;border-radius:999px;background:rgba(44,15,22,.75);border:1px solid rgba(201,154,46,.65);color:#f7ead0;font-family:'Hind',sans-serif;font-size:.92rem;font-weight:600}
+.footer-support-copy{background:linear-gradient(135deg,var(--gold),#a67c1e);color:#2c0f16;border:none;border-radius:999px;padding:.45rem .95rem;font-family:'Hind',sans-serif;font-size:.84rem;font-weight:700;cursor:pointer;transition:.15s}
+.footer-support-copy:hover{opacity:.92;transform:translateY(-1px)}
+
+.footer-visit-wrap{display:flex;justify-content:center;margin-top:1.25rem}
 .footer-visit-box{display:inline-flex;align-items:center;gap:.65rem;padding:.55rem 1.15rem;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(201,154,46,.45);color:#f7ead0;font-family:'Hind',sans-serif;font-size:.92rem;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .footer-visit-count{display:inline-block;background:linear-gradient(135deg,var(--gold),#a67c1e);color:#2c0f16;font-weight:700;padding:.15rem .72rem;border-radius:999px;min-width:2.5rem;text-align:center;font-size:.9rem}
 
@@ -2317,6 +2325,14 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
       <li>Janaki Nair &mdash; Women and Law in Colonial India</li>
       <li>Renu Dewan (ed.) &mdash; झारखंड की नारी</li>
     </ul>
+    <div class="footer-support-card">
+      <div class="footer-support-title">&#128591; विनम्र निवेदन — कार्य को आगे बढ़ाने में सहयोग करें</div>
+      <p class="footer-support-text">इन अध्ययन पृष्ठों (HTML नोट्स व PYQ हल) को तैयार करने में काफी मेहनत और समय लगता है। यदि यह सामग्री आपके लिए उपयोगी है, तो कृपया अपनी सुविधानुसार कुछ राशि (न्यूनतम <strong>&#8377;1</strong> भी हो सकती है) सहयोग के रूप में दान करें &mdash; इससे आगे भी ऐसे उपयोगी पेज तैयार करने व कार्य जारी रखने में मदद मिलेगी।</p>
+      <div class="footer-support-row">
+        <span class="footer-support-num">&#128241; भुगतान मोबाइल नंबर (UPI): <strong>8210932813</strong></span>
+        <button type="button" class="footer-support-copy" onclick="copySupportNo(this)">&#128203; नंबर कॉपी करें</button>
+      </div>
+    </div>
     <div class="footer-visit-wrap">
       <div class="footer-visit-box" id="visitCounterBox" aria-live="polite">
         <span>&#128065;&#65039; कुल विज़िट्स (Total Visits):</span>
@@ -2360,6 +2376,13 @@ var links=Array.prototype.slice.call(document.querySelectorAll(".index-list a"))
 var secs=links.map(function(a){return document.querySelector(a.getAttribute("href"));}).filter(Boolean);
 var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id);});}});},{rootMargin:"-30% 0px -60% 0px"});
 secs.forEach(function(s){obs.observe(s);});
+function copySupportNo(btn){
+  var num="8210932813";
+  var done=function(){var old=btn.textContent;btn.textContent="✓ कॉपी हो गया!";setTimeout(function(){btn.textContent=old;},2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(num).then(done).catch(function(){window.prompt("भुगतान मोबाइल नंबर कॉपी करें:",num);});
+  }else{window.prompt("भुगतान मोबाइल नंबर कॉपी करें:",num);}
+}
 (function(){
   var countEl=document.getElementById("visitCount");
   var boxEl=document.getElementById("visitCounterBox");
