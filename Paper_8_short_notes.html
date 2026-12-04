@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>भारतीय इतिहास में जेंडर - संक्षिप्त अध्ययन नोट्स</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Devanagari & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        amberWarm: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            600: '#d97706',
+                            800: '#92400e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* प्रिंट करने के लिए विशेष स्टाइल्स */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .chapter-card {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                break-inside: avoid;
+            }
+        }
+        /* कस्टम स्क्रॉलबार */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 transition-colors duration-300 leading-relaxed antialiased">
+
+    <!-- रीडिंग प्रोग्रेस बार -->
+    <div class="fixed top-0 left-0 w-full h-1.5 bg-slate-200 dark:bg-slate-800 z-50 no-print">
+        <div id="reading-progress" class="h-full bg-gradient-to-r from-indigo-600 via-purple-600 to-amber-500 w-0 transition-all duration-150"></div>
+    </div>
+
+    <!-- शीर्ष हेडर (Sticky Header) -->
+    <header class="sticky top-1.5 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <!-- मोबाइल मेनू बटन और शीर्षक -->
+            <div class="flex items-center gap-3">
+                <button id="mobile-menu-btn" aria-label="विषय सूची खोलें" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-sm">
+                        इति
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">भारतीय इतिहास में जेंडर</h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">संक्षिप्त अध्ययन नोट्स</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- अध्ययन टूल्स (Back Link, Font Size, Dark Mode, Print) -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <a href="paper82.html" class="hidden md:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 transition" title="मुख्य Paper VIII नोट्स व 2024 PYQ पृष्ठ पर लौटें">
+                    <span>← मुख्य नोट्स</span>
+                </a>
+                <!-- फॉन्ट आकार नियंत्रण -->
+                <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 border border-slate-200 dark:border-slate-700" title="अक्षरों का आकार बदलें">
+                    <button onclick="changeFontSize(-1)" class="px-2.5 py-1 text-xs font-bold rounded-lg hover:bg-white dark:hover:bg-slate-700 transition" aria-label="अक्षर छोटे करें">अ-</button>
+                    <button onclick="resetFontSize()" class="px-2 py-1 text-xs font-medium rounded-lg hover:bg-white dark:hover:bg-slate-700 transition" aria-label="सामान्य आकार">अ</button>
+                    <button onclick="changeFontSize(1)" class="px-2.5 py-1 text-sm font-bold rounded-lg hover:bg-white dark:hover:bg-slate-700 transition" aria-label="अक्षर बड़े करें">अ+</button>
+                </div>
+
+                <!-- डार्क / लाइट मोड टॉगल -->
+                <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition border border-slate-200 dark:border-slate-700" title="थीम बदलें (दिन/रात)">
+                    <!-- Sun Icon -->
+                    <svg id="sun-icon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <!-- Moon Icon -->
+                    <svg id="moon-icon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+
+                <!-- प्रिंट बटन -->
+                <button onclick="window.print()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium transition shadow-sm" title="नोट्स प्रिंट करें या PDF सेव करें">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    <span>प्रिंट / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- मोबाइल साइडबार ओवरले -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden no-print">
+        <div id="drawer-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+        <nav class="relative w-80 max-w-[85vw] h-full bg-white dark:bg-slate-900 p-5 overflow-y-auto shadow-2xl flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
+                    <span class="font-bold text-lg text-indigo-600 dark:text-indigo-400">विषय-सूची (9 अध्याय)</span>
+                    <button id="close-drawer-btn" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <ul class="space-y-1.5 text-sm" id="mobile-nav-list">
+                    <!-- JS द्वारा या नीचे दिए गए लिंक से नेविगेशन -->
+                </ul>
+            </div>
+            <div class="pt-4 mt-6 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                <a href="paper82.html" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-medium flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700">
+                    <span>← मुख्य Paper VIII नोट्स व PYQ</span>
+                </a>
+                <button onclick="window.print()" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 text-white text-sm font-medium flex items-center justify-center gap-2">
+                    <span>प्रिंट / PDF सेव करें</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- मुख्य लेआउट -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+
+            <!-- डेस्कटॉप साइडबार (Table of Contents) -->
+            <aside class="hidden lg:block w-80 shrink-0 no-print">
+                <div class="sticky top-24 bg-white dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100 dark:border-slate-700">
+                        <h2 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                            अध्याय सूची
+                        </h2>
+                        <span id="completed-count" class="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">0/9 पढ़े गए</span>
+                    </div>
+
+                    <!-- खोज बॉक्स -->
+                    <div class="mb-3">
+                        <input type="text" id="topic-search" placeholder="विषय या शब्द खोजें..." class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <nav aria-label="अध्याय नेविगेशन">
+                        <ul id="desktop-nav-list" class="space-y-1 text-sm max-h-[65vh] overflow-y-auto pr-1">
+                            <li><a href="#topic-1" class="nav-link block px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-700/70 transition">1. महिला इतिहास के स्रोत</a></li>
+                            <li><a href="#topic-2" class="nav-link block px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-700/70 transition">2. इतिहास में जेंडर दृष्टिकोण</a></li>
+                            <li><a href="#topic-3" class="nav-link block px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-700/70 transition">3. धर्मों में महिलाओं का चित्रण</a></li>
+                            <li><a href="#topic-4" class="nav-link block px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-700/70 transition">4. महिलाएँ और शिक्षा</a></li>
+                            <li><a href="#topic-5" class="nav-link block px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-700/70 transition">5. विधिक और संवैधानिक स्थिति</a></li>
+                            <li><a href="#topic-6" class="nav-link block px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-700/70 transition">6. समाज-सुधार आंदोलन</a></li>
+                            <li><a href="#topic-7" class="nav-link block px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-700/70 transition">7. महिला आंदोलन: मुद्दे व चुनौतियाँ</a></li>
+                            <li><a href="#topic-8" class="nav-link block px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-700/70 transition">8. राजनीतिक क्षेत्र में महिलाएँ</a></li>
+                            <li><a href="#topic-9" class="nav-link block px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-700/70 transition">9. जनजातीय महिलाएँ (झारखंड संदर्भ)</a></li>
+                            <li><a href="#summary-box" class="nav-link block px-3 py-2 rounded-xl font-medium text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-slate-700/70 transition">★ मुख्य बिंदु व पुनरावृत्ति</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- मुख्य अध्ययन सामग्री -->
+            <main id="study-content" class="flex-1 min-w-0 space-y-8 text-base sm:text-[17px]">
+
+                <!-- परिचय बैनर -->
+                <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs sm:text-sm font-medium mb-4">
+                        <span>इतिहास अध्ययन मार्गदर्शिका</span>
+                        <span>•</span>
+                        <span>सभी 9 अध्याय</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-3">भारतीय इतिहास में जेंडर (Gender in Indian History)</h2>
+                    <p class="text-indigo-100 text-sm sm:text-base max-w-3xl leading-relaxed">
+                        यह अध्ययन पृष्ठ  विद्यार्थियों की समझ के अनुरूप सरल, स्पष्ट और संक्षिप्त रूप में तैयार किया गया है। आप प्रत्येक अध्याय को पढ़ने के बाद <strong>“पढ़ा हुआ चिह्नित करें”</strong> बटन दबाकर अपनी प्रगति ट्रैक कर सकते हैं।
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2.5 no-print">
+                        <a href="paper82.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/25 transition">← विस्तृत Paper VIII नोट्स व 2024 PYQ हल देखें</a>
+                    </div>
+                </div>
+
+                <!-- अध्याय 1 -->
+                <article id="topic-1" class="chapter-card scroll-mt-24 bg-white dark:bg-slate-800/90 rounded-3xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 shadow-sm transition">
+                    <div class="flex flex-wrap items-start justify-between gap-4 pb-4 mb-6 border-b border-slate-100 dark:border-slate-700">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold mb-2">अध्याय 01</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">महिला इतिहास के स्रोत: अभिलेखीय और गैर-अभिलेखीय</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Sources for History of Women: Archival & Non-archival</p>
+                        </div>
+                        <button onclick="toggleRead(1)" id="read-btn-1" class="no-print px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+                            <span>○</span> <span>पढ़ा हुआ चिह्नित करें</span>
+                        </button>
+                    </div>
+
+                    <p class="mb-5">
+                        इतिहास लिखने के लिए हमें <strong>स्रोतों (Sources)</strong> की आवश्यकता होती है। लंबे समय तक पारंपरिक इतिहास में महिलाओं के जीवन के बारे में कम लिखा गया, इसलिए इतिहासकारों ने महिलाओं का इतिहास जानने के लिए विभिन्न प्रकार के स्रोतों का उपयोग किया। इन्हें मुख्य रूप से दो भागों में बाँटा जा सकता है:
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-5 mb-6">
+                        <!-- क. अभिलेखीय स्रोत -->
+                        <div class="bg-slate-50 dark:bg-slate-900/60 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700">
+                            <h4 class="font-bold text-lg text-indigo-700 dark:text-indigo-400 mb-3">क. अभिलेखीय स्रोत (Archival Sources)</h4>
+                            <p class="text-sm mb-3 text-slate-600 dark:text-slate-300">
+                                ये वे आधिकारिक, सरकारी या संस्थागत दस्तावेज़ होते हैं जो <strong>अभिलेखागारों (Archives)</strong>, सरकारी दफ़्तरों या पुराने रिकॉर्ड रूम में सुरक्षित रखे जाते हैं।
+                            </p>
+                            <ul class="space-y-2.5 text-sm list-disc pl-5">
+                                <li><strong>सरकारी दस्तावेज़ और कानून:</strong> ब्रिटिश काल और उसके बाद के सरकारी रिकॉर्ड, जनगणना (Census) की रिपोर्टें, अदालती फ़ाइलें और विवाह, संपत्ति या शिक्षा से जुड़े कानून (जैसे सती प्रथा या बाल विवाह से जुड़े कागज़ात)।</li>
+                                <li><strong>संस्थागत रिकॉर्ड:</strong> स्कूलों, कॉलेजों, अस्पतालों या महिला सुधार संस्थाओं के रजिस्टर और रिपोर्टें, जिनसे पता चलता है कि महिलाओं ने कब और कैसे शिक्षा या सहायता प्राप्त की।</li>
+                                <li><strong>राजकीय और प्रशासनिक अभिलेख:</strong> प्राचीन और मध्यकालीन ताम्रपत्र, शिलालेख या शाही फरमान, जिनमें रानियों या महिलाओं को दिए गए दान व अधिकारों का ज़िक्र मिलता है।</li>
+                            </ul>
+                        </div>
+
+                        <!-- ख. गैर-अभिलेखीय स्रोत -->
+                        <div class="bg-slate-50 dark:bg-slate-900/60 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700">
+                            <h4 class="font-bold text-lg text-purple-700 dark:text-purple-400 mb-3">ख. गैर-अभिलेखीय स्रोत (Non-archival Sources)</h4>
+                            <p class="text-sm mb-3 text-slate-600 dark:text-slate-300">
+                                ये वे साधन हैं जो किसी सरकारी अभिलेखागार के बजाय समाज, संस्कृति, साहित्य या लोगों की यादों में मिलते हैं। महिलाओं की अनसुनी आवाज़ें यहीं से मिलती हैं।
+                            </p>
+                            <ul class="space-y-2.5 text-sm list-disc pl-5">
+                                <li><strong>साहित्य और आत्मकथाएँ:</strong> प्राचीन ग्रंथ, भक्ति और सूफी कविताएँ (जैसे मीराबाई, अक्का महादेवी या ललद्यद के पद), उपन्यास और महिलाओं द्वारा लिखी गई डायरियाँ व आत्मकथाएँ (जैसे राससुंदरी देवी की <em>आमार जीबोन</em>)।</li>
+                                <li><strong>मौखिक इतिहास (Oral History):</strong> बुज़ुर्ग महिलाओं से सुनी गई कहानियाँ, लोकगीत, कहावतें और अनुभव। लोकगीतों में अक्सर शादी-ब्याह, खेती, प्रवास और रोज़मर्रा के दुख-सुख छिपे होते हैं।</li>
+                                <li><strong>कला, पुरातत्व और दृश्य स्रोत:</strong> मूर्तियाँ, चित्रकला, सिक्के, कपड़े, गहने और घरेलू सामान। इनसे महिलाओं के पहनावे, सामाजिक स्थिति और सांस्कृतिक जीवन की झलक मिलती है।</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 p-4 rounded-r-2xl text-sm">
+                        <strong class="text-amber-800 dark:text-amber-300">महत्वपूर्ण बात:</strong> महिला इतिहास को समझने के लिए केवल बड़े राजाओं या सरकारी फ़ाइलों पर निर्भर नहीं रहना चाहिए; घर-आँगन, गीत, साहित्य और रोज़मर्रा की ज़िंदगी से जुड़े स्रोतों को भी ध्यान से पढ़ना ज़रूरी है।
+                    </div>
+                </article>
+
+                <!-- अध्याय 2 -->
+                <article id="topic-2" class="chapter-card scroll-mt-24 bg-white dark:bg-slate-800/90 rounded-3xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 shadow-sm transition">
+                    <div class="flex flex-wrap items-start justify-between gap-4 pb-4 mb-6 border-b border-slate-100 dark:border-slate-700">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold mb-2">अध्याय 02</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">इतिहास लेखन में जेंडर दृष्टिकोण की आवश्यकता</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Need for a Gendered Approach to History Writing</p>
+                        </div>
+                        <button onclick="toggleRead(2)" id="read-btn-2" class="no-print px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+                            <span>○</span> <span>पढ़ा हुआ चिह्नित करें</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-indigo-50/70 dark:bg-indigo-950/40 rounded-2xl p-5 mb-5 border border-indigo-100 dark:border-indigo-900/60">
+                        <h4 class="font-bold text-indigo-900 dark:text-indigo-300 mb-2">‘सेक्स’ (Sex) और ‘जेंडर’ (Gender) में मूल अंतर:</h4>
+                        <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                            <div class="bg-white dark:bg-slate-800 p-3.5 rounded-xl shadow-2xs">
+                                <span class="font-bold text-indigo-600 dark:text-indigo-400">1. सेक्स (Sex):</span> यह <strong>जैविक (Biological)</strong> होता है—जैसे स्त्री या पुरुष का शारीरिक गठन।
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 p-3.5 rounded-xl shadow-2xs">
+                                <span class="font-bold text-purple-600 dark:text-purple-400">2. जेंडर (Gender):</span> यह <strong>सामाजिक और सांस्कृतिक</strong> होता है—यानी समाज यह तय करता है कि किसी स्त्री या पुरुष से कैसा व्यवहार, काम या भूमिका अपेक्षित है।
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="font-bold text-lg mb-2">पारंपरिक इतिहास लेखन की कमी</h4>
+                    <p class="mb-5">
+                        पहले के इतिहास लेखन में मुख्य रूप से राजाओं के युद्ध, संधियाँ, शासन-प्रशासन और बड़े राजनीतिक बदलावों पर ध्यान दिया जाता था। इसमें पुरुषों के अनुभवों को ही ‘पूरे मानव समाज’ का अनुभव मान लिया जाता था, जबकि महिलाओं की भूमिका या तो गायब रहती थी या उन्हें केवल ‘सहायक’ या ‘अपवाद’ के रूप में दिखाया जाता था।
+                    </p>
+
+                    <h4 class="font-bold text-lg mb-3">इतिहास में जेंडर दृष्टिकोण क्यों ज़रूरी है?</h4>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-700">
+                            <div class="font-bold text-slate-900 dark:text-white mb-1">1. अधूरे इतिहास को पूरा करने के लिए</div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">समाज का आधा हिस्सा महिलाओं का है। उनके अनुभवों और योगदान के बिना किसी भी युग का इतिहास अधूरा है।</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-700">
+                            <div class="font-bold text-slate-900 dark:text-white mb-1">2. घर और सार्वजनिक जीवन को समझने के लिए</div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">इतिहास केवल दरबार या संसद में नहीं बनता; परिवार, पालन-पोषण, घरेलू श्रम और सामाजिक नियमों में भी इतिहास बनता है।</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-700">
+                            <div class="font-bold text-slate-900 dark:text-white mb-1">3. असमानता के कारण जानने के लिए</div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">यह समझने में मदद मिलती है कि संपत्ति, शिक्षा, काम और सम्मान में स्त्री-पुरुष के बीच असमानता कैसे पैदा हुई और कैसे बदली।</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-700">
+                            <div class="font-bold text-slate-900 dark:text-white mb-1">4. पुरुषों की भूमिका को बेहतर समझने के लिए</div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">जेंडर का अर्थ केवल महिलाओं का अध्ययन नहीं है, बल्कि यह भी देखना है कि मर्दानगी (Masculinity) और स्त्रीत्व (Femininity) की धारणाएँ कैसे बनीं।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- अध्याय 3 -->
+                <article id="topic-3" class="chapter-card scroll-mt-24 bg-white dark:bg-slate-800/90 rounded-3xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 shadow-sm transition">
+                    <div class="flex flex-wrap items-start justify-between gap-4 pb-4 mb-6 border-b border-slate-100 dark:border-slate-700">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold mb-2">अध्याय 03</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">धर्मों में महिलाओं का चित्रण: ब्राह्मणवादी, जैन, बौद्ध, इस्लाम और ईसाई</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Portrayal of Women in Religion: Brahmanical, Jainism, Buddhism, Islam & Christianity</p>
+                        </div>
+                        <button onclick="toggleRead(3)" id="read-btn-3" class="no-print px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+                            <span>○</span> <span>पढ़ा हुआ चिह्नित करें</span>
+                        </button>
+                    </div>
+
+                    <p class="mb-5">
+                        भारत में विभिन्न धर्मों ने महिलाओं के जीवन, आध्यात्मिक अधिकारों और सामाजिक भूमिकाओं को अलग-अलग तरह से प्रभावित किया है। हर धर्म में जहाँ एक ओर महिलाओं को सम्मान या आध्यात्मिक स्थान मिला, वहीं दूसरी ओर कई समयों में उन पर नियम और सीमाएँ भी लगाई गईं।
+                    </p>
+
+                    <div class="space-y-4 mb-6">
+                        <div class="p-4 rounded-2xl bg-orange-50/60 dark:bg-slate-900/50 border border-orange-200/70 dark:border-slate-700">
+                            <h4 class="font-bold text-orange-800 dark:text-orange-300 mb-1.5">1. ब्राह्मणवादी परंपरा (Brahmanical Tradition)</h4>
+                            <ul class="list-disc pl-5 text-sm space-y-1">
+                                <li>प्राचीन धर्मसूत्रों और स्मृतियों में एक ओर <strong>‘यत्र नार्यस्तु पूज्यन्ते...’</strong> जैसी सम्मानजनक बातें मिलती हैं, तो दूसरी ओर महिलाओं को परिवार और समाज के नियमों के भीतर रखने पर ज़ोर दिया गया।</li>
+                                <li>कई ग्रंथों में महिलाओं को बचपन में पिता, युवावस्था में पति और बुढ़ापे में पुत्र के संरक्षण में रहने की बात कही गई है।</li>
+                                <li>संपत्ति के अधिकार, वैदिक अध्ययन और कुछ अनुष्ठानों में महिलाओं की भागीदारी समय और क्षेत्र के अनुसार सीमित होती गई, हालाँकि गृहस्थ जीवन में पत्नी की भूमिका को महत्वपूर्ण माना गया।</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-amber-50/60 dark:bg-slate-900/50 border border-amber-200/70 dark:border-slate-700">
+                            <h4 class="font-bold text-amber-800 dark:text-amber-300 mb-1.5">2. जैन धर्म (Jainism)</h4>
+                            <ul class="list-disc pl-5 text-sm space-y-1">
+                                <li>जैन धर्म में महिलाओं को भिक्षुणी (साध्वी) बनने और आध्यात्मिक साधना के मार्ग पर चलने का अवसर मिला।</li>
+                                <li><strong>श्वेतांबर</strong> और <strong>दिगंबर</strong> संप्रदायों के बीच महिलाओं के मोक्ष प्राप्त करने को लेकर मतभेद रहे हैं—श्वेतांबर परंपरा मानती है कि महिलाएं भी मोक्ष प्राप्त कर सकती हैं, जबकि दिगंबर परंपरा के कुछ मतों में इसके लिए पुरुष जन्म को आवश्यक माना गया है।</li>
+                                <li>जैन समाज में महिलाओं ने धार्मिक दान, मंदिर निर्माण और साध्वी जीवन में सक्रिय भूमिका निभाई।</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-yellow-50/60 dark:bg-slate-900/50 border border-yellow-200/70 dark:border-slate-700">
+                            <h4 class="font-bold text-yellow-800 dark:text-yellow-300 mb-1.5">3. बौद्ध धर्म (Buddhism)</h4>
+                            <ul class="list-disc pl-5 text-sm space-y-1">
+                                <li>बौद्ध धर्म ने जाति और लिंग के आधार पर होने वाले कई भेदभावों को चुनौती दी।</li>
+                                <li>शुरुआत में महात्मा बुद्ध महिलाओं को संघ में शामिल करने को लेकर हिचकिचाए, लेकिन <strong>महाप्रजापति गौतमी</strong> के आग्रह और आनंद के अनुरोध पर <strong>भिक्षुणी संघ</strong> की स्थापना हुई।</li>
+                                <li>बौद्ध भिक्षुणियों ने धर्म प्रचार, शिक्षा और आध्यात्मिक जीवन में योगदान दिया, हालाँकि संघ के भीतर भिक्षुणियों के लिए भिक्षुओं की तुलना में कुछ अतिरिक्त नियम भी रखे गए।</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-emerald-50/60 dark:bg-slate-900/50 border border-emerald-200/70 dark:border-slate-700">
+                            <h4 class="font-bold text-emerald-800 dark:text-emerald-300 mb-1.5">4. इस्लाम (Islam)</h4>
+                            <ul class="list-disc pl-5 text-sm space-y-1">
+                                <li>इस्लाम के प्रारंभिक सिद्धांतों में आध्यात्मिक स्तर पर स्त्री और पुरुष को ईश्वर के सामने समान माना गया है; दोनों को प्रार्थना, नैतिकता और अच्छे कर्मों का समान उत्तरदायित्व दिया गया है।</li>
+                                <li>इस्लामी कानून (शरीयत) के अंतर्गत महिलाओं को विवाह में <strong>मेहर</strong> का अधिकार और कुछ परिस्थितियों में तलाक़ तथा संपत्ति में हिस्से का प्रावधान मिलता है।</li>
+                                <li>समय और क्षेत्र के अनुसार स्थानीय रीति-रिवाजों, पर्दा प्रथा और सामाजिक परंपराओं ने मुस्लिम महिलाओं के जीवन को अलग-अलग रूपों में प्रभावित किया।</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-sky-50/60 dark:bg-slate-900/50 border border-sky-200/70 dark:border-slate-700">
+                            <h4 class="font-bold text-sky-800 dark:text-sky-300 mb-1.5">5. ईसाई धर्म (Christianity)</h4>
+                            <ul class="list-disc pl-5 text-sm space-y-1">
+                                <li>ईसाई धर्म में प्रेम, करुणा और आध्यात्मिक समानता के मूल्यों पर ज़ोर दिया गया है। चर्च और धार्मिक समुदायों में महिलाओं ने प्रार्थना, समाज सेवा, शिक्षण और नन (Nun) के रूप में महत्वपूर्ण काम किए।</li>
+                                <li>भारत में ईसाई मिशनरियों ने विशेष रूप से लड़कियों की शिक्षा, अनाथालयों और स्वास्थ्य सेवाओं के क्षेत्र में बड़ी भूमिका निभाई।</li>
+                                <li>साथ ही, चर्च की औपचारिक नेतृत्व संरचनाओं और पारिवारिक नियमों में समय के साथ सुधार और बहस भी चलती रही।</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- तुलनात्मक तालिका -->
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white">
+                                    <th class="p-3.5 font-bold border-b border-slate-200 dark:border-slate-700">धार्मिक / दार्शनिक परंपरा</th>
+                                    <th class="p-3.5 font-bold border-b border-slate-200 dark:border-slate-700">महिलाओं से जुड़ी प्रमुख विशेषताएँ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                                <tr>
+                                    <td class="p-3.5 font-semibold">ब्राह्मणवादी परंपरा</td>
+                                    <td class="p-3.5">पारिवारिक भूमिका पर ज़ोर; समय के साथ नियमों और संरक्षण की धारणाएँ सख्त हुईं।</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-semibold">जैन धर्म</td>
+                                    <td class="p-3.5">साध्वी जीवन का अवसर; मोक्ष को लेकर श्वेतांबर व दिगंबर मतों में अंतर।</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-semibold">बौद्ध धर्म</td>
+                                    <td class="p-3.5">भिक्षुणी संघ की शुरुआत; आध्यात्मिक जीवन में महिलाओं की भागीदारी।</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-semibold">इस्लाम</td>
+                                    <td class="p-3.5">आध्यात्मिक समानता, मेहर व विरासत के प्रावधान; स्थानीय परंपराओं का प्रभाव।</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-semibold">ईसाई धर्म</td>
+                                    <td class="p-3.5">सेवा व शिक्षण में योगदान; मिशनरियों द्वारा लड़कियों की शिक्षा को बढ़ावा।</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- अध्याय 4 -->
+                <article id="topic-4" class="chapter-card scroll-mt-24 bg-white dark:bg-slate-800/90 rounded-3xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 shadow-sm transition">
+                    <div class="flex flex-wrap items-start justify-between gap-4 pb-4 mb-6 border-b border-slate-100 dark:border-slate-700">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold mb-2">अध्याय 04</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">महिलाएँ और शिक्षा: प्राचीन, मध्यकालीन, औपनिवेशिक और उत्तर-औपनिवेशिक काल</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Women and Education: Ancient, Medieval, Colonial, Post-colonial</p>
+                        </div>
+                        <button onclick="toggleRead(4)" id="read-btn-4" class="no-print px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+                            <span>○</span> <span>पढ़ा हुआ चिह्नित करें</span>
+                        </button>
+                    </div>
+
+                    <p class="mb-5">
+                        शिक्षा महिलाओं को आत्मनिर्भर बनाने, अपने अधिकार समझने और समाज में आगे बढ़ने का सबसे बड़ा माध्यम रही है। अलग-अलग ऐतिहासिक कालों में महिला शिक्षा की स्थिति इस प्रकार रही:
+                    </p>
+
+                    <div class="relative border-l-2 border-indigo-300 dark:border-indigo-700 ml-3 pl-6 space-y-6">
+                        <div>
+                            <span class="absolute -left-2.5 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white dark:border-slate-800"></span>
+                            <h4 class="font-bold text-lg text-indigo-700 dark:text-indigo-400">क. प्राचीन काल (Ancient Period)</h4>
+                            <p class="text-sm mt-1">वैदिक काल के शुरुआती दौर में कुछ महिलाओं के शिक्षित होने और वैदिक सूक्तों की रचना करने के प्रमाण मिलते हैं, जैसे <strong>गार्गी</strong> और <strong>मैत्रेयी</strong>। आगे चलकर सामाजिक नियमों में बदलाव के साथ औपचारिक शिक्षा मुख्य रूप से उच्च वर्ग या विशेष परिवारों तक सीमित होती गई, जबकि अधिकांश महिलाओं के लिए घरेलू और व्यावहारिक प्रशिक्षण ही प्रमुख रहा।</p>
+                        </div>
+
+                        <div>
+                            <span class="absolute -left-2.5 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white dark:border-slate-800"></span>
+                            <h4 class="font-bold text-lg text-indigo-700 dark:text-indigo-400">ख. मध्यकालीन काल (Medieval Period)</h4>
+                            <p class="text-sm mt-1">मध्यकाल में राजनीतिक अस्थिरता, बाल विवाह और पर्दा प्रथा जैसी सामाजिक व्यवस्थाओं के कारण सार्वजनिक स्कूलों में लड़कियों की शिक्षा सीमित हो गई। फिर भी, शाही परिवारों, कुलीन घरानों और धार्मिक या साहित्यिक परंपराओं में महिलाओं को घर पर ही पढ़ना-लिखना, संगीत, कला या धार्मिक ग्रंथों का ज्ञान दिया जाता था।</p>
+                        </div>
+
+                        <div>
+                            <span class="absolute -left-2.5 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white dark:border-slate-800"></span>
+                            <h4 class="font-bold text-lg text-indigo-700 dark:text-indigo-400">ग. औपनिवेशिक काल (Colonial Period)</h4>
+                            <ul class="text-sm mt-1 list-disc pl-5 space-y-1">
+                                <li>19वीं सदी में समाज सुधारकों और ईसाई मिशनरियों ने लड़कियों की शिक्षा के लिए स्कूल खोलने की पहल की।</li>
+                                <li><strong>सावित्रीबाई फुले</strong> और <strong>ज्योतिराव फुले</strong> ने पुणे में लड़कियों के लिए स्कूल खोलकर वंचित और सामान्य वर्ग की लड़कियों की शिक्षा के लिए ऐतिहासिक संघर्ष किया।</li>
+                                <li><strong>ईश्वरचंद्र विद्यासागर</strong>, <strong>राजा राममोहन राय</strong> और <strong>बेगम रुकैया</strong> (जिन्होंने मुस्लिम लड़कियों के लिए स्कूल खोले) जैसे सुधारकों ने महिला शिक्षा का समर्थन किया।</li>
+                                <li>हालाँकि, औपनिवेशिक दौर में भी लड़कियों की शिक्षा की दर कम थी और अक्सर उन्हें केवल ‘अच्छी पत्नी और माँ’ बनने लायक शिक्षा देने की सोच हावी रहती थी।</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <span class="absolute -left-2.5 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white dark:border-slate-800"></span>
+                            <h4 class="font-bold text-lg text-indigo-700 dark:text-indigo-400">घ. उत्तर-औपनिवेशिक काल (Post-colonial Period — 1947 के बाद)</h4>
+                            <p class="text-sm mt-1">स्वतंत्र भारत के संविधान ने बिना किसी भेदभाव के सभी बच्चों को शिक्षा का अधिकार देने की नींव रखी। पंचवर्षीय योजनाओं, नई शिक्षा नीतियों और सरकारी अभियानों (जैसे सर्व शिक्षा अभियान, कस्तूरबा गांधी बालिका विद्यालय, छात्रवृत्तियाँ और साइकिल/पोशाक योजनाएँ) से लड़कियों के स्कूल जाने की दर में बड़ा सुधार हुआ। आज महिलाएं विज्ञान, चिकित्सा, इंजीनियरिंग और प्रशासन हर क्षेत्र में आगे बढ़ रही हैं, हालाँकि ग्रामीण व दूरदराज़ इलाकों में स्कूल छोड़ने (Drop-out) की दर को कम करना अभी भी एक चुनौती है।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- अध्याय 5 -->
+                <article id="topic-5" class="chapter-card scroll-mt-24 bg-white dark:bg-slate-800/90 rounded-3xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 shadow-sm transition">
+                    <div class="flex flex-wrap items-start justify-between gap-4 pb-4 mb-6 border-b border-slate-100 dark:border-slate-700">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold mb-2">अध्याय 05</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">विधिक और संवैधानिक स्थिति: प्राचीन, मध्यकालीन, औपनिवेशिक और स्वतंत्र भारत</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Legal and Constitutional Status: Ancient, Medieval, Colonial, Post-Independent</p>
+                        </div>
+                        <button onclick="toggleRead(5)" id="read-btn-5" class="no-print px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+                            <span>○</span> <span>पढ़ा हुआ चिह्नित करें</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-700">
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-1">क. प्राचीन काल</h4>
+                            <p class="text-sm">कानून मुख्य रूप से धर्मशास्त्रों और स्मृतियों (जैसे मनुस्मृति, याज्ञवल्क्य स्मृति) पर आधारित थे। इनमें विवाह, परिवार, <strong>स्त्रीधन</strong> (महिला को विवाह या अन्य अवसरों पर मिलने वाला धन/आभूषण) और उत्तराधिकार से जुड़े नियम थे। अधिकांश व्यवस्थाएँ पितृसत्तात्मक थीं।</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-700">
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-1">ख. मध्यकालीन काल</h4>
+                            <p class="text-sm">मध्यकाल में हिंदू और मुस्लिम व्यक्तिगत कानूनों (Personal Laws) तथा स्थानीय रीति-रिवाजों के माध्यम से विवाह, तलाक़, भरण-पोषण और संपत्ति से जुड़े मामले तय होते थे। न्याय और अधिकारों का व्यवहार अक्सर व्यक्ति के वर्ग, जाति, क्षेत्र और शासक की नीतियों पर निर्भर करता था।</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-700">
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-2">ग. औपनिवेशिक काल</h4>
+                            <p class="text-sm mb-2">ब्रिटिश शासन के दौरान आधुनिक अदालतों और लिखित कानूनों की व्यवस्था शुरू हुई, लेकिन साथ ही ‘पर्सनल लॉ’ को भी मान्यता दी गई। इस दौर में कई महत्वपूर्ण कानून बने:</p>
+                            <div class="flex flex-wrap gap-2 text-xs font-medium">
+                                <span class="px-3 py-1.5 rounded-lg bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200">सती प्रथा निषेध अधिनियम (1829)</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200">हिंदू विधवा पुनर्विवाह अधिनियम (1856)</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200">बाल विवाह निरोधक अधिनियम / शारदा एक्ट (1929)</span>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
+                            <h4 class="font-bold text-emerald-900 dark:text-emerald-300 mb-2">घ. स्वतंत्र भारत (Post-Independent India) — संवैधानिक कवच</h4>
+                            <p class="text-sm mb-3">26 जनवरी 1950 को लागू <strong>भारतीय संविधान</strong> ने महिलाओं को पहली बार व्यापक संवैधानिक समानता और अधिकार दिए:</p>
+                            <ul class="grid sm:grid-cols-2 gap-2.5 text-sm mb-3">
+                                <li class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-emerald-100 dark:border-slate-700"><strong>अनुच्छेद 14:</strong> कानून के समक्ष समानता।</li>
+                                <li class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-emerald-100 dark:border-slate-700"><strong>अनुच्छेद 15:</strong> लिंग के आधार पर भेदभाव का निषेध; अनुच्छेद 15(3) महिलाओं व बच्चों के लिए विशेष प्रावधान की अनुमति देता है।</li>
+                                <li class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-emerald-100 dark:border-slate-700"><strong>अनुच्छेद 16:</strong> सरकारी नौकरियों में अवसर की समानता।</li>
+                                <li class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-emerald-100 dark:border-slate-700"><strong>अनुच्छेद 21:</strong> जीवन और व्यक्तिगत स्वतंत्रता का अधिकार।</li>
+                            </ul>
+                            <p class="text-sm">
+                                इसके अतिरिक्त <strong>हिंदू कोड बिल</strong> के कानूनों (2005 के संशोधन से बेटियों को पैतृक संपत्ति में समान अधिकार), <strong>दहेज निषेध अधिनियम</strong>, <strong>घरेलू हिंसा से महिला संरक्षण अधिनियम (2005)</strong> और <strong>कार्यस्थल पर लैंगिक उत्पीड़न निवारण अधिनियम (POSH Act, 2013)</strong> ने महिलाओं के कानूनी संरक्षण को मजबूत किया है।
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- अध्याय 6 -->
+                <article id="topic-6" class="chapter-card scroll-mt-24 bg-white dark:bg-slate-800/90 rounded-3xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 shadow-sm transition">
+                    <div class="flex flex-wrap items-start justify-between gap-4 pb-4 mb-6 border-b border-slate-100 dark:border-slate-700">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold mb-2">अध्याय 06</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">महिलाएँ और समाज-सुधार आंदोलन</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Women and Socio-religious Reform Movements</p>
+                        </div>
+                        <button onclick="toggleRead(6)" id="read-btn-6" class="no-print px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+                            <span>○</span> <span>पढ़ा हुआ चिह्नित करें</span>
+                        </button>
+                    </div>
+
+                    <p class="mb-4">
+                        19वीं और 20वीं सदी में भारत में कई समाज-सुधार आंदोलन चले। इनका उद्देश्य धर्म और समाज की उन कुरीतियों को समाप्त करना था जो समाज को कमजोर बना रही थीं—और इनमें महिलाओं से जुड़े मुद्दे सबसे प्रमुख थे।
+                    </p>
+
+                    <ul class="space-y-3 text-sm list-disc pl-5 mb-5">
+                        <li><strong>सती प्रथा का विरोध:</strong> राजा राममोहन राय ने सती प्रथा को अमानवीय बताया और इसके खिलाफ जनमत तैयार किया, जिसके परिणामस्वरूप 1829 में इसे रोकने का कानून बना।</li>
+                        <li><strong>विधवा पुनर्विवाह और बाल विवाह का विरोध:</strong> ईश्वरचंद्र विद्यासागर ने शास्त्रों का हवाला देकर विधवा पुनर्विवाह के पक्ष में संघर्ष किया और 1856 का कानून पारित कराने में महत्वपूर्ण भूमिका निभाई। बाल विवाह के खिलाफ भी समाज सुधारकों ने आवाज़ उठाई।</li>
+                        <li><strong>ब्रह्म समाज, आर्य समाज और प्रार्थना समाज:</strong> इन संस्थाओं ने अंधविश्वास, जातिगत भेदभाव, बाल विवाह और अशिक्षा के विरुद्ध काम किया तथा स्त्री शिक्षा को बढ़ावा दिया।</li>
+                        <li><strong>ज्योतिराव और सावित्रीबाई फुले का योगदान:</strong> उन्होंने न केवल लड़कियों के लिए स्कूल खोले, बल्कि विधवाओं और शोषित महिलाओं के लिए भी सहारा और सम्मान की राह बनाई।</li>
+                    </ul>
+
+                    <div class="bg-purple-50 dark:bg-purple-950/40 border-l-4 border-purple-500 p-4 rounded-r-2xl text-sm">
+                        <strong class="text-purple-800 dark:text-purple-300">सीमाएँ और महिलाओं की अपनी आवाज़:</strong> कई सुधार आंदोलन मुख्य रूप से पुरुष सुधारकों द्वारा शुरू किए गए थे, जिनमें कभी-कभी महिलाओं को ‘सुधार की पात्र’ के रूप में देखा गया। बाद में <strong>पंडिता रमाबाई</strong>, <strong>ताराबाई शिंदे</strong> और <strong>बेगम रुकैया</strong> जैसी महिलाओं ने खुद आगे आकर पितृसत्ता और सामाजिक असमानता पर तीखे और साहसी सवाल उठाए।
+                    </div>
+                </article>
+
+                <!-- अध्याय 7 -->
+                <article id="topic-7" class="chapter-card scroll-mt-24 bg-white dark:bg-slate-800/90 rounded-3xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 shadow-sm transition">
+                    <div class="flex flex-wrap items-start justify-between gap-4 pb-4 mb-6 border-b border-slate-100 dark:border-slate-700">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold mb-2">अध्याय 07</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">महिला आंदोलन: स्वतंत्रता-पूर्व और स्वतंत्रता-पश्चात, भारत: मुद्दे और चुनौतियाँ</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Women's Movements: Pre-independent & Post-independent, India: Issues & Challenges</p>
+                        </div>
+                        <button onclick="toggleRead(7)" id="read-btn-7" class="no-print px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+                            <span>○</span> <span>पढ़ा हुआ चिह्नित करें</span>
+                        </button>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-5 mb-6">
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-indigo-700 dark:text-indigo-400 mb-2">क. स्वतंत्रता-पूर्व महिला आंदोलन</h4>
+                            <ul class="text-sm list-disc pl-5 space-y-1.5">
+                                <li>20वीं सदी की शुरुआत में कई महिला संगठन बने, जैसे <strong>विमेंस इंडियन एसोसिएशन (WIA, 1917)</strong>, <strong>नेशनल काउंसिल ऑफ वुमन इन इंडिया (NCWI, 1925)</strong> और <strong>ऑल इंडिया विमेंस कॉन्फ्रेंस (AIWC, 1927)</strong>।</li>
+                                <li>इन संगठनों ने महिला शिक्षा, मताधिकार (वोट देने का अधिकार), बाल विवाह के विरोध और कानूनी सुधारों की माँग की।</li>
+                                <li>ये आंदोलन राष्ट्रीय स्वतंत्रता संग्राम से भी जुड़े थे, जिससे महिलाओं को नेतृत्व का अनुभव मिला।</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-purple-700 dark:text-purple-400 mb-2">ख. स्वतंत्रता-पश्चात महिला आंदोलन</h4>
+                            <ul class="text-sm list-disc pl-5 space-y-1.5">
+                                <li><strong>1950–1960 का दशक:</strong> संविधान लागू होने के बाद संगठित आंदोलन कुछ समय के लिए धीमा रहा।</li>
+                                <li><strong>1970–1980 का दशक (नया उभार):</strong> 1974 की <em>‘टुवर्ड्स इक्वैलिटी’</em> रिपोर्ट, महंगाई, दहेज हत्याओं के खिलाफ विरोध, पुलिस हिरासत में हिंसा और शराबबंदी (जैसे एंटी-अराख आंदोलन) पर आंदोलन तेज़ हुए।</li>
+                                <li><strong>1990 के दशक से आगे:</strong> वैश्वीकरण का प्रभाव, असंगठित क्षेत्र की महिला मज़दूरों के अधिकार, पंचायतों में आरक्षण और डिजिटल सुरक्षा प्रमुख विषय बने।</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h4 class="font-bold text-lg mb-3">भारत में प्रमुख मुद्दे और चुनौतियाँ</h4>
+                    <div class="grid sm:grid-cols-2 gap-3 text-sm">
+                        <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900/50">
+                            <strong>1. हिंसा और सुरक्षा:</strong> घरेलू हिंसा, दहेज, यौन उत्पीड़न और साइबर अपराध आज भी बड़ी समस्याएँ हैं।
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900/50">
+                            <strong>2. आर्थिक असमानता:</strong> असंगठित क्षेत्र में कम वेतन, ‘दोहरा बोझ’ (घर और बाहर का काम) तथा नेतृत्व के पदों पर कम प्रतिनिधित्व।
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900/50">
+                            <strong>3. स्वास्थ्य और पोषण:</strong> एनीमिया, मातृ स्वास्थ्य और किशोरियों के स्वास्थ्य व पोषण पर निरंतर ध्यान आवश्यक है।
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900/50">
+                            <strong>4. कानून और व्यवहार का अंतर:</strong> अच्छे कानून होने के बावजूद सामाजिक सोच, जागरूकता की कमी और न्याय में देरी से बाधा आती है।
+                        </div>
+                    </div>
+                </article>
+
+                <!-- अध्याय 8 -->
+                <article id="topic-8" class="chapter-card scroll-mt-24 bg-white dark:bg-slate-800/90 rounded-3xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 shadow-sm transition">
+                    <div class="flex flex-wrap items-start justify-between gap-4 pb-4 mb-6 border-b border-slate-100 dark:border-slate-700">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold mb-2">अध्याय 08</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">राजनीतिक क्षेत्र में महिलाएँ</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Women in Political Field: Ancient, Medieval, Freedom Struggle & Post-Independent India</p>
+                        </div>
+                        <button onclick="toggleRead(8)" id="read-btn-8" class="no-print px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+                            <span>○</span> <span>पढ़ा हुआ चिह्नित करें</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div>
+                            <h4 class="font-bold text-indigo-700 dark:text-indigo-400 mb-1.5">क. प्राचीन और मध्यकालीन शासिकाएँ</h4>
+                            <p class="text-sm">
+                                प्राचीन और मध्यकालीन भारत में कई महिलाओं ने शासन संभाला या राज्य की नीतियों को प्रभावित किया, जैसे <strong>प्रभावती गुप्त</strong>, <strong>रुद्रमादेवी</strong>, <strong>रज़िया सुल्तान</strong>, <strong>रानी दुर्गावती</strong>, <strong>चाँद बीबी</strong>, <strong>ताराबाई</strong> और <strong>अहिल्याबाई होल्कर</strong>। अहिल्याबाई होल्कर अपने न्यायप्रिय शासन, लोक कल्याणकारी कार्यों, मंदिरों व धर्मशालाओं के निर्माण और अर्थव्यवस्था के प्रबंधन के लिए विशेष रूप से जानी जाती हैं।
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-indigo-700 dark:text-indigo-400 mb-1.5">ख. गांधीवादी सत्याग्रह, क्रांतिकारी आंदोलन और आजाद हिंद फौज (INA)</h4>
+                            <ul class="text-sm list-disc pl-5 space-y-1.5">
+                                <li><strong>गांधीवादी सत्याग्रह:</strong> असहयोग आंदोलन, नमक सत्याग्रह (दांडी मार्च) और भारत छोड़ो आंदोलन में लाखों महिलाओं ने भाग लिया। <strong>सरोजिनी नायडू</strong>, <strong>कस्तूरबा गांधी</strong>, <strong>कमलादेवी चट्टोपाध्याय</strong> और <strong>अरुणा आसफ अली</strong> ने जुलूस निकाले, नमक कानून तोड़ा, धरने दिए और जेल गईं।</li>
+                                <li><strong>क्रांतिकारी आंदोलन:</strong> कई महिलाओं ने सशस्त्र क्रांतिकारी गतिविधियों में भी साहस दिखाया, जैसे <strong>प्रीतिलता वाद्देदार</strong>, <strong>कल्पना दत्ता</strong>, <strong>बीना दास</strong> और <strong>मातंगिनी हाज़रा</strong>।</li>
+                                <li><strong>आजाद हिंद फौज और झाँसी की रानी रेजिमेंट:</strong> सुभाष चंद्र बोस के नेतृत्व में बनी आजाद हिंद फौज (INA) में <strong>‘रानी झाँसी रेजिमेंट’</strong> का गठन हुआ, जिसकी कमान <strong>कैप्टन लक्ष्मी सहगल</strong> ने संभाली। यह महिलाओं के सैन्य और राष्ट्रीय संघर्ष में सीधे शामिल होने का ऐतिहासिक उदाहरण था।</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-indigo-700 dark:text-indigo-400 mb-1.5">ग. स्वतंत्र भारत: स्थानीय निकाय, राज्य और केंद्रीय राजनीति</h4>
+                            <ul class="text-sm list-disc pl-5 space-y-1.5">
+                                <li><strong>स्थानीय निकाय (पंचायती राज और नगरपालिकाएँ):</strong> <strong>73वें और 74वें संविधान संशोधनों (1992–93)</strong> ने स्थानीय निकायों में महिलाओं के लिए <strong>एक-तिहाई (33%)</strong> सीटें आरक्षित कीं, और कई राज्यों ने इसे बढ़ाकर <strong>50%</strong> तक किया। इससे लाखों ग्रामीण और शहरी महिलाएं सरपंच, वार्ड सदस्य, मेयर और पार्षद बनकर सामने आईं।</li>
+                                <li><strong>राज्य और केंद्रीय राजनीति:</strong> भारत में <strong>इंदिरा गांधी</strong> पहली महिला प्रधानमंत्री बनीं और <strong>प्रतिभा पाटिल</strong> व <strong>द्रौपदी मुर्मू</strong> जैसी महिलाएं राष्ट्रपति पद तक पहुँचीं। संसद और विधानसभाओं में महिलाओं का प्रतिनिधित्व बढ़ाने के लिए <strong>नारी शक्ति वंदन अधिनियम (106वाँ संविधान संशोधन, 2023)</strong> के माध्यम से लोकसभा और राज्य विधानसभाओं में महिलाओं के लिए एक-तिहाई आरक्षण का प्रावधान किया गया है।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- अध्याय 9 -->
+                <article id="topic-9" class="chapter-card scroll-mt-24 bg-white dark:bg-slate-800/90 rounded-3xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 shadow-sm transition">
+                    <div class="flex flex-wrap items-start justify-between gap-4 pb-4 mb-6 border-b border-slate-100 dark:border-slate-700">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-xs font-bold mb-2">अध्याय 09 • विशेष संदर्भ</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">जनजातीय महिलाओं की स्थिति और उनकी ऐतिहासिक भूमिका — झारखंड के विशेष संदर्भ में</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Status of Tribal Women & Their Historical Role — with Special Reference to Jharkhand</p>
+                        </div>
+                        <button onclick="toggleRead(9)" id="read-btn-9" class="no-print px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+                            <span>○</span> <span>पढ़ा हुआ चिह्नित करें</span>
+                        </button>
+                    </div>
+
+                    <p class="mb-5">
+                        भारत के इतिहास में जनजातीय (आदिवासी) समाजों की अपनी अलग सामाजिक संरचना, संस्कृति, जल-जंगल-ज़मीन से गहरा जुड़ाव और संघर्ष की परंपरा रही है।
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-2xl bg-emerald-50/60 dark:bg-slate-900/50 border border-emerald-200/70 dark:border-slate-700">
+                            <h4 class="font-bold text-emerald-800 dark:text-emerald-300 mb-2">जनजातीय महिलाओं की स्थिति की विशेषताएँ</h4>
+                            <ul class="text-sm list-disc pl-5 space-y-2">
+                                <li>सामान्यतः कई जनजातीय समाजों में गैर-जनजातीय पितृसत्तात्मक समाजों की तुलना में महिलाओं को कुछ मामलों में अधिक गतिशीलता, काम में हिस्सेदारी और विवाह या पारिवारिक जीवन में अपेक्षाकृत अधिक स्वायत्तता देखी जाती है।</li>
+                                <li>जनजातीय महिलाएं खेती, वनोपज इकट्ठा करने, हाट-बाज़ार में व्यापार करने और परिवार चलाने में बराबर या कई बार अधिक श्रम करती हैं।</li>
+                                <li><strong>चुनौतियाँ:</strong> कई पारंपरिक व्यवस्थाओं में ज़मीन के मालिकाना हक, ग्राम सभा या पारंपरिक पंचायतों में निर्णय लेने की भूमिका में सीमाएँ, विस्थापन, गरीबी, शिक्षा व स्वास्थ्य सुविधाओं की कमी जैसी समस्याएँ जनजातीय महिलाओं को प्रभावित करती हैं।</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-amber-50/60 dark:bg-slate-900/50 border border-amber-200/70 dark:border-slate-700">
+                            <h4 class="font-bold text-amber-800 dark:text-amber-300 mb-2">ऐतिहासिक भूमिका और झारखंड के संदर्भ में संघर्ष</h4>
+                            <ul class="text-sm list-disc pl-5 space-y-2">
+                                <li><strong>झारखंड</strong> (संथाल, मुंडा, उराँव, हो, भूमिज आदि प्रमुख जनजातियों की भूमि) में औपनिवेशिक शासन, ज़मींदारों, महाजनों और बाहरी शोषण के खिलाफ हुए आंदोलनों में महिलाओं ने महत्वपूर्ण भूमिका निभाई।</li>
+                                <li><strong>संथाल हूल (1855–56)</strong> में <strong>फूलो</strong> और <strong>झानो</strong> (सिदो-कान्हू की बहनें) का नाम संघर्ष और साहस के प्रतीक के रूप में याद किया जाता है।</li>
+                                <li><strong>बिरसा मुंडा के उलगुलान (1899–1900)</strong> तथा अन्य आदिवासी आंदोलनों में महिलाओं ने संदेश पहुँचाने, रसद जुटाने, परिवार व खेतों को संभालने और संघर्ष में साथ देने की भूमिका निभाई।</li>
+                                <li><strong>जल, जंगल, ज़मीन के आंदोलन:</strong> खनन, बाँध, उद्योगों या परियोजनाओं के कारण होने वाले विस्थापन के खिलाफ आंदोलनों में झारखंड की जनजातीय महिलाओं ने अग्रिम पंक्ति में खड़े होकर अपनी ज़मीन, जंगल और आजीविका को बचाने के लिए संघर्ष किया है।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- संक्षेप में याद रखने योग्य मुख्य बिंदु -->
+                <section id="summary-box" class="scroll-mt-24 bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 shadow-md">
+                    <h3 class="text-xl sm:text-2xl font-bold mb-4 flex items-center gap-2">
+                        <span class="text-amber-400">★</span> संक्षेप में याद रखने योग्य मुख्य बिंदु
+                    </h3>
+                    <ul class="space-y-3 text-slate-200 text-sm sm:text-base list-disc pl-5">
+                        <li>महिला इतिहास को समझने के लिए <strong>अभिलेखीय और गैर-अभिलेखीय दोनों स्रोतों</strong> की ज़रूरत होती है।</li>
+                        <li><strong>जेंडर दृष्टिकोण</strong> से इतिहास पढ़ने पर समाज की संरचना, असमानता और बदलाव की असली तस्वीर सामने आती है।</li>
+                        <li><strong>शिक्षा, कानून, समाज-सुधार, महिला आंदोलन, राजनीति और जनजातीय संघर्षों</strong> ने मिलकर भारत में महिलाओं की स्थिति को आकार दिया है, और समानता व न्याय की यात्रा आज भी निरंतर जारी है।</li>
+                    </ul>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- फुटर -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400 no-print">
+        <p>भारतीय इतिहास में जेंडर .संक्षिप्त अध्ययन नोट्स &bull; <a href="paper82.html" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">मुख्य Paper VIII पृष्ठ (विस्तृत नोट्स + 2024 PYQ)</a></p>
+    </footer>
+
+    <!-- ऊपर जाने का बटन (Back to Top) -->
+    <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="सबसे ऊपर जाएँ" class="fixed bottom-6 right-6 p-3 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg opacity-0 pointer-events-none transition-all duration-300 no-print">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
+    <script>
+        // 1. डार्क / लाइट थीम टॉगल
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        // सिस्टम थीम या सेव की गई थीम जांचें
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            localStorage.setItem('theme', htmlElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // 2. फॉन्ट आकार नियंत्रण
+        let currentFontSize = 17;
+        const studyContent = document.getElementById('study-content');
+
+        function changeFontSize(delta) {
+            currentFontSize = Math.min(22, Math.max(14, currentFontSize + delta));
+            studyContent.style.fontSize = currentFontSize + 'px';
+        }
+
+        function resetFontSize() {
+            currentFontSize = 17;
+            studyContent.style.fontSize = '';
+        }
+
+        // 3. मोबाइल मेनू ड्रॉअर
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const closeDrawerBtn = document.getElementById('close-drawer-btn');
+        const drawerBackdrop = document.getElementById('drawer-backdrop');
+        const desktopNavList = document.getElementById('desktop-nav-list');
+        const mobileNavList = document.getElementById('mobile-nav-list');
+
+        // डेस्कटॉप नेविगेशन लिंक मोबाइल में कॉपी करें
+        mobileNavList.innerHTML = desktopNavList.innerHTML;
+
+        function openDrawer() {
+            mobileDrawer.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+            mobileDrawer.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openDrawer);
+        closeDrawerBtn.addEventListener('click', closeDrawer);
+        drawerBackdrop.addEventListener('click', closeDrawer);
+        mobileNavList.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeDrawer);
+        });
+
+        // 4. अध्ययन प्रगति (पढ़ा हुआ चिह्नित करें)
+        let readTopics = JSON.parse(localStorage.getItem('readGenderTopics') || '[]');
+
+        function updateReadUI() {
+            for (let i = 1; i <= 9; i++) {
+                const btn = document.getElementById(`read-btn-${i}`);
+                const card = document.getElementById(`topic-${i}`);
+                if (!btn || !card) continue;
+
+                if (readTopics.includes(i)) {
+                    btn.innerHTML = '<span>✓</span> <span>पढ़ा हुआ</span>';
+                    btn.className = 'no-print px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow-2xs';
+                    card.classList.add('ring-2', 'ring-emerald-500/40');
+                } else {
+                    btn.innerHTML = '<span>○</span> <span>पढ़ा हुआ चिह्नित करें</span>';
+                    btn.className = 'no-print px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5';
+                    card.classList.remove('ring-2', 'ring-emerald-500/40');
+                }
+            }
+            const countBadge = document.getElementById('completed-count');
+            if (countBadge) {
+                countBadge.textContent = `${readTopics.length}/9 पढ़े गए`;
+            }
+        }
+
+        function toggleRead(topicNum) {
+            if (readTopics.includes(topicNum)) {
+                readTopics = readTopics.filter(n => n !== topicNum);
+            } else {
+                readTopics.push(topicNum);
+            }
+            localStorage.setItem('readGenderTopics', JSON.stringify(readTopics));
+            updateReadUI();
+        }
+
+        updateReadUI();
+
+        // 5. विषय खोज फ़िल्टर
+        const topicSearch = document.getElementById('topic-search');
+        topicSearch.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            const articles = document.querySelectorAll('article.chapter-card');
+            articles.forEach(article => {
+                const text = article.textContent.toLowerCase();
+                article.style.display = text.includes(query) ? 'block' : 'none';
+            });
+        });
+
+        // 6. रीडिंग प्रोग्रेस बार और सक्रिय अध्याय हाइलाइट
+        const progressBar = document.getElementById('reading-progress');
+        const backToTopBtn = document.getElementById('back-to-top');
+        const navLinks = document.querySelectorAll('#desktop-nav-list a');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            progressBar.style.width = progress + '%';
+
+            if (scrollTop > 400) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+
+            // सक्रिय अध्याय हाइलाइट करें
+            let currentId = '';
+            document.querySelectorAll('article[id], section[id]').forEach(sec => {
+                if (sec.offsetParent !== null && scrollTop >= sec.offsetTop - 160) {
+                    currentId = sec.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('bg-indigo-100', 'dark:bg-indigo-900/50', 'text-indigo-700', 'dark:text-indigo-300', 'font-semibold');
+                if (link.getAttribute('href') === `#${currentId}`) {
+                    link.classList.add('bg-indigo-100', 'dark:bg-indigo-900/50', 'text-indigo-700', 'dark:text-indigo-300', 'font-semibold');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -252,6 +252,19 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
 .footer-visit-box{display:inline-flex;align-items:center;gap:.65rem;padding:.55rem 1.15rem;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(201,154,46,.45);color:#f7ead0;font-family:'Hind',sans-serif;font-size:.92rem;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .footer-visit-count{display:inline-block;background:linear-gradient(135deg,var(--gold),#a67c1e);color:#2c0f16;font-weight:700;padding:.15rem .72rem;border-radius:999px;min-width:2.5rem;text-align:center;font-size:.9rem}
 
+/* ---------- Short Notes Link Banner & Unit Pill ---------- */
+.short-notes-card{background:linear-gradient(135deg,#fff9ec 0%,#fdf1d6 100%);border:1.5px solid var(--gold);border-left:6px solid var(--maroon);border-radius:var(--radius);padding:1.25rem 1.45rem;margin:0 0 1.6rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;box-shadow:var(--shadow-sm)}
+.short-notes-info{flex:1;min-width:240px}
+.short-notes-badge{display:inline-block;background:var(--maroon);color:#fff;font-family:'Hind',sans-serif;font-size:.76rem;font-weight:700;padding:.18rem .72rem;border-radius:999px;margin-bottom:.4rem}
+.short-notes-info h2{font-family:'Hind',sans-serif;font-size:1.18rem;color:var(--maroon-d);margin:0 0 .25rem;line-height:1.4}
+.short-notes-info p{font-size:.92rem;color:var(--ink);margin:0;line-height:1.55}
+.short-notes-btn{display:inline-flex;align-items:center;gap:.45rem;background:linear-gradient(135deg,var(--maroon),var(--maroon-d));color:#fff;text-decoration:none;font-family:'Hind',sans-serif;font-size:.94rem;font-weight:700;padding:.72rem 1.25rem;border-radius:12px;box-shadow:0 4px 12px rgba(92,18,32,.22);transition:.2s;white-space:nowrap}
+.short-notes-btn:hover{background:linear-gradient(135deg,#a1263b,var(--maroon));transform:translateY(-2px)}
+.unit-short-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:-.6rem 0 1.25rem}
+.unit-short-link{display:inline-flex;align-items:center;gap:.35rem;padding:.36rem .85rem;border-radius:999px;background:#fff8e6;border:1px solid var(--gold);color:var(--maroon-d);text-decoration:none;font-family:'Hind',sans-serif;font-size:.84rem;font-weight:600;transition:.18s}
+.unit-short-link:hover{background:var(--maroon);border-color:var(--maroon);color:#fff}
+@media print{.short-notes-card,.unit-short-bar{display:none}}
+
 </style>
 </head>
 <body>
@@ -264,6 +277,7 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
     <div class="topbar-actions">
       <a class="topbar-pill gold" href="#pyq-2024">📝 2024 हल</a>
       <a class="topbar-pill" href="#unit1">📚 इकाइयाँ (1–9)</a>
+      <a class="topbar-pill" href="Paper_8_short_notes.html" title="संक्षिप्त अध्ययन नोट्स (9 अध्याय)">⚡ संक्षिप्त नोट्स</a>
     </div>
   </div>
   <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
@@ -278,6 +292,13 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
     <p>नौ इकाइयाँ &bull; परीक्षा-उपयोगी सामग्री</p>
   </div>
   <div class="drawer-body">
+
+        <section class="index-card" style="padding:.85rem .9rem;margin-bottom:1rem;border-top-color:var(--maroon);background:#fff9ec;">
+          <h2 style="font-size:1.05rem;margin-bottom:.55rem;">⚡ संक्षिप्त अध्ययन नोट्स</h2>
+          <ul class="drawer-pyq-list" style="margin-bottom:0;">
+            <li><a href="Paper_8_short_notes.html" style="font-weight:700;border-left-color:var(--maroon);background:#fff;">📖 Paper VIII Short Notes (सभी 9 अध्याय) →</a></li>
+          </ul>
+        </section>
 
         <section class="index-card" style="padding:.85rem .9rem;margin-bottom:1rem;border-top-color:var(--gold);">
           <h2 style="font-size:1.05rem;margin-bottom:.65rem;">📝 वर्ष 2024 पेपर–8 हल (PYQ)</h2>
@@ -381,6 +402,16 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
     
     <main class="container">
 
+<!-- ======= SHORT NOTES LINK CARD ======= -->
+<section class="short-notes-card" aria-label="संक्षिप्त अध्ययन नोट्स लिंक">
+  <div class="short-notes-info">
+    <span class="short-notes-badge">⚡ त्वरित पुनरावृत्ति • 9 अध्याय</span>
+    <h2>भारतीय इतिहास में जेंडर — संक्षिप्त अध्ययन नोट्स (Short Notes)</h2>
+    <p>परीक्षा से पहले कम समय में सभी 9 इकाइयों के प्रमुख बिंदु, डार्क मोड, सर्च व प्रगति ट्रैकर के साथ सरल संक्षिप्त नोट्स पढ़ें।</p>
+  </div>
+  <a class="short-notes-btn" href="Paper_8_short_notes.html">⚡ संक्षिप्त नोट्स खोलें &rarr;</a>
+</section>
+
 
   <!-- 1. बैकग्राउंड को धुंधला करने वाला पर्दा (Overlay) -->
   
@@ -407,6 +438,7 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
       <a class="pyq-jump-btn" href="#pyq-2024-group-a">✍️ Group A (10 अति लघु)</a>
       <a class="pyq-jump-btn" href="#pyq-2024-group-b">📚 Group B (8 दीर्घ उत्तर)</a>
       <a class="pyq-jump-btn" href="#unit1">📖 सीधे इकाई 1–9 नोट्स पर जाएँ ↓</a>
+      <a class="pyq-jump-btn" href="Paper_8_short_notes.html">⚡ संक्षिप्त नोट्स (Short Notes) &rarr;</a>
     </div>
   </div>
 
@@ -950,6 +982,7 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
 
 <div id="unit1" class="unit-section">
     <h2>इकाई–1 : महिलाओं के इतिहास के स्रोत : अभिलेखीय एवं गैर-अभिलेखीय</h2>
+    <div class="unit-short-bar"><a class="unit-short-link" href="Paper_8_short_notes.html#topic-1">⚡ इस इकाई के संक्षिप्त नोट्स पढ़ें &rarr;</a></div>
 
     <h3>1. ऐतिहासिक एवं सैद्धांतिक परिप्रेक्ष्य</h3>
     <p>
@@ -1107,6 +1140,7 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
 
 <div id="unit2" class="unit-section">
     <h2>इकाई–2 : गैर-अभिलेखीय स्रोत (Non-Archival Sources) – महिलाओं के इतिहास का पुनर्निर्माण</h2>
+    <div class="unit-short-bar"><a class="unit-short-link" href="Paper_8_short_notes.html#topic-2">⚡ इस इकाई के संक्षिप्त नोट्स पढ़ें &rarr;</a></div>
 
     <h3>1. ऐतिहासिक एवं सैद्धांतिक परिप्रेक्ष्य</h3>
     <p>
@@ -1253,6 +1287,7 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
 
 <div id="unit3" class="unit-section">
     <h2>इकाई–3 : धर्म में महिलाओं का चित्रण : ब्राह्मणवादी, जैन, बौद्ध, इस्लाम एवं ईसाई धर्म</h2>
+    <div class="unit-short-bar"><a class="unit-short-link" href="Paper_8_short_notes.html#topic-3">⚡ इस इकाई के संक्षिप्त नोट्स पढ़ें &rarr;</a></div>
 
     <h3>1. ऐतिहासिक एवं सैद्धांतिक परिप्रेक्ष्य</h3>
     <p>
@@ -1408,6 +1443,7 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
 
 <div id="unit4" class="unit-section">
     <h2>इकाई–4 : महिलाएँ और शिक्षा : प्राचीन, मध्यकालीन, औपनिवेशिक एवं उत्तर-औपनिवेशिक काल</h2>
+    <div class="unit-short-bar"><a class="unit-short-link" href="Paper_8_short_notes.html#topic-4">⚡ इस इकाई के संक्षिप्त नोट्स पढ़ें &rarr;</a></div>
 
     <h3>1. ऐतिहासिक एवं सैद्धांतिक परिप्रेक्ष्य</h3>
     <p>
@@ -1546,6 +1582,7 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
 
 <div id="unit5" class="unit-section">
     <h2>इकाई–5 : कानूनी एवं संवैधानिक स्थिति : प्राचीन से स्वतंत्रोत्तर भारत तक</h2>
+    <div class="unit-short-bar"><a class="unit-short-link" href="Paper_8_short_notes.html#topic-5">⚡ इस इकाई के संक्षिप्त नोट्स पढ़ें &rarr;</a></div>
 
     <h3>1. ऐतिहासिक एवं सैद्धांतिक परिप्रेक्ष्य</h3>
     <p>
@@ -1703,6 +1740,7 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
 
 <div id="unit6" class="unit-section">
     <h2>इकाई–6 : महिलाएँ और सामाजिक-धार्मिक सुधार आंदोलन</h2>
+    <div class="unit-short-bar"><a class="unit-short-link" href="Paper_8_short_notes.html#topic-6">⚡ इस इकाई के संक्षिप्त नोट्स पढ़ें &rarr;</a></div>
 
     <h3>1. ऐतिहासिक एवं सैद्धांतिक परिप्रेक्ष्य</h3>
     <p>
@@ -1855,6 +1893,7 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
 
 <div id="unit7" class="unit-section">
     <h2>इकाई–7 : महिला आंदोलन : स्वतंत्रता-पूर्व एवं स्वतंत्रोत्तर भारत – मुद्दे एवं चुनौतियाँ</h2>
+    <div class="unit-short-bar"><a class="unit-short-link" href="Paper_8_short_notes.html#topic-7">⚡ इस इकाई के संक्षिप्त नोट्स पढ़ें &rarr;</a></div>
 
     <h3>1. ऐतिहासिक एवं सैद्धांतिक परिप्रेक्ष्य</h3>
     <p>
@@ -2000,6 +2039,7 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
 
 <div id="unit8" class="unit-section">
     <h2>इकाई–8 : राजनीतिक क्षेत्र में महिलाएँ : शासिकाएँ, गाँधीवादी सत्याग्रह, क्रांतिकारी आंदोलन, आई.एन.ए. एवं स्वतंत्रोत्तर राजनीति</h2>
+    <div class="unit-short-bar"><a class="unit-short-link" href="Paper_8_short_notes.html#topic-8">⚡ इस इकाई के संक्षिप्त नोट्स पढ़ें &rarr;</a></div>
 
     <h3>1. ऐतिहासिक एवं सैद्धांतिक परिप्रेक्ष्य</h3>
     <p>
@@ -2160,6 +2200,7 @@ body{font-family:'Noto Serif Devanagari','Hind',Georgia,serif;background:var(--p
 
 <div id="unit9" class="unit-section">
     <h2>इकाई–9 : आदिवासी महिलाओं की स्थिति एवं ऐतिहासिक भूमिका – झारखंड के विशेष संदर्भ में</h2>
+    <div class="unit-short-bar"><a class="unit-short-link" href="Paper_8_short_notes.html#topic-9">⚡ इस इकाई के संक्षिप्त नोट्स पढ़ें &rarr;</a></div>
 
     <h3>1. ऐतिहासिक एवं सैद्धांतिक परिप्रेक्ष्य</h3>
     <p>
