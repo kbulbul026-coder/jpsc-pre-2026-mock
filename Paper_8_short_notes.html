@@ -692,7 +692,13 @@
     </div>
 
     <!-- फुटर -->
-    <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400 no-print">
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400 no-print space-y-4">
+        <div class="flex justify-center">
+            <div id="visitCounterBox" aria-live="polite" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <span>👁️ कुल विज़िट्स (Total Visits):</span>
+                <span id="visitCount" class="inline-block bg-indigo-600 text-white font-bold px-3 py-0.5 rounded-full min-w-[2.5rem] text-center">...</span>
+            </div>
+        </div>
         <p>भारतीय इतिहास में जेंडर .संक्षिप्त अध्ययन नोट्स &bull; <a href="paper82.html" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">मुख्य Paper VIII पृष्ठ (विस्तृत नोट्स + 2024 PYQ)</a></p>
     </footer>
 
@@ -840,6 +846,34 @@
                 }
             });
         });
+
+        // 7. विज़िटर काउंटर (Abacus + hits.sh फ़ॉलबैक)
+        (function () {
+            const countEl = document.getElementById('visitCount');
+            const boxEl = document.getElementById('visitCounterBox');
+            if (!countEl || !boxEl) return;
+
+            const controller = typeof AbortController === 'function' ? new AbortController() : null;
+            const timer = controller ? setTimeout(() => controller.abort(), 5000) : null;
+
+            fetch('https://abacus.jasoncameron.dev/hit/kbulbul026-coder.github.io/paper8-short-notes', controller ? { signal: controller.signal } : {})
+                .then(res => {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.json();
+                })
+                .then(data => {
+                    if (timer) clearTimeout(timer);
+                    if (typeof data.value === 'number') {
+                        countEl.textContent = data.value.toLocaleString('en-IN');
+                    } else {
+                        throw new Error('Invalid payload');
+                    }
+                })
+                .catch(() => {
+                    if (timer) clearTimeout(timer);
+                    boxEl.innerHTML = '<img src="https://hits.sh/kbulbul026-coder.github.io/jpsc-pre-2026-mock/Paper_8_short_notes.html.svg?style=for-the-badge&label=Total%20Visits&color=4f46e5&labelColor=1e293b" alt="Total Visits" style="height:26px;border-radius:6px;display:block;">';
+                });
+        })();
     </script>
 </body>
 </html>
