@@ -151,8 +151,73 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
       text-align: center;
+    }
+
+    .support-card {
+      max-width: 760px;
+      width: 100%;
+      background: linear-gradient(135deg, #fffdf5, #fef3c7);
+      border: 1.5px solid #f59e0b;
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 16px rgba(217, 119, 6, 0.12);
+      color: #451a03;
+    }
+
+    .support-card h3 {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .support-card p {
+      font-size: 0.91rem;
+      line-height: 1.65;
+      color: #57360e;
+      margin-bottom: 12px;
+    }
+
+    .support-pay-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .support-number-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1.5px solid #d97706;
+      color: #78350f;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .support-copy-btn {
+      background: linear-gradient(135deg, #b45309, #d97706);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .support-copy-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
     }
 
     .visit-counter {
@@ -257,6 +322,15 @@
     </div>
 
     <footer class="page-footer">
+      <div class="support-card">
+        <h3>🙏 विनम्र निवेदन — कार्य को आगे बढ़ाने में सहयोग करें</h3>
+        <p>इन अध्ययन पृष्ठों (HTML नोट्स व PYQ हल) को तैयार करने में काफी मेहनत और समय लगता है। यदि यह सामग्री आपके लिए उपयोगी है, तो कृपया अपनी सुविधानुसार कुछ राशि (न्यूनतम <strong>₹1</strong> भी हो सकती है) सहयोग के रूप में दान करें — इससे आगे भी ऐसे उपयोगी पेज तैयार करने व कार्य जारी रखने में मदद मिलेगी।</p>
+        <div class="support-pay-row">
+          <span class="support-number-pill">📱 भुगतान मोबाइल नंबर (UPI): <strong>8210932813</strong></span>
+          <button type="button" class="support-copy-btn" onclick="copySupportNo(this)">📋 नंबर कॉपी करें</button>
+        </div>
+      </div>
+
       <div class="visit-counter" id="visitCounterBox" aria-live="polite">
         <span>👁️ कुल विज़िट्स (Total Visits):</span>
         <span class="visit-count-badge" id="visitCount">...</span>
@@ -266,6 +340,22 @@
   </div>
 
   <script>
+    function copySupportNo(btn) {
+      var num = "8210932813";
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = "✓ कॉपी हो गया!";
+        setTimeout(function () { btn.textContent = old; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(done).catch(function () {
+          window.prompt("भुगतान मोबाइल नंबर कॉपी करें:", num);
+        });
+      } else {
+        window.prompt("भुगतान मोबाइल नंबर कॉपी करें:", num);
+      }
+    }
+
     (function () {
       const countEl = document.getElementById("visitCount");
       const boxEl = document.getElementById("visitCounterBox");
