@@ -612,7 +612,18 @@ footer .reading-card ul{margin:0;padding-left:1.1rem;list-style:disc}
     background: #fff !important;
     border-color: #888 !important;
   }
+  .footer-support-card, .footer-visit-wrap { display: none !important; }
 }
+.footer-support-card{max-width:760px;margin:1.75rem auto 0;padding:1.15rem 1.3rem;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(253,230,138,.45);text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.footer-support-title{font-size:1.05rem;font-weight:700;color:#fde68a;margin-bottom:.45rem}
+.footer-support-text{font-size:.91rem;line-height:1.65;color:#f3effc;margin:0 auto .85rem}
+.footer-support-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.65rem}
+.footer-support-num{display:inline-flex;align-items:center;gap:.4rem;padding:.44rem .95rem;border-radius:999px;background:rgba(26,21,40,.55);border:1px solid rgba(253,230,138,.6);color:#fef3c7;font-size:.92rem;font-weight:600}
+.footer-support-copy{background:linear-gradient(135deg,#f59e0b,#d97706);color:#1a1528;border:none;border-radius:999px;padding:.46rem .98rem;font-family:inherit;font-size:.84rem;font-weight:700;cursor:pointer;transition:.15s}
+.footer-support-copy:hover{opacity:.92;transform:translateY(-1px)}
+.footer-visit-wrap{display:flex;justify-content:center;margin-top:1.2rem}
+.footer-visit-box{display:inline-flex;align-items:center;gap:.6rem;padding:.52rem 1.1rem;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(253,230,138,.4);color:#f3effc;font-size:.9rem;font-weight:600}
+.footer-visit-count{display:inline-block;background:#fde68a;color:#2e1065;font-weight:800;padding:.15rem .7rem;border-radius:999px;min-width:2.4rem;text-align:center}
 </style>
 </head>
 <body>
@@ -4447,6 +4458,20 @@ footer .reading-card ul{margin:0;padding-left:1.1rem;list-style:disc}
       </ul>
     </div>
   </div>
+  <div class="footer-support-card">
+    <div class="footer-support-title">🙏 विनम्र निवेदन — कार्य को आगे बढ़ाने में सहयोग करें</div>
+    <p class="footer-support-text">इन अध्ययन पृष्ठों (HTML नोट्स व PYQ हल) को तैयार करने में काफी मेहनत और समय लगता है। यदि यह सामग्री आपके लिए उपयोगी है, तो कृपया अपनी सुविधानुसार कुछ राशि (न्यूनतम <strong>₹1</strong> भी हो सकती है) सहयोग के रूप में दान करें — इससे आगे भी ऐसे उपयोगी पेज तैयार करने व कार्य जारी रखने में मदद मिलेगी।</p>
+    <div class="footer-support-row">
+      <span class="footer-support-num">📱 भुगतान मोबाइल नंबर (UPI): <strong>8210932813</strong></span>
+      <button type="button" class="footer-support-copy" onclick="copySupportNo(this)">📋 नंबर कॉपी करें</button>
+    </div>
+  </div>
+  <div class="footer-visit-wrap">
+    <div class="footer-visit-box" id="visitCounterBox" aria-live="polite">
+      <span>👁️ कुल विज़िट्स (Total Visits):</span>
+      <span class="footer-visit-count" id="visitCount">...</span>
+    </div>
+  </div>
 </footer>
 <button aria-label="ऊपर जाएँ" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
@@ -4536,6 +4561,41 @@ footer .reading-card ul{margin:0;padding-left:1.1rem;list-style:disc}
     }, { rootMargin: "-25% 0px -65% 0px" });
     sections.forEach(function (section) { observer.observe(section); });
   }
+})();
+
+function copySupportNo(btn) {
+  var num = "8210932813";
+  var done = function () {
+    var old = btn.textContent;
+    btn.textContent = "✓ कॉपी हो गया!";
+    setTimeout(function () { btn.textContent = old; }, 2000);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(num).then(done).catch(function () {
+      window.prompt("भुगतान मोबाइल नंबर कॉपी करें:", num);
+    });
+  } else {
+    window.prompt("भुगतान मोबाइल नंबर कॉपी करें:", num);
+  }
+}
+
+(function () {
+  var countEl = document.getElementById("visitCount");
+  var boxEl = document.getElementById("visitCounterBox");
+  if (!countEl || !boxEl) return;
+  var controller = typeof AbortController === "function" ? new AbortController() : null;
+  var timer = controller ? setTimeout(function () { controller.abort(); }, 5000) : null;
+  fetch("https://abacus.jasoncameron.dev/hit/kbulbul026-coder.github.io/paper5-57", controller ? { signal: controller.signal } : {})
+    .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+    .then(function (data) {
+      if (timer) clearTimeout(timer);
+      if (typeof data.value === "number") { countEl.textContent = data.value.toLocaleString("en-IN"); }
+      else { throw new Error("Invalid payload"); }
+    })
+    .catch(function () {
+      if (timer) clearTimeout(timer);
+      boxEl.innerHTML = '<img src="https://hits.sh/kbulbul026-coder.github.io/jpsc-pre-2026-mock/57.html.svg?style=for-the-badge&label=Total%20Visits&color=f59e0b&labelColor=2e1065" alt="Total Visits" style="height:26px;border-radius:6px;display:block;">';
+    });
 })();
 </script>
 </body>
