@@ -1368,8 +1368,42 @@
       .pdf-iframe-wrap iframe { height: 480px; }
     }
     @media print {
-      .pdf-viewer-card, .pyq-toc-card, .pyq-promo-card { display: none !important; }
+      .pdf-viewer-card, .pyq-toc-card, .pyq-promo-card, .footer-support-card, .footer-visit-wrap { display: none !important; }
       .pyq-answer-card, .vsa-card { box-shadow: none; break-inside: avoid; }
+    }
+
+    .footer-support-card {
+      margin-top: 1.6rem;
+      padding: 1.15rem 1.3rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(240, 215, 165, .45);
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+    }
+    .footer-support-title { font-size: 1.05rem; font-weight: 700; color: #f0d7a5; margin-bottom: .45rem; }
+    .footer-support-text { font-size: .92rem; line-height: 1.65; color: #dce6de; max-width: 740px; margin: 0 auto .85rem; }
+    .footer-support-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .65rem; }
+    .footer-support-num {
+      display: inline-flex; align-items: center; gap: .4rem; padding: .42rem .95rem;
+      border-radius: 999px; background: rgba(18, 34, 26, .75); border: 1px solid rgba(240, 215, 165, .6);
+      color: #f0d7a5; font-size: .92rem; font-weight: 600;
+    }
+    .footer-support-copy {
+      background: linear-gradient(135deg, #d4a84f, #b08531); color: #16261e; border: none;
+      border-radius: 999px; padding: .45rem .95rem; font-family: inherit; font-size: .84rem;
+      font-weight: 700; cursor: pointer; transition: .15s;
+    }
+    .footer-support-copy:hover { opacity: .92; transform: translateY(-1px); }
+    .footer-visit-wrap { display: flex; justify-content: center; margin-top: 1.1rem; }
+    .footer-visit-box {
+      display: inline-flex; align-items: center; gap: .6rem; padding: .52rem 1.1rem;
+      border-radius: 999px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(240, 215, 165, .42);
+      color: #f0d7a5; font-size: .9rem; font-weight: 600;
+    }
+    .footer-visit-count {
+      display: inline-block; background: #f0d7a5; color: #16261e; font-weight: 800;
+      padding: .14rem .7rem; border-radius: 999px; min-width: 2.4rem; text-align: center;
     }
 
 </style>
@@ -9225,6 +9259,20 @@
         <li>McPherson — <em>Report on Survey and Settlement of Santal Parganas</em>.</li>
       </ol>
       <a class="back-top" href="#top">↑ पृष्ठ के शीर्ष पर जाएँ</a>
+      <div class="footer-support-card">
+        <div class="footer-support-title">🙏 विनम्र निवेदन — कार्य को आगे बढ़ाने में सहयोग करें</div>
+        <p class="footer-support-text">इन अध्ययन पृष्ठों (HTML नोट्स व PYQ हल) को तैयार करने में काफी मेहनत और समय लगता है। यदि यह सामग्री आपके लिए उपयोगी है, तो कृपया अपनी सुविधानुसार कुछ राशि (न्यूनतम <strong>₹1</strong> भी हो सकती है) सहयोग के रूप में दान करें — इससे आगे भी ऐसे उपयोगी पेज तैयार करने व कार्य जारी रखने में मदद मिलेगी।</p>
+        <div class="footer-support-row">
+          <span class="footer-support-num">📱 भुगतान मोबाइल नंबर (UPI): <strong>8210932813</strong></span>
+          <button type="button" class="footer-support-copy" onclick="copySupportNo(this)">📋 नंबर कॉपी करें</button>
+        </div>
+      </div>
+      <div class="footer-visit-wrap">
+        <div class="footer-visit-box" id="visitCounterBox" aria-live="polite">
+          <span>👁️ कुल विज़िट्स (Total Visits):</span>
+          <span class="footer-visit-count" id="visitCount">...</span>
+        </div>
+      </div>
       <div class="footer-note">
         शैक्षणिक उपयोग हेतु तैयार मास्टर HTML ढाँचा। पुस्तक-सूची के नाम और वर्तनी को अंतिम उपयोग से पहले
         उपलब्ध मूल संस्करण/पुस्तकालय सूची से मिलाना उचित होगा।
@@ -9478,6 +9526,41 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateProgress, { passive: true });
   updateProgress();
 });
+
+function copySupportNo(btn) {
+  const num = '8210932813';
+  const done = () => {
+    const old = btn.textContent;
+    btn.textContent = '✓ कॉपी हो गया!';
+    setTimeout(() => { btn.textContent = old; }, 2000);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(num).then(done).catch(() => {
+      window.prompt('भुगतान मोबाइल नंबर कॉपी करें:', num);
+    });
+  } else {
+    window.prompt('भुगतान मोबाइल नंबर कॉपी करें:', num);
+  }
+}
+
+(() => {
+  const countEl = document.getElementById('visitCount');
+  const boxEl = document.getElementById('visitCounterBox');
+  if (!countEl || !boxEl) return;
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 5000) : null;
+  fetch('https://abacus.jasoncameron.dev/hit/kbulbul026-coder.github.io/paper7-combined', controller ? { signal: controller.signal } : {})
+    .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    .then(data => {
+      if (timer) clearTimeout(timer);
+      if (typeof data.value === 'number') countEl.textContent = data.value.toLocaleString('en-IN');
+      else throw new Error('Invalid payload');
+    })
+    .catch(() => {
+      if (timer) clearTimeout(timer);
+      boxEl.innerHTML = '<img src="https://hits.sh/kbulbul026-coder.github.io/jpsc-pre-2026-mock/PaperVII_SantalParganas_QA_Notes_Combined.html.svg?style=for-the-badge&label=Total%20Visits&color=d4a84f&labelColor=16261e" alt="Total Visits" style="height:26px;border-radius:6px;display:block;">';
+    });
+})();
 
 </script>
 </body>
