@@ -156,35 +156,99 @@
     }
 
     .support-card {
-      max-width: 760px;
+      position: relative;
+      overflow: hidden;
+      max-width: 860px;
       width: 100%;
-      background: linear-gradient(135deg, #fffdf5, #fef3c7);
+      background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.22), transparent 55%),
+                  linear-gradient(135deg, #fffef9 0%, #fef7e0 55%, #fdecc8 100%);
       border: 1.5px solid #f59e0b;
-      border-radius: 16px;
-      padding: 18px 20px;
-      box-shadow: 0 4px 16px rgba(217, 119, 6, 0.12);
+      border-radius: 22px;
+      padding: 26px 26px 24px;
+      box-shadow: 0 12px 32px rgba(180, 83, 9, 0.14), 0 2px 6px rgba(180, 83, 9, 0.08);
       color: #451a03;
+      text-align: left;
+    }
+
+    .support-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #92400e, #d97706, #fbbf24, #d97706, #92400e);
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .support-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(217, 119, 6, 0.4);
+      color: #92400e;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     .support-card h3 {
-      font-size: 1.06rem;
+      font-size: clamp(1.12rem, 2.2vw, 1.32rem);
       font-weight: 800;
-      color: #92400e;
-      margin-bottom: 6px;
+      color: #78350f;
+      margin-bottom: 8px;
+      line-height: 1.35;
     }
 
     .support-card p {
-      font-size: 0.91rem;
-      line-height: 1.65;
+      font-size: 0.93rem;
+      line-height: 1.7;
       color: #57360e;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .support-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .support-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      color: #78350f;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .support-pay-box {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(217, 119, 6, 0.45);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.08);
     }
 
     .support-pay-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
     }
 
@@ -192,14 +256,19 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #ffffff;
-      border: 1.5px solid #d97706;
       color: #78350f;
-      font-weight: 800;
-      font-size: 0.96rem;
-      padding: 7px 14px;
-      border-radius: 999px;
-      letter-spacing: 0.4px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.2px;
+    }
+
+    .support-number-pill strong {
+      font-size: 1.05rem;
+      color: #451a03;
+      background: #fef3c7;
+      padding: 2px 9px;
+      border-radius: 8px;
+      border: 1px solid #f59e0b;
     }
 
     .support-copy-btn {
@@ -207,42 +276,54 @@
       color: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 8px 15px;
+      padding: 8px 16px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.15s ease;
+      box-shadow: 0 4px 10px rgba(180, 83, 9, 0.24);
+      transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .support-copy-btn:hover {
-      opacity: 0.92;
+      opacity: 0.95;
       transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(180, 83, 9, 0.3);
+    }
+
+    .support-apps-note {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: #92400e;
+      font-weight: 600;
     }
 
     .support-qr-wrap {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px dashed rgba(217, 119, 6, 0.4);
+      background: linear-gradient(160deg, #18181b, #09090b);
+      border: 2px solid #f59e0b;
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      box-shadow: 0 10px 26px rgba(69, 26, 3, 0.22);
       display: flex;
       flex-direction: column;
       align-items: center;
+      text-align: center;
       gap: 10px;
     }
 
     .support-qr-label {
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: #92400e;
+      color: #fde68a;
+      letter-spacing: 0.2px;
     }
 
     .support-qr-img {
       width: 100%;
-      max-width: 230px;
+      max-width: 210px;
       height: auto;
-      border-radius: 14px;
-      border: 2px solid #f59e0b;
-      box-shadow: 0 6px 20px rgba(69, 26, 3, 0.18);
+      border-radius: 12px;
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
       display: block;
       background: #0b0b0d;
     }
@@ -252,26 +333,49 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
+      width: 100%;
     }
 
     .support-qr-link {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 4px;
       text-decoration: none;
-      background: #ffffff;
-      color: #92400e;
-      border: 1.5px solid #d97706;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fef3c7;
+      border: 1px solid rgba(251, 191, 36, 0.5);
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.82rem;
+      padding: 5px 12px;
+      font-size: 0.78rem;
       font-weight: 700;
       transition: background 0.15s ease, transform 0.15s ease;
     }
 
     .support-qr-link:hover {
-      background: #fef3c7;
+      background: rgba(245, 158, 11, 0.25);
       transform: translateY(-1px);
+    }
+
+    @media (max-width: 720px) {
+      .support-card {
+        padding: 22px 16px 20px;
+        text-align: center;
+      }
+
+      .support-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .support-highlights,
+      .support-pay-row {
+        justify-content: center;
+      }
+
+      .support-qr-img {
+        max-width: 220px;
+      }
     }
 
     .visit-counter {
@@ -377,32 +481,46 @@
 
     <footer class="page-footer">
       <div class="support-card">
-        <h3>🙏 विनम्र निवेदन — कार्य को आगे बढ़ाने में सहयोग करें</h3>
-        <p>इन अध्ययन पृष्ठों (HTML नोट्स व PYQ हल) को तैयार करने में काफी मेहनत और समय लगता है। यदि यह सामग्री आपके लिए उपयोगी है, तो कृपया अपनी सुविधानुसार कुछ राशि (न्यूनतम <strong>₹1</strong> भी हो सकती है) सहयोग के रूप में दान करें — इससे आगे भी ऐसे उपयोगी पेज तैयार करने व कार्य जारी रखने में मदद मिलेगी।</p>
-        <div class="support-pay-row">
-          <span class="support-number-pill">📱 भुगतान मोबाइल नंबर (UPI): <strong>8210932813</strong></span>
-          <button type="button" class="support-copy-btn" onclick="copySupportNo(this)">📋 नंबर कॉपी करें</button>
-        </div>
-        <div class="support-qr-wrap">
-          <div class="support-qr-label">📷 QR कोड स्कैन करके सहयोग करें (PhonePe / किसी भी UPI ऐप से)</div>
-          <img
-            src="MY_QR_PAGE_AccountQRCodeState%20Bank%20of%20India%20-%207165_DARK_THEME.png"
-            alt="UPI भुगतान QR कोड - Bulbul Kumari (8210932813)"
-            class="support-qr-img"
-            loading="lazy"
-          >
-          <div class="support-qr-actions">
-            <a
-              href="MY_QR_PAGE_AccountQRCodeState%20Bank%20of%20India%20-%207165_DARK_THEME.png"
-              download="SBI_UPI_QR_7165.png"
-              class="support-qr-link"
-            >⬇️ QR डाउनलोड करें</a>
-            <a
-              href="MY_QR_PAGE_AccountQRCodeState%20Bank%20of%20India%20-%207165_DARK_THEME.png"
-              target="_blank"
-              rel="noopener"
-              class="support-qr-link"
-            >🔍 पूरा आकार देखें</a>
+        <div class="support-grid">
+          <div class="support-content">
+            <span class="support-kicker">🙏 विनम्र निवेदन • शैक्षिक सहयोग</span>
+            <h3>कार्य को आगे बढ़ाने में सहयोग करें</h3>
+            <p>इन अध्ययन पृष्ठों (HTML नोट्स व PYQ हल) को तैयार करने में काफी मेहनत और समय लगता है। यदि यह सामग्री आपके लिए उपयोगी है, तो कृपया अपनी सुविधानुसार कुछ राशि (न्यूनतम <strong>₹1</strong> भी हो सकती है) सहयोग के रूप में दान करें — इससे आगे भी ऐसे उपयोगी पेज तैयार करने व कार्य जारी रखने में मदद मिलेगी।</p>
+            <div class="support-highlights">
+              <span class="support-chip">📚 संपूर्ण नोट्स व PYQ</span>
+              <span class="support-chip">🚫 विज्ञापन-मुक्त मंच</span>
+              <span class="support-chip">⚡ नए पेपर अपडेट</span>
+            </div>
+            <div class="support-pay-box">
+              <div class="support-pay-row">
+                <span class="support-number-pill">📱 UPI नंबर: <strong>8210932813</strong></span>
+                <button type="button" class="support-copy-btn" onclick="copySupportNo(this)">📋 नंबर कॉपी करें</button>
+              </div>
+              <div class="support-apps-note">PhonePe &bull; Google Pay &bull; Paytm &bull; BHIM UPI स्वीकार्य</div>
+            </div>
+          </div>
+
+          <div class="support-qr-wrap">
+            <div class="support-qr-label">📷 स्कैन करके तुरंत सहयोग करें</div>
+            <img
+              src="MY_QR_PAGE_AccountQRCodeState%20Bank%20of%20India%20-%207165_DARK_THEME.png"
+              alt="UPI भुगतान QR कोड - Bulbul Kumari (8210932813)"
+              class="support-qr-img"
+              loading="lazy"
+            >
+            <div class="support-qr-actions">
+              <a
+                href="MY_QR_PAGE_AccountQRCodeState%20Bank%20of%20India%20-%207165_DARK_THEME.png"
+                download="SBI_UPI_QR_7165.png"
+                class="support-qr-link"
+              >⬇️ QR डाउनलोड</a>
+              <a
+                href="MY_QR_PAGE_AccountQRCodeState%20Bank%20of%20India%20-%207165_DARK_THEME.png"
+                target="_blank"
+                rel="noopener"
+                class="support-qr-link"
+              >🔍 बड़ा देखें</a>
+            </div>
           </div>
         </div>
       </div>
