@@ -220,6 +220,60 @@
       transform: translateY(-1px);
     }
 
+    .support-qr-wrap {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(217, 119, 6, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .support-qr-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    .support-qr-img {
+      width: 100%;
+      max-width: 230px;
+      height: auto;
+      border-radius: 14px;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 6px 20px rgba(69, 26, 3, 0.18);
+      display: block;
+      background: #0b0b0d;
+    }
+
+    .support-qr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .support-qr-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      background: #ffffff;
+      color: #92400e;
+      border: 1.5px solid #d97706;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .support-qr-link:hover {
+      background: #fef3c7;
+      transform: translateY(-1px);
+    }
+
     .visit-counter {
       display: inline-flex;
       align-items: center;
@@ -328,6 +382,28 @@
         <div class="support-pay-row">
           <span class="support-number-pill">📱 भुगतान मोबाइल नंबर (UPI): <strong>8210932813</strong></span>
           <button type="button" class="support-copy-btn" onclick="copySupportNo(this)">📋 नंबर कॉपी करें</button>
+        </div>
+        <div class="support-qr-wrap">
+          <div class="support-qr-label">📷 QR कोड स्कैन करके सहयोग करें (PhonePe / किसी भी UPI ऐप से)</div>
+          <img
+            src="MY_QR_PAGE_AccountQRCodeState%20Bank%20of%20India%20-%207165_DARK_THEME.png"
+            alt="UPI भुगतान QR कोड - Bulbul Kumari (8210932813)"
+            class="support-qr-img"
+            loading="lazy"
+          >
+          <div class="support-qr-actions">
+            <a
+              href="MY_QR_PAGE_AccountQRCodeState%20Bank%20of%20India%20-%207165_DARK_THEME.png"
+              download="SBI_UPI_QR_7165.png"
+              class="support-qr-link"
+            >⬇️ QR डाउनलोड करें</a>
+            <a
+              href="MY_QR_PAGE_AccountQRCodeState%20Bank%20of%20India%20-%207165_DARK_THEME.png"
+              target="_blank"
+              rel="noopener"
+              class="support-qr-link"
+            >🔍 पूरा आकार देखें</a>
+          </div>
         </div>
       </div>
 
