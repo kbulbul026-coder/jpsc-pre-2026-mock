@@ -43,7 +43,52 @@
       font-size: 1rem;
       color: #64748b;
       max-width: 760px;
-      margin: 0 auto;
+      margin: 0 auto 16px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .header-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+
+    .header-action-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.94;
+    }
+
+    .btn-about {
+      background: #fbbf24;
+      color: #0f172a;
+      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.28);
+    }
+
+    .btn-share {
+      background: #25D366;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-wa-feedback {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      border: 1px solid #c7d2fe;
     }
 
     .grid {
@@ -408,6 +453,43 @@
       font-size: 0.84rem;
       color: #64748b;
     }
+
+    .footer-info-card {
+      max-width: 860px;
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      color: #475569;
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .footer-link {
+      text-decoration: none;
+      color: #1e3a8a;
+      background: #e0e7ff;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .footer-link:hover {
+      background: #4f46e5;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
@@ -415,6 +497,11 @@
     <div class="header-section">
       <h1>सिदो कान्हु मुर्मू विश्वविद्यालय (SKMU दुमका)</h1>
       <p>एम.ए. इतिहास (Semester-2) • सी.बी.सी.एस. पाठ्यक्रम अध्ययन नोट्स, पिछले वर्षों के प्रश्नपत्र हल (PYQ) एवं मूल प्रश्नपत्र PDF संग्रह</p>
+      <div class="header-actions">
+        <a href="about.html" class="header-action-btn btn-about">ℹ️ हमारे बारे में व सुझाव (About Us)</a>
+        <button type="button" class="header-action-btn btn-share" onclick="sharePortal()">📲 विद्यार्थियों को शेयर करें</button>
+        <a href="https://wa.me/918210932813?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20SKMU%20M.A.%20History%20Sem-2%20%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F%E0%A4%B2%20%E0%A4%AB%E0%A5%80%E0%A4%A1%E0%A4%AC%E0%A5%88%E0%A4%95%20%2F%20%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%81%E0%A4%9F%E0%A4%BF%20%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0%3A%20" target="_blank" rel="noopener noreferrer" class="header-action-btn btn-wa-feedback">💬 सुझाव / त्रुटि सुधार</a>
+      </div>
     </div>
 
     <div class="grid">
@@ -525,6 +612,19 @@
         </div>
       </div>
 
+      <div class="footer-info-card">
+        <div class="footer-links">
+          <a href="about.html" class="footer-link">ℹ️ हमारे बारे में (About Us)</a>
+          <a href="https://wa.me/918210932813?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20SKMU%20M.A.%20History%20Sem-2%20%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F%E0%A4%B2%20%E0%A4%AB%E0%A5%80%E0%A4%A1%E0%A4%AC%E0%A5%88%E0%A4%95%20%2F%20%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%81%E0%A4%9F%E0%A4%BF%20%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0%3A%20" target="_blank" rel="noopener noreferrer" class="footer-link" style="background: #dcfce7; color: #065f46;">💬 सुझाव व त्रुटि सुधार (WhatsApp: 8210932813)</a>
+          <a href="crack_jtet.html" class="footer-link">🎯 JHTET 2026 मास्टर पोर्टल</a>
+          <a href="index.html" class="footer-link">🏠 मुख्य होम पेज</a>
+        </div>
+        <p><strong>डिजिटल अध्ययन एवं परीक्षा तैयारी पोर्टल (Deoghar, Jharkhand)</strong></p>
+        <p style="margin-top: 4px;">संकल्पना, तकनीकी विकास एवं शैक्षणिक संकलन: <strong>परेश कुमार हांसदा एवं बुलबुल कुमारी (M.A. History)</strong></p>
+        <p style="margin-top: 4px; font-size: 0.9rem; color: #047857; font-weight: 600;">किसी भी प्रश्न/नोट्स में त्रुटि सुधार या सुझाव हेतु WhatsApp करें: <strong>+91 8210932813</strong></p>
+        <p style="margin-top: 6px; font-size: 0.84rem; color: #64748b;">&copy; 2026 SKMU M.A. History Study Support &amp; Master Portal. विद्यार्थियों के निःशुल्क अध्ययन एवं मार्गदर्शन हेतु समर्पित।</p>
+      </div>
+
       <div class="visit-counter" id="visitCounterBox" aria-live="polite">
         <span>👁️ कुल विज़िट्स (Total Visits):</span>
         <span class="visit-count-badge" id="visitCount">...</span>
@@ -534,6 +634,21 @@
   </div>
 
   <script>
+    function sharePortal() {
+      const shareText = "📚 SKMU दुमका M.A. History (Semester-2) अध्ययन पोर्टल — Paper V, VI, VII व VIII के संपूर्ण नोट्स, संक्षिप्त नोट्स और 2024–26 PYQ हल यहाँ पढ़ें:";
+      const shareUrl = window.location.href;
+      if (navigator.share) {
+        navigator.share({
+          title: "SKMU M.A. History Sem-2 अध्ययन पोर्टल",
+          text: shareText,
+          url: shareUrl
+        }).catch(function () {});
+      } else {
+        const whatsappUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText + " " + shareUrl);
+        window.open(whatsappUrl, "_blank");
+      }
+    }
+
     function copySupportNo(btn) {
       var num = "8210932813";
       var done = function () {
