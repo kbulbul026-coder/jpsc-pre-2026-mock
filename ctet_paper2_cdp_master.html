@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTET Paper-II: बाल विकास एवं शिक्षणशास्त्र (CDP - 30 अंक) मास्टर पोर्टल</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .cdp-tab.active {
+            background-color: #fbbf24;
+            color: #0f172a;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35);
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .cdp-section { display: block !important; page-break-after: always; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="bg-gradient-to-r from-teal-950 via-emerald-950 to-slate-900 text-white shadow-xl sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">CBSE CTET Dec 2026</span>
+                    <span class="bg-teal-800 text-teal-100 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-teal-600">Paper-II (कक्षा 6–8) | प्रश्न 1 से 30</span>
+                    <span class="bg-emerald-600/80 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">30 प्रश्न = 30 अंक</span>
+                </div>
+                <h1 class="text-lg sm:text-2xl font-extrabold mt-1 tracking-tight">🧠 बाल विकास एवं शिक्षणशास्त्र (CDP Master Portal — 30 अंक)</h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div class="relative flex-grow sm:flex-grow-0">
+                    <input type="text" id="cdpSearch" oninput="searchCDP()" placeholder="टॉपिक खोजें (उदा. पियाजे, ZPD, डिस्लेक्सिया, NEP)..." class="w-full sm:w-64 pl-9 pr-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder-teal-200 focus:outline-none focus:bg-white focus:text-slate-900 transition">
+                    <span class="absolute left-3 top-2 text-teal-200 text-xs">🔍</span>
+                </div>
+                <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shadow transition flex items-center gap-1 shrink-0">
+                    <span>🖨️</span> <span>PDF / प्रिंट</span>
+                </button>
+                <a href="ctet_dec2026_all_candidates.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1 shrink-0">
+                    <span>←</span> <span>CTET परीक्षा गाइड</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Section Navigation Tabs -->
+        <div class="bg-slate-950/90 border-t border-teal-800/80">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto">
+                <button onclick="filterCDP('ALL')" id="tab_ALL" class="cdp-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-teal-100 hover:bg-white/10 transition shrink-0">
+                    📚 संपूर्ण CDP (30 अंक)
+                </button>
+                <button onclick="filterCDP('UNIT1')" id="tab_UNIT1" class="cdp-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-teal-100 hover:bg-white/10 transition shrink-0">
+                    🌱 1. बाल विकास व सिद्धांत (15 अंक)
+                </button>
+                <button onclick="filterCDP('UNIT2')" id="tab_UNIT2" class="cdp-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-teal-100 hover:bg-white/10 transition shrink-0">
+                    🤝 2. समावेशी शिक्षा व विकार (5 अंक)
+                </button>
+                <button onclick="filterCDP('UNIT3')" id="tab_UNIT3" class="cdp-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-teal-100 hover:bg-white/10 transition shrink-0">
+                    💡 3. अधिगम, संवेग व टैग वर्ड्स (10 अंक)
+                </button>
+                <button onclick="filterCDP('QUIZ')" id="tab_QUIZ" class="cdp-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-teal-100 hover:bg-white/10 transition shrink-0">
+                    🎯 15 CTET PYQ लाइव टेस्ट
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-grow space-y-8">
+
+        <!-- Exam Blueprint Banner -->
+        <div class="bg-gradient-to-r from-teal-50 via-white to-amber-50 border border-teal-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800">CTET Paper-II CDP ब्लूप्रिंट (प्रश्न संख्या 1 से 30)</div>
+                <div class="text-sm sm:text-base font-bold text-slate-900">
+                    कुल 30 प्रश्न = बाल विकास: 11–14 वर्ष (15 प्रश्न) + समावेशी शिक्षा (5 प्रश्न) + अधिगम एवं शिक्षणशास्त्र (10 प्रश्न)
+                </div>
+                <p class="text-xs text-slate-600">💡 <strong>स्कोरिंग मंत्र:</strong> CDP में सीखी गई अवधारणाएँ (पियाजे, वायगोत्स्की, रचनावाद, आकलन) बाकी तीनों विषयों (हिंदी, English और SST) के पेडागोजी प्रश्नों में भी सीधे काम आती हैं!</p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs font-bold shrink-0">
+                <span class="px-3 py-1.5 rounded-lg bg-teal-100 text-teal-900 border border-teal-300">इकाई 1: 15 अंक</span>
+                <span class="px-3 py-1.5 rounded-lg bg-indigo-100 text-indigo-900 border border-indigo-300">इकाई 2: 5 अंक</span>
+                <span class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">इकाई 3: 10 अंक</span>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 1: CHILD DEVELOPMENT (11-14 YEARS) & THEORISTS (15 MARKS)         -->
+        <!-- ========================================================================= -->
+        <section id="sec_UNIT1" class="cdp-section space-y-6">
+            <div class="bg-gradient-to-r from-teal-800 to-emerald-900 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+                <div>
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">इकाई 1: बाल विकास (11 से 14 वर्ष)</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-1">1. विकास के सिद्धांत, पियाजे, वायगोत्स्की, कोहलबर्ग, गार्डनर व आकलन</h2>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-amber-300 shrink-0">15 अंक</div>
+            </div>
+
+            <!-- 1.1 Principles, Heredity & Socialization -->
+            <div class="cdp-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-teal-900 border-b border-slate-200 pb-2">1.1 विकास के नियम, आनुवंशिकता-वातावरण एवं समाजीकरण</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-teal-50/60 p-4 rounded-xl border border-teal-200 space-y-2">
+                        <p>• <strong>वृद्धि बनाम विकास:</strong> वृद्धि केवल <em>मात्रात्मक (Quantitative)</em> है और परिपक्वता पर रुक जाती है; विकास <em>मात्रात्मक व गुणात्मक (Qualitative)</em> दोनों है और <strong>गर्भ से कब्र तक (Womb to Tomb)</strong> निरंतर चलता है।</p>
+                        <p>• <strong>विकास की दिशा (Direction ★):</strong><br>
+                            1. <em>शीर्षगामी (Cephalocaudal):</em> <strong>सिर से पैर (Head to Toe)</strong> की ओर विकास।<br>
+                            2. <em>अधोगामी / समीप-दूराभिमुख (Proximodistal):</em> शरीर के <strong>केंद्र/रीढ़ से बाहर (Center to Periphery)</strong> की ओर विकास (कंधे से उंगलियों तक)।</p>
+                        <p>• <strong>प्रमुख नियम:</strong> विकास <strong>वर्तुलाकार (Spiral)</strong> होता है, न कि रेखीय (Linear)। सभी बच्चों में विकास का <strong>क्रम (Sequence) समान</strong> होता है, पर <strong>दर/गति (Rate) भिन्न</strong> होती है। <em>स्थूल गामक कौशल (दौड़ना/कूदना)</em> पहले और <em>सूक्ष्म गामक कौशल (लिखना/सुई में धागा डालना)</em> बाद में आते हैं।</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <p>• <strong>आनुवंशिकता एवं वातावरण (Nature vs Nurture):</strong> वुडवर्थ के अनुसार विकास दोनों का <strong>गुणनफल (Heredity × Environment)</strong> है। आनुवंशिकता (Nature) <em>स्थिर</em> है जो क्षमता की सीमा तय करती है, जबकि वातावरण (Nurture) <em>गत्यात्मक</em> है।</p>
+                        <p>• <strong>समाजीकरण की संस्थाएँ (Agencies ★):</strong><br>
+                            – <em>प्राथमिक (Primary):</em> <strong>परिवार</strong> एवं माता-पिता।<br>
+                            – <em>द्वितीयक (Secondary):</em> <strong>विद्यालय</strong>, मित्र-समूह (Peer Group — 11 से 14 वर्ष के किशोरों में सर्वाधिक प्रभावशाली), मीडिया।</p>
+                        <p>• <strong>ब्रोनफेनब्रेनर का पारिस्थितिकी तंत्र:</strong> <em>लघुमंडल (Microsystem)</em> = सीधा संपर्क (परिवार, स्कूल); <em>मध्यमंडल (Mesosystem)</em> = घर-स्कूल का आपसी संबंध (PTM); <em>बाह्यमंडल (Exosystem)</em> = माता-पिता का कार्यस्थल; <em>वृहदमंडल (Macrosystem)</em> = संस्कृति व कानून; <em>घटकमंडल (Chronosystem)</em> = ऐतिहासिक समय बदलाव।</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.2 Piaget, Vygotsky & Kohlberg -->
+            <div class="cdp-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                <h3 class="text-lg font-extrabold text-teal-900 border-b border-slate-200 pb-2">1.2 जीन पियाजे, लेव वायगोत्स्की एवं लॉरेंस कोहलबर्ग (5–6 प्रश्न निश्चित)</h3>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-700">
+                    <!-- Piaget -->
+                    <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-2">
+                        <h4 class="font-extrabold text-base text-amber-950">(A) जीन पियाजे (संज्ञानात्मक विकास):</h4>
+                        <p>बच्चे <strong>'नन्हे वैज्ञानिक'</strong> हैं। पहले विचार आता है, फिर भाषा। 4 अवस्थाएँ:</p>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li><strong>1. संवेदी-गामक (0–2 वर्ष):</strong> इंद्रियों से सीखना, <strong>वस्तु स्थायित्व (Object Permanence)</strong>।</li>
+                            <li><strong>2. पूर्व-संक्रियात्मक (2–7 वर्ष):</strong> <strong>जीववाद</strong> (निर्जीव को सजीव समझना), <strong>अहं-केंद्रितता</strong>, <strong>केंद्रीकरण</strong>, <strong>अपलटावी गुण</strong>।</li>
+                            <li><strong>3. मूर्त संक्रियात्मक (7–11 वर्ष):</strong> प्रत्यक्ष वस्तुओं पर तर्क, <strong>संरक्षण (Conservation)</strong>, पलटावी गुण, वर्गीकरण, क्रमबद्धता।</li>
+                            <li><strong>4. औपचारिक संक्रियात्मक (11–15+ वर्ष ★):</strong> <strong>अमूर्त चिंतन (Abstract Thinking)</strong>, परिकल्पनात्मक-निगमनात्मक तर्क।</li>
+                        </ul>
+                        <p class="text-xs bg-white p-2 rounded border border-amber-200"><strong>आत्मसात्करण (Assimilation):</strong> पुराने स्कीमा में नया ज्ञान जोड़ना | <strong>समायोजन (Accommodation):</strong> नए अनुभव से पुराने स्कीमा में बदलाव करना।</p>
+                    </div>
+
+                    <!-- Vygotsky -->
+                    <div class="bg-indigo-50/60 p-4 rounded-xl border border-indigo-200 space-y-2">
+                        <h4 class="font-extrabold text-base text-indigo-950">(B) लेव वायगोत्स्की (सामाजिक-सांस्कृतिक):</h4>
+                        <p>विकास का आधार: <strong>समाज, संस्कृति और भाषा</strong>। भाषा चिंतन का सबसे बड़ा उपकरण है।</p>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li><strong>ZPD (समीपस्थ विकास क्षेत्र):</strong> बच्चा स्वतंत्र रूप से जो कर सकता है और किसी की मदद से जो कर सकता है—उनके बीच का अंतर।</li>
+                            <li><strong>पाड़ / ढाँचा (Scaffolding ★):</strong> MKO (शिक्षक/सहपाठी) द्वारा समस्या समाधान के दौरान दी जाने वाली <strong>अस्थायी सहायता या संकेत (Hints)</strong>।</li>
+                            <li><strong>निजी वाक् (Private Speech ★):</strong> 3–6 वर्ष में बच्चा स्वयं से बोल-बोलकर अपने व्यवहार को निर्देशित व नियंत्रित (Self-Regulation) करता है।</li>
+                            <li><strong>शिक्षण विधियाँ:</strong> पारस्परिक शिक्षण (Reciprocal Teaching), सहयोगात्मक अधिगम (Collaborative Learning) व Peer Tutoring।</li>
+                        </ul>
+                    </div>
+
+                    <!-- Kohlberg -->
+                    <div class="bg-purple-50/60 p-4 rounded-xl border border-purple-200 space-y-2">
+                        <h4 class="font-extrabold text-base text-purple-950">(C) लॉरेंस कोहलबर्ग (नैतिक विकास):</h4>
+                        <p>आधार: <strong>'हाइंज की दुविधा'</strong> (3 स्तर, 6 चरण):</p>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li><strong>स्तर 1: पूर्व-परंपरागत (4–10 वर्ष):</strong><br>चरण 1: दंड एवं आज्ञापालन।<br>चरण 2: <strong>'जैसे को तैसा' (Tit for Tat)</strong> व परस्पर स्वार्थ।</li>
+                            <li><strong>स्तर 2: परंपरागत (10–13 वर्ष):</strong><br>चरण 3: <strong>'अच्छा लड़का - अच्छी लड़की'</strong> (प्रशंसा हेतु)।<br>चरण 4: <strong>कानून एवं व्यवस्था</strong> (नियम सर्वोच्च)।</li>
+                            <li><strong>स्तर 3: उत्तर-परंपरागत (13+ वर्ष):</strong><br>चरण 5: सामाजिक अनुबंध।<br>चरण 6: <strong>सार्वभौमिक नैतिक सिद्धांत</strong> (अंतरात्मा व मानवता)।</li>
+                        </ul>
+                        <p class="text-xs bg-white p-2 rounded border border-purple-200"><strong>कैरोल गिलिगन की आलोचना:</strong> कोहलबर्ग का सिद्धांत पुरुष-केंद्रित (Ethics of Justice) है; महिलाओं की नैतिकता <strong>'देखभाल व करुणा' (Ethics of Care)</strong> पर आधारित होती है।</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.3 Gardner, Gender & Assessment -->
+            <div class="cdp-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-teal-900 border-b border-slate-200 pb-2">1.3 बहु-बुद्धि सिद्धांत (हावर्ड गार्डनर), लैंगिक मुद्दे एवं मूल्यांकन (CCE)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h4 class="font-extrabold text-teal-950">🧠 हावर्ड गार्डनर की 8 बहु-बुद्धि (Multiple Intelligences):</h4>
+                        <p>बुद्धि एकल नहीं बल्कि 8 स्वतंत्र प्रकार की होती है: 1. <em>भाषायी</em> (कवि, लेखक), 2. <em>तार्किक-गणितीय</em> (वैज्ञानिक, गणितज्ञ), 3. <em>स्थानिक/Spatial</em> (मूर्तिकार, वास्तुकार, नाविक, पायलट), 4. <em>शारीरिक-गतिक</em> (खिलाड़ी, नर्तक, शल्य-चिकित्सक), 5. <em>संगीतिक</em> (गायक), 6. <strong>अंतर्वैयक्तिक (Interpersonal ★)</strong> = दूसरों के मनोभाव समझना (शिक्षक, नेता, परामर्शदाता), 7. <strong>अंतरावैयक्तिक (Intrapersonal ★)</strong> = स्वयं की भावनाओं व लक्ष्यों को समझना (दार्शनिक), 8. <em>प्रकृतिवादी</em> (किसान, वनस्पतिशास्त्री)।</p>
+                    </div>
+                    <div class="bg-rose-50/60 p-4 rounded-xl border border-rose-200 space-y-2">
+                        <h4 class="font-extrabold text-rose-950">⚖️ लिंग (Gender) एवं आकलन के 3 रूप:</h4>
+                        <p>• <strong>सेक्स बनाम जेंडर:</strong> सेक्स (Sex) <em>जैविक (Biological)</em> है, जबकि <strong>जेंडर (Gender) एक सामाजिक संरचना (Social Construct)</strong> है। शिक्षक को सदैव <strong>लैंगिक समानता (Gender Neutrality)</strong> अपनानी चाहिए।</p>
+                        <p>• <strong>आकलन (Assessment):</strong><br>
+                            – <em>अधिगम के लिए आकलन (FOR Learning):</em> शिक्षण के दौरान सुधार हेतु (Formative)।<br>
+                            – <em>अधिगम का आकलन (OF Learning):</em> सत्रांत में ग्रेडिंग/प्रमाणन हेतु (Summative)।<br>
+                            – <em>अधिगम के रूप में आकलन (AS Learning):</em> छात्र द्वारा स्व-आकलन या सहपाठी आकलन (Peer Assessment)।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 2: INCLUSIVE EDUCATION, DISABILITIES & POLICIES (5 MARKS)         -->
+        <!-- ========================================================================= -->
+        <section id="sec_UNIT2" class="cdp-section space-y-6">
+            <div class="bg-gradient-to-r from-indigo-900 to-purple-900 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+                <div>
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">इकाई 2: समावेशी शिक्षा (5 अंक)</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-1">2. समावेशी शिक्षा, अधिगम विकार, सृजनात्मकता एवं RTE / NEP 2020</h2>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-amber-300 shrink-0">5 अंक</div>
+            </div>
+
+            <div class="cdp-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-indigo-50/60 p-4 rounded-xl border border-indigo-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-indigo-950">🩺 प्रमुख अधिगम एवं विकासात्मक विकार (1–2 प्रश्न पक्के):</h3>
+                        <ul class="space-y-1.5">
+                            <li>• <strong>डिस्लेक्सिया (Dyslexia):</strong> पढ़ने और अक्षरों को पहचानने में कठिनाई (जैसे 'b' को 'd', 'saw' को 'was' पढ़ना)।</li>
+                            <li>• <strong>डिसग्राफिया (Dysgraphia):</strong> लिखने संबंधी विकार (अस्पष्ट हस्तलेखन व वर्तनी दोष)।</li>
+                            <li>• <strong>डिसकैलकुलिया (Dyscalculia):</strong> गणितीय गणना, संख्याओं और स्थानीय मान समझने में कठिनाई।</li>
+                            <li>• <strong>अफेज्या (Aphasia):</strong> मौखिक भाषा संप्रेषण व बोलने में कठिनाई।</li>
+                            <li>• <strong>डिस्प्रेक्सिया (Dyspraxia):</strong> गामक समन्वय (Motor coordination — बटन बंद करने, गेंद पकड़ने) में कठिनाई।</li>
+                            <li>• <strong>ADHD:</strong> ध्यान अभाव एवं अतिसक्रियता विकार (एक जगह शांत न बैठ पाना, आवेगशीलता)।</li>
+                            <li>• <strong>ऑटिज्म (Autism / स्वलीनता):</strong> सामाजिक संप्रेषण व आँख मिलाकर बात करने में कठिनाई तथा एक ही व्यवहार को बार-बार दोहराना।</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-amber-950">💡 सृजनात्मकता, समता एवं NEP 2020 / RTE 2009:</h3>
+                        <ul class="space-y-1.5">
+                            <li>• <strong>सृजनात्मकता (Creativity ★):</strong> इसका सीधा संबंध <strong>अपसारी चिंतन (Divergent Thinking — एक समस्या के अनेक मौलिक समाधान खोजना)</strong> से है। (जबकि एक ही बंधे-बंधाए उत्तर पर पहुँचना <em>अभिसारी चिंतन / Convergent Thinking</em> है)।</li>
+                            <li>• <strong>समानता (Equality) बनाम समता (Equity):</strong> सबको एक जैसा देना <em>समानता</em> है, जबकि प्रत्येक बच्चे की विशिष्ट आवश्यकता के अनुसार सहायता व संसाधन उपलब्ध कराना <strong>समता (Equity)</strong> है—समावेशी शिक्षा समता पर आधारित है।</li>
+                            <li>• <strong>NEP 2020:</strong> नई संरचना <strong>5 + 3 + 3 + 4</strong>; रटने के बजाय समालोचनात्मक चिंतन व अनुभवात्मक अधिगम; <strong>360-डिग्री समग्र प्रगति कार्ड</strong>।</li>
+                            <li>• <strong>RTE Act 2009:</strong> 6–14 वर्ष (दिव्यांगों हेतु 6–18 वर्ष) निःशुल्क शिक्षा; उच्च प्राथमिक (कक्षा 6–8) में छात्र-शिक्षक अनुपात <strong>35:1</strong> और प्रति वर्ष <strong>220 कार्य दिवस (1000 घंटे)</strong>; शारीरिक दंड पर पूर्ण प्रतिबंध।</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 3: LEARNING, MOTIVATION & PEDAGOGY TAG WORDS (10 MARKS)           -->
+        <!-- ========================================================================= -->
+        <section id="sec_UNIT3" class="cdp-section space-y-6">
+            <div class="bg-gradient-to-r from-amber-700 to-orange-900 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+                <div>
+                    <span class="bg-amber-300 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">इकाई 3: अधिगम एवं पेडागोजी (10 अंक)</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-1">3. अधिगम, अभिप्रेरणा, संज्ञान-संवेग एवं पेडागोजी टैग वर्ड्स</h2>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-amber-200 shrink-0">10 अंक</div>
+            </div>
+
+            <div class="cdp-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-slate-900">🔥 अभिप्रेरणा, संज्ञान-संवेग एवं बच्चों की त्रुटियाँ:</h3>
+                        <ul class="space-y-1.5">
+                            <li>• <strong>आंतरिक अभिप्रेरणा (Intrinsic Motivation ★):</strong> जिज्ञासा, रुचि और आत्म-संतुष्टि के लिए सीखना (सर्वोत्तम)। <em>बाह्य अभिप्रेरणा:</em> पुरस्कार, अंक या दंड से बचने हेतु कार्य करना।</li>
+                            <li>• <strong>महारत-उन्मुख (Mastery-Oriented Goals):</strong> कौशल सुधारने और समझने के लिए सीखना (उत्तम); जबकि <em>प्रदर्शन-परिहार (Performance-Avoidance)</em> = दूसरों के सामने मूर्ख दिखने के डर से बचना।</li>
+                            <li>• <strong>संज्ञान और संवेग (Cognition & Emotion ★):</strong> दोनों एक-दूसरे से <strong>अभिन्न रूप से गुँथे और अंतर्संबंधित</strong> हैं। अत्यधिक भय व तनाव अधिगम को बाधित करता है।</li>
+                            <li>• <strong>बच्चों की त्रुटियाँ एवं भ्रांतियाँ (Errors & Naive Conceptions ★):</strong> गलतियाँ सीखने की प्रक्रिया का स्वाभाविक हिस्सा हैं और शिक्षक को यह समझने की <strong>'खिड़की' (Window)</strong> देती हैं कि बच्चे कैसे सोचते हैं।</li>
+                        </ul>
+                    </div>
+
+                    <!-- Tag Words Box -->
+                    <div class="grid grid-cols-1 gap-3 text-xs">
+                        <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-3.5">
+                            <strong class="text-emerald-900 block text-sm mb-1">✅ सकारात्मक पेडागोजी टैग वर्ड्स (सही उत्तर के संकेत):</strong>
+                            सक्रिय सहभागिता (Active Participation), करके सीखना/हस्तपरक अनुभव, अवसर देना, दैनिक जीवन से जोड़ना, अपसारी व समालोचनात्मक चिंतन, विविधता/बहुभाषिकता को संसाधन मानना, त्रुटियों को सीखने की कड़ी मानना, आंतरिक अभिप्रेरणा।
+                        </div>
+                        <div class="bg-rose-50 border border-rose-300 rounded-xl p-3.5">
+                            <strong class="text-rose-900 block text-sm mb-1">❌ नकारात्मक पेडागोजी टैग वर्ड्स (तुरंत काट दें):</strong>
+                            केवल/मात्र/ही (Only), रटना/कंठस्थ करना, दंड/डांटना, बच्चे को 'कोरी स्लेट' या निष्क्रिय मानना, अंकों के आधार पर नामीकरण (Labeling) या पृथक्करण (Segregation), मानकीकृत परीक्षण (Standardized Tests), लैंगिक पक्षपात।
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 4: INTERACTIVE 15 CTET PYQ CDP QUIZ                               -->
+        <!-- ========================================================================= -->
+        <section id="sec_QUIZ" class="cdp-section space-y-6 no-print">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                    <div>
+                        <span class="bg-teal-100 text-teal-900 text-xs font-extrabold px-3 py-0.5 rounded-full">CTET Paper-II PYQ टेस्ट</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">🎯 बाल विकास एवं शिक्षणशास्त्र (CDP) लाइव क्विज़ (15 प्रश्न)</h3>
+                        <p class="text-xs text-slate-600">किसी भी विकल्प पर क्लिक करें—तुरंत सही उत्तर और व्याख्या दिखेगी!</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-teal-950 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
+                            आपका स्कोर: <span id="cdpQuizScore">0</span> / 15
+                        </div>
+                        <button onclick="resetCDPQuiz()" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                            रीसेट ↻
+                        </button>
+                    </div>
+                </div>
+
+                <div id="cdpQuizContainer" class="space-y-4">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 text-center border-t border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>CBSE CTET December 2026: बाल विकास एवं शिक्षणशास्त्र (CDP — 30 अंक) मास्टर पोर्टल</div>
+            <div>Paper-II (कक्षा VI से VIII) के नवीनतम पाठ्यक्रम पर आधारित</div>
+        </div>
+    </footer>
+
+    <script>
+        const cdpQuestions = [
+            {
+                q: "1. अभिकथन (A): बच्चों के विकास की गति में व्यक्तिगत भिन्नताएँ होती हैं। कारण (R): विकास आनुवंशिकता और पर्यावरण की निरंतर अंतःक्रिया का परिणाम है।",
+                options: [
+                    "(A) (A) और (R) दोनों सही हैं, तथा (R), (A) की सही व्याख्या करता है।",
+                    "(B) (A) और (R) दोनों सही हैं, परंतु (R), (A) की सही व्याख्या नहीं है।",
+                    "(C) (A) सही है, परंतु (R) गलत है।",
+                    "(D) (A) और (R) दोनों गलत हैं।"
+                ],
+                ans: 0,
+                exp: "प्रत्येक बालक की आनुवंशिक संरचना और पर्यावरणीय अनुभव अलग-अलग होने के कारण उनके विकास की दर (Rate) में वैयक्तिक भिन्नता पाई जाती है।"
+            },
+            {
+                q: "2. जीन पियाजे के संज्ञानात्मक विकास सिद्धांत के अनुसार, किशोरों (11 वर्ष से ऊपर) में विकसित होने वाली 'परिकल्पनात्मक-निगमनात्मक तर्क' (Hypothetico-Deductive Reasoning) की क्षमता किस अवस्था की मुख्य विशेषता है?",
+                options: [
+                    "(A) संवेदी-गामक अवस्था",
+                    "(B) पूर्व-संक्रियात्मक अवस्था",
+                    "(C) मूर्त संक्रियात्मक अवस्था",
+                    "(D) औपचारिक संक्रियात्मक अवस्था (Formal Operational Stage)"
+                ],
+                ans: 3,
+                exp: "औपचारिक संक्रियात्मक अवस्था (11–15+ वर्ष) में बालक अमूर्त चिंतन, परिकल्पना निर्माण और निगमनात्मक तर्क करने में सक्षम हो जाता है।"
+            },
+            {
+                q: "3. लेव वायगोत्स्की के अनुसार, जब एक शिक्षिका किसी विद्यार्थी को कठिन समस्या हल करने के लिए शुरुआती संकेत (Hints) और मार्गदर्शन देती है, और विद्यार्थी के दक्ष होने पर धीरे-धीरे सहायता कम कर लेती है, तो यह प्रक्रिया क्या कहलाती है?",
+                options: [
+                    "(A) अनुकूलन (Adaptation)",
+                    "(B) पाड़ / ढाँचा निर्माण (Scaffolding)",
+                    "(C) केंद्रीकरण (Centration)",
+                    "(D) अनुबंधन (Conditioning)"
+                ],
+                ans: 1,
+                exp: "ZPD के भीतर आवश्यकतानुसार दी जाने वाली अस्थायी सहायता या संकेत 'पाड़' या 'स्कैफोल्डिंग' (Scaffolding) कहलाती है।"
+            },
+            {
+                q: "4. लॉरेंस कोहलबर्ग के नैतिक विकास सिद्धांत की नारीवादी आलोचना करते हुए कैरोल गिलिगन ने किस दृष्टिकोण पर बल दिया?",
+                options: [
+                    "(A) दंड एवं आज्ञापालन दृष्टिकोण",
+                    "(B) देखभाल एवं करुणा की नैतिकता (Ethics of Care)",
+                    "(C) कानून एवं व्यवस्था दृष्टिकोण",
+                    "(D) यांत्रिक सापेक्षता दृष्टिकोण"
+                ],
+                ans: 1,
+                exp: "कैरोल गिलिगन ने कहा कि कोहलबर्ग का सिद्धांत पुरुषों के 'न्याय दृष्टिकोण' (Ethics of Justice) पर केंद्रित है, जबकि महिलाओं की नैतिकता 'देखभाल व रिश्तों की जिम्मेदारी' (Ethics of Care) पर आधारित होती है।"
+            },
+            {
+                q: "5. कक्षा में सृजनात्मकता (Creativity) को बढ़ावा देने के लिए एक शिक्षक को किस प्रकार के चिंतन को प्रोत्साहित करना चाहिए?",
+                options: [
+                    "(A) अभिसारी चिंतन (Convergent Thinking)",
+                    "(B) अपसारी चिंतन (Divergent Thinking)",
+                    "(C) रटंत स्मृति",
+                    "(D) निष्क्रिय अनुकरण"
+                ],
+                ans: 1,
+                exp: "अपसारी चिंतन (Divergent Thinking) एक समस्या के अनेक नवीन और मौलिक समाधान खोजने की क्षमता है, जो सृजनात्मकता का मुख्य आधार है।"
+            },
+            {
+                q: "6. निम्नलिखित में से कौन सा कथन 'जेंडर' (Gender) के संदर्भ में सही है?",
+                options: [
+                    "(A) जेंडर एक जन्मजात जैविक गुण है।",
+                    "(B) जेंडर एक सामाजिक संरचना (Social Construct) है।",
+                    "(C) लड़के स्वभाव से ही गणित में लड़कियों से बेहतर होते हैं।",
+                    "(D) लड़कियाँ केवल कला और गृह विज्ञान के लिए बनी हैं।"
+                ],
+                ans: 1,
+                exp: "सेक्स (Sex) जैविक है, जबकि जेंडर (Gender) एक सामाजिक संरचना है जिसे समाज द्वारा निर्धारित भूमिकाओं से गढ़ा गया है।"
+            },
+            {
+                q: "7. हावर्ड गार्डनर के बहु-बुद्धि सिद्धांत के अनुसार, दूसरों की मनोदशाओं, अभिप्रेरणाओं और इच्छाओं को पहचानने तथा उनके प्रति उचित प्रतिक्रिया करने की क्षमता क्या कहलाती है?",
+                options: [
+                    "(A) अंतरावैयक्तिक बुद्धि (Intrapersonal Intelligence)",
+                    "(B) अंतर्वैयक्तिक बुद्धि (Interpersonal Intelligence)",
+                    "(C) स्थानिक बुद्धि (Spatial Intelligence)",
+                    "(D) प्रकृतिवादी बुद्धि (Naturalistic Intelligence)"
+                ],
+                ans: 1,
+                exp: "दूसरों के भावों को समझने की क्षमता 'अंतर्वैयक्तिक बुद्धि' (Interpersonal) है, जबकि स्वयं को समझने की क्षमता 'अंतरावैयक्तिक' (Intrapersonal) है।"
+            },
+            {
+                q: "8. 'डिसकैलकुलिया' (Dyscalculia) से ग्रस्त एक विद्यार्थी को मुख्य रूप से किस क्षेत्र में कठिनाई होगी?",
+                options: [
+                    "(A) कविता पाठ करने में",
+                    "(B) गणितीय गणनाओं, संख्याओं और स्थानीय मान को समझने में",
+                    "(C) चित्र बनाने में",
+                    "(D) दौड़ने और कूदने में"
+                ],
+                ans: 1,
+                exp: "डिसकैलकुलिया एक गणितीय अधिगम विकार है जिसमें बच्चे को अंकों और गणितीय संक्रियाओं को समझने में कठिनाई होती है।"
+            },
+            {
+                q: "9. राष्ट्रीय शिक्षा नीति (NEP 2020) आकलन (Assessment) के क्षेत्र में किस प्रकार के बदलाव की अनुशंसा करती है?",
+                options: [
+                    "(A) योगात्मक आकलन से रचनात्मक आकलन (Formative Assessment) और समालोचनात्मक चिंतन की ओर",
+                    "(B) केवल वर्ष के अंत में एक बोर्ड परीक्षा की ओर",
+                    "(C) रटंत ज्ञान के परीक्षण की ओर",
+                    "(D) बच्चों को पास-फेल के आधार पर वर्गीकृत करने की ओर"
+                ],
+                ans: 0,
+                exp: "NEP 2020 रटने और योगात्मक परीक्षा के बजाय सतत रचनात्मक आकलन (Formative) और 360-डिग्री समग्र मूल्यांकन पर जोर देती है।"
+            },
+            {
+                q: "10. एक शिक्षिका विद्यार्थियों को किसी विषय पर अवधारणा मानचित्र (Concept Map) बनाने को कहती है और साथियों के साथ चर्चा करने देती है। यह किस शिक्षाशास्त्र का उदाहरण है?",
+                options: [
+                    "(A) व्यवहारवादी (Behaviorist)",
+                    "(B) सामाजिक-रचनावादी (Socio-Constructivist)",
+                    "(C) शिक्षक-केंद्रित व्याख्यान",
+                    "(D) यांत्रिक अभ्यास"
+                ],
+                ans: 1,
+                exp: "सहपाठी चर्चा और सक्रिय रूप से अवधारणा मानचित्र बनाना सामाजिक-रचनावाद (Social Constructivism) का उत्कृष्ट उदाहरण है।"
+            },
+            {
+                q: "11. जब एक विद्यार्थी अपनी जिज्ञासा को शांत करने और विषय में महारत हासिल करने के लिए कड़ी मेहनत करता है, तो वह किससे प्रेरित है?",
+                options: [
+                    "(A) बाह्य अभिप्रेरणा एवं प्रदर्शन-परिहार लक्ष्य",
+                    "(B) आंतरिक अभिप्रेरणा एवं महारत-उन्मुख लक्ष्य (Mastery-Oriented Goal)",
+                    "(C) दंड के भय से",
+                    "(D) केवल ट्रॉफी जीतने के लिए"
+                ],
+                ans: 1,
+                exp: "समझने और कौशल सुधारने के लिए सीखना 'आंतरिक अभिप्रेरणा' और 'महारत-उन्मुख लक्ष्य' (Mastery Goal) को दर्शाता है।"
+            },
+            {
+                q: "12. बच्चों द्वारा की जाने वाली वैकल्पिक अवधारणाओं (Alternative Conceptions / भ्रांतियों) के संबंध में कौन सा कथन सही है?",
+                options: [
+                    "(A) इन्हें तुरंत अनदेखा कर देना चाहिए।",
+                    "(B) ये बच्चों की सहज सोच को दर्शाती हैं और अर्थपूर्ण अधिगम के लिए चर्चा का महत्वपूर्ण आधार हैं।",
+                    "(C) ये दर्शाती हैं कि बच्चे सीखने में असमर्थ हैं।",
+                    "(D) इन्हें केवल दंड से सुधारा जा सकता है।"
+                ],
+                ans: 1,
+                exp: "वैकल्पिक अवधारणाएँ बच्चों के पूर्व अनुभवों से उपजी सहज समझ होती हैं; शिक्षक को इन पर चर्चा करके वैज्ञानिक अवधारणा स्पष्ट करनी चाहिए।"
+            },
+            {
+                q: "13. विकास का 'अधोगामी सिद्धांत' (Proximodistal Principle) क्या दर्शाता है?",
+                options: [
+                    "(A) विकास सिर से पैर की ओर होता है।",
+                    "(B) विकास शरीर के केंद्र (रीढ़) से बाहर के अंगों (हाथ-उंगलियों) की ओर होता है।",
+                    "(C) विकास विशिष्ट से सामान्य की ओर होता है।",
+                    "(D) विकास केवल किशोरावस्था में होता है।"
+                ],
+                ans: 1,
+                exp: "अधोगामी (Proximodistal) सिद्धांत के अनुसार विकास शरीर के मध्य/केंद्र भाग से बाहरी सिरों की ओर बढ़ता है।"
+            },
+            {
+                q: "14. समावेशी शिक्षा (Inclusive Education) की सफलता के लिए सबसे आवश्यक क्या है?",
+                options: [
+                    "(A) मानकीकृत पाठ्यक्रम और कठोर परीक्षा प्रणाली",
+                    "(B) लचीला पाठ्यक्रम, विविध शिक्षण विधियाँ और सभी शिक्षार्थियों के प्रति संवेदनशील दृष्टिकोण",
+                    "(C) विशेष आवश्यकता वाले बच्चों के लिए अलग कक्षा",
+                    "(D) केवल व्याख्यान विधि का प्रयोग"
+                ],
+                ans: 1,
+                exp: "समावेशी शिक्षा में व्यवस्था और पाठ्यक्रम को प्रत्येक बच्चे की विविध आवश्यकताओं के अनुरूप लचीला बनाया जाता है।"
+            },
+            {
+                q: "15. संज्ञान (Cognition) और संवेग (Emotion) के बीच किस प्रकार का संबंध है?",
+                options: [
+                    "(A) दोनों एक-दूसरे से पूरी तरह स्वतंत्र हैं।",
+                    "(B) दोनों एक-दूसरे से अभिन्न रूप से जुड़े और अंतर्संबंधित (Intertwined) हैं।",
+                    "(C) संवेग केवल संज्ञान को प्रभावित करते हैं, संज्ञान संवेग को नहीं।",
+                    "(D) कक्षा में संवेगों का कोई स्थान नहीं है।"
+                ],
+                ans: 1,
+                exp: "संज्ञान और संवेग एक-दूसरे से गहराई से जुड़े हैं; सकारात्मक संवेग (उत्साह, सुरक्षा) सीखने को बढ़ाते हैं जबकि भय व तनाव सीखने में बाधा डालते हैं।"
+            }
+        ];
+
+        let userCDPResponses = new Array(cdpQuestions.length).fill(null);
+
+        function renderCDPQuiz() {
+            const container = document.getElementById('cdpQuizContainer');
+            container.innerHTML = '';
+            let score = 0;
+
+            cdpQuestions.forEach((item, qIdx) => {
+                const selected = userCDPResponses[qIdx];
+                if (selected === item.ans) score++;
+
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3';
+
+                let optsHTML = '';
+                item.options.forEach((opt, oIdx) => {
+                    let btnCls = 'w-full text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition flex items-center justify-between ';
+                    let badge = '';
+
+                    if (selected === null) {
+                        btnCls += 'bg-white border-slate-300 hover:border-teal-600 text-slate-800';
+                    } else {
+                        if (oIdx === item.ans) {
+                            btnCls += 'bg-emerald-100 border-emerald-600 text-emerald-950 font-bold';
+                            badge = '<span class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded font-bold shrink-0">✓ सही</span>';
+                        } else if (oIdx === selected && selected !== item.ans) {
+                            btnCls += 'bg-rose-100 border-rose-500 text-rose-950';
+                            badge = '<span class="text-xs bg-rose-600 text-white px-2 py-0.5 rounded font-bold shrink-0">✗ गलत</span>';
+                        } else {
+                            btnCls += 'bg-white border-slate-200 text-slate-400';
+                        }
+                    }
+
+                    optsHTML += `<button onclick="answerCDP(${qIdx}, ${oIdx})" class="${btnCls}"><span>${opt}</span>${badge}</button>`;
+                });
+
+                let expHTML = '';
+                if (selected !== null) {
+                    expHTML = `
+                        <div class="bg-teal-50 border border-teal-200 p-3 rounded-lg text-xs sm:text-sm text-teal-950">
+                            <strong>💡 व्याख्या:</strong> ${item.exp}
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="font-bold text-sm sm:text-base text-slate-900">${item.q}</div>
+                    <div class="grid grid-cols-1 gap-2">${optsHTML}</div>
+                    ${expHTML}
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('cdpQuizScore').textContent = score;
+        }
+
+        function answerCDP(qIdx, oIdx) {
+            userCDPResponses[qIdx] = oIdx;
+            renderCDPQuiz();
+        }
+
+        function resetCDPQuiz() {
+            userCDPResponses = new Array(cdpQuestions.length).fill(null);
+            renderCDPQuiz();
+        }
+
+        function filterCDP(secCode) {
+            const sections = ['UNIT1', 'UNIT2', 'UNIT3', 'QUIZ'];
+            const tabs = ['ALL', ...sections];
+
+            tabs.forEach(t => {
+                const btn = document.getElementById('tab_' + t);
+                if (btn) {
+                    if (t === secCode) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                }
+            });
+
+            sections.forEach(s => {
+                const sec = document.getElementById('sec_' + s);
+                if (!sec) return;
+                if (secCode === 'ALL' || secCode === s) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function searchCDP() {
+            const query = document.getElementById('cdpSearch').value.trim().toLowerCase();
+            const cards = document.querySelectorAll('.cdp-card');
+            const sections = ['UNIT1', 'UNIT2', 'UNIT3', 'QUIZ'];
+
+            if (query.length > 0) {
+                sections.forEach(s => document.getElementById('sec_' + s).classList.remove('hidden'));
+            }
+
+            cards.forEach(card => {
+                if (card.innerText.toLowerCase().includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        window.onload = function() {
+            renderCDPQuiz();
+        };
+    </script>
+</body>
+</html>
+
+
