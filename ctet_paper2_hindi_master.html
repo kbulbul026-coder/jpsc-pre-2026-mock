@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTET Paper-II: भाषा-I हिंदी (30 अंक) संपूर्ण मास्टर नोट्स एवं क्विज़</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .hindi-tab.active {
+            background-color: #fbbf24;
+            color: #0f172a;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35);
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .hindi-section { display: block !important; page-break-after: always; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="bg-gradient-to-r from-rose-950 via-rose-900 to-pink-950 text-white shadow-xl sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">CBSE CTET Dec 2026</span>
+                    <span class="bg-rose-800 text-rose-100 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-rose-600">Paper-I & Paper-II | प्रश्न 91 से 120</span>
+                    <span class="bg-emerald-600/80 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">30 प्रश्न = 30 अंक</span>
+                </div>
+                <h1 class="text-lg sm:text-2xl font-extrabold mt-1 tracking-tight">🗣️ भाषा - I: सामान्य हिंदी एवं हिंदी शिक्षणशास्त्र (Language-1 Master Portal)</h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div class="relative flex-grow sm:flex-grow-0">
+                    <input type="text" id="hindiSearch" oninput="searchHindi()" placeholder="टॉपिक खोजें (उदा. संधि, समास, चोम्स्की, बहुभाषिकता)..." class="w-full sm:w-64 pl-9 pr-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder-rose-200 focus:outline-none focus:bg-white focus:text-slate-900 transition">
+                    <span class="absolute left-3 top-2 text-rose-200 text-xs">🔍</span>
+                </div>
+                <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shadow transition flex items-center gap-1 shrink-0">
+                    <span>🖨️</span> <span>PDF / प्रिंट</span>
+                </button>
+                <a href="ctet_dec2026_all_candidates.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1 shrink-0">
+                    <span>←</span> <span>CTET परीक्षा गाइड</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Section Navigation Tabs -->
+        <div class="bg-rose-950/90 border-t border-rose-800/80">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto">
+                <button onclick="filterHindi('ALL')" id="tab_ALL" class="hindi-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-rose-100 hover:bg-white/10 transition shrink-0">
+                    📚 संपूर्ण हिंदी (30 अंक)
+                </button>
+                <button onclick="filterHindi('PASSAGE')" id="tab_PASSAGE" class="hindi-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-rose-100 hover:bg-white/10 transition shrink-0">
+                    📖 1. गद्यांश-पद्यांश व अलंकार (15 अंक)
+                </button>
+                <button onclick="filterHindi('GRAMMAR')" id="tab_GRAMMAR" class="hindi-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-rose-100 hover:bg-white/10 transition shrink-0">
+                    ✍️ 2. हिंदी व्याकरण सूत्र (संधि, समास, वर्ण)
+                </button>
+                <button onclick="filterHindi('PEDAGOGY')" id="tab_PEDAGOGY" class="hindi-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-rose-100 hover:bg-white/10 transition shrink-0">
+                    🧠 3. हिंदी शिक्षणशास्त्र (15 अंक)
+                </button>
+                <button onclick="filterHindi('QUIZ')" id="tab_QUIZ" class="hindi-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-rose-100 hover:bg-white/10 transition shrink-0">
+                    🎯 15 MCQs लाइव टेस्ट
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-grow space-y-8">
+
+        <!-- Exam Alert Banner -->
+        <div class="bg-gradient-to-r from-rose-50 via-white to-amber-50 border border-rose-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-rose-800">CTET Language - I (हिंदी) परीक्षा संरचना</div>
+                <div class="text-sm sm:text-base font-bold text-slate-900">
+                    कुल 30 प्रश्न = अपठित गद्यांश (9 प्रश्न) + अपठित पद्यांश/कविता (6 प्रश्न) + हिंदी भाषा शिक्षणशास्त्र (15 प्रश्न)
+                </div>
+                <p class="text-xs text-slate-600">⚠️ <strong>विशेष सावधानी:</strong> OMR शीट में <strong>प्रश्न संख्या 91 से 120</strong> तक ही 'भाषा - I (हिंदी)' के उत्तर भरें (यदि आपने फॉर्म में Language-1 हिंदी चुना है)।</p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs font-bold shrink-0">
+                <span class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-900 border border-rose-300">गद्यांश + पद्यांश: 15 अंक</span>
+                <span class="px-3 py-1.5 rounded-lg bg-indigo-100 text-indigo-900 border border-indigo-300">हिंदी पेडागोजी: 15 अंक</span>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 1: UNSEEN PASSAGE, POETRY & ALANKAR (15 MARKS)                    -->
+        <!-- ========================================================================= -->
+        <section id="sec_PASSAGE" class="hindi-section space-y-6">
+            <div class="bg-gradient-to-r from-rose-800 to-pink-900 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+                <div>
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">खंड (क): भाषा समझ (Comprehension)</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-1">1. अपठित गद्यांश, पद्यांश (कविता) एवं प्रमुख अलंकार</h2>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-amber-300 shrink-0">15 अंक</div>
+            </div>
+
+            <div class="hindi-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-rose-50/60 p-4 rounded-xl border border-rose-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-rose-950">📖 अपठित गद्यांश व पद्यांश हल करने की 5 स्वर्णिम ट्रिक्स:</h3>
+                        <ol class="list-decimal pl-5 space-y-1.5">
+                            <li><strong>पहले प्रश्न पढ़ें, फिर अनुच्छेद:</strong> गद्यांश पढ़ने से पहले नीचे दिए गए प्रश्नों को सरसरी निगाह से पढ़ लें; इससे गद्यांश पढ़ते समय उत्तर की पंक्तियाँ तुरंत पकड़ में आ जाती हैं।</li>
+                            <li><strong>शीर्षक (Title) का चुनाव:</strong> शीर्षक सदैव गद्यांश के <strong>प्रथम दो या अंतिम दो वाक्यों</strong> में छिपे केंद्रीय भाव (Central Theme) पर आधारित होता है।</li>
+                            <li><strong>बाहरी ज्ञान न थोपें:</strong> गद्यांश के प्रश्नों का उत्तर केवल गद्यांश में दी गई जानकारी के आधार पर ही दें, भले ही वह वास्तविक जीवन से भिन्न लगे।</li>
+                            <li><strong>पद्यांश (कविता) का भावार्थ:</strong> कविता में शब्दों के शाब्दिक अर्थ के स्थान पर उनके <strong>प्रतीकात्मक और लाक्षणिक अर्थ</strong> (जैसे 'सूरज' = आशा/उत्साह, 'अंधकार' = अज्ञान/निराशा) को समझें।</li>
+                            <li><strong>व्याकरणिक प्रश्न (4–5 अंक):</strong> गद्यांश व पद्यांश के भीतर से ही संधि, समास, उपसर्ग, प्रत्यय, पर्यायवाची, विलोम और अलंकार के 4–5 सीधे प्रश्न पूछे जाते हैं।</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-indigo-950">✨ पद्यांश में पूछे जाने वाले प्रमुख अलंकार (1–2 प्रश्न पक्के):</h3>
+                        <ul class="space-y-1.5">
+                            <li>• <strong>अनुप्रास अलंकार:</strong> जहाँ एक ही <strong>वर्ण (व्यंजन) की आवृत्ति</strong> बार-बार हो। <em>उदाहरण:</em> "चारु चंद्र की चंचल किरणें", "तरनि तनूजा तट तमाल तरुवर बहु छाए"।</li>
+                            <li>• <strong>यमक अलंकार:</strong> जहाँ एक ही शब्द दो या अधिक बार आए और <strong>हर बार उसका अर्थ भिन्न</strong> हो। <em>उदाहरण:</em> "कनक-कनक ते सौ गुनी..." (सोना व धतूरा), "काली घटा का घमंड घटा"।</li>
+                            <li>• <strong>श्लेष अलंकार:</strong> जहाँ एक ही शब्द के <strong>एक से अधिक अर्थ चिपके</strong> हों। <em>उदाहरण:</em> "रहिमन पानी राखिए, बिन पानी सब सून" (पानी = चमक, सम्मान, जल)।</li>
+                            <li>• <strong>उपमा अलंकार:</strong> जहाँ किसी वस्तु की तुलना किसी प्रसिद्ध वस्तु से <strong>'सा, सी, से, सम, सरिस'</strong> वाचक शब्दों के साथ की जाए। <em>उदाहरण:</em> "पीपर पात सरिस मन डोला", "मुख चंद्रमा सा सुंदर है"।</li>
+                            <li>• <strong>रूपक अलंकार:</strong> जहाँ उपमेय और उपमान में कोई अंतर न रखकर <strong>सीधा आरोप</strong> कर दिया जाए (योजक चिह्न आता है, 'सा/सी' नहीं)। <em>उदाहरण:</em> "चरण-कमल बंदौ हरिराई", "मैया मैं तो चंद्र-खिलौना लैहों"।</li>
+                            <li>• <strong>उत्प्रेक्षा अलंकार:</strong> जहाँ संभावना व्यक्त की जाए — वाचक शब्द: <strong>'मनु, मानो, जनु, जानो, मनहुँ, जनहुँ'</strong>।</li>
+                            <li>• <strong>मानवीकरण अलंकार:</strong> जहाँ जड़ या प्रकृति (फूल, बादल, पेड़) पर मानव क्रियाओं का आरोप हो। <em>उदाहरण:</em> "मेघ आए बड़े बन-ठन के सँवर के", "फूल हँसे कलियाँ मुसकाई"।</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 2: HINDI GRAMMAR MASTER FORMULAS                                  -->
+        <!-- ========================================================================= -->
+        <section id="sec_GRAMMAR" class="hindi-section space-y-6">
+            <div class="bg-gradient-to-r from-amber-700 to-orange-900 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+                <div>
+                    <span class="bg-amber-300 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">व्याकरण त्वरित सूत्र</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-1">2. हिंदी व्याकरण के अचूक नियम (वर्ण, संधि, समास, उपसर्ग-प्रत्यय व शब्द)</h2>
+                </div>
+                <div class="text-sm sm:text-base font-extrabold text-amber-200 shrink-0">गद्यांश आधारित व्याकरण</div>
+            </div>
+
+            <div class="hindi-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                <!-- Sandhi & Samas -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-amber-950">🔗 1. संधि पहचानने की शॉर्टकट ट्रिक (Sandhi):</h3>
+                        <ul class="space-y-1.5">
+                            <li><strong>(क) स्वर संधि (5 भेद):</strong>
+                                <br>• <strong>दीर्घ संधि:</strong> शब्द के बीच में बड़ी मात्रा (<strong>आ, ई, ऊ</strong>) दिखे — जैसे <em>विद्यालय (विद्या+आलय), गिरीश (गिरि+ईश), भानूदय (भानु+उदय)</em>।
+                                <br>• <strong>गुण संधि:</strong> शब्द के ऊपर <strong>एक मात्रा (ए, ओ) या 'अर्'</strong> दिखे — जैसे <em>नरेंद्र (नर+इंद्र), सूर्योदय (सूर्य+उदय), महर्षि (महा+ऋषि)</em>।
+                                <br>• <strong>वृद्धि संधि:</strong> शब्द के ऊपर <strong>दो मात्राएँ (ऐ, औ)</strong> दिखें — जैसे <em>सदैव (सदा+एव), एकैक (एक+एक), वनौषधि (वन+औषधि)</em>।
+                                <br>• <strong>यण संधि ★:</strong> <strong>य, व, र से ठीक पहले आधा व्यंजन</strong> दिखे — जैसे <em>प्रत्येक (प्रति+एक), स्वागत (सु+आगत), इत्यादि (इति+आदि), अन्वय (अनु+अय)</em>।
+                                <br>• <strong>अयादि संधि:</strong> बीच में <strong>अय, आय, अव, आव</strong> का उच्चारण हो — जैसे <em>नयन (ने+अन), नायक (नै+अक), पवन (पो+अन), पावक (पौ+अक)</em>।
+                            </li>
+                            <li><strong>(ख) व्यंजन एवं विसर्ग संधि:</strong> <em>सज्जन (सत्+जन), दिग्गज (दिक्+गज), नमस्ते (नमः+ते), निर्धन (निः+धन), मनोरथ (मनः+रथ)</em>।</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-indigo-950">🧩 2. समास पहचानने की अचूक ट्रिक (Samas - 6 भेद):</h3>
+                        <ul class="space-y-1.5">
+                            <li>• <strong>1. अव्ययीभाव समास:</strong> पहला पद प्रधान व उपसर्ग/अव्यय (<strong>यथा, आ, प्रति, भर, बे, हर</strong>) हो या शब्द की पुनरावृत्ति हो — <em>यथाशक्ति, आजीवन, प्रतिदिन, भरपेट, रातोंरात</em>।</li>
+                            <li>• <strong>2. तत्पुरुष समास:</strong> दूसरा पद प्रधान हो और विग्रह करने पर कारक चिह्न (<strong>को, से, के लिए, का, में, पर</strong>) निकले — <em>राजपुत्र (राजा का पुत्र), रसोईघर (रसोई के लिए घर), रोगमुक्त (रोग से मुक्त)</em>।</li>
+                            <li>• <strong>3. कर्मधारय समास:</strong> विशेषण-विशेष्य या उपमान-उपमेय संबंध (विग्रह में <strong>'है जो' या 'के समान'</strong> आए) — <em>नीलकमल, महात्मा, चंद्रमुख, चरणकमल</em>।</li>
+                            <li>• <strong>4. द्विगु समास:</strong> पहला पद <strong>संख्यावाची (Number)</strong> हो और समूह का बोध कराए — <em>चौराहा, पंचवटी, त्रिफला, नवरात्र, शताब्दी</em>।</li>
+                            <li>• <strong>5. द्वंद्व समास:</strong> दोनों पद प्रधान हों और विग्रह करने पर <strong>'और / या'</strong> आए — <em>माता-पिता, दिन-रात, पाप-पुण्य, दाल-रोटी</em>।</li>
+                            <li>• <strong>6. बहुव्रीहि समास ★:</strong> कोई भी पद प्रधान न होकर <strong>तीसरा विशेष अर्थ</strong> निकले — <em>लंबोदर (गणेश), दशानन (रावण), पीतांबर (विष्णु), वीणापाणि (सरस्वती)</em>।</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Suffix, Prefix, Tatsam-Tadbhav & Pronunciation -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-rose-950">🔤 3. प्रत्यय ('इक' प्रत्यय का जादुई नियम ★) एवं उपसर्ग:</h3>
+                        <p>• <strong>उपसर्ग (Prefix):</strong> शब्दांश जो शब्द के <strong>प्रारंभ (आगे)</strong> जुड़कर अर्थ बदलते हैं (जैसे: <em>अति + अधिक = अत्यधिक, सु + आगत = स्वागत, निर् + बल = निर्बल</em>)।</p>
+                        <p>• <strong>'इक' प्रत्यय (Suffix) का विशेष नियम (CTET का सबसे पसंदीदा प्रश्न):</strong><br>
+                            जब किसी शब्द के अंत में <strong>'-इक'</strong> प्रत्यय जुड़ता है, तो शब्द के <strong>पहले स्वर में वृद्धि (दीर्घीकरण)</strong> हो जाती है:<br>
+                            • अ → आ: <em>समाज + इक = <strong>सामाजिक</strong></em>, <em>धर्म + इक = <strong>धार्मिक</strong></em>, <em>अर्थ + इक = <strong>आर्थिक</strong></em>।<br>
+                            • इ/ई → ऐ: <em>इतिहास + इक = <strong>ऐतिहासिक</strong></em>, <em>नीति + इक = <strong>नैतिक</strong></em>, <em>दिन + इक = <strong>दैनिक</strong></em>।<br>
+                            • उ/ऊ → औ: <em>भूगोल + इक = <strong>भौगोलिक</strong></em>, <em>उद्योग + इक = <strong>औद्योगिक</strong></em>, <em>पुराण + इक = <strong>पौराणिक</strong></em>।
+                        </p>
+                    </div>
+
+                    <div class="bg-indigo-50/60 p-4 rounded-xl border border-indigo-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-indigo-950">🗣️ 4. वर्णों के उच्चारण स्थान एवं तत्सम-तद्भव पहचान:</h3>
+                        <p>• <strong>उच्चारण स्थान सूत्र:</strong><br>
+                            1. <em>कंठ्य (गला):</em> अ, आ, क-वर्ग (क,ख,ग,घ,ङ), ह, विसर्ग (ः)।<br>
+                            2. <em>तालव्य (तालु):</em> इ, ई, च-वर्ग (च,छ,ज,झ,ञ), य, श।<br>
+                            3. <em>मूर्धन्य (मूर्धा):</em> ऋ, ट-वर्ग (ट,ठ,ड,ढ,ण), र, ष।<br>
+                            4. <em>दंत्य (दाँत):</em> त-वर्ग (त,थ,द,ध,न), ल, स।<br>
+                            5. <em>ओष्ठ्य (होंठ):</em> उ, ऊ, प-वर्ग (प,फ,ब,भ,म) | <em>दंतोष्ठ्य:</em> व | <em>कंठतालव्य:</em> ए, ऐ | <em>कंठोष्ठ्य:</em> ओ, औ।</p>
+                        <p>• <strong>तत्सम (संस्कृत के मूल शब्द) बनाम तद्भव (बदले हुए हिंदी रूप):</strong><br>
+                            जिन शब्दों में <strong>क्ष, त्र, ज्ञ, श्र, ऋ, ण, ष या आधे वर्ण</strong> हों वे प्रायः <strong>तत्सम</strong> होते हैं (जैसे: <em>अग्नि → आग, क्षेत्र → खेत, अश्रु → आँसू, कर्पूर → कपूर, हस्त → हाथ, दधि → दही</em>)। चंद्रबिंदु (ँ) वाले शब्द प्रायः <strong>तद्भव</strong> होते हैं (जैसे: <em>चाँद, दाँत, गाँव</em>)।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 3: HINDI LANGUAGE PEDAGOGY (15 MARKS)                             -->
+        <!-- ========================================================================= -->
+        <section id="sec_PEDAGOGY" class="hindi-section space-y-6">
+            <div class="bg-gradient-to-r from-indigo-900 to-purple-900 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+                <div>
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">खंड (ख): भाषा शिक्षणशास्त्र (15 अंक)</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-1">3. हिंदी भाषा शिक्षणशास्त्र के संपूर्ण सिद्धांत एवं अवधारणाएँ</h2>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-amber-300 shrink-0">15 अंक</div>
+            </div>
+
+            <!-- Topic 3.1: Acquisition vs Learning & Theorists -->
+            <div class="hindi-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                <h3 class="text-lg font-extrabold text-indigo-900 border-b border-slate-200 pb-2">3.1 भाषा अर्जन एवं भाषा अधिगम (Language Acquisition vs Language Learning)</h3>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                        <thead>
+                            <tr class="bg-indigo-900 text-white">
+                                <th class="p-3 border">तुलना का आधार</th>
+                                <th class="p-3 border">भाषा अर्जन (Language Acquisition)</th>
+                                <th class="p-3 border">भाषा अधिगम (Language Learning)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="p-2.5 border font-bold">प्रकृति (Nature)</td>
+                                <td class="p-2.5 border"><strong>स्वाभाविक, प्राकृतिक और अवचेतन (Subconscious)</strong> प्रक्रिया।</td>
+                                <td class="p-2.5 border"><strong>प्रयासपूर्ण, औपचारिक और चेतन (Conscious)</strong> प्रक्रिया।</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border font-bold">संबंधित भाषा</td>
+                                <td class="p-2.5 border">प्रथम भाषा / <strong>मातृभाषा (Mother Tongue / L1)</strong> का अर्जन होता है।</td>
+                                <td class="p-2.5 border">द्वितीय भाषा / <strong>मानक या विदेशी भाषा (Second Language / L2)</strong> का अधिगम होता है।</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border font-bold">वातावरण व नियम</td>
+                                <td class="p-2.5 border">परिवार व समाज के सहज परिवेश में बिना व्याकरण के नियमों को रटे सीखी जाती है।</td>
+                                <td class="p-2.5 border">विद्यालय, शिक्षक, पाठ्यपुस्तक और व्याकरण के निश्चित नियमों के द्वारा सीखी जाती है।</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Linguistic Theorists -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="bg-indigo-50 p-3.5 rounded-xl border border-indigo-200">
+                        <strong class="text-indigo-950 block text-sm mb-1">1. नोम चोम्स्की (Noam Chomsky) ★:</strong>
+                        बच्चे में जन्म से ही <strong>'भाषा अर्जन यंत्र' (LAD - Language Acquisition Device)</strong> और 'सार्वभौमिक व्याकरण' (Universal Grammar) की जन्मजात क्षमता होती है।
+                    </div>
+                    <div class="bg-teal-50 p-3.5 rounded-xl border border-teal-200">
+                        <strong class="text-teal-950 block text-sm mb-1">2. लेव वायगोत्स्की (Vygotsky) ★:</strong>
+                        भाषा <strong>सामाजिक अंतःक्रिया (Social Interaction)</strong> से सीखी जाती है। 'निजी वाक्' (Private Speech) से बच्चा अपने व्यवहार को निर्देशित करता है।
+                    </div>
+                    <div class="bg-amber-50 p-3.5 rounded-xl border border-amber-200">
+                        <strong class="text-amber-950 block text-sm mb-1">3. जीन पियाजे (Jean Piaget):</strong>
+                        भाषा अन्य संज्ञानात्मक तंत्रों की भाँति परिवेश के साथ अंतःक्रिया से विकसित होती है। <strong>अहं-केंद्रित वाक् (Egocentric Speech)</strong> की बात कही।
+                    </div>
+                    <div class="bg-rose-50 p-3.5 rounded-xl border border-rose-200">
+                        <strong class="text-rose-950 block text-sm mb-1">4. स्टीफन क्रैशन (Stephen Krashen):</strong>
+                        द्वितीय भाषा अधिगम के लिए <strong>'बोधगम्य निवेश' (Comprehensible Input: i + 1)</strong> का सिद्धांत दिया—अर्थात बच्चे के वर्तमान स्तर से एक कदम ऊपर की भाषाई सामग्री देना।
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 3.2: 4 Language Skills (LSRW) & Methods -->
+            <div class="hindi-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                <h3 class="text-lg font-extrabold text-indigo-900 border-b border-slate-200 pb-2">3.2 चार भाषा कौशल (LSRW), पठन के प्रकार एवं शिक्षण विधियाँ</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h4 class="font-extrabold text-indigo-950">🎯 चार भाषा कौशल (सु-बो-प-लि / LSRW):</h4>
+                        <p>• <strong>मनोवैज्ञानिक क्रम:</strong> <strong>सुनना (श्रवण) → बोलना (वाचन) → पढ़ना (पठन) → लिखना (लेखन)</strong>। ये चारों कौशल अलग-अलग नहीं, बल्कि <strong>अंतःसंबंधित (Interrelated)</strong> होते हैं और इन्हें एकीकृत रूप में सिखाया जाना चाहिए।</p>
+                        <p>• <strong>कौशलों का वर्गीकरण ★ (1 प्रश्न निश्चित):</strong><br>
+                            1. <strong>ग्रहणात्मक / आदानात्मक कौशल (Receptive Skills):</strong> <strong>सुनना (Listening) और पढ़ना (Reading)</strong> — इनके द्वारा हम दूसरों के विचार ग्रहण करते हैं।<br>
+                            2. <strong>अभिव्यक्तात्मक / उत्पादक कौशल (Productive / Expressive Skills):</strong> <strong>बोलना (Speaking) और लिखना (Writing)</strong> — इनके द्वारा हम अपने विचार प्रकट करते हैं।</p>
+                        <p>• <strong>पढ़ना (Reading) का वास्तविक अर्थ:</strong> केवल अक्षरों की ध्वनि निकालना नहीं, बल्कि <strong>'अर्थ निर्माण करना' (Making Meaning / अर्थ ग्रहण)</strong> ही पठन का मुख्य उद्देश्य है।</p>
+                    </div>
+
+                    <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-2">
+                        <h4 class="font-extrabold text-amber-950">📚 पठन एवं लेखन के प्रमुख प्रकार (CTET शब्दावली):</h4>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>सस्वर पठन (Loud Reading):</strong> उच्चारण, बलाघात और विराम चिह्नों की शुद्धता के लिए (प्राथमिक स्तर पर उपयोगी)।</li>
+                            <li><strong>मौन पठन (Silent Reading):</strong> गहन अर्थ ग्रहण, एकाग्रता और तीव्र गति से पढ़ने के लिए (उच्च प्राथमिक स्तर कक्षा 6–8 हेतु सर्वाधिक उपयोगी)।</li>
+                            <li><strong>सरसरी दृष्टि से पढ़ना (Skimming):</strong> किसी पाठ का केंद्रीय भाव या सार (Gist) जानने के लिए तेजी से पढ़ना।</li>
+                            <li><strong>बारीकी से पढ़ना (Scanning):</strong> किसी विशिष्ट तथ्य, तिथि या नाम को खोजने के लिए पढ़ना।</li>
+                            <li><strong>लेखन प्रक्रिया के चरण (Process Approach to Writing ★):</strong> 1. <em>मानस-मंथन (Brainstorming)</em> → 2. <em>रूपरेखा बनाना (Outlining)</em> → 3. <em>प्रारूपण (Drafting)</em> → 4. <em>संशोधन (Revising)</em> → 5. <em>प्रूफ-रीडिंग/संपादन (Editing)</em> → 6. <em>अंतिम प्रकाशन (Finalizing)</em>।</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Multilingualism, Grammar Teaching & Remedial Teaching -->
+                <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 text-xs sm:text-sm space-y-2">
+                    <h4 class="font-extrabold text-indigo-950">🌈 बहुभाषिकता, व्याकरण शिक्षण एवं उपचारात्मक शिक्षण के अनिवार्य सिद्धांत:</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-slate-700">
+                        <div>
+                            <strong>1. बहुभाषिकता (Multilingualism ★):</strong><br>
+                            कक्षा में बच्चों की विभिन्न मातृभाषाओं (जैसे हिंदी, खोरठा, संथाली) को <strong>बाधा नहीं, बल्कि एक अमूल्य 'संसाधन' (Resource)</strong> और संज्ञानात्मक शक्ति के रूप में स्वीकार करना चाहिए। त्रिभाषा सूत्र (कोठारी आयोग 1964–66 एवं NEP 2020) का पालन करना चाहिए।
+                        </div>
+                        <div>
+                            <strong>2. व्याकरण शिक्षण (संदर्भ में व्याकरण ★):</strong><br>
+                            व्याकरण के सूखे नियमों को अलग से रटवाने के बजाय <strong>'संदर्भ में व्याकरण' (Grammar in Context — पाठ पढ़ाते समय ही कहानी/कविता के बीच से व्याकरण समझाना)</strong> तथा <strong>आगमन विधि (उदाहरण से नियम की ओर)</strong> सर्वश्रेष्ठ मानी जाती है।
+                        </div>
+                        <div>
+                            <strong>3. निदानात्मक व उपचारात्मक शिक्षण:</strong><br>
+                            • <em>निदानात्मक परीक्षण (Diagnostic Test):</em> बच्चों की सीखने की कठिनाइयों, त्रुटियों और उनके <strong>कारणों की पहचान करना</strong>।<br>
+                            • <em>उपचारात्मक शिक्षण (Remedial Teaching):</em> निदान के बाद उन कमियों को दूर करने के लिए पुनः शिक्षण करना। <strong>पोर्टफोलियो (Portfolio)</strong> बच्चों के क्रमिक कार्यों का सर्वश्रेष्ठ आकलन है।
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 4: INTERACTIVE 15 QUESTIONS HINDI QUIZ                            -->
+        <!-- ========================================================================= -->
+        <section id="sec_QUIZ" class="hindi-section space-y-6 no-print">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                    <div>
+                        <span class="bg-rose-100 text-rose-900 text-xs font-extrabold px-3 py-0.5 rounded-full">CTET PYQ आधारित अभ्यास</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">🎯 भाषा - I (हिंदी) अभ्यास क्विज़ (15 व्याकरण एवं पेडागोजी प्रश्न)</h3>
+                        <p class="text-xs text-slate-600">किसी भी विकल्प पर क्लिक करें—तुरंत सही उत्तर और व्याख्या दिखेगी!</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-rose-950 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
+                            आपका स्कोर: <span id="hindiQuizScore">0</span> / 15
+                        </div>
+                        <button onclick="resetHindiQuiz()" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                            रीसेट ↻
+                        </button>
+                    </div>
+                </div>
+
+                <div id="hindiQuizContainer" class="space-y-4">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 text-center border-t border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>CBSE CTET December 2026: भाषा - I (हिंदी — 30 अंक) संपूर्ण मास्टर नोट्स</div>
+            <div>व्याकरण सूत्र एवं हिंदी भाषा शिक्षणशास्त्र (Pedagogy)</div>
+        </div>
+    </footer>
+
+    <script>
+        const hindiQuestions = [
+            {
+                q: "1. 'अत्यधिक' शब्द में कौन सी संधि है?",
+                options: ["(A) दीर्घ संधि", "(B) गुण संधि", "(C) यण संधि", "(D) अयादि संधि"],
+                ans: 2,
+                exp: "अति + अधिक = अत्यधिक। यहाँ 'इ' के बाद भिन्न स्वर 'अ' आने से 'य्' बन गया है और 'य' से ठीक पहले आधा व्यंजन 'त्' है, अतः यह 'यण स्वर संधि' है।"
+            },
+            {
+                q: "2. 'इतिहास' शब्द में 'इक' प्रत्यय लगाने से कौन सा शुद्ध शब्द बनेगा?",
+                options: ["(A) इतिहासिक", "(B) ऐतिहासिक", "(C) एतिहासिक", "(D) इतिहासीक"],
+                ans: 1,
+                exp: "'इक' प्रत्यय के नियम के अनुसार प्रारंभिक 'इ' का परिवर्तन 'ऐ' में हो जाता है। अतः इतिहास + इक = 'ऐतिहासिक' शुद्ध रूप है।"
+            },
+            {
+                q: "3. 'नीलकमल' और 'चौराहा' शब्दों में क्रमशः कौन से समास हैं?",
+                options: ["(A) तत्पुरुष और द्वंद्व", "(B) कर्मधारय और द्विगु", "(C) बहुव्रीहि और अव्ययीभाव", "(D) द्विगु और कर्मधारय"],
+                ans: 1,
+                exp: "'नीलकमल' (नीला है जो कमल) में विशेषण-विशेष्य संबंध होने से 'कर्मधारय समास' है, तथा 'चौराहा' (चार राहों का समूह) में पहला पद संख्यावाची होने से 'द्विगु समास' है।"
+            },
+            {
+                q: "4. 'तरनि तनूजा तट तमाल तरुवर बहु छाए' — इस काव्य पंक्ति में कौन सा अलंकार है?",
+                options: ["(A) यमक अलंकार", "(B) श्लेष अलंकार", "(C) अनुप्रास अलंकार", "(D) उपमा अलंकार"],
+                ans: 2,
+                exp: "इस पंक्ति में 'त' वर्ण की आवृत्ति बार-बार हुई है, इसलिए यहाँ 'अनुप्रास अलंकार' है।"
+            },
+            {
+                q: "5. हिंदी वर्णमाला में 'श', 'च' और 'य' ध्वनियों का उच्चारण स्थान क्या है?",
+                options: ["(A) कंठ्य", "(B) मूर्धन्य", "(C) तालव्य", "(D) दंत्य"],
+                ans: 2,
+                exp: "इ, ई, च-वर्ग (च, छ, ज, झ, ञ), य और श का उच्चारण स्थान 'तालु' (तालव्य) होता है।"
+            },
+            {
+                q: "6. भाषा के चार कौशलों में से किन दो कौशलों को 'ग्रहणात्मक कौशल' (Receptive Skills) कहा जाता है?",
+                options: ["(A) बोलना और लिखना", "(B) सुनना और पढ़ना", "(C) सुनना और बोलना", "(D) पढ़ना और लिखना"],
+                ans: 1,
+                exp: "'सुनना' और 'पढ़ना' ग्रहणात्मक कौशल (Receptive Skills) हैं क्योंकि इनके द्वारा हम विचारों को ग्रहण करते हैं, जबकि 'बोलना' और 'लिखना' अभिव्यक्तात्मक कौशल (Productive Skills) हैं।"
+            },
+            {
+                q: "7. नोम चोम्स्की के अनुसार, बच्चों में भाषा सीखने की जन्मजात क्षमता किसके कारण होती है?",
+                options: ["(A) अनुकरण और रटने के कारण", "(B) भाषा अर्जन यंत्र (LAD - Language Acquisition Device) के कारण", "(C) कठोर व्याकरण अभ्यास के कारण", "(D) पुरस्कार और दंड के कारण"],
+                ans: 1,
+                exp: "नोम चोम्स्की के अनुसार प्रत्येक बालक के मस्तिष्क में जन्मजात 'भाषा अर्जन यंत्र' (LAD) होता है जो सार्वभौमिक व्याकरण की समझ प्रदान करता है।"
+            },
+            {
+                q: "8. उच्च प्राथमिक स्तर (कक्षा 6 से 8) पर हिंदी भाषा शिक्षण में व्याकरण पढ़ाने की सबसे प्रभावी विधि कौन सी है?",
+                options: ["(A) व्याकरण की अलग पुस्तक से परिभाषाएँ रटवाना", "(B) संदर्भ में व्याकरण (पाठ्य सामग्री के संदर्भ में व्याकरण के नियम समझाना)", "(C) केवल निगमन विधि से सूत्र लिखवाना", "(D) व्याकरण को बिल्कुल न पढ़ाना"],
+                ans: 1,
+                exp: "NCF 2005 और CTET के अनुसार 'संदर्भ में व्याकरण' (Grammar in Context) और आगमन विधि (उदाहरण से नियम की ओर) व्याकरण शिक्षण के सर्वोत्तम तरीके हैं।"
+            },
+            {
+                q: "9. एक बहुभाषिक कक्षा (Multilingual Classroom) में एक हिंदी शिक्षक को बच्चों की मातृभाषाओं को किस रूप में देखना चाहिए?",
+                options: ["(A) हिंदी सीखने में सबसे बड़ी बाधा के रूप में", "(B) एक अमूल्य संसाधन (Resource) और संज्ञानात्मक शक्ति के रूप में", "(C) एक गंभीर समस्या के रूप में", "(D) कक्षा में मातृभाषा बोलने पर जुर्माना लगाना चाहिए"],
+                ans: 1,
+                exp: "बहुभाषिकता भारतीय कक्षाओं की अस्मिता और एक 'संसाधन' (Resource) है जो बच्चों के संज्ञानात्मक और भाषायी विकास को समृद्ध करती है।"
+            },
+            {
+                q: "10. स्टीफन क्रैशन (Stephen Krashen) के द्वितीय भाषा अधिगम सिद्धांत में 'बोधगम्य निवेश' (Comprehensible Input: i + 1) का क्या अर्थ है?",
+                options: [
+                    "(A) शिक्षार्थी के वर्तमान भाषा स्तर से बहुत कठिन सामग्री देना",
+                    "(B) शिक्षार्थी के वर्तमान भाषा स्तर से ठीक एक कदम ऊपर की समझ में आने योग्य भाषायी सामग्री उपलब्ध कराना",
+                    "(C) केवल वर्णमाला का अभ्यास कराना",
+                    "(D) बच्चों से बिना सुने लिखवाना"
+                ],
+                ans: 1,
+                exp: "क्रैशन के अनुसार जब बच्चों को उनके वर्तमान भाषा ज्ञान (i) से थोड़ा ऊपर (+1) का रोचक और बोधगम्य भाषा परिवेश मिलता है, तो भाषा अधिगम स्वाभाविक रूप से होता है।"
+            },
+            {
+                q: "11. किसी लेख को लिखने की प्रक्रिया (Process Approach to Writing) का सही तार्किक क्रम क्या है?",
+                options: [
+                    "(A) प्रारूपण → मानस-मंथन → संपादन → अंतिम लेखन",
+                    "(B) मानस-मंथन (Brainstorming) → रूपरेखा → प्रारूपण (Drafting) → संशोधन → संपादन",
+                    "(C) संपादन → प्रारूपण → मानस-मंथन → अंतिम लेखन",
+                    "(D) सीधे अंतिम लेखन करना"
+                ],
+                ans: 1,
+                exp: "प्रक्रिया उपागम में लेखन सबसे पहले 'मानस-मंथन' (विचार जुटाना) से शुरू होता है, फिर रूपरेखा, प्रारूपण (Drafting), संशोधन (Revising) और अंत में संपादन (Editing) होता है।"
+            },
+            {
+                q: "12. जब कोई पाठक किसी समाचार-पत्र या लेख का मुख्य केंद्रीय भाव (Gist) समझने के लिए तेजी से उस पर नजर दौड़ाता है, तो पठन की इस तकनीक को क्या कहते हैं?",
+                options: ["(A) बारीकी से पठन (Scanning)", "(B) सरसरी दृष्टि से पठन (Skimming)", "(C) सस्वर पठन (Loud Reading)", "(D) गहन पठन (Intensive Reading)"],
+                ans: 1,
+                exp: "किसी पाठ का सामान्य विचार या सार (Gist) जानने के लिए तेजी से पढ़ना 'स्किमिंग' (Skimming) कहलाता है, जबकि किसी विशिष्ट तथ्य/तारीख को खोजना 'स्कैनिंग' (Scanning) है।"
+            },
+            {
+                q: "13. बच्चों के भाषा विकास का क्रमिक आकलन करने के लिए सबसे उपयुक्त उपकरण कौन सा है, जिसमें वर्ष भर के चुनिंदा कार्यों का संग्रह रखा जाता है?",
+                options: ["(A) वार्षिक लिखित परीक्षा", "(B) पोर्टफोलियो (Portfolio)", "(C) केवल मौखिक परीक्षा", "(D) चेकलिस्ट"],
+                ans: 1,
+                exp: "'पोर्टफोलियो' (Portfolio) विद्यार्थी के विभिन्न समय-अंतरालों पर किए गए कार्यों का एक उद्देश्यपूर्ण संग्रह है, जो उसकी क्रमिक प्रगति का प्रमाण देता है।"
+            },
+            {
+                q: "14. 'उपचारात्मक शिक्षण' (Remedial Teaching) की सफलता मुख्य रूप से किस पर निर्भर करती है?",
+                options: [
+                    "(A) अतिरिक्त गृहकार्य देने पर",
+                    "(B) समस्याओं के कारणों की सही पहचान (निदानात्मक परीक्षण) पर",
+                    "(C) पाठ्यपुस्तक के प्रश्नों को रटवाने पर",
+                    "(D) समय-सारणी बदलने पर"
+                ],
+                ans: 1,
+                exp: "बिना सही 'निदान' (Diagnosis — कठिनाई के कारण की पहचान) के 'उपचार' (Remediation) संभव नहीं है।"
+            },
+            {
+                q: "15. लेव वायगोत्स्की के अनुसार, जब एक बालिका अपनी कहानी लिखते समय खुद से बोल-बोलकर अपने वाक्यों को सुधारती है, तो यह क्या कहलाता है?",
+                options: ["(A) अहं-केंद्रित वाक्", "(B) निजी वाक् (Private Speech)", "(C) सामाजिक वाक्", "(D) भाषा विकार"],
+                ans: 1,
+                exp: "वायगोत्स्की के अनुसार स्वयं से बोलकर अपने विचारों और कार्यों को दिशा देना 'निजी वाक्' (Private Speech) कहलाता है।"
+            }
+        ];
+
+        let userHindiResponses = new Array(hindiQuestions.length).fill(null);
+
+        function renderHindiQuiz() {
+            const container = document.getElementById('hindiQuizContainer');
+            container.innerHTML = '';
+            let score = 0;
+
+            hindiQuestions.forEach((item, qIdx) => {
+                const selected = userHindiResponses[qIdx];
+                if (selected === item.ans) score++;
+
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3';
+
+                let optsHTML = '';
+                item.options.forEach((opt, oIdx) => {
+                    let btnCls = 'w-full text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition flex items-center justify-between ';
+                    let badge = '';
+
+                    if (selected === null) {
+                        btnCls += 'bg-white border-slate-300 hover:border-rose-600 text-slate-800';
+                    } else {
+                        if (oIdx === item.ans) {
+                            btnCls += 'bg-emerald-100 border-emerald-600 text-emerald-950 font-bold';
+                            badge = '<span class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded font-bold shrink-0">✓ सही</span>';
+                        } else if (oIdx === selected && selected !== item.ans) {
+                            btnCls += 'bg-rose-100 border-rose-500 text-rose-950';
+                            badge = '<span class="text-xs bg-rose-600 text-white px-2 py-0.5 rounded font-bold shrink-0">✗ गलत</span>';
+                        } else {
+                            btnCls += 'bg-white border-slate-200 text-slate-400';
+                        }
+                    }
+
+                    optsHTML += `<button onclick="answerHindi(${qIdx}, ${oIdx})" class="${btnCls}"><span>${opt}</span>${badge}</button>`;
+                });
+
+                let expHTML = '';
+                if (selected !== null) {
+                    expHTML = `
+                        <div class="bg-rose-50 border border-rose-200 p-3 rounded-lg text-xs sm:text-sm text-rose-950">
+                            <strong>💡 व्याख्या:</strong> ${item.exp}
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="font-bold text-sm sm:text-base text-slate-900">${item.q}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHTML}</div>
+                    ${expHTML}
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('hindiQuizScore').textContent = score;
+        }
+
+        function answerHindi(qIdx, oIdx) {
+            userHindiResponses[qIdx] = oIdx;
+            renderHindiQuiz();
+        }
+
+        function resetHindiQuiz() {
+            userHindiResponses = new Array(hindiQuestions.length).fill(null);
+            renderHindiQuiz();
+        }
+
+        function filterHindi(secCode) {
+            const sections = ['PASSAGE', 'GRAMMAR', 'PEDAGOGY', 'QUIZ'];
+            const tabs = ['ALL', ...sections];
+
+            tabs.forEach(t => {
+                const btn = document.getElementById('tab_' + t);
+                if (btn) {
+                    if (t === secCode) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                }
+            });
+
+            sections.forEach(s => {
+                const sec = document.getElementById('sec_' + s);
+                if (!sec) return;
+                if (secCode === 'ALL' || secCode === s) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function searchHindi() {
+            const query = document.getElementById('hindiSearch').value.trim().toLowerCase();
+            const cards = document.querySelectorAll('.hindi-card');
+            const sections = ['PASSAGE', 'GRAMMAR', 'PEDAGOGY', 'QUIZ'];
+
+            if (query.length > 0) {
+                sections.forEach(s => document.getElementById('sec_' + s).classList.remove('hidden'));
+            }
+
+            cards.forEach(card => {
+                if (card.innerText.toLowerCase().includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        window.onload = function() {
+            renderHindiQuiz();
+        };
+    </script>
+</body>
+</html>
+
