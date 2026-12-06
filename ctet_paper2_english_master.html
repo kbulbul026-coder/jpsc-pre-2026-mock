@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTET Paper-II: Language-II English (30 Marks) Master Portal | हिंदी व्याख्या सहित</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .eng-tab.active {
+            background-color: #fbbf24;
+            color: #0f172a;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35);
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .eng-section { display: block !important; page-break-after: always; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="bg-gradient-to-r from-indigo-950 via-blue-950 to-slate-900 text-white shadow-xl sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">CBSE CTET Dec 2026</span>
+                    <span class="bg-indigo-800 text-indigo-100 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-indigo-600">Paper-I & Paper-II | Q. 121 to 150</span>
+                    <span class="bg-emerald-600/80 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">30 Questions = 30 Marks</span>
+                </div>
+                <h1 class="text-lg sm:text-2xl font-extrabold mt-1 tracking-tight">🔤 Language - II: English & English Pedagogy (हिंदी व्याख्या सहित)</h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div class="relative flex-grow sm:flex-grow-0">
+                    <input type="text" id="engSearch" oninput="searchEng()" placeholder="Search topic (e.g. Krashen, CLT, Preposition, Skimming)..." class="w-full sm:w-64 pl-9 pr-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder-indigo-200 focus:outline-none focus:bg-white focus:text-slate-900 transition">
+                    <span class="absolute left-3 top-2 text-indigo-200 text-xs">🔍</span>
+                </div>
+                <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shadow transition flex items-center gap-1 shrink-0">
+                    <span>🖨️</span> <span>PDF / Print</span>
+                </button>
+                <a href="ctet_dec2026_all_candidates.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1 shrink-0">
+                    <span>←</span> <span>CTET परीक्षा गाइड</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Section Navigation Tabs -->
+        <div class="bg-slate-950/90 border-t border-indigo-800/80">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto">
+                <button onclick="filterEng('ALL')" id="tab_ALL" class="eng-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-indigo-100 hover:bg-white/10 transition shrink-0">
+                    📚 Complete English (30 Marks)
+                </button>
+                <button onclick="filterEng('COMPREHENSION')" id="tab_COMPREHENSION" class="eng-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-white/10 transition shrink-0">
+                    📖 1. Two Prose Passages (15 Marks)
+                </button>
+                <button onclick="filterEng('GRAMMAR')" id="tab_GRAMMAR" class="eng-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-white/10 transition shrink-0">
+                    ✍️ 2. Golden Grammar Rules
+                </button>
+                <button onclick="filterEng('PEDAGOGY')" id="tab_PEDAGOGY" class="eng-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-white/10 transition shrink-0">
+                    🧠 3. English Pedagogy (15 Marks)
+                </button>
+                <button onclick="filterEng('QUIZ')" id="tab_QUIZ" class="eng-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-white/10 transition shrink-0">
+                    🎯 15 MCQs Live Test
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-grow space-y-8">
+
+        <!-- Exam Alert Banner -->
+        <div class="bg-gradient-to-r from-indigo-50 via-white to-amber-50 border border-indigo-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-800">CTET Language - II (English) Exam Blueprint</div>
+                <div class="text-sm sm:text-base font-bold text-slate-900">
+                    Total 30 Questions = Unseen Prose Passage-1 (8 Qs) + Unseen Prose Passage-2 (7 Qs) + English Pedagogy (15 Qs)
+                </div>
+                <p class="text-xs text-slate-700">⚠️ <strong>महत्वपूर्ण निर्देश:</strong> Language-II में कविता (Poetry) नहीं आती, दोनों <strong>गद्यांश (Prose Passages)</strong> होते हैं। OMR शीट में <strong>प्रश्न संख्या 121 से 150</strong> तक ही Language-II (English) के उत्तर भरें।</p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs font-bold shrink-0">
+                <span class="px-3 py-1.5 rounded-lg bg-indigo-100 text-indigo-900 border border-indigo-300">2 Prose Passages: 15 Marks</span>
+                <span class="px-3 py-1.5 rounded-lg bg-teal-100 text-teal-900 border border-teal-300">English Pedagogy: 15 Marks</span>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 1: TWO UNSEEN PROSE PASSAGES STRATEGY (15 MARKS)                  -->
+        <!-- ========================================================================= -->
+        <section id="sec_COMPREHENSION" class="eng-section space-y-6">
+            <div class="bg-gradient-to-r from-indigo-900 to-blue-900 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+                <div>
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">Part A: Reading Comprehension</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-1">1. Two Unseen Prose Passages हल करने की अचूक रणनीति</h2>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-amber-300 shrink-0">15 Marks</div>
+            </div>
+
+            <div class="eng-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-indigo-50/60 p-4 rounded-xl border border-indigo-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-indigo-950">📖 Unseen Passage को 10 मिनट में हल करने की 5 स्टेप ट्रिक:</h3>
+                        <ol class="list-decimal pl-5 space-y-1.5">
+                            <li><strong>Questions First Approach:</strong> पूरा लंबा गद्यांश पहले पढ़ने के बजाय पहले नीचे दिए गए 7–8 प्रश्नों के <em>Keywords (मुख्य शब्द जैसे नाम, वर्ष, कारण)</em> पढ़ लें।</li>
+                            <li><strong>Scanning for Facts:</strong> प्रश्नों के मुख्य शब्दों को गद्यांश में तेजी से स्कैन करें—अधिकांश तथ्यात्मक प्रश्नों के उत्तर क्रमवार (Top to Bottom) मिलते हैं।</li>
+                            <li><strong>Title / Central Idea Question:</strong> गद्यांश का शीर्षक या मुख्य संदेश (Main Idea) सदैव <strong>पहले पैराग्राफ (Introduction)</strong> और <strong>अंतिम पैराग्राफ (Conclusion)</strong> में छिपा होता है।</li>
+                            <li><strong>Contextual Vocabulary (Synonyms/Antonyms):</strong> किसी शब्द का समानार्थी या विलोम शब्द पूछने पर उस वाक्य को आगे-पीछे पढ़कर उसका भाव (Positive/Negative Tone) समझें।</li>
+                            <li><strong>Grammar in Context (4–5 Marks):</strong> गद्यांश के वाक्यों को रेखांकित करके पूछा जाता है—<em>Identify the Part of Speech (Noun, Adjective, Adverb, Preposition)</em> या <em>Clause Type</em>।</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-slate-900">🔍 गद्यांश में 'Part of Speech' पहचानने की शॉर्टकट ट्रिक:</h3>
+                        <ul class="space-y-1.5">
+                            <li>• <strong>Noun (संज्ञा):</strong> जिन शब्दों के अंत में <strong>-tion, -sion, -ment, -ness, -ity, -ance, -ence, -ship, -hood</strong> लगा हो (जैसे: <em>Education, Development, Happiness, Ability</em>) या जो <em>a, an, the, my, his</em> के ठीक बाद आएँ।</li>
+                            <li>• <strong>Adjective (विशेषण):</strong> जो Noun से ठीक पहले आकर उसकी विशेषता बताए, या जिसके अंत में <strong>-ful, -less, -ous, -able, -ible, -ive, -al, -ic</strong> लगा हो (जैसे: <em>Beautiful, Dangerous, Active, Historic</em>)।</li>
+                            <li>• <strong>Adverb (क्रिया-विशेषण):</strong> जो Verb, Adjective या दूसरे Adverb की विशेषता बताए—अधिकांश शब्दों के अंत में <strong>-ly</strong> लगा होता है (जैसे: <em>Quickly, Carefully, Extremely</em>)। <em>(अपवाद: Friendly, Lovely, Cowardly ये Adjective हैं क्योंकि Noun + ly = Adjective होता है!)</em>।</li>
+                            <li>• <strong>Conjunction (संयोजक):</strong> दो वाक्यों या शब्दों को जोड़ने वाले शब्द — <em>and, but, because, although, unless, until, yet, while</em>।</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 2: GOLDEN ENGLISH GRAMMAR RULES                                   -->
+        <!-- ========================================================================= -->
+        <section id="sec_GRAMMAR" class="eng-section space-y-6">
+            <div class="bg-gradient-to-r from-amber-700 to-orange-900 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+                <div>
+                    <span class="bg-amber-300 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">Grammar Quick Revision</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-1">2. English Grammar के गोल्डन नियम (Passage-based Grammar)</h2>
+                </div>
+                <div class="text-sm sm:text-base font-extrabold text-amber-200 shrink-0">4–5 प्रश्न पक्के</div>
+            </div>
+
+            <div class="eng-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm text-slate-700">
+                    <!-- Rule 1: Subject-Verb Agreement & Tenses -->
+                    <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-amber-950">⚖️ 1. Subject-Verb Agreement & Tense Rules:</h3>
+                        <ul class="space-y-1.5">
+                            <li>• <strong>Rule 1 (Distributive Pronouns):</strong> <em>Each, Every, Either, Neither, Everyone, Someone, Nobody</em> के साथ सदैव <strong>Singular Verb</strong> लगती है। (e.g., <em>Neither of the two boys <u>was</u> present.</em>)</li>
+                            <li>• <strong>Rule 2 (As well as / Along with):</strong> जब दो कर्ता <em>as well as, along with, together with, besides</em> से जुड़े हों, तो क्रिया <strong>पहले कर्ता (First Subject)</strong> के अनुसार लगती है। (e.g., <em>The teacher along with her students <u>is</u> going.</em>)</li>
+                            <li>• <strong>Rule 3 (Either...or / Neither...nor):</strong> क्रिया अपने सबसे <strong>नजदीकी कर्ता (Nearest Subject)</strong> के अनुसार लगती है।</li>
+                            <li>• <strong>Rule 4 (Conditional Sentences ★):</strong><br>
+                                – <em>If + Present Simple (V1), Subject + will + V1</em> (Open Condition)<br>
+                                – <em>If + Past Simple (V2/were), Subject + would + V1</em> (Imaginary: <em>If I <u>were</u> a bird, I <u>would</u> fly.</em>)<br>
+                                – <em>If + Past Perfect (had + V3), Subject + would have + V3</em> (Unfulfilled Past Condition)
+                            </li>
+                            <li>• <strong>Rule 5 (Since vs For):</strong> <em>Since</em> = निश्चित समय बिंदु (Point of Time: Since Monday, Since 2020); <em>For</em> = समय अवधि (Period of Time: For 3 hours, For 5 days)।</li>
+                        </ul>
+                    </div>
+
+                    <!-- Rule 2: Prepositions, Clauses & Figures of Speech -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-indigo-950">🔗 2. Fixed Prepositions, Articles & Clauses:</h3>
+                        <ul class="space-y-1.5">
+                            <li>• <strong>Articles (A, An, The):</strong> 'A' और 'An' का प्रयोग अक्षर से नहीं, <strong>ध्वनि (Sound)</strong> से होता है—जैसे <em><u>An</u> honest man, <u>An</u> M.A., <u>An</u> hour</em> (स्वर ध्वनि); <em><u>A</u> university, <u>A</u> European, <u>A</u> one-rupee note</em> (व्यंजन ध्वनि 'य/व')।</li>
+                            <li>• <strong>Fixed Prepositions ★:</strong><br>
+                                – <em>Senior / Junior / Superior / Inferior / Prefer + <strong>to</strong></em> ('than' का प्रयोग कभी न करें)<br>
+                                – <em>Died <strong>of</strong></em> (बीमारी से: died of malaria), <em>Died <strong>from</strong></em> (अन्य कारण से: hunger/overwork)<br>
+                                – <em>Good <strong>at</strong></em> (किसी विषय में अच्छा), <em>Fond <strong>of</strong></em> (शौकीन), <em>Abide <strong>by</strong></em> (पालन करना), <em>Congratulate <strong>on</strong></em>, <em>Prevent <strong>from</strong></em>, <em>Afraid <strong>of</strong></em>।
+                            </li>
+                            <li>• <strong>Clauses (उपवाक्य पहचान):</strong><br>
+                                – <em>Noun Clause:</em> 'What / That' से शुरू होकर 'क्या' का उत्तर दे (e.g., <em>I know <u>what he wants</u>.</em>)<br>
+                                – <em>Adjective (Relative) Clause:</em> 'Who, Which, That, Whose' से शुरू होकर किसी Noun की विशेषता बताए।<br>
+                                – <em>Adverb Clause:</em> 'When, Where, Because, If, Although' से शुरू होकर समय, स्थान, कारण या शर्त बताए।
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 3: ENGLISH LANGUAGE PEDAGOGY (15 MARKS)                           -->
+        <!-- ========================================================================= -->
+        <section id="sec_PEDAGOGY" class="eng-section space-y-6">
+            <div class="bg-gradient-to-r from-teal-900 to-emerald-900 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+                <div>
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">Part B: Pedagogy of Language Development</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-1">3. English Language Pedagogy (अंग्रेजी शिक्षणशास्त्र — 15 अंक)</h2>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-amber-300 shrink-0">15 Marks</div>
+            </div>
+
+            <!-- Topic 3.1: Acquisition, Learning, Krashen & Language Status -->
+            <div class="eng-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                <h3 class="text-lg font-extrabold text-teal-900 border-b border-slate-200 pb-2">3.1 Language Acquisition vs Learning, Constitutional Status & Krashen's Theory</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-teal-50/60 p-4 rounded-xl border border-teal-200 space-y-2">
+                        <h4 class="font-extrabold text-teal-950">🇮🇳 भारत में अंग्रेजी की संवैधानिक स्थिति (Constitutional Status ★):</h4>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Official Language Act (1963) & Article 343:</strong> भारतीय संविधान के अनुसार हिंदी <strong>राजभाषा (Official Language)</strong> है और अंग्रेजी <strong>सह-राजभाषा (Associate Official Language)</strong> है (न कि राष्ट्रभाषा)।</li>
+                            <li><strong>Second Language (L2):</strong> भारत में अधिकांश विद्यालयों में अंग्रेजी को <strong>द्वितीय भाषा (Second Language)</strong> या <strong>विदेशी भाषा (Foreign Language)</strong> के रूप में पढ़ाया जाता है।</li>
+                            <li><strong>Kothari Commission (1964–66) & NEP 2020:</strong> त्रिभाषा सूत्र (Three-Language Formula) की सिफारिश की, जिसमें मातृभाषा/क्षेत्रीय भाषा को आधार बनाकर बहुभाषिकता को बढ़ावा दिया गया।</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-indigo-50/60 p-4 rounded-xl border border-indigo-200 space-y-2">
+                        <h4 class="font-extrabold text-indigo-950">🧠 Stephen Krashen's 5 Hypotheses (Monitor Model ★):</h4>
+                        <ol class="list-decimal pl-5 space-y-1">
+                            <li><strong>Acquisition-Learning Hypothesis:</strong> अर्जन (Subconscious/Natural) और अधिगम (Conscious/Formal Rules) दो अलग प्रणालियाँ हैं।</li>
+                            <li><strong>Monitor Hypothesis:</strong> सीखा हुआ व्याकरण 'मॉनिटर' (संपादक) की तरह काम करता है जो बोलने/लिखने से पहले गलतियाँ सुधारता है।</li>
+                            <li><strong>Input Hypothesis (i + 1 ★):</strong> शिक्षार्थी को उसके वर्तमान स्तर (i) से ठीक एक कदम ऊपर (+1) का <strong>बोधगम्य निवेश (Comprehensible Input)</strong> मिलना चाहिए।</li>
+                            <li><strong>Affective Filter Hypothesis:</strong> भय, चिंता और आत्मविश्वास की कमी एक 'भावात्मक अवरोध' (High Affective Filter) बनाती है जो भाषा सीखने से रोकती है। कक्षा का वातावरण तनावमुक्त होना चाहिए।</li>
+                            <li><strong>Natural Order Hypothesis:</strong> व्याकरण के नियम एक निश्चित प्राकृतिक क्रम में सीखे जाते हैं।</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 3.2: Teaching Methods & Approaches (Direct, GTM, CLT, TPR) -->
+            <div class="eng-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                <h3 class="text-lg font-extrabold text-teal-900 border-b border-slate-200 pb-2">3.2 Major Methods & Approaches of Teaching English (2–3 Questions Guaranteed)</h3>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                        <thead>
+                            <tr class="bg-teal-900 text-white">
+                                <th class="p-3 border">Method / Approach</th>
+                                <th class="p-3 border">मुख्य सिद्धांत एवं विशेषताएँ (हिंदी व अंग्रेजी में)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="p-2.5 border font-bold text-teal-950">1. Grammar-Translation Method (GTM / Classical Method)</td>
+                                <td class="p-2.5 border">सबसे प्राचीन विधि। इसमें प्रत्येक अंग्रेजी शब्द और वाक्य का <strong>मातृभाषा (Mother Tongue) में अनुवाद</strong> किया जाता है। मुख्य ध्यान <strong>Reading और Writing</strong> तथा व्याकरण के नियमों (Deductive) पर होता है; Speaking और Listening की उपेक्षा होती है। इकाई: <em>Word (शब्द)</em>।</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border font-bold text-teal-950">2. Direct Method (Natural Method)</td>
+                                <td class="p-2.5 border">GTM की प्रतिक्रिया में विकसित। इसमें <strong>मातृभाषा का प्रयोग पूर्णतः वर्जित (Banned)</strong> है—अंग्रेजी को सीधे अंग्रेजी (Target Language) में सिखाया जाता है। मुख्य ध्यान <strong>Speaking और Listening</strong> पर होता है; व्याकरण <em>Inductive (आगमन विधि)</em> से सिखाया जाता है। इकाई: <em>Sentence (वाक्य)</em>।</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border font-bold text-teal-950">3. Bilingual Method (C.J. Dodson)</td>
+                                <td class="p-2.5 border">GTM और Direct Method के बीच का मध्यमार्ग। इसमें केवल <strong>शिक्षक कठिन शब्दों का अर्थ स्पष्ट करने के लिए मातृभाषा का सीमित प्रयोग</strong> करता है, छात्रों को मातृभाषा बोलने की छूट नहीं होती।</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border font-bold text-teal-950">4. Audio-Lingual Method (Army Method)</td>
+                                <td class="p-2.5 border">व्यवहारवाद (Skinner) पर आधारित। भाषा को एक आदत (Habit Formation) मानकर <strong>ड्रिल (Drills), दोहराव (Repetition) और संवाद (Dialogues)</strong> के अभ्यास पर जोर देता है।</td>
+                            </tr>
+                            <tr style="background-color: #f0fdfa;">
+                                <td class="p-2.5 border font-extrabold text-teal-950">5. Communicative Language Teaching (CLT ★)</td>
+                                <td class="p-2.5 border"><strong>सर्वश्रेष्ठ आधुनिक उपागम:</strong> इसका मुख्य लक्ष्य <strong>संप्रेषणात्मक दक्षता (Communicative Competence — Dell Hymes)</strong> विकसित करना है। यह <em>Form/Grammar</em> से अधिक <strong>Meaning (अर्थ)</strong> और वास्तविक जीवन की परिस्थितियों में भाषा के प्रयोग (Role-play, Group Discussion, Authentic Materials) पर बल देता है।</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border font-bold text-teal-950">6. Total Physical Response (TPR — James Asher)</td>
+                                <td class="p-2.5 border">भाषा शिक्षण को <strong>शारीरिक गतिविधियों (Physical Movement/Actions)</strong> के साथ जोड़ना (जैसे शिक्षक कहे "Stand up", "Open your book" और बच्चे क्रिया करें)।</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border font-bold text-teal-950">7. Eclectic Approach</td>
+                                <td class="p-2.5 border">किसी एक विधि से न बँधकर छात्रों की आवश्यकतानुसार विभिन्न विधियों के सर्वोत्तम तत्वों का समन्वय करना।</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Topic 3.3: 4 Skills, Vocabulary, Phonetics & Assessment -->
+            <div class="eng-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-teal-900 border-b border-slate-200 pb-2">3.3 LSRW Sub-Skills, Vocabulary Types, Phonetics & Evaluation</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h4 class="font-extrabold text-indigo-950">📌 Sub-Skills of Reading & Listening (CTET Favorites):</h4>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Skimming (सरसरी पठन):</strong> पाठ का केंद्रीय भाव या सार (Gist / General Overview) जानने के लिए तेजी से पढ़ना।</li>
+                            <li><strong>Scanning (बारीकी से पठन):</strong> किसी विशिष्ट सूचना (Specific Information — जैसे ट्रेन का समय, नाम, तारीख या शब्दकोश में शब्द) को खोजना।</li>
+                            <li><strong>Intensive Reading (गहन पठन):</strong> पाठ्यपुस्तक के किसी अंश को सूक्ष्म विवरण और व्याकरण सहित गहराई से पढ़ना।</li>
+                            <li><strong>Extensive Reading (विस्तृत पठन):</strong> आनंद और सामान्य समझ के लिए कहानियाँ, उपन्यास या पत्रिकाएँ पढ़ना (Reading for Pleasure)।</li>
+                            <li><strong>Top-Down vs Bottom-Up Processing:</strong> <em>Bottom-Up</em> = अक्षर → शब्द → वाक्य → अर्थ (अंश से पूर्ण); <em>Top-Down</em> = पूर्व ज्ञान व संदर्भ से अनुमान लगाकर अर्थ समझना (पूर्ण से अंश)।</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-2">
+                        <h4 class="font-extrabold text-amber-950">🔤 Vocabulary, Phonetics & Authentic Materials:</h4>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Active vs Passive Vocabulary:</strong> <em>Active Vocabulary</em> वे शब्द हैं जिनका प्रयोग हम नियमित रूप से बोलने और लिखने में करते हैं; <em>Passive Vocabulary</em> वे शब्द हैं जिन्हें हम पढ़ते या सुनते समय पहचान लेते हैं, पर स्वयं कम बोलते हैं।</li>
+                            <li><strong>English Sounds (Phonetics — 44 Sounds ★):</strong> अंग्रेजी में 26 अक्षर (Letters) हैं, किंतु कुल <strong>44 ध्वनियाँ (Sounds)</strong> हैं — <strong>20 Vowel Sounds</strong> (12 Monophthongs + 8 Diphthongs) और <strong>24 Consonant Sounds</strong>।</li>
+                            <li><strong>Realia & Authentic Materials:</strong> कक्षा में वास्तविक वस्तुएँ दिखाना (फल, घड़ी, खिलौने) <strong>Realia</strong> कहलाता है। समाचार-पत्र, मेनू कार्ड, रेलवे टिकट या विज्ञापन जैसी वास्तविक सामग्री <strong>Authentic Materials</strong> कहलाती है।</li>
+                            <li><strong>BICS vs CALP (Jim Cummins ★):</strong> <em>BICS</em> = दैनिक बोलचाल की सामान्य भाषा (2 वर्ष में आती है); <em>CALP</em> = अकादमिक व विषयगत गहन भाषा (5–7 वर्ष लगते हैं)।</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 4: INTERACTIVE 15 QUESTIONS ENGLISH QUIZ                          -->
+        <!-- ========================================================================= -->
+        <section id="sec_QUIZ" class="eng-section space-y-6 no-print">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                    <div>
+                        <span class="bg-indigo-100 text-indigo-900 text-xs font-extrabold px-3 py-0.5 rounded-full">CTET PYQ Practice Set</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">🎯 Language - II (English) Practice Quiz (15 Grammar & Pedagogy MCQs)</h3>
+                        <p class="text-xs text-slate-600">किसी भी विकल्प पर क्लिक करें—तुरंत सही उत्तर और हिंदी में व्याख्या दिखेगी!</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-indigo-950 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
+                            Score: <span id="engQuizScore">0</span> / 15
+                        </div>
+                        <button onclick="resetEngQuiz()" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                            Reset ↻
+                        </button>
+                    </div>
+                </div>
+
+                <div id="engQuizContainer" class="space-y-4">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 text-center border-t border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>CBSE CTET December 2026: Language - II (English — 30 Marks) Master Portal</div>
+            <div>Comprehensive Grammar Rules & English Language Pedagogy</div>
+        </div>
+    </footer>
+
+    <script>
+        const engQuestions = [
+            {
+                q: "1. Choose the correct verb to complete the sentence: 'Neither the teacher nor the students _____ present in the auditorium yesterday.'",
+                options: ["(A) was", "(B) were", "(C) is", "(D) has been"],
+                ans: 1,
+                exp: "नियम: जब दो कर्ता 'Neither...nor' या 'Either...or' से जुड़े हों, तो क्रिया अपने सबसे नजदीकी कर्ता (Nearest Subject — 'the students', जो कि Plural है) के अनुसार लगती है। भूतकाल (yesterday) होने के कारण 'were' सही है।"
+            },
+            {
+                q: "2. Identify the Part of Speech of the underlined word: 'She solved the difficult puzzle very <u>quickly</u>.'",
+                options: ["(A) Adjective", "(B) Adverb", "(C) Preposition", "(D) Conjunction"],
+                ans: 1,
+                exp: "यहाँ 'quickly' शब्द क्रिया 'solved' की विशेषता बता रहा है (कैसे हल किया? तेजी से), अतः यह Adverb (क्रिया-विशेषण) है।"
+            },
+            {
+                q: "3. Fill in the blank with the appropriate preposition: 'My elder brother is senior _____ me by three years, yet he prefers tea _____ coffee.'",
+                options: ["(A) than, than", "(B) to, to", "(C) from, over", "(D) to, than"],
+                ans: 1,
+                exp: "नियम: Latin adjectives (Senior, Junior, Superior, Inferior) तथा 'Prefer' के साथ तुलना करने के लिए सदैव 'to' का प्रयोग होता है, 'than' का नहीं।"
+            },
+            {
+                q: "4. Complete the conditional sentence: 'If I _____ the Education Minister, I would make experiential learning compulsory in all schools.'",
+                options: ["(A) am", "(B) was", "(C) were", "(D) will be"],
+                ans: 2,
+                exp: "काल्पनिक शर्त (Unfulfilled/Imaginary Condition) में सभी कर्ताओं (I, he, she, they) के साथ 'were' का प्रयोग होता है और दूसरे भाग में 'would + V1' आता है।"
+            },
+            {
+                q: "5. According to the Official Language Act (1963) and the Indian Constitution, what is the status of the English language in India?",
+                options: ["(A) National Language", "(B) Official Language", "(C) Associate Official Language", "(D) Classical Language"],
+                ans: 2,
+                exp: "भारतीय संविधान के अनुच्छेद 343 और राजभाषा अधिनियम 1963 के तहत हिंदी भारत की 'राजभाषा' (Official Language) है और अंग्रेजी 'सह-राजभाषा' (Associate Official Language) है।"
+            },
+            {
+                q: "6. A teacher brings real fruits, vegetables, and kitchen utensils into the classroom to teach vocabulary to young learners. What are these objects called in language pedagogy?",
+                options: ["(A) Realia", "(B) Phonemes", "(C) Flashcards", "(D) Abstract models"],
+                ans: 0,
+                exp: "भाषा शिक्षण में वास्तविक जीवन की ठोस वस्तुओं (Real objects जैसे फल, घड़ी, खिलौने) को कक्षा में शिक्षण सहायक सामग्री के रूप में उपयोग करना 'Realia' कहलाता है।"
+            },
+            {
+                q: "7. Which approach to English language teaching emphasizes 'Communicative Competence' and the use of language in real-life social contexts rather than rote memorization of grammar rules?",
+                options: ["(A) Grammar-Translation Method", "(B) Communicative Language Teaching (CLT)", "(C) Structural Approach", "(D) Audio-Lingual Method"],
+                ans: 1,
+                exp: "Communicative Language Teaching (CLT) का मुख्य उद्देश्य वास्तविक परिस्थितियों में प्रभावी संप्रेषण (Meaningful Communication) सिखाना है, न कि केवल व्याकरण रटवाना।"
+            },
+            {
+                q: "8. According to Stephen Krashen's Input Hypothesis, learners acquire a second language best when they receive:",
+                options: [
+                    "(A) Strict punishment for every grammatical error",
+                    "(B) Comprehensible Input (i + 1) slightly above their current level of competence",
+                    "(C) Word-by-word translation in their mother tongue",
+                    "(D) Only silent reading exercises"
+                ],
+                ans: 1,
+                exp: "स्टीफन क्रैशन के 'Input Hypothesis (i + 1)' के अनुसार शिक्षार्थी तब सर्वोत्तम भाषा अर्जित करते हैं जब उन्हें उनके वर्तमान स्तर (i) से ठीक एक कदम ऊपर (+1) की समझ में आने योग्य भाषायी सामग्री दी जाती है।"
+            },
+            {
+                q: "9. While reading a railway timetable to find the exact departure time of the train to Dhanbad, which reading sub-skill is a passenger using?",
+                options: ["(A) Skimming", "(B) Scanning", "(C) Extensive Reading", "(D) Intensive Reading"],
+                ans: 1,
+                exp: "किसी विशिष्ट सूचना (जैसे ट्रेन का समय, नाम, तारीख या फोन नंबर) को तेजी से खोजना 'Scanning' कहलाता है, जबकि पूरे पाठ का केंद्रीय भाव (Gist) जानना 'Skimming' है।"
+            },
+            {
+                q: "10. How many total sounds (phonemes) are there in the English language?",
+                options: ["(A) 26 sounds", "(B) 44 sounds (20 Vowels + 24 Consonants)", "(C) 36 sounds", "(D) 52 sounds"],
+                ans: 1,
+                exp: "अंग्रेजी वर्णमाला में 26 अक्षर (Letters) हैं, किंतु कुल 44 ध्वनियाँ (44 Phonemes) होती हैं—जिनमें 20 Vowel sounds और 24 Consonant sounds शामिल हैं।"
+            },
+            {
+                q: "11. In which method of teaching English is the use of the learner's mother tongue completely banned, and grammar is taught inductively?",
+                options: ["(A) Grammar-Translation Method", "(B) Bilingual Method", "(C) Direct Method", "(D) Classic Method"],
+                ans: 2,
+                exp: "Direct Method (प्रत्यक्ष विधि) में मातृभाषा के प्रयोग पर पूर्ण प्रतिबंध होता है और लक्ष्य भाषा (अंग्रेजी) को सीधे बातचीत व आगमन विधि (Inductive Method) से सिखाया जाता है।"
+            },
+            {
+                q: "12. Words that a learner recognizes and understands while reading or listening, but rarely uses in their own speaking or writing, belong to:",
+                options: ["(A) Active Vocabulary", "(B) Passive Vocabulary", "(C) Sight Words", "(D) Content Words"],
+                ans: 1,
+                exp: "जिन शब्दों का अर्थ हम पढ़ते या सुनते समय समझ लेते हैं पर स्वयं बोलने-लिखने में कम उपयोग करते हैं, उन्हें 'Passive Vocabulary' कहते हैं।"
+            },
+            {
+                q: "13. Jim Cummins differentiated between BICS and CALP. What does 'CALP' stand for?",
+                options: [
+                    "(A) Cognitive Academic Language Proficiency",
+                    "(B) Communicative Advanced Learning Process",
+                    "(C) Central Assessment of Language Performance",
+                    "(D) Creative Art of Language Pedagogy"
+                ],
+                ans: 0,
+                exp: "जिम कमिंस के अनुसार BICS (Basic Interpersonal Communicative Skills) दैनिक बोलचाल की भाषा है, जबकि CALP (Cognitive Academic Language Proficiency) शैक्षणिक एवं विषयगत गहन भाषा दक्षता है।"
+            },
+            {
+                q: "14. A teacher gives commands like 'Touch your nose', 'Jump twice', and 'Turn around', and the students perform those actions. Which method is the teacher using?",
+                options: ["(A) Total Physical Response (TPR)", "(B) Silent Way", "(C) Suggestopedia", "(D) Grammar-Translation"],
+                ans: 0,
+                exp: "जेम्स अशर (James Asher) द्वारा विकसित 'Total Physical Response (TPR)' विधि में भाषा निर्देशों को शारीरिक क्रियाओं (Physical Movements) के साथ जोड़कर सिखाया जाता है।"
+            },
+            {
+                q: "15. What is the primary purpose of 'Diagnostic Testing' in an English classroom?",
+                options: [
+                    "(A) To rank students from first to last",
+                    "(B) To identify specific learning gaps and causes of errors so that remedial teaching can be planned",
+                    "(C) To promote students to the next class",
+                    "(D) To test only handwriting speed"
+                ],
+                ans: 1,
+                exp: "निदानात्मक परीक्षण (Diagnostic Testing) का मुख्य उद्देश्य शिक्षार्थियों की सीखने की कमियों और त्रुटियों के कारणों का पता लगाना है ताकि उनके लिए उपचारात्मक शिक्षण (Remedial Teaching) की योजना बनाई जा सके।"
+            }
+        ];
+
+        let userEngResponses = new Array(engQuestions.length).fill(null);
+
+        function renderEngQuiz() {
+            const container = document.getElementById('engQuizContainer');
+            container.innerHTML = '';
+            let score = 0;
+
+            engQuestions.forEach((item, qIdx) => {
+                const selected = userEngResponses[qIdx];
+                if (selected === item.ans) score++;
+
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3';
+
+                let optsHTML = '';
+                item.options.forEach((opt, oIdx) => {
+                    let btnCls = 'w-full text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition flex items-center justify-between ';
+                    let badge = '';
+
+                    if (selected === null) {
+                        btnCls += 'bg-white border-slate-300 hover:border-indigo-600 text-slate-800';
+                    } else {
+                        if (oIdx === item.ans) {
+                            btnCls += 'bg-emerald-100 border-emerald-600 text-emerald-950 font-bold';
+                            badge = '<span class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded font-bold shrink-0">✓ Correct</span>';
+                        } else if (oIdx === selected && selected !== item.ans) {
+                            btnCls += 'bg-rose-100 border-rose-500 text-rose-950';
+                            badge = '<span class="text-xs bg-rose-600 text-white px-2 py-0.5 rounded font-bold shrink-0">✗ Wrong</span>';
+                        } else {
+                            btnCls += 'bg-white border-slate-200 text-slate-400';
+                        }
+                    }
+
+                    optsHTML += `<button onclick="answerEng(${qIdx}, ${oIdx})" class="${btnCls}"><span>${opt}</span>${badge}</button>`;
+                });
+
+                let expHTML = '';
+                if (selected !== null) {
+                    expHTML = `
+                        <div class="bg-indigo-50 border border-indigo-200 p-3 rounded-lg text-xs sm:text-sm text-indigo-950">
+                            <strong>💡 व्याख्या (Explanation):</strong> ${item.exp}
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="font-bold text-sm sm:text-base text-slate-900">${item.q}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHTML}</div>
+                    ${expHTML}
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('engQuizScore').textContent = score;
+        }
+
+        function answerEng(qIdx, oIdx) {
+            userEngResponses[qIdx] = oIdx;
+            renderEngQuiz();
+        }
+
+        function resetEngQuiz() {
+            userEngResponses = new Array(engQuestions.length).fill(null);
+            renderEngQuiz();
+        }
+
+        function filterEng(secCode) {
+            const sections = ['COMPREHENSION', 'GRAMMAR', 'PEDAGOGY', 'QUIZ'];
+            const tabs = ['ALL', ...sections];
+
+            tabs.forEach(t => {
+                const btn = document.getElementById('tab_' + t);
+                if (btn) {
+                    if (t === secCode) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                }
+            });
+
+            sections.forEach(s => {
+                const sec = document.getElementById('sec_' + s);
+                if (!sec) return;
+                if (secCode === 'ALL' || secCode === s) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function searchEng() {
+            const query = document.getElementById('engSearch').value.trim().toLowerCase();
+            const cards = document.querySelectorAll('.eng-card');
+            const sections = ['COMPREHENSION', 'GRAMMAR', 'PEDAGOGY', 'QUIZ'];
+
+            if (query.length > 0) {
+                sections.forEach(s => document.getElementById('sec_' + s).classList.remove('hidden'));
+            }
+
+            cards.forEach(card => {
+                if (card.innerText.toLowerCase().includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        window.onload = function() {
+            renderEngQuiz();
+        };
+    </script>
+</body>
+</html>
+
