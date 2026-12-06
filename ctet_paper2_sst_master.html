@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTET Paper-II: सामाजिक विज्ञान (SST - 60 अंक) संपूर्ण NCERT मास्टर नोट्स</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .sst-tab.active {
+            background-color: #fbbf24;
+            color: #0f172a;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35);
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .sst-section { display: block !important; page-break-after: always; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white shadow-xl sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">CBSE CTET Paper-II</span>
+                    <span class="bg-blue-800 text-blue-100 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-blue-600">NCERT कक्षा 6, 7 एवं 8 पर आधारित</span>
+                    <span class="bg-emerald-600/80 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">60 प्रश्न = 60 अंक</span>
+                </div>
+                <h1 class="text-lg sm:text-2xl font-extrabold mt-1 tracking-tight">🌍 सामाजिक अध्ययन / सामाजिक विज्ञान (SST) संपूर्ण मास्टर नोट्स</h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div class="relative flex-grow sm:flex-grow-0">
+                    <input type="text" id="sstSearch" oninput="searchSST()" placeholder="NCERT टॉपिक खोजें (उदा. अशोक, चोल, अक्षांश, पेडागोजी)..." class="w-full sm:w-64 pl-9 pr-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder-blue-200 focus:outline-none focus:bg-white focus:text-slate-900 transition">
+                    <span class="absolute left-3 top-2 text-blue-200 text-xs">🔍</span>
+                </div>
+                <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shadow transition flex items-center gap-1 shrink-0">
+                    <span>🖨️</span> <span>PDF / प्रिंट</span>
+                </button>
+                <a href="ctet_dec2026_all_candidates.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1 shrink-0">
+                    <span>←</span> <span>CTET परीक्षा गाइड</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Subject Navigation Bar -->
+        <div class="bg-slate-950/90 border-t border-blue-900/80">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto">
+                <button onclick="filterSST('ALL')" id="tab_ALL" class="sst-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-blue-100 hover:bg-white/10 transition shrink-0">
+                    📚 संपूर्ण SST (60 अंक)
+                </button>
+                <button onclick="filterSST('HISTORY')" id="tab_HISTORY" class="sst-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-blue-100 hover:bg-white/10 transition shrink-0">
+                    🏛️ 1. इतिहास (NCERT 6–8)
+                </button>
+                <button onclick="filterSST('GEOGRAPHY')" id="tab_GEOGRAPHY" class="sst-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-blue-100 hover:bg-white/10 transition shrink-0">
+                    🗺️ 2. भूगोल (NCERT 6–8)
+                </button>
+                <button onclick="filterSST('CIVICS')" id="tab_CIVICS" class="sst-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-blue-100 hover:bg-white/10 transition shrink-0">
+                    ⚖️ 3. नागरिक शास्त्र (Polity)
+                </button>
+                <button onclick="filterSST('PEDAGOGY')" id="tab_PEDAGOGY" class="sst-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-blue-100 hover:bg-white/10 transition shrink-0">
+                    🧠 4. SST शिक्षणशास्त्र (20 अंक) + क्विज़
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-grow space-y-8">
+
+        <!-- Exam Blueprint Banner -->
+        <div class="bg-gradient-to-r from-blue-50 via-white to-indigo-50 border border-blue-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-blue-800">CTET Paper-II SST ब्लूप्रिंट (प्रश्न संख्या 31 से 90)</div>
+                <div class="text-sm sm:text-base font-bold text-slate-900">
+                    कुल 60 प्रश्न = 40 प्रश्न (NCERT कक्षा 6–8 विषयवस्तु) + 20 प्रश्न (सामाजिक विज्ञान शिक्षणशास्त्र)
+                </div>
+                <p class="text-xs text-slate-600">नोट: CTET में सीधे NCERT की पंक्तियों से <strong>कथन-कारण (Assertion-Reason)</strong> और <strong>सुमेलित करने (Match the Following)</strong> वाले प्रश्न पूछे जाते हैं।</p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs font-bold shrink-0">
+                <span class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">इतिहास: ~15 प्रश्न</span>
+                <span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">भूगोल: ~13 प्रश्न</span>
+                <span class="px-3 py-1.5 rounded-lg bg-indigo-100 text-indigo-900 border border-indigo-300">Polity: ~12 प्रश्न</span>
+                <span class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-900 border border-rose-300">Pedagogy: 20 प्रश्न</span>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 1: HISTORY (NCERT CLASS 6, 7 & 8)                                 -->
+        <!-- ========================================================================= -->
+        <section id="sec_HISTORY" class="sst-section space-y-6">
+            <div class="bg-gradient-to-r from-amber-800 to-orange-900 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+                <div>
+                    <span class="bg-amber-300 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">हमारे अतीत (Our Pasts I, II, III)</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-1">1. इतिहास (NCERT कक्षा 6, 7 एवं 8 का संपूर्ण निचोड़)</h2>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-amber-200 shrink-0">~15 प्रश्न</div>
+            </div>
+
+            <!-- NCERT Class 6 History -->
+            <div class="sst-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-amber-900 border-b border-slate-200 pb-2">📘 कक्षा 6 (प्राचीन भारत — हमारे अतीत-I) के अति-महत्वपूर्ण बिंदु</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-2">
+                        <p>• <strong>प्रारंभिक खेती व पशुपालन:</strong> सुलेमान और किरथर पहाड़ियों (लगभग 8000 वर्ष पूर्व) में स्त्री-पुरुषों ने सबसे पहले <strong>गेहूँ और जौ</strong> उपजाना शुरू किया। गारो पहाड़ियों व विंध्य के उत्तर में सबसे पहले <strong>चावल (धान)</strong> उपजाया गया।</p>
+                        <p>• <strong>मेहरगढ़ (बलूचिस्तान):</strong> यहाँ सबसे पहले जौ-गेहूँ उगाने और भेड़-बकरी पालने के साक्ष्य मिले; यहाँ मृतकों के साथ बकरी दफनाने की कब्रें मिली हैं। <strong>बुर्जहोम (कश्मीर):</strong> यहाँ लोग जमीन के नीचे <strong>गर्तवास (Pit-houses)</strong> बनाकर रहते थे।</p>
+                        <p>• <strong>हड़प्पा सभ्यता (लगभग 4700 वर्ष पूर्व):</strong> नगर दो भागों में थे—पश्चिमी ऊँचा भाग <em>नगरदुर्ग (Citadel)</em> और पूर्वी बड़ा भाग <em>निचला नगर</em>। <strong>मोहनजोदड़ो</strong> में विशाल <em>महान स्नानागार</em> (चारकोल/प्लास्टर की परत से जलरोधी); <strong>कालीबंगा व लोथल</strong> में अग्निकुंड; <strong>लोथल</strong> (साबरमती की उपनदी भोगवा तट) में बंदरगाह व मनके बनाने के कारखाने। धोलावीरा (कच्छ) तीन भागों में बँटा एकमात्र नगर था।</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <p>• <strong>वेद एवं महापाषाण (Megaliths):</strong> सबसे प्राचीन वेद <strong>ऋग्वेद</strong> (लगभग 3500 वर्ष पूर्व रचित, 1000 से अधिक प्रार्थनाएँ जिन्हें <em>सूक्त</em> कहा गया; प्रमुख देवता: अग्नि, इंद्र, सोम)। <strong>इनामगाँव (भीमा की सहायक घोड़ नदी तट)</strong> एक प्रमुख ताम्रपाषाण/महापाषाण बस्ती थी।</p>
+                        <p>• <strong>महाजनपद व बौद्ध-जैन धर्म:</strong> जनपदों में <em>'भाग'</em> (उपज का 1/6वाँ हिस्सा कर) वसूला जाता था। <strong>वज्जि संघ (वैशाली)</strong> में <em>गण या संघ</em> शासन था। गौतम बुद्ध (शाक्य गण, ज्ञान प्राप्ति: बोधगया, प्रथम उपदेश: सारनाथ, मृत्यु: कुशीनगर) ने <strong>'तृष्णा' (लिप्सा)</strong> को दुख का कारण बताया। महावीर (वज्जि संघ के लिच्छवि कुल, 24वें तीर्थंकर) ने अहिंसा पर बल दिया। दोनों ने <strong>प्राकृत</strong> भाषा में उपदेश दिए।</p>
+                        <p>• <strong>मौर्य साम्राज्य (अशोक):</strong> मेगस्थनीज (सेल्यूकस का राजदूत) ने पाटलिपुत्र का वर्णन किया। कलिंग युद्ध के बाद अशोक ने <strong>'धम्म'</strong> अपनाया (अशोक के अधिकांश अभिलेख <strong>प्राकृत भाषा और ब्राह्मी लिपि</strong> में हैं)। <strong>गुप्त काल:</strong> समुद्रगुप्त की प्रयाग प्रशस्ति (रचयिता: <strong>हरिषेण</strong>); चीनी यात्री फाह्यान व ह्वेनसांग (हर्षवर्धन के काल में)।</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NCERT Class 7 History -->
+            <div class="sst-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-amber-900 border-b border-slate-200 pb-2">📗 कक्षा 7 (मध्यकालीन भारत — हमारे अतीत-II) के अति-महत्वपूर्ण बिंदु</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <p>• <strong>नए राजा और राज्य (7वीं–12वीं सदी):</strong> राष्ट्रकूट प्रमुख <strong>दंतिदुर्ग</strong> ने <em>'हिरण्यगर्भ' (सोने का गर्भ)</em> अनुष्ठान किया। कन्नौज पर नियंत्रण के लिए <strong>त्रिपक्षीय संघर्ष</strong> (गुर्जर-प्रतिहार, राष्ट्रकूट व पाल वंश के बीच)।</p>
+                        <p>• <strong>चोल साम्राज्य ★ (अत्यंत महत्वपूर्ण):</strong> विजयालय ने तंजावुर बसाया। राजराज प्रथम व राजेंद्र प्रथम। चोल अभिलेखों में भूमि के प्रकार—<strong>वेल्लनवगाई</strong> (गैर-ब्राह्मण किसान भूमि), <strong>ब्रह्मदेय</strong> (ब्राह्मणों को उपहार), <strong>शालाभोग</strong> (विद्यालय के रखरखाव हेतु), <strong>देवदान/तिरुनामत्तुक्कानी</strong> (मंदिरों को उपहार), <strong>पल्लिच्चंदम</strong> (जैन संस्थानों को दान)। <strong>उत्तरमेरुर अभिलेख</strong> में चोल ग्राम सभा (सभा व उर) के चुनाव की लॉटरी प्रणाली का वर्णन है।</p>
+                        <p>• <strong>दिल्ली सल्तनत (1206–1526):</strong> <strong>रजिया सुल्तान</strong> (1236–1240; इतिहासकार मिन्हाज-ए-सिराज ने लिखा कि वह अपने भाइयों से अधिक योग्य थी पर महिला होने के कारण स्वीकार्य नहीं थी)। अलाउद्दीन खिलजी ने <em>'खराज'</em> (उपज का 50% कृषि कर) और सैनिकों को नकद वेतन व 'दाग-चेहरा' प्रणाली लागू की। सल्तनत में गैरिसन शहरों से दूर के भीतरी प्रदेशों को <strong>'हिंटरलैंड' (Hinterland)</strong> कहते थे।</p>
+                    </div>
+                    <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-2">
+                        <p>• <strong>मुगल साम्राज्य:</strong> मनसबदारी प्रणाली में <strong>'जात'</strong> (पद व वेतन का द्योतक) और <strong>'सवार'</strong> (घुड़सवारों की संख्या)। अकबर के राजस्व मंत्री <strong>टोडरमल</strong> ने 10 वर्ष (1570–1580) के आंकड़ों पर <strong>'जब्ती' प्रणाली</strong> लागू की। अबुल फजल ने <em>अकबरनामा</em> (तीन जिल्दें—तीसरी जिल्द <strong>आइन-ए-अकबरी</strong>) लिखी। <strong>सुलह-ए-कुल</strong> (सर्वत्र शांति) की नीति।</p>
+                        <p>• <strong>भक्ति एवं सूफी आंदोलन ★:</strong> दक्षिण भारत में <strong>अलवार</strong> (विष्णु भक्त, 12 संत—प्रमुख महिला संत: <em>आंडाल</em>) और <strong>नयनार</strong> (शिव भक्त, 63 संत—अप्पार, संबंदर)। <strong>शंकराचार्य</strong> (अद्वैतवाद), <strong>रामानुज</strong> (विशिष्टाद्वैत), <strong>बसवन्ना</strong> (कर्नाटक में वीरशैव आंदोलन)। महाराष्ट्र में ज्ञानेश्वर, नामदेव, तुकाराम व सखूबाई (अस्पृश्य महार जाति से)। सूफी सिलसिलों में <strong>खानकाह</strong> (सूफी संतों का विश्राम स्थल) और <strong>सिलसिला</strong> (गुरु-शिष्य परंपरा)।</p>
+                        <p>• <strong>जनजातियाँ एवं खानाबदोश:</strong> गोंड राज्य (<strong>गढ़ कटंगा</strong> — रानी दुर्गावती) और असम के <strong>अहोम</strong> (पाइक: बेगार श्रमिक, ऐतिहासिक कृतियाँ: <em>बुरंजी</em>)। <strong>बंजारा</strong> सबसे महत्वपूर्ण व्यापारी खानाबदोश थे जिनके कारवाँ को <strong>'टांडा'</strong> कहा जाता था।</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NCERT Class 8 History -->
+            <div class="sst-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-amber-900 border-b border-slate-200 pb-2">📕 कक्षा 8 (आधुनिक भारत — हमारे अतीत-III) के अति-महत्वपूर्ण बिंदु</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-2">
+                        <p>• <strong>औपनिवेशिक इतिहास व काल-विभाजन:</strong> 1817 में स्कॉटिश अर्थशास्त्री <strong>जेम्स मिल</strong> ने <em>'A History of British India'</em> में भारतीय इतिहास को हिंदू, मुस्लिम और ब्रिटिश तीन कालखंडों में बाँटा (जो सांप्रदायिक व त्रुटिपूर्ण था)।</p>
+                        <p>• <strong>भू-राजस्व व्यवस्थाएँ ★:</strong> 1. <strong>स्थायी बंदोबस्त (1793 - लॉर्ड कॉर्नवालिस):</strong> जमींदारों को भू-स्वामी बनाया गया, राजस्व स्थायी तय; 2. <strong>महालवाड़ी व्यवस्था (1822 - हॉल्ट मैकेंजी):</strong> पूरे गाँव (महाल) के मुखिया को राजस्व वसूली का जिम्मा (उत्तरी भारत); 3. <strong>रैयतवाड़ी व्यवस्था (रीड एवं थॉमस मुनरो):</strong> सीधे किसानों (रैयतों) से समझौता (दक्षिण भारत)।</p>
+                        <p>• <strong>नील विद्रोह (1859):</strong> नील की खेती की दो प्रथाएँ थीं—<strong>'निज'</strong> (बागान मालिक अपनी जमीन पर उगाते) और <strong>'रैयती'</strong> (किसानों से सट्टा कराकर)। दीनबंधु मित्र ने <em>'नील दर्पण'</em> नाटक लिखा।</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <p>• <strong>आदिवासी समाज एवं बिरसा मुंडा ★:</strong> झूम खेती को मध्य भारत में <strong>'बेवड़'</strong> कहा जाता था। आदिवासियों द्वारा बाहरी लोगों (अंग्रेज, महाजन, जमींदार) को <strong>'दिकू' (Diku)</strong> कहा जाता था। बिरसा मुंडा (जन्म 1870 के दशक में) ने 'सफेद झंडा' बिरसा राज का प्रतीक बनाया।</p>
+                        <p>• <strong>महिलाएँ, जाति एवं सुधार आंदोलन ★ (1 प्रश्न निश्चित):</strong><br>
+                            • <strong>राजा राममोहन राय:</strong> ब्रह्म समाज (1828), सती प्रथा पर पाबंदी (1829)।<br>
+                            • <strong>ईश्वरचंद्र विद्यासागर:</strong> विधवा पुनर्विवाह अधिनियम (1856)।<br>
+                            • <strong>ताराबाई शिंदे:</strong> पुस्तक <em>'स्त्रीपुरुषतुलना'</em> | <strong>पंडिता रमाबाई:</strong> पुणे में विधवा गृह की स्थापना।<br>
+                            • <strong>बेगम रुकैया सखावत हुसैन:</strong> पटना व कलकत्ता में मुस्लिम लड़कियों के लिए स्कूल खोले।<br>
+                            • <strong>ज्योतिराव फुले:</strong> सत्यशोधक समाज (1873) एवं पुस्तक <strong>'गुलामगिरी' (1873)</strong> (अमेरिकी गृहयुद्ध में दास प्रथा समाप्ति को समर्पित)।<br>
+                            • <strong>श्री नारायण गुरु (केरल):</strong> नारा—<em>"ओरु जाति, ओरु मतम, ओरु दैवम मनुष्यानु"</em> (मानवता की एक जाति, एक धर्म, एक ईश्वर)।<br>
+                            • <strong>ई.वी. रामास्वामी नायकर 'पेरियार':</strong> स्वाभिमान आंदोलन (Self-Respect Movement)।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 2: GEOGRAPHY (NCERT CLASS 6, 7 & 8)                               -->
+        <!-- ========================================================================= -->
+        <section id="sec_GEOGRAPHY" class="sst-section space-y-6">
+            <div class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+                <div>
+                    <span class="bg-emerald-300 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">NCERT भूगोल (कक्षा 6, 7, 8)</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-1">2. भूगोल — सौरमंडल, पृथ्वी, पर्यावरण, वायु, जल एवं संसाधन</h2>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-emerald-200 shrink-0">~13 प्रश्न</div>
+            </div>
+
+            <div class="sst-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm text-slate-700">
+                    <!-- Class 6 Geography -->
+                    <div class="bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-emerald-950">🌐 कक्षा 6 (पृथ्वी: हमारा आवास) मुख्य बिंदु:</h3>
+                        <p>• <strong>सौरमंडल:</strong> आंतरिक/पार्थिव ग्रह (चट्टानों से बने): बुध, शुक्र, पृथ्वी, मंगल। बाह्य/गैसीय ग्रह: बृहस्पति, शनि, यूरेनस, नेपच्यून (इनके चारों ओर छल्ले/Rings हैं)। शुक्र को <strong>'पृथ्वी की जुड़वाँ बहन'</strong> कहते हैं।</p>
+                        <p>• <strong>अक्षांश एवं ताप कटिबंध ★:</strong><br>
+                            1. <strong>उष्ण कटिबंध (Torrid Zone):</strong> कर्क रेखा ($23\frac{1}{2}^\circ$ N) से मकर रेखा ($23\frac{1}{2}^\circ$ S) के बीच — सर्वाधिक ऊष्मा प्राप्त करता है।<br>
+                            2. <strong>शीतोष्ण कटिबंध (Temperate Zone):</strong> कर्क रेखा से उत्तर ध्रुव वृत्त ($66\frac{1}{2}^\circ$ N) एवं मकर रेखा से दक्षिण ध्रुव वृत्त ($66\frac{1}{2}^\circ$ S) के बीच।<br>
+                            3. <strong>शीत कटिबंध (Frigid Zone):</strong> ध्रुव वृत्तों से ध्रुवों ($90^\circ$) के बीच।</p>
+                        <p>• <strong>देशांतर एवं समय गणना ★ (1 प्रश्न पक्का):</strong> पृथ्वी $360^\circ$ घूमने में 24 घंटे लेती है, अर्थात <strong>$1^\circ$ देशांतर = 4 मिनट</strong> (और $15^\circ = 1$ घंटा)। ग्रीनविच ($0^\circ$ याम्योत्तर) से <strong>पूर्व (East)</strong> जाने पर समय <strong>जुड़ता (+)</strong> है और <strong>पश्चिम (West)</strong> जाने पर <strong>घटता (-)</strong> है। भारत का मानक समय ($82^\circ 30'$ E) ग्रीनविच से <strong>5 घंटे 30 मिनट आगे</strong> है।</p>
+                        <p>• <strong>पृथ्वी की गतियाँ:</strong> <em>घूर्णन (Rotation):</em> अपने अक्ष पर 24 घंटे में (दिन-रात बनते हैं); <em>परिक्रमण (Revolution):</em> सूर्य के चारों ओर $365\frac{1}{4}$ दिन में (ऋतु परिवर्तन होता है)। <strong>21 जून:</strong> उत्तर अयनांत (सबसे लंबा दिन); <strong>22 दिसंबर:</strong> दक्षिण अयनांत; <strong>21 मार्च व 23 सितंबर:</strong> विषुव (Equinox — दिन-रात बराबर)।</p>
+                    </div>
+
+                    <!-- Class 7 & 8 Geography -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-teal-950">🌪️ कक्षा 7 एवं 8 (पर्यावरण एवं संसाधन) मुख्य बिंदु:</h3>
+                        <p>• <strong>वायुमंडल की 5 परतें ★:</strong><br>
+                            1. <em>क्षोभमंडल (Troposphere - औसत ऊँचाई 13 किमी):</em> मौसम की सभी घटनाएँ (वर्षा, कुहरा, ओलावृष्टि) इसी में होती हैं।<br>
+                            2. <em>समतापमंडल (Stratosphere - 50 किमी तक):</em> बादलों से मुक्त (हवाई जहाज उड़ाने हेतु आदर्श) तथा इसमें <strong>ओजोन गैस की परत</strong> पाई जाती है।<br>
+                            3. <em>मध्यमंडल (Mesosphere - 80 किमी तक):</em> अंतरिक्ष से आने वाले <strong>उल्कापिंड</strong> इस परत में प्रवेश करने पर जल जाते हैं।<br>
+                            4. <em>बाह्य वायुमंडल / आयनमंडल (Thermosphere - 80 से 400 किमी):</em> रेडियो संचार के लिए उपयोगी (रेडियो तरंगें परावर्तित होती हैं)।<br>
+                            5. <em>बहिर्मंडल (Exosphere):</em> सबसे ऊपरी परत (हल्की गैसें—हीलियम व हाइड्रोजन)।</p>
+                        <p>• <strong>पवनें (Winds):</strong> 1. <em>स्थायी पवनें:</em> व्यापारिक पवनें, पछुआ पवनें, ध्रुवीय पवनें; 2. <em>मौसमी पवनें:</em> मानसूनी पवनें; 3. <em>स्थानीय पवनें:</em> लू (भारत), चिनूक (रॉकी पर्वत), फौन।</p>
+                        <p>• <strong>जलमंडल एवं ज्वार-भाटा:</strong> पृथ्वी पर कुल जल का <strong>97.3% महासागरों में खारा जल</strong> है और केवल <strong>2.7% अलवण (ताजा) जल</strong> है (जिसमें 2% बर्फ छत्रक/ग्लेशियर में है)। पूर्णिमा एवं अमावस्या के दिन सूर्य, चंद्रमा और पृथ्वी एक सीध में होते हैं तब <strong>बृहत् ज्वार (Spring Tide)</strong> आता है; सप्तमी/अष्टमी को <strong>लघु ज्वार (Neap Tide)</strong> आता है। <strong>लैब्राडोर</strong> ठंडी जलधारा है, जबकि <strong>गल्फ स्ट्रीम</strong> गर्म जलधारा है।</p>
+                        <p>• <strong>कृषि के प्रकार (Class 8):</strong> <em>सेरीकल्चर</em> (रेशम पालन), <em>पिसीकल्चर</em> (मत्स्य पालन), <em>विटीकल्चर</em> (अंगूर की खेती), <em>हॉर्टिकल्चर</em> (सब्जियाँ, फूल व फल उगाना)। स्थानांतरी कृषि को उत्तर-पूर्व भारत में <strong>'झूमिंग'</strong>, मेक्सिको में <strong>'मिल्पा'</strong>, ब्राजील में <strong>'रोका'</strong> और मलेशिया में <strong>'लदांग'</strong> कहते हैं।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 3: SOCIAL & POLITICAL LIFE / CIVICS (NCERT CLASS 6, 7 & 8)        -->
+        <!-- ========================================================================= -->
+        <section id="sec_CIVICS" class="sst-section space-y-6">
+            <div class="bg-gradient-to-r from-indigo-800 to-purple-900 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+                <div>
+                    <span class="bg-indigo-300 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">सामाजिक एवं राजनीतिक जीवन (I, II, III)</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-1">3. नागरिक शास्त्र / राजव्यवस्था (NCERT कक्षा 6, 7 एवं 8)</h2>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-indigo-200 shrink-0">~12 प्रश्न</div>
+            </div>
+
+            <div class="sst-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-indigo-50/60 p-4 rounded-xl border border-indigo-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-indigo-950">🏛️ विविधता, स्थानीय सरकार एवं आजीविका (कक्षा 6 व 7):</h3>
+                        <p>• <strong>विविधता में एकता:</strong> लद्दाख (ठंडा रेगिस्तान — पश्मीना ऊन, 'केसर सागा' तिब्बती ग्रंथ) एवं केरल (मसालों की भूमि — चीनावाला मछली पकड़ने का जाल, ओणम)। <em>'Discovery of India'</em> में पं. नेहरू ने 'विविधता में एकता' का सूत्र दिया।</p>
+                        <p>• <strong>पंचायती राज व्यवस्था (त्रि-स्तरीय):</strong> 1. <em>ग्राम सभा</em> (18+ वर्ष के सभी मतदाता सदस्य — ग्राम पंचायत को जवाबदेह बनाती है); 2. <em>ग्राम पंचायत</em> (वार्ड पंच व सरपंच — सचिव की नियुक्ति सरकार करती है); 3. <em>पंचायत समिति</em> (ब्लॉक स्तर); 4. <em>जिला परिषद</em> (जिला स्तर)।</p>
+                        <p>• <strong>नगरीय प्रशासन एवं भूमि अभिलेख:</strong> बड़े शहरों में <strong>नगर निगम</strong> (मेयर/महापौर व पार्षद/कौंसिलर) और छोटे शहरों में <strong>नगर परिषद</strong>। गाँव में जमीन नापने और रिकॉर्ड रखने वाले अधिकारी को <strong>पटवारी / लेखपाल / कानूनगो</strong> कहते हैं। <strong>हिंदू उत्तराधिकार संशोधन अधिनियम (2005)</strong> के तहत बेटों, बेटियों और उनकी माँ को पैतृक जमीन में बराबर हिस्सा मिलता है।</p>
+                        <p>• <strong>मध्याह्न भोजन योजना (Mid-Day Meal):</strong> सर्वप्रथम <strong>तमिलनाडु</strong> में शुरू हुई; 2001 में सर्वोच्च न्यायालय के आदेश से पूरे देश में लागू हुई—इससे जातिगत पूर्वाग्रह कम हुए और नामांकन बढ़ा।</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h3 class="font-extrabold text-base text-purple-950">⚖️ भारतीय संविधान, संसदीय सरकार एवं न्यायपालिका (कक्षा 8):</h3>
+                        <p>• <strong>भारतीय संविधान के 5 मुख्य लक्षण:</strong> 1. <em>संघवाद (Federalism — शासन के तीन स्तर)</em>; 2. <em>संसदीय शासन पद्धति</em>; 3. <em>शक्तियों का बँटवारा</em> (विधायिका, कार्यपालिका, न्यायपालिका); 4. <em>मौलिक अधिकार (6 अधिकार)</em>; 5. <em>धर्मनिरपेक्षता (Secularism)</em>।</p>
+                        <p>• <strong>भारतीय धर्मनिरपेक्षता की विशेषता:</strong> अमेरिकी धर्मनिरपेक्षता (जहाँ राज्य और धर्म का कठोर अलगाव है) के विपरीत, भारतीय राज्य धर्म से <strong>'सैद्धांतिक दूरी' (Principled Distance)</strong> रखता है और धार्मिक वर्चस्व व अस्पृश्यता रोकने के लिए हस्तक्षेप भी कर सकता है।</p>
+                        <p>• <strong>संसद (Parliament):</strong> राष्ट्रपति + राज्यसभा (अधिकतम 250 सदस्य — 238 राज्यों से निर्वाचित, 12 राष्ट्रपति द्वारा मनोनीत; स्थायी सदन) + लोकसभा (543 निर्वाचित सदस्य — कार्यकाल 5 वर्ष; बहुमत दल का नेता प्रधानमंत्री बनता है)।</p>
+                        <p>• <strong>न्यायपालिका एवं हाशियाकरण (Marginalisation):</strong> भारत में एकीकृत व स्वतंत्र न्यायपालिका है। 1980 के दशक में सर्वोच्च न्यायालय ने गरीबों तक न्याय पहुँचाने के लिए <strong>जनहित याचिका (PIL — Public Interest Litigation)</strong> की शुरुआत की। <strong>सच्चर समिति (2005)</strong> का संबंध भारत में मुस्लिम समुदाय की सामाजिक-आर्थिक स्थिति के अध्ययन से था। <strong>अनुसूचित जाति एवं जनजाति (अत्याचार निवारण) अधिनियम, 1989</strong> आदिवासियों और दलितों की गरिमा व भूमि की रक्षा करता है।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 4: SOCIAL SCIENCE PEDAGOGY (20 MARKS) + 15 MCQs PRACTICE QUIZ     -->
+        <!-- ========================================================================= -->
+        <section id="sec_PEDAGOGY" class="sst-section space-y-6">
+            <div class="bg-gradient-to-r from-rose-800 to-pink-900 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+                <div>
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">पेडागोजी ब्रह्मास्त्र</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-1">4. सामाजिक विज्ञान शिक्षणशास्त्र (Pedagogy - 20 अंक) एवं 15 MCQs टेस्ट</h2>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-amber-300 shrink-0">20 अंक</div>
+            </div>
+
+            <!-- Pedagogy Core Concepts -->
+            <div class="sst-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-rose-900 border-b border-slate-200 pb-2">🧠 सामाजिक विज्ञान शिक्षणशास्त्र के 6 अचूक नियम (20 में से 18+ अंक पक्के)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-rose-50/60 p-4 rounded-xl border border-rose-200 space-y-2">
+                        <p>• <strong>1. सामाजिक विज्ञान बनाम सामाजिक अध्ययन:</strong><br>
+                            • <em>सामाजिक विज्ञान (Social Science):</em> उच्च स्तर (स्नातक/शोध) पर समाज के सैद्धांतिक और विश्लेषणात्मक अध्ययन की शाखा (इतिहास, भूगोल, अर्थशास्त्र आदि)।<br>
+                            • <em>सामाजिक अध्ययन (Social Studies):</em> विद्यालयी स्तर पर इन विषयों का <strong>एकीकृत (Integrated) और व्यावहारिक रूप</strong>, जिसका उद्देश्य <strong>कुशल व जिम्मेदार नागरिक</strong> तैयार करना है।</p>
+                        <p>• <strong>2. प्राथमिक बनाम द्वितीयक स्रोत ★ (1–2 प्रश्न निश्चित):</strong><br>
+                            • <em>प्राथमिक स्रोत (Primary Sources):</em> समकालीन प्रत्यक्ष साक्ष्य—जैसे प्राचीन सिक्के, शिलालेख, स्मारक, आत्मकथा, उस समय का समाचार-पत्र, राजपत्र, चश्मदीद गवाह का साक्षात्कार।<br>
+                            • <em>द्वितीयक स्रोत (Secondary Sources):</em> प्राथमिक स्रोतों के अध्ययन के बाद लिखी गई पुस्तकें, पाठ्यपुस्तकें, विश्वकोश, शोध-पत्र।</p>
+                        <p>• <strong>3. आलोचनात्मक चिंतन (Critical Thinking) का विकास:</strong> कक्षा में एकतरफा व्याख्या देने के बजाय <strong>विवादित मुद्दों (Controversial Issues) पर खुले विमर्श (Open Discussion)</strong>, 'क्यों और कैसे' वाले खुले अंत के प्रश्नों (Open-ended Questions) तथा एकाधिक दृष्टिकोणों (Multiple Perspectives) को प्रोत्साहित करना चाहिए।</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <p>• <strong>4. शिक्षण सहायक सामग्री (TLM) का सटीक चयन:</strong><br>
+                            • <em>ग्लोब (Globe):</em> पृथ्वी का वास्तविक त्रि-आयामी (3D) मॉडल — दिन-रात, अक्षांश-देशांतर और महाद्वीपों के सही अनुपात समझाने हेतु सर्वोत्तम।<br>
+                            • <em>मानचित्र (Map):</em> किसी विशिष्ट क्षेत्र की विस्तृत जानकारी (जैसे सड़कों, जिलों या फसलों) के लिए उपयोगी।<br>
+                            • <em>समय-रेखा (Timeline):</em> ऐतिहासिक घटनाओं के कालक्रम (Chronology) और समकालीनता समझाने हेतु।</p>
+                        <p>• <strong>5. क्षेत्रीय भ्रमण (Field Trips) एवं परियोजना कार्य (Project Work):</strong> ऐतिहासिक किलों, संग्रहालयों, पंचायत भवन या स्थानीय बाजार का भ्रमण बच्चों को <strong>प्रत्यक्ष अनुभवजन्य साक्ष्य (Empirical Evidence)</strong> देता है।</p>
+                        <p>• <strong>6. रूढ़िवादिता व पूर्वाग्रह को तोड़ना:</strong> एक SST शिक्षक को लैंगिक रूढ़िवादिता (Gender Stereotypes), जातिगत भेदभाव और क्षेत्रीय पूर्वाग्रहों पर प्रश्न उठाने के लिए विद्यार्थियों को संवेदनशील बनाना चाहिए।</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive 15 Questions SST Quiz -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-6 space-y-5 no-print">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                    <div>
+                        <span class="bg-blue-100 text-blue-900 text-xs font-extrabold px-3 py-0.5 rounded-full">CTET PYQ आधारित टेस्ट</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">✍️ सामाजिक विज्ञान (SST) अभ्यास क्विज़ (15 कथन-कारण व NCERT प्रश्न)</h3>
+                        <p class="text-xs text-slate-600">किसी भी विकल्प पर क्लिक करें—तुरंत सही उत्तर और व्याख्या दिखेगी!</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-blue-950 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
+                            आपका स्कोर: <span id="sstQuizScore">0</span> / 15
+                        </div>
+                        <button onclick="resetSSTQuiz()" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                            रीसेट ↻
+                        </button>
+                    </div>
+                </div>
+
+                <div id="sstQuizContainer" class="space-y-4">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 text-center border-t border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>CBSE CTET December 2026: सामाजिक अध्ययन (SST - 60 अंक) मास्टर नोट्स</div>
+            <div>NCERT कक्षा 6, 7 एवं 8 के नवीनतम पाठ्यक्रम पर आधारित</div>
+        </div>
+    </footer>
+
+    <script>
+        const sstQuestions = [
+            {
+                q: "1. चोल अभिलेखों में उल्लिखित भूमि की श्रेणियों के संदर्भ में निम्नलिखित में से कौन सा युग्म सुमेलित नहीं है?",
+                options: [
+                    "(A) वेल्लनवगाई — गैर-ब्राह्मण किसान स्वामी की भूमि",
+                    "(B) ब्रह्मदेय — ब्राह्मणों को उपहार में दी गई भूमि",
+                    "(C) शालाभोग — जैन संस्थानों को दान दी गई भूमि",
+                    "(D) देवदान — मंदिरों को उपहार में दी गई भूमि"
+                ],
+                ans: 2,
+                exp: "चोल अभिलेखों के अनुसार 'शालाभोग' किसी विद्यालय (School) के रखरखाव के लिए दी गई भूमि होती थी, जबकि जैन संस्थानों को दान दी गई भूमि को 'पल्लिच्चंदम' कहा जाता था।"
+            },
+            {
+                q: "2. अभिकथन (A): अलाउद्दीन खिलजी ने दिल्ली से बहुत दूर के भीतरी प्रदेशों (हिंटरलैंड) से भी कृषि कर वसूलने पर जोर दिया और सैनिकों को इक्ता के स्थान पर नकद वेतन देना शुरू किया। कारण (R): मंगोल आक्रमणों का सामना करने के लिए उसे एक विशाल स्थायी सेना रखनी पड़ती थी।",
+                options: [
+                    "(A) (A) और (R) दोनों सही हैं, तथा (R), (A) की सही व्याख्या करता है।",
+                    "(B) (A) और (R) दोनों सही हैं, परंतु (R), (A) की सही व्याख्या नहीं है।",
+                    "(C) (A) सही है, परंतु (R) गलत है।",
+                    "(D) (A) गलत है, परंतु (R) सही है।"
+                ],
+                ans: 0,
+                exp: "NCERT कक्षा 7 इतिहास (दिल्ली के सुल्तान): मंगोल हमलों से बचाव के लिए अलाउद्दीन को बड़ी स्थायी सेना रखनी पड़ी, जिसके वेतन के लिए उसने दोआब से 50% 'खराज' कर वसूला और बाजार कीमतें नियंत्रित कीं।"
+            },
+            {
+                q: "3. 1873 ई. में 'गुलामगिरी' नामक पुस्तक किस समाज सुधारक ने लिखी और इसे किसे समर्पित किया?",
+                options: [
+                    "(A) डॉ. बी.आर. अंबेडकर — भारतीय संविधान सभा को",
+                    "(B) ज्योतिराव फुले — उन सभी अमेरिकियों को जिन्होंने गुलामों को मुक्ति दिलाने के लिए गृहयुद्ध लड़ा",
+                    "(C) ई.वी. रामास्वामी नायकर 'पेरियार' — स्वाभिमान आंदोलन को",
+                    "(D) श्री नारायण गुरु — केरल के श्रमिकों को"
+                ],
+                ans: 1,
+                exp: "NCERT कक्षा 8 इतिहास: ज्योतिराव फुले ने 1873 में 'गुलामगिरी' लिखी और इसे उन अमेरिकियों को समर्पित किया जिन्होंने दास प्रथा समाप्त करने के लिए संघर्ष किया था, ताकि भारत की निम्न जातियों और अमेरिका के काले गुलामों की दशा जोड़ी जा सके।"
+            },
+            {
+                q: "4. यदि ग्रीनविच (0° देशांतर) पर दोपहर के 12:00 बजे हैं, तो 45° पूर्वी देशांतर (45° E) पर क्या समय होगा?",
+                options: [
+                    "(A) सुबह के 9:00 बजे",
+                    "(B) दोपहर के 3:00 बजे",
+                    "(C) शाम के 5:30 बजे",
+                    "(D) रात के 12:00 बजे"
+                ],
+                ans: 1,
+                exp: "1° देशांतर पर 4 मिनट का अंतर होता है। अतः 45° × 4 मिनट = 180 मिनट = 3 घंटे। चूँकि स्थान ग्रीनविच के पूर्व (East) में है, इसलिए समय जुड़ेगा: 12:00 + 3 घंटे = दोपहर के 3:00 बजे।"
+            },
+            {
+                q: "5. वायुमंडल की किस परत में अंतरिक्ष से प्रवेश करने वाले उल्कापिंड जल जाते हैं?",
+                options: [
+                    "(A) क्षोभमंडल (Troposphere)",
+                    "(B) समतापमंडल (Stratosphere)",
+                    "(C) मध्यमंडल (Mesosphere)",
+                    "(D) बाह्य वायुमंडल (Thermosphere)"
+                ],
+                ans: 2,
+                exp: "NCERT कक्षा 7 भूगोल (वायु): वायुमंडल की तीसरी परत 'मध्यमंडल' (80 किमी ऊँचाई तक) में अंतरिक्ष से प्रवेश करने वाले उल्कापिंड घर्षण के कारण जल जाते हैं।"
+            },
+            {
+                q: "6. बृहत् ज्वार (Spring Tide) किन तिथियों को आता है?",
+                options: [
+                    "(A) केवल अमावस्या के दिन",
+                    "(B) केवल पूर्णिमा के दिन",
+                    "(C) पूर्णिमा और अमावस्या दोनों दिनों को",
+                    "(D) शुक्ल पक्ष की सप्तमी और अष्टमी को"
+                ],
+                ans: 2,
+                exp: "NCERT कक्षा 7 भूगोल (जल): पूर्णिमा एवं अमावस्या के दिनों में सूर्य, चंद्रमा और पृथ्वी तीनों एक सीध में होते हैं, जिससे गुरुत्वाकर्षण बल सर्वाधिक होता है और सबसे ऊँचे 'बृहत् ज्वार' उठते हैं।"
+            },
+            {
+                q: "7. 'मिल्पा', 'रोका' और 'लदांग' निम्नलिखित में से किसके विभिन्न स्थानीय नाम हैं?",
+                options: [
+                    "(A) स्थानांतरी कृषि (Shifting Cultivation)",
+                    "(B) स्थानीय गर्म पवनें",
+                    "(C) घास के मैदान",
+                    "(D) जनजातीय आभूषण"
+                ],
+                ans: 0,
+                exp: "NCERT कक्षा 8 भूगोल (कृषि): स्थानांतरी कृषि को उत्तर-पूर्व भारत में 'झूमिंग', मेक्सिको में 'मिल्पा', ब्राजील में 'रोका' और मलेशिया में 'लदांग' कहा जाता है।"
+            },
+            {
+                q: "8. भारतीय संविधान के संदर्भ में 'धर्मनिरपेक्षता' (Secularism) का सही अर्थ क्या है?",
+                options: [
+                    "(A) राज्य किसी भी धार्मिक मामले में कभी हस्तक्षेप नहीं कर सकता।",
+                    "(B) राज्य किसी एक धर्म को राजकीय धर्म के रूप में बढ़ावा नहीं देता और सभी धर्मों से 'सैद्धांतिक दूरी' बनाए रखते हुए सुधार हेतु हस्तक्षेप कर सकता है।",
+                    "(C) राज्य सभी धर्मों पर प्रतिबंध लगाता है।",
+                    "(D) केवल बहुसंख्यक धर्म को विशेषाधिकार प्राप्त हैं।"
+                ],
+                ans: 1,
+                exp: "NCERT कक्षा 8 नागरिक शास्त्र (धर्मनिरपेक्षता की समझ): भारतीय राज्य धर्म से 'सैद्धांतिक दूरी' रखता है, किंतु धार्मिक वर्चस्व या छुआछूत जैसी कुरीतियों को समाप्त करने के लिए हस्तक्षेप भी करता है।"
+            },
+            {
+                q: "9. 2005 में भारत सरकार द्वारा गठित 'सच्चर समिति' (Sachar Committee) का संबंध किस समुदाय की सामाजिक, आर्थिक और शैक्षणिक स्थिति के अध्ययन से था?",
+                options: [
+                    "(A) अनुसूचित जनजाति (ST)",
+                    "(B) मुस्लिम समुदाय",
+                    "(C) सिख समुदाय",
+                    "(D) पारसी समुदाय"
+                ],
+                ans: 1,
+                exp: "NCERT कक्षा 8 नागरिक शास्त्र (हाशियाकरण की समझ): न्यायमूर्ति राजिंदर सच्चर की अध्यक्षता में 2005 में गठित समिति ने भारत में मुस्लिम समुदाय के हाशियाकरण का अध्ययन किया था।"
+            },
+            {
+                q: "10. एक शिक्षिका अपने विद्यार्थियों को 'भारत विभाजन (1947)' पढ़ाते समय उन लोगों के साक्षात्कार पढ़ने को देती है जिन्होंने विभाजन की त्रासदी को स्वयं झेला था। यह किस प्रकार के स्रोत का उदाहरण है?",
+                options: [
+                    "(A) द्वितीयक स्रोत (Secondary Source)",
+                    "(B) प्राथमिक स्रोत (Primary Source)",
+                    "(C) काल्पनिक स्रोत",
+                    "(D) पुरातात्विक स्रोत"
+                ],
+                ans: 1,
+                exp: "घटना के चश्मदीद गवाहों के प्रत्यक्ष अनुभव, साक्षात्कार, आत्मकथा, सिक्के व अभिलेख 'प्राथमिक स्रोत' (Primary Sources) कहलाते हैं।"
+            },
+            {
+                q: "11. निम्नलिखित में से कौन सा कथन 'सामाजिक विज्ञान' और 'सामाजिक अध्ययन' के बीच अंतर को सही ढंग से स्पष्ट करता है?",
+                options: [
+                    "(A) दोनों में कोई अंतर नहीं है।",
+                    "(B) सामाजिक विज्ञान वयस्क/उच्च स्तर पर ज्ञान की सैद्धांतिक शाखा है, जबकि सामाजिक अध्ययन विद्यालयी स्तर पर इसका एकीकृत एवं व्यावहारिक रूप है।",
+                    "(C) सामाजिक अध्ययन केवल इतिहास पढ़ाता है।",
+                    "(D) सामाजिक विज्ञान केवल प्राथमिक कक्षाओं के लिए है।"
+                ],
+                ans: 1,
+                exp: "सामाजिक विज्ञान (Social Science) उच्च स्तर पर शोध और सिद्धांत पर केंद्रित है, जबकि सामाजिक अध्ययन (Social Studies) बच्चों को कुशल नागरिक बनाने हेतु एकीकृत रूप में पढ़ाया जाता है।"
+            },
+            {
+                q: "12. कक्षा 6 के विद्यार्थियों को 'पृथ्वी के विभिन्न महाद्वीपों के सही आकार, स्थिति तथा दिन-रात होने की प्रक्रिया' समझाने के लिए सबसे उपयुक्त शिक्षण सहायक सामग्री (TLM) कौन सी होगी?",
+                options: [
+                    "(A) भारत का राजनीतिक मानचित्र",
+                    "(B) ग्लोब (Globe)",
+                    "(C) समय-रेखा (Timeline)",
+                    "(D) श्यामपट्ट (Blackboard)"
+                ],
+                ans: 1,
+                exp: "ग्लोब पृथ्वी का वास्तविक त्रि-आयामी (3D) लघु रूप है, जो महासागरों व महाद्वीपों के सही आकार और घूर्णन (दिन-रात) को दिखाने के लिए सर्वोत्तम है।"
+            },
+            {
+                q: "13. एक सामाजिक विज्ञान शिक्षक को कक्षा में 'लैंगिक रूढ़िवादिता' (Gender Stereotyping) को चुनौती देने के लिए क्या करना चाहिए?",
+                options: [
+                    "(A) लड़कियों को केवल गृह विज्ञान और लड़कों को गणित पढ़ने की सलाह देनी चाहिए।",
+                    "(B) ऐसे उदाहरण प्रस्तुत करने चाहिए जहाँ महिलाएँ गैर-पारंपरिक भूमिकाओं (जैसे पायलट, वैज्ञानिक, इंजन ड्राइवर—लक्ष्मी लाकड़ा) में सफल रही हैं।",
+                    "(C) इस विषय पर चर्चा करने से बचना चाहिए।",
+                    "(D) लड़कों और लड़कियों को अलग-अलग बैठाना चाहिए।"
+                ],
+                ans: 1,
+                exp: "NCERT कक्षा 7 नागरिक शास्त्र में झारखंड की पहली महिला इंजन ड्राइवर 'लक्ष्मी लाकड़ा' का उदाहरण देकर लैंगिक रूढ़िवादिता को तोड़ा गया है।"
+            },
+            {
+                q: "14. राष्ट्रीय पाठ्यचर्या की रूपरेखा (NCF 2005) के अनुसार, सामाजिक विज्ञान की पाठ्यपुस्तकों में 'प्रत्यक्ष/आलोचनात्मक चिंतन' (Critical Thinking) विकसित करने का सबसे अच्छा तरीका क्या है?",
+                options: [
+                    "(A) पाठ के अंत में केवल एक शब्द वाले रिक्त स्थान भरने के प्रश्न देना।",
+                    "(B) विद्यार्थियों को विभिन्न दृष्टिकोणों से परिचित कराना और खुले अंत वाले (Open-ended) विमर्श आधारित प्रश्न पूछना।",
+                    "(C) केवल राजाओं के युद्धों की तिथियाँ रटवाना।",
+                    "(D) शिक्षक द्वारा नोट्स लिखवाकर याद कराना।"
+                ],
+                ans: 1,
+                exp: "NCF 2005 के अनुसार सामाजिक विज्ञान में एक ही सत्य थोपने के बजाय विविध दृष्टिकोणों पर विमर्श और आलोचनात्मक प्रश्न पूछना आवश्यक है।"
+            },
+            {
+                q: "15. इतिहास शिक्षण में 'समय-रेखा' (Timeline) का उपयोग मुख्य रूप से किस उद्देश्य की पूर्ति करता है?",
+                options: [
+                    "(A) मानचित्र पर स्थान खोजने के लिए",
+                    "(B) ऐतिहासिक घटनाओं के कालक्रम (Chronology) और दो कालों के बीच के अंतराल की समझ विकसित करने के लिए",
+                    "(C) केवल चित्र बनाने के कौशल के लिए",
+                    "(D) भूगोल की जलवायु समझाने के लिए"
+                ],
+                ans: 1,
+                exp: "समय-रेखा (Timeline) बच्चों को यह समझने में मदद करती है कि कौन सी घटना पहले हुई, कौन सी बाद में और दो घटनाओं के बीच कितने वर्षों का अंतर है।"
+            }
+        ];
+
+        let userSSTResponses = new Array(sstQuestions.length).fill(null);
+
+        function renderSSTQuiz() {
+            const container = document.getElementById('sstQuizContainer');
+            container.innerHTML = '';
+            let score = 0;
+
+            sstQuestions.forEach((item, qIdx) => {
+                const selected = userSSTResponses[qIdx];
+                if (selected === item.ans) score++;
+
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3';
+
+                let optsHTML = '';
+                item.options.forEach((opt, oIdx) => {
+                    let btnCls = 'w-full text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition flex items-center justify-between ';
+                    let badge = '';
+
+                    if (selected === null) {
+                        btnCls += 'bg-white border-slate-300 hover:border-blue-600 text-slate-800';
+                    } else {
+                        if (oIdx === item.ans) {
+                            btnCls += 'bg-emerald-100 border-emerald-600 text-emerald-950 font-bold';
+                            badge = '<span class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded font-bold shrink-0">✓ सही</span>';
+                        } else if (oIdx === selected && selected !== item.ans) {
+                            btnCls += 'bg-rose-100 border-rose-500 text-rose-950';
+                            badge = '<span class="text-xs bg-rose-600 text-white px-2 py-0.5 rounded font-bold shrink-0">✗ गलत</span>';
+                        } else {
+                            btnCls += 'bg-white border-slate-200 text-slate-400';
+                        }
+                    }
+
+                    optsHTML += `<button onclick="answerSST(${qIdx}, ${oIdx})" class="${btnCls}"><span>${opt}</span>${badge}</button>`;
+                });
+
+                let expHTML = '';
+                if (selected !== null) {
+                    expHTML = `
+                        <div class="bg-blue-50 border border-blue-200 p-3 rounded-lg text-xs sm:text-sm text-blue-950">
+                            <strong>💡 NCERT व्याख्या:</strong> ${item.exp}
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="font-bold text-sm sm:text-base text-slate-900">${item.q}</div>
+                    <div class="grid grid-cols-1 gap-2">${optsHTML}</div>
+                    ${expHTML}
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('sstQuizScore').textContent = score;
+        }
+
+        function answerSST(qIdx, oIdx) {
+            userSSTResponses[qIdx] = oIdx;
+            renderSSTQuiz();
+        }
+
+        function resetSSTQuiz() {
+            userSSTResponses = new Array(sstQuestions.length).fill(null);
+            renderSSTQuiz();
+        }
+
+        function filterSST(secCode) {
+            const sections = ['HISTORY', 'GEOGRAPHY', 'CIVICS', 'PEDAGOGY'];
+            const tabs = ['ALL', ...sections];
+
+            tabs.forEach(t => {
+                const btn = document.getElementById('tab_' + t);
+                if (btn) {
+                    if (t === secCode) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                }
+            });
+
+            sections.forEach(s => {
+                const sec = document.getElementById('sec_' + s);
+                if (!sec) return;
+                if (secCode === 'ALL' || secCode === s) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function searchSST() {
+            const query = document.getElementById('sstSearch').value.trim().toLowerCase();
+            const cards = document.querySelectorAll('.sst-card');
+            const sections = ['HISTORY', 'GEOGRAPHY', 'CIVICS', 'PEDAGOGY'];
+
+            if (query.length > 0) {
+                sections.forEach(s => document.getElementById('sec_' + s).classList.remove('hidden'));
+            }
+
+            cards.forEach(card => {
+                if (card.innerText.toLowerCase().includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        window.onload = function() {
+            renderSSTQuiz();
+        };
+    </script>
+</body>
+</html>
+
