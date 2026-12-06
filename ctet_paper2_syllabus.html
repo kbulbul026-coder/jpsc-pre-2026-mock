@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBSE CTET Paper-II (कक्षा VI से VIII) — संपूर्ण आधिकारिक पाठ्यक्रम (Official Syllabus)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .syl-tab.active {
+            background-color: #fbbf24;
+            color: #0f172a;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35);
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .syl-section { display: block !important; page-break-inside: avoid; }
+            body { background: white; }
+            .shadow-sm, .shadow-md, .shadow-xl { box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-950 text-white shadow-xl sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">CBSE CTET Paper-II</span>
+                    <span class="bg-indigo-800 text-indigo-100 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-indigo-600">कक्षा VI से VIII (Elementary Stage)</span>
+                    <span class="bg-emerald-600/80 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">150 प्रश्न = 150 अंक | नेगेटिव मार्किंग: 0</span>
+                </div>
+                <h1 class="text-lg sm:text-2xl font-extrabold mt-1 tracking-tight">📋 CBSE CTET Paper-II — संपूर्ण आधिकारिक पाठ्यक्रम (Official Syllabus)</h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div class="relative flex-grow sm:flex-grow-0">
+                    <input type="text" id="sylSearch" oninput="searchSyllabus()" placeholder="टॉपिक खोजें (उदा. पियाजे, हड़प्पा, कृषि, बीजगणित)..." class="w-full sm:w-64 pl-9 pr-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder-indigo-200 focus:outline-none focus:bg-white focus:text-slate-900 transition">
+                    <span class="absolute left-3 top-2 text-indigo-200 text-xs">🔍</span>
+                </div>
+                <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shadow transition flex items-center gap-1 shrink-0">
+                    <span>🖨️</span> <span>PDF / प्रिंट</span>
+                </button>
+                <a href="ctet_dec2026_all_candidates.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1 shrink-0">
+                    <span>←</span> <span>CTET परीक्षा गाइड</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Section Navigation Tabs -->
+        <div class="bg-slate-950/90 border-t border-indigo-900/80">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto">
+                <button onclick="filterSyllabus('ALL')" id="tab_ALL" class="syl-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-indigo-100 hover:bg-white/10 transition shrink-0">
+                    📚 संपूर्ण पाठ्यक्रम
+                </button>
+                <button onclick="filterSyllabus('PATTERN')" id="tab_PATTERN" class="syl-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-white/10 transition shrink-0">
+                    📊 परीक्षा संरचना
+                </button>
+                <button onclick="filterSyllabus('CDP')" id="tab_CDP" class="syl-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-white/10 transition shrink-0">
+                    🧠 खंड 1: CDP (30)
+                </button>
+                <button onclick="filterSyllabus('LANG')" id="tab_LANG" class="syl-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-white/10 transition shrink-0">
+                    🗣️ खंड 2 &amp; 3: भाषा I &amp; II (60)
+                </button>
+                <button onclick="filterSyllabus('SST')" id="tab_SST" class="syl-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-white/10 transition shrink-0">
+                    🌍 खंड 4(A): SST (60)
+                </button>
+                <button onclick="filterSyllabus('MATHSCI')" id="tab_MATHSCI" class="syl-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-white/10 transition shrink-0">
+                    🔬 खंड 4(B): गणित व विज्ञान (60)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-grow space-y-8">
+
+        <!-- Exam Overview Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                <div class="text-xs font-extrabold uppercase text-indigo-600">स्तर (Stage)</div>
+                <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">उच्च प्राथमिक स्तर</div>
+                <p class="text-xs text-slate-600 mt-0.5">Elementary Stage: Class VI–VIII</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                <div class="text-xs font-extrabold uppercase text-indigo-600">परीक्षा का माध्यम</div>
+                <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">ऑफलाइन (OMR आधारित)</div>
+                <p class="text-xs text-slate-600 mt-0.5">वस्तुनिष्ठ बहुविकल्पीय प्रश्न (MCQs)</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                <div class="text-xs font-extrabold uppercase text-indigo-600">कुल प्रश्न एवं अंक</div>
+                <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">150 प्रश्न = 150 अंक</div>
+                <p class="text-xs text-slate-600 mt-0.5">समय: <strong>2 घंटे 30 मिनट</strong></p>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 shadow-sm">
+                <div class="text-xs font-extrabold uppercase text-emerald-700">नेगेटिव मार्किंग</div>
+                <div class="text-sm sm:text-base font-extrabold text-emerald-950 mt-1">नहीं (0)</div>
+                <p class="text-xs text-emerald-800 mt-0.5">गलत उत्तर पर कोई अंक नहीं कटता</p>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 1: EXAM PATTERN ==================== -->
+        <section id="sec_PATTERN" class="syl-section space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                <div class="border-b border-slate-200 pb-3">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">Section 1 • Exam Structure</span>
+                    <h2 class="text-xl font-extrabold text-slate-900 mt-1.5">1. परीक्षा की संरचना एवं अंक विभाजन (Exam Pattern)</h2>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                        <thead>
+                            <tr class="bg-indigo-950 text-white">
+                                <th class="p-3 border border-indigo-900">खंड (Section)</th>
+                                <th class="p-3 border border-indigo-900">विषय (Subject)</th>
+                                <th class="p-3 border border-indigo-900 text-center">प्रश्नों की संख्या</th>
+                                <th class="p-3 border border-indigo-900 text-center">कुल अंक</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 border font-bold text-indigo-900">खंड 1</td>
+                                <td class="p-3 border"><strong>बाल विकास एवं शिक्षणशास्त्र (Child Development &amp; Pedagogy)</strong> <em>(अनिवार्य)</em></td>
+                                <td class="p-3 border text-center font-bold">30</td>
+                                <td class="p-3 border text-center font-bold">30</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 border font-bold text-indigo-900">खंड 2</td>
+                                <td class="p-3 border"><strong>भाषा - I (Language - I)</strong> <em>(अभ्यर्थी द्वारा चयनित प्रथम भाषा)</em></td>
+                                <td class="p-3 border text-center font-bold">30</td>
+                                <td class="p-3 border text-center font-bold">30</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 border font-bold text-indigo-900">खंड 3</td>
+                                <td class="p-3 border"><strong>भाषा - II (Language - II)</strong> <em>(अभ्यर्थी द्वारा चयनित द्वितीय भाषा)</em></td>
+                                <td class="p-3 border text-center font-bold">30</td>
+                                <td class="p-3 border text-center font-bold">30</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 bg-indigo-50/40">
+                                <td class="p-3 border font-bold text-indigo-900">खंड 4</td>
+                                <td class="p-3 border space-y-1">
+                                    <div><strong>मुख्य वैकल्पिक विषय (कोई एक चुनें):</strong></div>
+                                    <div>• <strong>(A) सामाजिक अध्ययन / सामाजिक विज्ञान (Social Studies / Social Science)</strong> <em>(विषयवस्तु: 40 + पेडागोजी: 20)</em></div>
+                                    <div>• <strong>अथवा (B) गणित एवं विज्ञान (Mathematics &amp; Science)</strong> <em>(गणित: 30 + विज्ञान: 30)</em></div>
+                                </td>
+                                <td class="p-3 border text-center font-bold">60</td>
+                                <td class="p-3 border text-center font-bold">60</td>
+                            </tr>
+                            <tr class="bg-slate-100 font-extrabold text-slate-900">
+                                <td class="p-3 border">कुल</td>
+                                <td class="p-3 border">संपूर्ण प्रश्न-पत्र (Total)</td>
+                                <td class="p-3 border text-center">150</td>
+                                <td class="p-3 border text-center">150</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Qualifying Marks -->
+                <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 text-xs sm:text-sm space-y-1.5">
+                    <div class="font-extrabold text-amber-950">🏆 न्यूनतम उत्तीर्ण अंक (Qualifying Marks):</div>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 text-slate-800">
+                        <span>• <strong>सामान्य (General / UR):</strong> 60% (90 अंक / 150)</span>
+                        <span>• <strong>आरक्षित वर्ग (OBC / SC / ST / PwD):</strong> 55% (82 अंक / 150)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2: DETAILED SYLLABUS ==================== -->
+        <div class="border-b-2 border-slate-200 pb-2">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">2. खंड-वार विस्तृत पाठ्यक्रम (Detailed Syllabus)</h2>
+        </div>
+
+        <!-- SECTION 2.1: CDP -->
+        <section id="sec_CDP" class="syl-section space-y-5">
+            <div class="bg-gradient-to-r from-teal-900 to-emerald-900 text-white p-5 rounded-2xl shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">Child Development &amp; Pedagogy</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold mt-1">खंड 1: बाल विकास एवं शिक्षणशास्त्र (30 प्रश्न)</h3>
+                </div>
+                <a href="ctet_paper2_cdp_master.html" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold px-4 py-2 rounded-xl shadow transition shrink-0 self-start sm:self-center no-print">
+                    🧠 CDP मास्टर नोट्स &amp; क्विज़ ➔
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- CDP (A) -->
+                <div class="syl-card lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+                    <h4 class="text-base sm:text-lg font-extrabold text-teal-900 border-b border-slate-200 pb-2">(A) बाल विकास — उच्च प्राथमिक विद्यालय के बालक: 11 से 14 वर्ष (15 प्रश्न)</h4>
+                    <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                        <li><strong>विकास की अवधारणा और अधिगम से इसका संबंध</strong> (Concept of development and its relationship with learning).</li>
+                        <li><strong>बालकों के विकास के सिद्धांत</strong> (Principles of the development of children — शीर्षगामी, अधोगामी, निरंतरता, वैयक्तिक भिन्नता आदि).</li>
+                        <li><strong>आनुवंशिकता एवं वातावरण का प्रभाव</strong> (Influence of Heredity &amp; Environment).</li>
+                        <li><strong>समाजीकरण की प्रक्रियाएँ:</strong> सामाजिक विश्व और बालक — शिक्षक, अभिभावक एवं मित्र-समूह (Socialization processes: Social world &amp; children).</li>
+                        <li>
+                            <strong>प्रमुख मनोवैज्ञानिक सिद्धांत एवं समालोचनात्मक परिप्रेक्ष्य:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 bg-teal-50/70 p-3 rounded-xl border border-teal-200">
+                                <li><strong>जीन पियाजे (Jean Piaget):</strong> संज्ञानात्मक विकास की चार अवस्थाएँ, स्कीमा, आत्मसात्करण, समायोजन।</li>
+                                <li><strong>लॉरेंस कोहलबर्ग (Lawrence Kohlberg):</strong> नैतिक विकास के तीन स्तर और छह चरण।</li>
+                                <li><strong>लेव वायगोत्स्की (Lev Vygotsky):</strong> सामाजिक-सांस्कृतिक सिद्धांत, ZPD, पाड़/ढाँचा (Scaffolding), निजी वाक्।</li>
+                            </ul>
+                        </li>
+                        <li><strong>बाल-केंद्रित एवं प्रगतिशील शिक्षा की अवधारणाएँ</strong> (Concepts of child-centered and progressive education — जॉन डीवी).</li>
+                        <li><strong>बुद्धि निर्माण का समालोचनात्मक परिप्रेक्ष्य एवं बहु-बुद्धि सिद्धांत</strong> (Critical perspective of the construct of Intelligence &amp; Multi-Dimensional Intelligence — हावर्ड गार्डनर).</li>
+                        <li><strong>भाषा और चिंतन</strong> (Language and Thought — पियाजे, वायगोत्स्की व चोम्स्की).</li>
+                        <li><strong>एक सामाजिक संरचना के रूप में लिंग (Gender as a social construct):</strong> लिंग भूमिकाएँ, लैंगिक पूर्वाग्रह और शैक्षणिक व्यवहार (Gender roles, gender-bias and educational practice).</li>
+                        <li><strong>शिक्षार्थियों के मध्य वैयक्तिक भिन्नताएँ:</strong> भाषा, जाति, लिंग, समुदाय, धर्म आदि की विविधता पर आधारित भिन्नताओं को समझना।</li>
+                        <li><strong>अधिगम के लिए आकलन (Assessment for learning) और अधिगम का आकलन (Assessment of learning) के बीच अंतर:</strong> विद्यालय-आधारित आकलन, सतत एवं व्यापक मूल्यांकन (CCE), परिप्रेक्ष्य और व्यवहार।</li>
+                        <li><strong>शिक्षार्थियों की तैयारी के स्तर का आकलन करने के लिए उपयुक्त प्रश्न तैयार करना:</strong> कक्षा में शिक्षण और आलोचनात्मक चिंतन को बढ़ाने तथा शिक्षार्थी की उपलब्धि का आकलन करने के लिए।</li>
+                    </ol>
+                </div>
+
+                <!-- CDP (B) & (C) -->
+                <div class="space-y-5">
+                    <div class="syl-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+                        <h4 class="text-base sm:text-lg font-extrabold text-teal-900 border-b border-slate-200 pb-2">(B) समावेशी शिक्षा की अवधारणा तथा विशेष आवश्यकता वाले बच्चों की समझ (5 प्रश्न)</h4>
+                        <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                            <li><strong>वंचित और अलाभान्वित वर्गों सहित विविध पृष्ठभूमियों के शिक्षार्थियों की आवश्यकताओं को समझना।</strong></li>
+                            <li><strong>अधिगम कठिनाइयों, 'क्षति' (Impairment) आदि से ग्रस्त बच्चों की आवश्यकताओं को समझना:</strong> डिस्लेक्सिया, डिसग्राफिया, डिसकैलकुलिया, अफेज्या, डिस्प्रेक्सिया, ADHD, ऑटिज्म, RTE Act 2009, RPWD Act 2016 एवं NEP 2020।</li>
+                            <li><strong>प्रतिभाशाली, सृजनात्मक एवं विशेष रूप से सक्षम शिक्षार्थियों की आवश्यकताओं को समझना</strong> (अपसारी बनाम अभिसारी चिंतन)।</li>
+                        </ol>
+                    </div>
+
+                    <div class="syl-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+                        <h4 class="text-base sm:text-lg font-extrabold text-teal-900 border-b border-slate-200 pb-2">(C) अधिगम और शिक्षणशास्त्र (Learning and Pedagogy — 10 प्रश्न)</h4>
+                        <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                            <li><strong>बच्चे कैसे सोचते और सीखते हैं:</strong> विद्यालय प्रदर्शन में सफलता प्राप्त करने में बच्चे 'क्यों' और 'कैसे' असफल होते हैं।</li>
+                            <li><strong>शिक्षण और अधिगम की बुनियादी प्रक्रियाएँ:</strong> बच्चों की सीखने की रणनीतियाँ; एक सामाजिक गतिविधि के रूप में अधिगम; अधिगम का सामाजिक संदर्भ।</li>
+                            <li><strong>एक समस्या-समाधानकर्ता (Problem Solver) और एक 'वैज्ञानिक अन्वेषक' (Scientific Investigator) के रूप में बालक।</strong></li>
+                            <li><strong>बच्चों में अधिगम की वैकल्पिक अवधारणाएँ (Alternative Conceptions / Errors):</strong> बच्चों की 'त्रुटियों' को अधिगम प्रक्रिया में महत्वपूर्ण कड़ियों के रूप में समझना।</li>
+                            <li><strong>संज्ञान और संवेग</strong> (Cognition &amp; Emotions).</li>
+                            <li><strong>अभिप्रेरणा और अधिगम</strong> (Motivation and learning — आंतरिक व बाह्य अभिप्रेरणा, मास्लो का सिद्धांत).</li>
+                            <li><strong>अधिगम में योगदान देने वाले कारक:</strong> व्यक्तिगत एवं पर्यावरणीय (Factors contributing to learning — personal &amp; environmental).</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2.2 & 2.3: LANGUAGE I & LANGUAGE II -->
+        <section id="sec_LANG" class="syl-section space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Language I -->
+                <div class="syl-card bg-white rounded-2xl shadow-sm border border-rose-200 overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-r from-rose-900 to-pink-900 text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">प्रश्न संख्या 91 से 120 तक</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold mt-1">खंड 2: भाषा - I (Language - I — 30 प्रश्न)</h3>
+                            <p class="text-xs text-rose-100">अभ्यर्थी द्वारा फॉर्म में चुनी गई प्रथम भाषा जैसे हिंदी या अंग्रेजी</p>
+                        </div>
+                        <a href="ctet_paper2_hindi_master.html" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-xl shadow transition shrink-0 self-start sm:self-center no-print">
+                            🗣️ हिंदी मास्टर नोट्स ➔
+                        </a>
+                    </div>
+
+                    <div class="p-5 space-y-4 text-xs sm:text-sm text-slate-700">
+                        <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4 space-y-1.5">
+                            <h4 class="font-extrabold text-rose-950">(A) भाषा समझ (Language Comprehension — 15 प्रश्न)</h4>
+                            <p>• दो अपठित अनुच्छेद (Unseen Passages): एक <strong>गद्यांश (Prose)</strong> या नाटक तथा एक <strong>पद्यांश/कविता (Poem)</strong> — जिन पर समझ (Comprehension), निष्कर्ष (Inference), व्याकरण और मौखिक क्षमता से संबंधित प्रश्न पूछे जाते हैं। <em>(गद्यांश साहित्यिक, वैज्ञानिक, वर्णनात्मक या तर्कमूलक हो सकता है)</em>।</p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h4 class="font-extrabold text-rose-950 text-sm sm:text-base">(B) भाषा विकास का शिक्षणशास्त्र (Pedagogy of Language Development — 15 प्रश्न)</h4>
+                            <ol class="list-decimal pl-5 space-y-1.5">
+                                <li>अधिगम और अर्जन (Learning and acquisition).</li>
+                                <li>भाषा शिक्षण के सिद्धांत (Principles of language Teaching).</li>
+                                <li>सुनने और बोलने की भूमिका: भाषा का कार्य और बच्चे इसे एक उपकरण के रूप में कैसे उपयोग करते हैं।</li>
+                                <li>मौखिक और लिखित रूप में विचारों के संप्रेषण के लिए किसी भाषा को सीखने में व्याकरण की भूमिका पर निर्णायक परिप्रेक्ष्य।</li>
+                                <li>एक विविध कक्षा में भाषा पढ़ाने की चुनौतियाँ; भाषा की कठिनाइयाँ, त्रुटियाँ और विकार।</li>
+                                <li>भाषा कौशल (Language Skills — सुनना, बोलना, पढ़ना, लिखना [LSRW]).</li>
+                                <li>भाषा समझ और प्रवीणता का मूल्यांकन करना (सुनना, बोलना, पढ़ना और लिखना)।</li>
+                                <li>शिक्षण-अधिगम सामग्री (TLM): पाठ्यपुस्तक, मल्टी-मीडिया सामग्री, कक्षा के बहुभाषी संसाधन।</li>
+                                <li>उपचारात्मक शिक्षण (Remedial Teaching).</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Language II -->
+                <div class="syl-card bg-white rounded-2xl shadow-sm border border-sky-200 overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-r from-slate-900 to-blue-900 text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">प्रश्न संख्या 121 से 150 तक</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold mt-1">खंड 3: भाषा - II (Language - II — 30 प्रश्न)</h3>
+                            <p class="text-xs text-blue-100">अभ्यर्थी द्वारा चुनी गई द्वितीय भाषा, जो भाषा-I से भिन्न हो</p>
+                        </div>
+                        <a href="ctet_paper2_english_master.html" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-xl shadow transition shrink-0 self-start sm:self-center no-print">
+                            🔤 English मास्टर नोट्स ➔
+                        </a>
+                    </div>
+
+                    <div class="p-5 space-y-4 text-xs sm:text-sm text-slate-700">
+                        <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-1.5">
+                            <h4 class="font-extrabold text-sky-950">(A) भाषा समझ (Comprehension — 15 प्रश्न)</h4>
+                            <p>• दो अपठित गद्यांश (Two unseen prose passages — तर्कमूलक, साहित्यिक, वर्णनात्मक या वैज्ञानिक) जिनमें समझ, व्याकरण और मौखिक क्षमता पर आधारित प्रश्न होते हैं। <em>(भाषा-II में कविता नहीं आती, दोनों गद्यांश होते हैं)</em>।</p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h4 class="font-extrabold text-sky-950 text-sm sm:text-base">(B) भाषा विकास का शिक्षणशास्त्र (Pedagogy of Language Development — 15 प्रश्न)</h4>
+                            <p class="bg-slate-50 border border-slate-200 rounded-xl p-4 leading-relaxed">
+                                • भाषा अर्जन और अधिगम, भाषा शिक्षण के सिद्धांत, सुनने-बोलने की भूमिका, व्याकरण की भूमिका, विविध कक्षा में भाषा शिक्षण की चुनौतियाँ, चार भाषा कौशल (LSRW), मूल्यांकन, शिक्षण-अधिगम सामग्री (TLM) और उपचारात्मक शिक्षण।
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2.4(A): SST -->
+        <section id="sec_SST" class="syl-section space-y-5">
+            <div class="bg-gradient-to-r from-amber-800 via-orange-900 to-slate-900 text-white p-5 rounded-2xl shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">NCERT कक्षा 6 से 8 पर आधारित</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold mt-1">खंड 4 (A): सामाजिक अध्ययन / सामाजिक विज्ञान (Social Studies / Social Science — 60 प्रश्न)</h3>
+                </div>
+                <a href="ctet_paper2_sst_master.html" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold px-4 py-2 rounded-xl shadow transition shrink-0 self-start sm:self-center no-print">
+                    🌍 SST मास्टर नोट्स &amp; क्विज़ ➔
+                </a>
+            </div>
+
+            <div class="space-y-5">
+                <!-- SST Content (40 Marks) -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                    <h4 class="text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-2">1. विषयवस्तु (Content — 40 प्रश्न)</h4>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 text-xs sm:text-sm">
+                        <!-- (i) History -->
+                        <div class="syl-card bg-amber-50/50 border border-amber-200 rounded-xl p-4 space-y-2.5">
+                            <h5 class="font-extrabold text-amber-950 text-base border-b border-amber-200 pb-1.5">(i) इतिहास (History)</h5>
+                            <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                                <li>कब, कहाँ और कैसे (When, Where and How)</li>
+                                <li>प्रारंभिक समाज (The Earliest Societies)</li>
+                                <li>प्रथम किसान और पशुपालक (The First Farmers and Herders)</li>
+                                <li>प्रथम नगर — हड़प्पा सभ्यता (The First Cities)</li>
+                                <li>प्रारंभिक राज्य (Early States — महाजनपद)</li>
+                                <li>नए विचार — बौद्ध एवं जैन धर्म (New Ideas)</li>
+                                <li>प्रथम साम्राज्य — मौर्य साम्राज्य व सम्राट अशोक (The First Empire)</li>
+                                <li>सुदूर प्रदेशों से संपर्क (Contacts with Distant lands)</li>
+                                <li>राजनीतिक विकास — गुप्त काल व हर्षवर्धन (Political Developments)</li>
+                                <li>संस्कृति और विज्ञान (Culture and Science)</li>
+                                <li>नए राजा और राज्य (New Kings and Kingdoms — 7वीं से 12वीं सदी)</li>
+                                <li>दिल्ली के सुल्तान — दिल्ली सल्तनत (Sultans of Delhi)</li>
+                                <li>स्थापत्य कला (Architecture)</li>
+                                <li>एक साम्राज्य का निर्माण — मुगल साम्राज्य (Creation of an Empire)</li>
+                                <li>सामाजिक परिवर्तन — जनजातियाँ, खानाबदोश और बसे हुए समुदाय (Social Change)</li>
+                                <li>क्षेत्रीय संस्कृतियाँ (Regional Cultures)</li>
+                                <li>कंपनी शासन की स्थापना (The Establishment of Company Power)</li>
+                                <li>ग्रामीण जीवन और समाज — औपनिवेशिक भू-राजस्व नीतियाँ (Rural Life and Society)</li>
+                                <li>उपनिवेशवाद और जनजातीय समाज (Colonialism and Tribal Societies — बिरसा मुंडा आदि)</li>
+                                <li>1857–58 का विद्रोह (The Revolt of 1857-58)</li>
+                                <li>महिलाएँ और सुधार (Women and reform)</li>
+                                <li>जाति व्यवस्था को चुनौती (Challenging the Caste System)</li>
+                                <li>राष्ट्रवादी आंदोलन — भारतीय राष्ट्रीय आंदोलन 1885–1947 (The Nationalist Movement)</li>
+                                <li>स्वतंत्रता के बाद का भारत (India After Independence)</li>
+                            </ul>
+                        </div>
+
+                        <!-- (ii) Geography -->
+                        <div class="syl-card bg-emerald-50/50 border border-emerald-200 rounded-xl p-4 space-y-2.5">
+                            <h5 class="font-extrabold text-emerald-950 text-base border-b border-emerald-200 pb-1.5">(ii) भूगोल (Geography)</h5>
+                            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                <li>एक सामाजिक अध्ययन और एक विज्ञान के रूप में भूगोल (Geography as a social study and as a science)</li>
+                                <li>ग्रह: सौरमंडल में पृथ्वी (Planet: Earth in the solar system)</li>
+                                <li>ग्लोब (Globe — अक्षांश व देशांतर)</li>
+                                <li>अपनी समग्रता में पर्यावरण: प्राकृतिक और मानव पर्यावरण (Environment in its totality: natural and human environment)</li>
+                                <li>वायु (Air — वायुमंडल की संरचना, मौसम व जलवायु)</li>
+                                <li>जल (Water — जलमंडल, महासागरीय धाराएँ, ज्वार-भाटा)</li>
+                                <li>मानव पर्यावरण: बस्ती, परिवहन और संचार (Human Environment: settlement, transport and communication)</li>
+                                <li>संसाधन: प्रकार — प्राकृतिक और मानव (Resources: Types - Natural and Human)</li>
+                                <li>कृषि (Agriculture)</li>
+                            </ul>
+                        </div>
+
+                        <!-- (iii) Civics -->
+                        <div class="syl-card bg-indigo-50/50 border border-indigo-200 rounded-xl p-4 space-y-2.5">
+                            <h5 class="font-extrabold text-indigo-950 text-base border-b border-indigo-200 pb-1.5">(iii) सामाजिक और राजनीतिक जीवन / नागरिक शास्त्र (Social and Political Life)</h5>
+                            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                <li>विविधता (Diversity)</li>
+                                <li>सरकार (Government)</li>
+                                <li>स्थानीय सरकार — पंचायती राज व नगरीय प्रशासन (Local Government)</li>
+                                <li>आजीविका चलाना — ग्रामीण व शहरी आजीविका (Making a Living)</li>
+                                <li>लोकतंत्र (Democracy)</li>
+                                <li>राज्य सरकार (State Government)</li>
+                                <li>मीडिया की समझ (Understanding Media)</li>
+                                <li>लिंग भेद को समझना (Unpacking Gender)</li>
+                                <li>भारतीय संविधान (The Constitution)</li>
+                                <li>संसदीय सरकार (Parliamentary Government)</li>
+                                <li>न्यायपालिका (The Judiciary)</li>
+                                <li>सामाजिक न्याय और हाशिए पर पड़े लोग (Social Justice and the Marginalised)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SST Pedagogical Issues (20 Marks) -->
+                <div class="syl-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                    <h4 class="text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-2">2. शिक्षणशास्त्र संबंधी मुद्दे (Pedagogical Issues — 20 प्रश्न)</h4>
+                    <ol class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 list-decimal pl-5 text-xs sm:text-sm text-slate-700">
+                        <li>सामाजिक विज्ञान / सामाजिक अध्ययन की अवधारणा और प्रकृति।</li>
+                        <li>कक्षा-कक्ष की प्रक्रियाएँ, गतिविधियाँ और विमर्श (Classroom Processes, activities and discourse).</li>
+                        <li>आलोचनात्मक चिंतन का विकास करना (Developing Critical thinking).</li>
+                        <li>पूछताछ / अनुभवजन्य साक्ष्य (Enquiry / Empirical Evidence).</li>
+                        <li>सामाजिक विज्ञान / सामाजिक अध्ययन पढ़ाने की समस्याएँ।</li>
+                        <li>स्रोत — प्राथमिक और द्वितीयक स्रोत (Sources — Primary &amp; Secondary).</li>
+                        <li>परियोजना कार्य (Projects Work).</li>
+                        <li>मूल्यांकन (Evaluation).</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2.4(B): MATHEMATICS & SCIENCE -->
+        <section id="sec_MATHSCI" class="syl-section space-y-5">
+            <div class="bg-gradient-to-r from-cyan-900 via-teal-900 to-slate-900 text-white p-5 rounded-2xl shadow-md">
+                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">केवल उन अभ्यर्थियों के लिए जिन्होंने गणित एवं विज्ञान चुना है</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-1">खंड 4 (B): गणित एवं विज्ञान (Mathematics and Science — 60 प्रश्न)</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- (i) Mathematics -->
+                <div class="syl-card bg-white rounded-2xl shadow-sm border border-cyan-200 p-5 sm:p-6 space-y-4">
+                    <h4 class="text-lg font-extrabold text-cyan-950 border-b border-slate-200 pb-2">📐 (i) गणित (Mathematics — 30 प्रश्न: विषयवस्तु 20 + पेडागोजी 10)</h4>
+                    <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+                        <div class="bg-cyan-50/70 border border-cyan-200 rounded-xl p-4">
+                            <strong class="text-cyan-950 block mb-1">• विषयवस्तु (20 प्रश्न):</strong>
+                            संख्या प्रणाली (Number System — संख्याओं को जानना, संख्याओं के साथ खेलना, पूर्ण संख्याएँ, ऋणात्मक संख्याएँ और पूर्णांक, भिन्न), बीजगणित (Algebra — परिचय, अनुपात और समानुपात), ज्यामिति (Geometry — मूलभूत ज्यामितीय अवधारणाएँ [2D], प्रारंभिक आकारों को समझना [2D और 3D], सममिति, निर्माण), क्षेत्रमिति (Mensuration), आँकड़ों का प्रबंधन (Data Handling)।
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <strong class="text-slate-900 block mb-1">• पेडागोजी (10 प्रश्न):</strong>
+                            गणित की प्रकृति, पाठ्यचर्या में गणित का स्थान, गणित की भाषा, सामुदायिक गणित, मूल्यांकन, उपचारात्मक शिक्षण और शिक्षण की समस्याएँ।
+                        </div>
+                    </div>
+                </div>
+
+                <!-- (ii) Science -->
+                <div class="syl-card bg-white rounded-2xl shadow-sm border border-emerald-200 p-5 sm:p-6 space-y-4">
+                    <h4 class="text-lg font-extrabold text-emerald-950 border-b border-slate-200 pb-2">🔬 (ii) विज्ञान (Science — 30 प्रश्न: विषयवस्तु 20 + पेडागोजी 10)</h4>
+                    <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                            <strong class="text-emerald-950 block mb-1">• विषयवस्तु (20 प्रश्न):</strong>
+                            भोजन (भोजन के स्रोत, भोजन के घटक, भोजन की सफाई), सामग्री (दैनिक उपयोग की सामग्री), सजीवों की दुनिया (The World of the Living), गतिमान वस्तुएँ, लोग और विचार (Moving Things People and Ideas), चीजें कैसे काम करती हैं (विद्युत प्रवाह और सर्किट, चुंबक), प्राकृतिक घटनाएँ (Natural Phenomena), प्राकृतिक संसाधन (Natural Resources)।
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <strong class="text-slate-900 block mb-1">• पेडागोजी (10 प्रश्न):</strong>
+                            विज्ञान की प्रकृति और संरचना, प्राकृतिक विज्ञान/लक्ष्य और उद्देश्य, विज्ञान को समझना और उसकी सराहना करना, दृष्टिकोण/एकीकृत दृष्टिकोण, अवलोकन/प्रयोग/खोज (विज्ञान की विधि), नवाचार, पाठ्य सामग्री/सहायता सामग्री, मूल्यांकन (संज्ञानात्मक/मनोगामक/भावात्मक), समस्याएँ और उपचारात्मक शिक्षण।
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 text-center border-t border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>CBSE CTET Paper-II (कक्षा VI–VIII) आधिकारिक पाठ्यक्रम पोर्टल</div>
+            <div class="flex items-center gap-4">
+                <a href="ctet_dec2026_all_candidates.html" class="text-amber-400 hover:underline font-bold">← CTET परीक्षा गाइड</a>
+                <a href="index.html" class="text-slate-300 hover:underline">मुख्य पोर्टल (Home)</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function filterSyllabus(secCode) {
+            const sections = ['PATTERN', 'CDP', 'LANG', 'SST', 'MATHSCI'];
+            const tabs = ['ALL', ...sections];
+
+            tabs.forEach(t => {
+                const btn = document.getElementById('tab_' + t);
+                if (btn) {
+                    if (t === secCode) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                }
+            });
+
+            sections.forEach(s => {
+                const sec = document.getElementById('sec_' + s);
+                if (!sec) return;
+                if (secCode === 'ALL' || secCode === s) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function searchSyllabus() {
+            const query = document.getElementById('sylSearch').value.trim().toLowerCase();
+            const cards = document.querySelectorAll('.syl-card');
+            const sections = ['PATTERN', 'CDP', 'LANG', 'SST', 'MATHSCI'];
+
+            if (query.length > 0) {
+                sections.forEach(s => document.getElementById('sec_' + s).classList.remove('hidden'));
+            }
+
+            cards.forEach(card => {
+                if (!query || card.innerText.toLowerCase().includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
