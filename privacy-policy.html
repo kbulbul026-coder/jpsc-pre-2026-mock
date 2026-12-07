@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy - Digital Office</title>
+  <title>Privacy Policy / गोपनीयता नीति - Digital Office</title>
   <style>
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      line-height: 1.65;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans Devanagari", sans-serif;
+      line-height: 1.7;
       color: #0f172a;
       background: #f8fafc;
       margin: 0;
@@ -22,60 +22,233 @@
       padding: 28px;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .back-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #0f766e;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+    .lang-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn.active {
+      background: #0f766e;
+      color: #ffffff;
+    }
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #0f766e;
+      margin-bottom: 8px;
+    }
+    .section-divider {
+      border: 0;
+      border-top: 2px dashed #cbd5e1;
+      margin: 2.2rem 0;
+    }
+    .hidden {
+      display: none;
+    }
     h1, h2 { color: #0f172a; }
-    h1 { margin-top: 0; font-size: 1.75rem; }
-    h2 { margin-top: 1.6rem; font-size: 1.15rem; }
+    h1 { margin-top: 0; font-size: 1.7rem; }
+    h2 { margin-top: 1.5rem; font-size: 1.15rem; }
     p, li { color: #334155; }
+    li { margin-bottom: 6px; }
     .meta { color: #64748b; font-size: 0.9rem; }
     a { color: #2563eb; }
+    code {
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Privacy Policy — Digital Office</h1>
-    <p class="meta">Effective Date: December 6, 2026 | App Package ID: <code>io.github.kbulbul026.digitaloffice</code></p>
+    <div class="top-bar">
+      <a class="back-link" href="https://kbulbul026-coder.github.io/jpsc-pre-2026-mock/index.html">← Digital Office Portal / मुख्य पृष्ठ</a>
+      <div class="lang-switch" role="group" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang="both" onclick="setLang('both')">Both / दोनों</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+        <button type="button" class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिंदी</button>
+      </div>
+    </div>
 
-    <p>
-      This Privacy Policy explains how the <strong>Digital Office</strong> Android application
-      (for <em>Paresh Kumar Hansda &amp; Bulbul Kumari</em>) handles information when you use the app and the
-      <a href="https://kbulbul026-coder.github.io/jpsc-pre-2026-mock/index.html">Digital Office web portal</a>.
-    </p>
+    <!-- ENGLISH VERSION -->
+    <section id="english" lang="en">
+      <span class="lang-badge">English</span>
+      <h1>Privacy Policy — Digital Office</h1>
+      <p class="meta">Effective Date: December 6, 2026 | App Package ID: <code>io.github.kbulbul026.digitaloffice</code></p>
 
-    <h2>1. Information We Collect &amp; Third-Party Services</h2>
-    <ul>
-      <li><strong>No Direct Account Registration:</strong> The Android app does not require account signup and does not collect your name, contacts, location, camera, or microphone data.</li>
-      <li><strong>Analytics &amp; Visit Counter:</strong> The web portal uses <strong>Google Analytics (gtag.js)</strong> and anonymous page-visit counter endpoints (<code>abacus.jasoncameron.dev</code> / <code>hits.sh</code>) to measure aggregate traffic and improve educational content. These services may process standard technical request metadata (such as device/browser type, approximate region, and page views).</li>
-      <li><strong>Local Storage &amp; Cache:</strong> The app uses WebView local storage (<code>localStorage</code>), cookies, and cache locally on your device to save user preferences (such as dark/light theme) and quiz/study state.</li>
-    </ul>
+      <p>
+        This Privacy Policy explains how the <strong>Digital Office</strong> Android application
+        (for <em>Paresh Kumar Hansda &amp; Bulbul Kumari</em>) handles information when you use the app and the
+        <a href="https://kbulbul026-coder.github.io/jpsc-pre-2026-mock/index.html">Digital Office web portal</a>.
+      </p>
 
-    <h2>2. App Permissions</h2>
-    <p>The app requests only basic network permissions:</p>
-    <ul>
-      <li><code>INTERNET</code> — to load study portals, mock tests, and linked resources over HTTPS.</li>
-      <li><code>ACCESS_NETWORK_STATE</code> — to check internet connectivity and show a retry screen if offline.</li>
-    </ul>
+      <h2>1. Information We Collect &amp; Third-Party Services</h2>
+      <ul>
+        <li><strong>No Direct Account Registration:</strong> The Android app does not require account signup and does not collect your name, contacts, location, camera, or microphone data.</li>
+        <li><strong>Analytics &amp; Visit Counter:</strong> The web portal uses <strong>Google Analytics (gtag.js)</strong> and anonymous page-visit counter endpoints (<code>abacus.jasoncameron.dev</code> / <code>hits.sh</code>) to measure aggregate traffic and improve educational content. These services may process standard technical request metadata (such as device/browser type, approximate region, and page views).</li>
+        <li><strong>Local Storage &amp; Cache:</strong> The app uses WebView local storage (<code>localStorage</code>), cookies, and cache locally on your device to save user preferences (such as dark/light theme) and quiz/study state.</li>
+      </ul>
 
-    <h2>3. External Links &amp; Downloads</h2>
-    <p>
-      The portal links to external educational resources and third-party apps (such as WhatsApp channels or external websites). Once you leave the portal or open an external app, that third party's privacy policy applies. Any files you choose to download are handled by Android's system Download Manager.
-    </p>
+      <h2>2. App Permissions</h2>
+      <p>The app requests only basic network permissions:</p>
+      <ul>
+        <li><code>INTERNET</code> — to load study portals, mock tests, and linked resources over HTTPS.</li>
+        <li><code>ACCESS_NETWORK_STATE</code> — to check internet connectivity and show a retry screen if offline.</li>
+      </ul>
 
-    <h2>4. Children's Privacy</h2>
-    <p>
-      This educational and informational portal does not knowingly collect personal information from children under 13.
-    </p>
+      <h2>3. External Links &amp; Downloads</h2>
+      <p>
+        The portal links to external educational resources and third-party apps (such as WhatsApp channels or external websites). Once you leave the portal or open an external app, that third party's privacy policy applies. Any files you choose to download are handled by Android's system Download Manager.
+      </p>
 
-    <h2>5. Changes to This Policy</h2>
-    <p>
-      We may update this Privacy Policy from time to time. Updates will be posted on this page with an updated effective date.
-    </p>
+      <h2>4. Children's Privacy</h2>
+      <p>
+        This educational and informational portal does not knowingly collect personal information from children under 13.
+      </p>
 
-    <h2>6. Contact Us</h2>
-    <p>
-      For privacy questions or support, please reach out via:<br />
-      • Website About Page: <a href="https://kbulbul026-coder.github.io/jpsc-pre-2026-mock/about.html">https://kbulbul026-coder.github.io/jpsc-pre-2026-mock/about.html</a><br />
-      • WhatsApp Support: <a href="https://wa.me/918210932813">+91 8210932813</a>
-    </p>
+      <h2>5. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time. Updates will be posted on this page with an updated effective date.
+      </p>
+
+      <h2>6. Contact Us</h2>
+      <p>
+        For privacy questions or support, please reach out via:<br />
+        • Website About Page: <a href="https://kbulbul026-coder.github.io/jpsc-pre-2026-mock/about.html">https://kbulbul026-coder.github.io/jpsc-pre-2026-mock/about.html</a><br />
+        • WhatsApp Support: <a href="https://wa.me/918210932813">+91 8210932813</a>
+      </p>
+    </section>
+
+    <hr id="lang-divider" class="section-divider" />
+
+    <!-- HINDI VERSION -->
+    <section id="hindi" lang="hi">
+      <span class="lang-badge">हिंदी (Hindi)</span>
+      <h1>गोपनीयता नीति — Digital Office</h1>
+      <p class="meta">प्रभावी तिथि: 6 दिसंबर 2026 | ऐप पैकेज आईडी: <code>io.github.kbulbul026.digitaloffice</code></p>
+
+      <p>
+        यह गोपनीयता नीति (Privacy Policy) बताती है कि जब आप <strong>Digital Office</strong> एंड्रॉइड एप्लिकेशन
+        (<em>परेश कुमार हांसदा एवं बुलबुल कुमारी</em> के लिए) और
+        <a href="https://kbulbul026-coder.github.io/jpsc-pre-2026-mock/index.html">Digital Office वेब पोर्टल</a> का उपयोग करते हैं,
+        तो जानकारी को किस प्रकार संभाला जाता है।
+      </p>
+
+      <h2>1. हम कौन-सी जानकारी एकत्र करते हैं और तृतीय-पक्ष सेवाएँ</h2>
+      <ul>
+        <li><strong>सीधा खाता पंजीकरण नहीं (No Direct Account Registration):</strong> यह एंड्रॉइड ऐप किसी अकाउंट साइन-अप की माँग नहीं करता है और आपका नाम, कॉन्टैक्ट्स, लोकेशन, कैमरा या माइक्रोफोन डेटा एकत्र नहीं करता है।</li>
+        <li><strong>एनालिटिक्स एवं विज़िट काउंटर (Analytics &amp; Visit Counter):</strong> वेब पोर्टल कुल ट्रैफिक को मापने और शैक्षणिक सामग्री को बेहतर बनाने के लिए <strong>Google Analytics (gtag.js)</strong> तथा अनाम पेज-विज़िट काउंटर एंडपॉइंट्स (<code>abacus.jasoncameron.dev</code> / <code>hits.sh</code>) का उपयोग करता है। ये सेवाएँ सामान्य तकनीकी अनुरोध मेटाडेटा (जैसे डिवाइस/ब्राउज़र का प्रकार, अनुमानित क्षेत्र और पेज व्यू) को प्रोसेस कर सकती हैं।</li>
+        <li><strong>लोकल स्टोरेज और कैश (Local Storage &amp; Cache):</strong> ऐप आपकी प्राथमिकताओं (जैसे डार्क/लाइट थीम) और क्विज़/अध्ययन की स्थिति को सहेजने के लिए आपके डिवाइस पर स्थानीय रूप से WebView लोकल स्टोरेज (<code>localStorage</code>), कुकीज़ और कैश का उपयोग करता है।</li>
+      </ul>
+
+      <h2>2. ऐप की अनुमतियाँ (App Permissions)</h2>
+      <p>यह ऐप केवल बुनियादी नेटवर्क अनुमतियों का अनुरोध करता है:</p>
+      <ul>
+        <li><code>INTERNET</code> — HTTPS के माध्यम से अध्ययन पोर्टल, मॉक टेस्ट और लिंक किए गए संसाधनों को लोड करने के लिए।</li>
+        <li><code>ACCESS_NETWORK_STATE</code> — इंटरनेट कनेक्टिविटी की जाँच करने और ऑफलाइन होने पर पुनः प्रयास (retry) स्क्रीन दिखाने के लिए।</li>
+      </ul>
+
+      <h2>3. बाहरी लिंक और डाउनलोड (External Links &amp; Downloads)</h2>
+      <p>
+        यह पोर्टल बाहरी शैक्षणिक संसाधनों और तृतीय-पक्ष ऐप्स (जैसे WhatsApp चैनल या बाहरी वेबसाइटें) से जुड़ता है। एक बार जब आप पोर्टल छोड़ देते हैं या कोई बाहरी ऐप खोलते हैं, तो उस तृतीय पक्ष की गोपनीयता नीति लागू होती है। आप जो भी फ़ाइलें डाउनलोड करना चुनते हैं, उन्हें एंड्रॉइड के सिस्टम डाउनलोड मैनेजर (Download Manager) द्वारा संभाला जाता है।
+      </p>
+
+      <h2>4. बच्चों की गोपनीयता (Children's Privacy)</h2>
+      <p>
+        यह शैक्षणिक और सूचनात्मक पोर्टल जानबूझकर 13 वर्ष से कम उम्र के बच्चों से कोई व्यक्तिगत जानकारी एकत्र नहीं करता है।
+      </p>
+
+      <h2>5. इस नीति में बदलाव (Changes to This Policy)</h2>
+      <p>
+        हम समय-समय पर इस गोपनीयता नीति को अपडेट कर सकते हैं। कोई भी बदलाव नई प्रभावी तिथि के साथ इसी पृष्ठ पर प्रकाशित किया जाएगा।
+      </p>
+
+      <h2>6. हमसे संपर्क करें (Contact Us)</h2>
+      <p>
+        गोपनीयता से जुड़े प्रश्नों या सहायता के लिए, कृपया निम्नलिखित माध्यमों से संपर्क करें:<br />
+        • वेबसाइट परिचय पृष्ठ (About Page): <a href="https://kbulbul026-coder.github.io/jpsc-pre-2026-mock/about.html">https://kbulbul026-coder.github.io/jpsc-pre-2026-mock/about.html</a><br />
+        • WhatsApp सहायता: <a href="https://wa.me/918210932813">+91 8210932813</a>
+      </p>
+    </section>
   </div>
+
+  <script>
+    function setLang(mode) {
+      const en = document.getElementById('english');
+      const hi = document.getElementById('hindi');
+      const divider = document.getElementById('lang-divider');
+      const buttons = document.querySelectorAll('.lang-btn');
+
+      if (mode === 'en') {
+        en.classList.remove('hidden');
+        hi.classList.add('hidden');
+        divider.classList.add('hidden');
+        document.documentElement.lang = 'en';
+      } else if (mode === 'hi') {
+        en.classList.add('hidden');
+        hi.classList.remove('hidden');
+        divider.classList.add('hidden');
+        document.documentElement.lang = 'hi';
+      } else {
+        en.classList.remove('hidden');
+        hi.classList.remove('hidden');
+        divider.classList.remove('hidden');
+        document.documentElement.lang = 'en';
+      }
+
+      buttons.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === mode);
+      });
+    }
+
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = params.get('lang');
+      if (qLang === 'hi' || qLang === 'en' || qLang === 'both') {
+        setLang(qLang);
+      }
+    })();
+  </script>
 </body>
 </html>
