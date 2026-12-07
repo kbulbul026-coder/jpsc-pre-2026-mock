@@ -677,6 +677,396 @@
             min-width: 44px;
             text-align: center;
         }
+
+        /* Quick Navigation Controls: Compact View, Pinning & Quick-Jump Modal */
+        .search-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .tool-pill-btn {
+            background: var(--surface-soft);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 13px;
+            font-family: inherit;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.18s ease;
+        }
+        .tool-pill-btn:hover,
+        .tool-pill-btn.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.08);
+        }
+        .tool-pill-btn.accent-teal {
+            background: linear-gradient(135deg, #0f766e, #047857);
+            color: #ffffff;
+            border: none;
+        }
+        .tool-pill-btn.accent-teal:hover {
+            opacity: 0.93;
+            color: #ffffff;
+        }
+
+        /* Compact / List View Mode */
+        body.compact-view main .grid {
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        body.compact-view main .grid .card {
+            padding: 14px 16px;
+            border-radius: 12px;
+        }
+        body.compact-view main .grid .card .badge,
+        body.compact-view main .grid .card .card-badge {
+            font-size: 0.7rem;
+            padding: 3px 9px;
+            margin-bottom: 6px;
+            max-width: calc(100% - 36px);
+        }
+        body.compact-view main .grid .card h2,
+        body.compact-view main .grid .card h3 {
+            font-size: 0.98rem;
+            margin-bottom: 10px;
+            padding-right: 30px;
+        }
+        body.compact-view main .grid .card p,
+        body.compact-view main .grid .card ul {
+            display: none;
+        }
+        body.compact-view main .grid .card .btn {
+            padding: 8px 12px;
+            font-size: 0.82rem;
+        }
+
+        /* Pin / Favorite Button on Cards */
+        .pin-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            transition: all 0.18s ease;
+            z-index: 2;
+        }
+        .pin-btn:hover {
+            border-color: #f59e0b;
+            color: #d97706;
+            transform: scale(1.06);
+        }
+        .pin-btn.pinned {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #d97706;
+        }
+        [data-theme="dark"] .pin-btn.pinned {
+            background: #451a03;
+            border-color: #f59e0b;
+            color: #fbbf24;
+        }
+
+        /* Pinned Quick Access Bar */
+        #pinnedSection {
+            display: none;
+            background: var(--surface);
+            border: 1.5px solid #f59e0b;
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-sm);
+        }
+        .pinned-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .pinned-header h3 {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pinned-clear-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .pinned-clear-btn:hover {
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+        .pinned-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 10px;
+        }
+        .pinned-item {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 13px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .pinned-item-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.35;
+        }
+        .pinned-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .pinned-item-actions a,
+        .pinned-item-actions button {
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 5px 10px;
+            cursor: pointer;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+        }
+        .pinned-item-actions a.pinned-open {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            flex: 1;
+            text-align: center;
+        }
+        .pinned-item-actions button.pinned-remove {
+            color: #ef4444;
+        }
+
+        /* Floating Quick-Jump Button */
+        #quickJumpBtn {
+            position: fixed;
+            bottom: 24px;
+            left: 20px;
+            z-index: 998;
+            background: linear-gradient(135deg, #0f766e, #047857);
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 11px 16px;
+            font-family: inherit;
+            font-size: 0.87rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(15, 118, 110, 0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+        #quickJumpBtn:hover { transform: translateY(-2px); }
+
+        /* Quick-Jump Modal */
+        #quickJumpModal {
+            position: fixed;
+            inset: 0;
+            z-index: 1005;
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        #quickJumpModal.open {
+            display: flex;
+        }
+        .qj-dialog {
+            width: 100%;
+            max-width: 740px;
+            max-height: 86vh;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .qj-header {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--surface);
+        }
+        .qj-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .qj-top-row h3 {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+        .qj-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--text);
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .qj-search {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1.5px solid var(--primary);
+            background: var(--surface-soft);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.94rem;
+            outline: none;
+        }
+        .qj-chips {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+        }
+        .qj-chips::-webkit-scrollbar { display: none; }
+        .qj-chip {
+            white-space: nowrap;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--muted);
+            border-radius: 999px;
+            padding: 4px 11px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .qj-chip.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+        .qj-list {
+            overflow-y: auto;
+            padding: 10px 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .qj-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+        }
+        .qj-row-info {
+            min-width: 0;
+            flex: 1;
+            cursor: pointer;
+        }
+        .qj-row-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.35;
+        }
+        .qj-row-meta {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .qj-row-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .qj-btn {
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+        }
+        .qj-btn.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+        .qj-btn.pin-active {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #d97706;
+        }
+
+        @keyframes cardHighlightFlash {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.75); transform: scale(1.015); }
+            70% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
+            100% { box-shadow: var(--shadow); transform: scale(1); }
+        }
+        .card-jump-highlight {
+            animation: cardHighlightFlash 1.5s ease-out 2;
+            outline: 2.5px solid var(--primary);
+        }
+
+        @media (max-width: 520px) {
+            #quickJumpBtn { bottom: 18px; left: 14px; padding: 10px 13px; font-size: 0.81rem; }
+            #backToTop { bottom: 18px; right: 16px; width: 42px; height: 42px; }
+            .qj-row { flex-direction: column; align-items: stretch; }
+            .qj-row-actions { justify-content: flex-end; }
+        }
 </style>
 </head>
 <body>
@@ -710,9 +1100,14 @@
             <a href="#philosophy"><i class="fa-solid fa-compass"></i> आत्मचिंतन व EQ (17)</a>
             <a href="#stoic"><i class="fa-solid fa-landmark"></i> स्टोइक ध्यान (9)</a>
         </div>
-        <button class="theme-toggle" id="themeBtn" type="button">
-            <i class="fa-solid fa-moon"></i> <span>Dark Mode</span>
-        </button>
+        <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+            <button class="theme-toggle" type="button" onclick="openQuickJump()" title="सभी पोर्टल तुरंत खोजें (/)">
+                <i class="fa-solid fa-bolt"></i> <span>त्वरित इंडेक्स</span>
+            </button>
+            <button class="theme-toggle" id="themeBtn" type="button">
+                <i class="fa-solid fa-moon"></i> <span>Dark Mode</span>
+            </button>
+        </div>
     </div>
 </nav>
 
@@ -756,7 +1151,15 @@
             <i class="fa-solid fa-magnifying-glass"></i>
             <input type="search" id="portalSearch" class="search-input" placeholder="किसी भी पोर्टल, विषय या टूल को खोजें (जैसे: JHTET, CTET, Santhali, Khortha, SKMU, EMI, Stoic, EQ)..." oninput="filterCards()">
         </div>
-        <div class="search-count" id="searchCountText">कुल 86 पोर्टल उपलब्ध</div>
+        <div class="search-actions">
+            <div class="search-count" id="searchCountText">कुल 86 पोर्टल उपलब्ध</div>
+            <button type="button" id="viewModeBtn" class="tool-pill-btn" onclick="toggleViewMode()">
+                <i class="fa-solid fa-list"></i> <span>लिस्ट व्यू</span>
+            </button>
+            <button type="button" class="tool-pill-btn accent-teal" onclick="openQuickJump()">
+                <i class="fa-solid fa-magnifying-glass"></i> <span>पूरा इंडेक्स</span>
+            </button>
+        </div>
         <div class="filter-chips" role="group" aria-label="श्रेणी के अनुसार फ़िल्टर करें">
             <button type="button" class="filter-chip active" data-filter="all" onclick="setCategoryFilter('all', this)">सभी (86)</button>
             <button type="button" class="filter-chip" data-filter="jhtet" onclick="setCategoryFilter('jhtet', this)">JHTET 2026 (18)</button>
@@ -774,6 +1177,15 @@
         <h3>🔍 कोई पोर्टल नहीं मिला</h3>
         <p>कृपया कोई दूसरा शब्द (जैसे 'JHTET', 'History', 'Loan', 'AI') टाइप करके देखें या 'सभी' फ़िल्टर चुनें।</p>
     </div>
+
+    <!-- PINNED / FAVORITE PORTALS BAR -->
+    <section id="pinnedSection" aria-label="पिन किए गए पसंदीदा पोर्टल">
+        <div class="pinned-header">
+            <h3>⭐ त्वरित पहुँच — पिन किए गए पोर्टल</h3>
+            <button type="button" class="pinned-clear-btn" onclick="clearPinned()">सभी हटाएँ</button>
+        </div>
+        <div class="pinned-grid" id="pinnedGrid"></div>
+    </section>
 
     <!-- ===================================================================
          SECTION 1: ACADEMIC EDUCATION, JHTET 2026 & UNIVERSITY EXAMS
@@ -1656,6 +2068,35 @@
     <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
 </button>
 
+<button id="quickJumpBtn" type="button" onclick="openQuickJump()" title="किसी भी पोर्टल पर तुरंत पहुँचें (/)" aria-label="सभी पोर्टल्स का त्वरित इंडेक्स खोलें">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span>सभी पोर्टल (86)</span>
+</button>
+
+<div id="quickJumpModal" role="dialog" aria-modal="true" aria-labelledby="qjModalTitle" onclick="if(event.target===this) closeQuickJump()">
+    <div class="qj-dialog">
+        <div class="qj-header">
+            <div class="qj-top-row">
+                <h3 id="qjModalTitle">⚡ त्वरित पोर्टल इंडेक्स (1 क्लिक में खोलें या कार्ड पर जाएँ)</h3>
+                <button type="button" class="qj-close" onclick="closeQuickJump()" aria-label="बंद करें">✕</button>
+            </div>
+            <input type="search" id="qjSearchInput" class="qj-search" placeholder="पोर्टल का नाम लिखें (जैसे: JHTET, CTET, Santhali, SKMU, EMI, Stoic)..." oninput="renderQuickJumpList()" />
+            <div class="qj-chips" id="qjChips">
+                <button type="button" class="qj-chip active" data-qcat="all" onclick="setQuickJumpCat('all', this)">सभी</button>
+                <button type="button" class="qj-chip" data-qcat="pinned" onclick="setQuickJumpCat('pinned', this)">⭐ पसंदीदा</button>
+                <button type="button" class="qj-chip" data-qcat="jhtet" onclick="setQuickJumpCat('jhtet', this)">JHTET 2026</button>
+                <button type="button" class="qj-chip" data-qcat="skmu" onclick="setQuickJumpCat('skmu', this)">SKMU History</button>
+                <button type="button" class="qj-chip" data-qcat="competitive" onclick="setQuickJumpCat('competitive', this)">प्रतियोगी/छात्रवृत्ति</button>
+                <button type="button" class="qj-chip" data-qcat="finance" onclick="setQuickJumpCat('finance', this)">वित्तीय समझ</button>
+                <button type="button" class="qj-chip" data-qcat="emergency" onclick="setQuickJumpCat('emergency', this)">जनसेवा</button>
+                <button type="button" class="qj-chip" data-qcat="tech" onclick="setQuickJumpCat('tech', this)">AI व तकनीक</button>
+                <button type="button" class="qj-chip" data-qcat="philosophy" onclick="setQuickJumpCat('philosophy', this)">आत्मचिंतन</button>
+                <button type="button" class="qj-chip" data-qcat="stoic" onclick="setQuickJumpCat('stoic', this)">स्टोइक ध्यान</button>
+            </div>
+        </div>
+        <div class="qj-list" id="qjList"></div>
+    </div>
+</div>
+
 <footer>
     <div class="footer-support-card">
         <h3>🙏 विनम्र निवेदन — कार्य को आगे बढ़ाने में सहयोग करें</h3>
@@ -1824,6 +2265,372 @@
                 if (timer) clearTimeout(timer);
                 boxEl.innerHTML = '<img src="https://hits.sh/kbulbul026-coder.github.io/jpsc-pre-2026-mock.svg?style=for-the-badge&label=Visitors&color=2563eb&labelColor=1e293b" alt="Visitors" style="height:26px;border-radius:6px;display:block;">';
             });
+    })();
+
+    // =========================================================================
+    // QUICK ACCESS: PINNED FAVORITES, COMPACT LIST VIEW & QUICK-JUMP MODAL
+    // =========================================================================
+    const PIN_STORAGE_KEY = "digitaloffice_pinned_portals";
+    const VIEW_STORAGE_KEY = "digitaloffice_view_mode";
+    const CAT_LABELS = {
+        jhtet: "JHTET 2026",
+        skmu: "SKMU M.A. History",
+        competitive: "प्रतियोगी/छात्रवृत्ति",
+        finance: "वित्तीय समझ",
+        emergency: "जनसेवा व सहायता",
+        tech: "AI व तकनीक",
+        philosophy: "आत्मचिंतन व EQ",
+        stoic: "स्टोइक ध्यान"
+    };
+
+    let portalCatalog = [];
+    let qjCategory = "all";
+
+    function getPinnedIds() {
+        try {
+            const raw = localStorage.getItem(PIN_STORAGE_KEY);
+            const arr = raw ? JSON.parse(raw) : [];
+            return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function savePinnedIds(ids) {
+        try {
+            localStorage.setItem(PIN_STORAGE_KEY, JSON.stringify(ids));
+        } catch (e) {}
+    }
+
+    function buildPortalCatalog() {
+        portalCatalog = [];
+        const usedIds = new Set();
+        let idx = 0;
+
+        document.querySelectorAll("main .grid").forEach(grid => {
+            const cat = grid.getAttribute("data-category") || "all";
+            const catLabel = CAT_LABELS[cat] || cat;
+            grid.querySelectorAll(":scope > .card").forEach(card => {
+                idx++;
+                const headingEl = card.querySelector("h2, h3");
+                const title = headingEl ? headingEl.innerText.replace(/\s+/g, " ").trim() : ("Portal #" + idx);
+                const badgeEl = card.querySelector(".badge, .card-badge");
+                const badge = badgeEl ? badgeEl.innerText.replace(/\s+/g, " ").trim() : catLabel;
+                const links = card.querySelectorAll("a[href]");
+                const primaryLink = links.length ? links[0] : null;
+                const href = primaryLink ? primaryLink.getAttribute("href") : "";
+                const isExternal = primaryLink ? primaryLink.getAttribute("target") === "_blank" : false;
+
+                let baseId = href ? href.replace(/[^a-zA-Z0-9_-]+/g, "_") : ("card_" + idx);
+                let id = baseId;
+                let suffix = 2;
+                while (usedIds.has(id)) {
+                    id = baseId + "_" + suffix++;
+                }
+                usedIds.add(id);
+                card.setAttribute("data-portal-id", id);
+
+                // Inject pin button on card
+                if (!card.querySelector(".pin-btn")) {
+                    const pinBtn = document.createElement("button");
+                    pinBtn.type = "button";
+                    pinBtn.className = "pin-btn";
+                    pinBtn.setAttribute("data-pin-id", id);
+                    pinBtn.setAttribute("title", "त्वरित पहुँच के लिए पिन करें");
+                    pinBtn.setAttribute("aria-label", title + " को पिन करें");
+                    pinBtn.innerHTML = '<i class="fa-regular fa-star" aria-hidden="true"></i>';
+                    pinBtn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        togglePin(id);
+                    });
+                    card.appendChild(pinBtn);
+                }
+
+                portalCatalog.push({
+                    id,
+                    title,
+                    badge,
+                    cat,
+                    catLabel,
+                    href,
+                    isExternal,
+                    linkCount: links.length,
+                    searchText: card.innerText.toLowerCase(),
+                    cardEl: card
+                });
+            });
+        });
+
+        const fabLabel = document.querySelector("#quickJumpBtn span");
+        if (fabLabel) fabLabel.textContent = `सभी पोर्टल (${portalCatalog.length})`;
+    }
+
+    function syncPinButtons() {
+        const pinned = new Set(getPinnedIds());
+        document.querySelectorAll(".pin-btn[data-pin-id]").forEach(btn => {
+            const isPinned = pinned.has(btn.getAttribute("data-pin-id"));
+            btn.classList.toggle("pinned", isPinned);
+            btn.innerHTML = isPinned
+                ? '<i class="fa-solid fa-star" aria-hidden="true"></i>'
+                : '<i class="fa-regular fa-star" aria-hidden="true"></i>';
+            btn.title = isPinned ? "पिन हटाएँ" : "त्वरित पहुँच के लिए पिन करें";
+        });
+    }
+
+    function togglePin(id) {
+        const ids = getPinnedIds();
+        const pos = ids.indexOf(id);
+        if (pos >= 0) {
+            ids.splice(pos, 1);
+        } else {
+            ids.unshift(id);
+        }
+        savePinnedIds(ids);
+        syncPinButtons();
+        renderPinnedSection();
+        if (document.getElementById("quickJumpModal").classList.contains("open")) {
+            renderQuickJumpList();
+        }
+    }
+
+    function clearPinned() {
+        savePinnedIds([]);
+        syncPinButtons();
+        renderPinnedSection();
+        if (document.getElementById("quickJumpModal").classList.contains("open")) {
+            renderQuickJumpList();
+        }
+    }
+
+    function renderPinnedSection() {
+        const sec = document.getElementById("pinnedSection");
+        const grid = document.getElementById("pinnedGrid");
+        if (!sec || !grid) return;
+
+        const ids = getPinnedIds();
+        const byId = new Map(portalCatalog.map(item => [item.id, item]));
+        const items = ids.map(id => byId.get(id)).filter(Boolean);
+
+        if (items.length === 0) {
+            sec.style.display = "none";
+            grid.innerHTML = "";
+            return;
+        }
+
+        sec.style.display = "block";
+        grid.innerHTML = "";
+        items.forEach(item => {
+            const div = document.createElement("div");
+            div.className = "pinned-item";
+
+            const titleDiv = document.createElement("div");
+            titleDiv.className = "pinned-item-title";
+            titleDiv.textContent = item.title;
+
+            const actions = document.createElement("div");
+            actions.className = "pinned-item-actions";
+
+            if (item.href && item.linkCount === 1) {
+                const a = document.createElement("a");
+                a.className = "pinned-open";
+                a.href = item.href;
+                if (item.isExternal) {
+                    a.target = "_blank";
+                    a.rel = "noopener noreferrer";
+                }
+                a.textContent = "खोलें ➔";
+                actions.appendChild(a);
+            }
+
+            const jumpBtn = document.createElement("button");
+            jumpBtn.type = "button";
+            jumpBtn.textContent = item.linkCount > 1 ? "कार्ड देखें ↓" : "जाएँ ↓";
+            if (item.linkCount > 1) jumpBtn.style.flex = "1";
+            jumpBtn.addEventListener("click", () => jumpToCard(item.id));
+            actions.appendChild(jumpBtn);
+
+            const rmBtn = document.createElement("button");
+            rmBtn.type = "button";
+            rmBtn.className = "pinned-remove";
+            rmBtn.title = "पिन हटाएँ";
+            rmBtn.textContent = "✕";
+            rmBtn.addEventListener("click", () => togglePin(item.id));
+            actions.appendChild(rmBtn);
+
+            div.appendChild(titleDiv);
+            div.appendChild(actions);
+            grid.appendChild(div);
+        });
+    }
+
+    function applyViewMode(mode) {
+        const isCompact = mode === "compact";
+        document.body.classList.toggle("compact-view", isCompact);
+        const btn = document.getElementById("viewModeBtn");
+        if (btn) {
+            btn.classList.toggle("active", isCompact);
+            btn.innerHTML = isCompact
+                ? '<i class="fa-solid fa-table-cells-large"></i> <span>कार्ड व्यू</span>'
+                : '<i class="fa-solid fa-list"></i> <span>लिस्ट व्यू</span>';
+        }
+    }
+
+    function toggleViewMode() {
+        const nextMode = document.body.classList.contains("compact-view") ? "card" : "compact";
+        try { localStorage.setItem(VIEW_STORAGE_KEY, nextMode); } catch (e) {}
+        applyViewMode(nextMode);
+    }
+
+    function openQuickJump() {
+        const modal = document.getElementById("quickJumpModal");
+        if (!modal) return;
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        renderQuickJumpList();
+        setTimeout(() => {
+            const inp = document.getElementById("qjSearchInput");
+            if (inp) inp.focus();
+        }, 40);
+    }
+
+    function closeQuickJump() {
+        const modal = document.getElementById("quickJumpModal");
+        if (!modal) return;
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+    }
+
+    function setQuickJumpCat(cat, btnEl) {
+        qjCategory = cat;
+        document.querySelectorAll("#qjChips .qj-chip").forEach(b => b.classList.remove("active"));
+        if (btnEl) btnEl.classList.add("active");
+        renderQuickJumpList();
+    }
+
+    function renderQuickJumpList() {
+        const listEl = document.getElementById("qjList");
+        const inp = document.getElementById("qjSearchInput");
+        if (!listEl) return;
+
+        const q = inp ? inp.value.toLowerCase().trim() : "";
+        const pinnedSet = new Set(getPinnedIds());
+
+        const matches = portalCatalog.filter(item => {
+            const catOk = qjCategory === "all"
+                || (qjCategory === "pinned" && pinnedSet.has(item.id))
+                || item.cat === qjCategory;
+            const qOk = !q || item.searchText.includes(q) || item.title.toLowerCase().includes(q) || item.catLabel.toLowerCase().includes(q);
+            return catOk && qOk;
+        });
+
+        listEl.innerHTML = "";
+        if (matches.length === 0) {
+            const empty = document.createElement("div");
+            empty.style.cssText = "text-align:center;padding:28px 12px;color:var(--muted);font-weight:600;";
+            empty.textContent = qjCategory === "pinned"
+                ? "अभी कोई पोर्टल पिन नहीं किया गया है। किसी भी पोर्टल पर ☆ दबाकर पिन करें।"
+                : "इस खोज से मेल खाता कोई पोर्टल नहीं मिला।";
+            listEl.appendChild(empty);
+            return;
+        }
+
+        matches.forEach(item => {
+            const row = document.createElement("div");
+            row.className = "qj-row";
+
+            const info = document.createElement("div");
+            info.className = "qj-row-info";
+            info.addEventListener("click", () => jumpToCard(item.id));
+
+            const t = document.createElement("div");
+            t.className = "qj-row-title";
+            t.textContent = item.title;
+
+            const m = document.createElement("div");
+            m.className = "qj-row-meta";
+            m.textContent = item.catLabel + (item.linkCount > 1 ? ` • ${item.linkCount} लिंक्स` : "");
+
+            info.appendChild(t);
+            info.appendChild(m);
+
+            const actions = document.createElement("div");
+            actions.className = "qj-row-actions";
+
+            const pinBtn = document.createElement("button");
+            pinBtn.type = "button";
+            const isPinned = pinnedSet.has(item.id);
+            pinBtn.className = "qj-btn" + (isPinned ? " pin-active" : "");
+            pinBtn.textContent = isPinned ? "★ पिन" : "☆ पिन";
+            pinBtn.addEventListener("click", () => togglePin(item.id));
+            actions.appendChild(pinBtn);
+
+            const goBtn = document.createElement("button");
+            goBtn.type = "button";
+            goBtn.className = "qj-btn";
+            goBtn.textContent = "कार्ड पर जाएँ ↓";
+            goBtn.addEventListener("click", () => jumpToCard(item.id));
+            actions.appendChild(goBtn);
+
+            if (item.href && item.linkCount === 1) {
+                const openLink = document.createElement("a");
+                openLink.className = "qj-btn primary";
+                openLink.href = item.href;
+                if (item.isExternal) {
+                    openLink.target = "_blank";
+                    openLink.rel = "noopener noreferrer";
+                }
+                openLink.textContent = "खोलें ➔";
+                actions.appendChild(openLink);
+            }
+
+            row.appendChild(info);
+            row.appendChild(actions);
+            listEl.appendChild(row);
+        });
+    }
+
+    function jumpToCard(id) {
+        const item = portalCatalog.find(p => p.id === id);
+        if (!item) return;
+        closeQuickJump();
+
+        // Ensure card is visible even if a search/category filter hid it
+        const searchBox = document.getElementById("portalSearch");
+        if (activeCategory !== "all" || (searchBox && searchBox.value.trim() !== "")) {
+            if (searchBox) searchBox.value = "";
+            const allChip = document.querySelector('.filter-chip[data-filter="all"]');
+            setCategoryFilter("all", allChip);
+        }
+
+        requestAnimationFrame(() => {
+            item.cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            item.cardEl.classList.remove("card-jump-highlight");
+            void item.cardEl.offsetWidth;
+            item.cardEl.classList.add("card-jump-highlight");
+            setTimeout(() => item.cardEl.classList.remove("card-jump-highlight"), 3200);
+        });
+    }
+
+    document.addEventListener("keydown", (e) => {
+        const modal = document.getElementById("quickJumpModal");
+        if (!modal) return;
+        if (e.key === "Escape" && modal.classList.contains("open")) {
+            closeQuickJump();
+        } else if ((e.key === "/" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"))
+            && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+            e.preventDefault();
+            openQuickJump();
+        }
+    });
+
+    (function initQuickTools() {
+        buildPortalCatalog();
+        syncPinButtons();
+        renderPinnedSection();
+        try {
+            const savedView = localStorage.getItem(VIEW_STORAGE_KEY);
+            if (savedView === "compact") applyViewMode("compact");
+        } catch (e) {}
     })();
 </script>
 </body>
