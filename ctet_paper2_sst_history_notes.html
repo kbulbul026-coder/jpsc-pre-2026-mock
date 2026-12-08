@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTET Paper-II SST इतिहास (24 टॉपिक) — संपूर्ण NCERT टॉपिक-वार नोट्स</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif; background-color: #f8fafc; scroll-behavior: smooth; }
+        .nav-tab.active { background-color: #fbbf24; color: #0f172a; font-weight: 800; box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35); }
+        .topic-card { scroll-margin-top: 135px; }
+        @media print { .no-print { display: none !important; } .note-section { display: block !important; } .topic-card { break-inside: avoid; box-shadow: none !important; } body { background: white; } }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-gradient-to-r from-amber-900 via-orange-950 to-slate-900 text-white shadow-xl sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">खंड 4(A) • SST इतिहास</span>
+                    <span class="bg-orange-800 text-orange-100 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-orange-600">NCERT कक्षा 6, 7 एवं 8</span>
+                    <span class="bg-emerald-600/80 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">सभी 24 आधिकारिक टॉपिक</span>
+                </div>
+                <h1 class="text-lg sm:text-2xl font-extrabold mt-1 tracking-tight">🏺 सामाजिक विज्ञान: इतिहास (History) — 24 टॉपिक संपूर्ण NCERT नोट्स</h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="relative flex-grow sm:flex-grow-0">
+                    <input type="text" id="searchInput" oninput="filterTopics()" placeholder="खोजें (हड़प्पा, अशोक, चोल, 1857, गांधी)..." class="w-full sm:w-64 pl-9 pr-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder-amber-200 focus:outline-none focus:bg-white focus:text-slate-900 transition">
+                    <span class="absolute left-3 top-2 text-amber-200 text-xs">🔍</span>
+                </div>
+                <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-3 py-2 rounded-xl shadow transition">🖨️ PDF / प्रिंट</button>
+                <a href="ctet_paper2_sst_geo_civics_notes.html" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3 py-2 rounded-xl transition">🌍 भूगोल-नागरिक-पेडागोजी ➔</a>
+                <a href="ctet_paper2_syllabus.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs px-3 py-2 rounded-xl transition">← सिलेबस</a>
+            </div>
+        </div>
+        <div class="bg-slate-950/90 border-t border-amber-800/80">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto">
+                <button onclick="showSection('ALL')" id="tab_ALL" class="nav-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-amber-100 hover:bg-white/10 shrink-0">📚 सभी 24 टॉपिक</button>
+                <button onclick="showSection('ANCIENT')" id="tab_ANCIENT" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-amber-100 hover:bg-white/10 shrink-0">📘 प्राचीन भारत (1–10 • कक्षा 6)</button>
+                <button onclick="showSection('MEDIEVAL')" id="tab_MEDIEVAL" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-amber-100 hover:bg-white/10 shrink-0">📗 मध्यकालीन भारत (11–16 • कक्षा 7)</button>
+                <button onclick="showSection('MODERN')" id="tab_MODERN" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-amber-100 hover:bg-white/10 shrink-0">📕 आधुनिक भारत (17–24 • कक्षा 8)</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-grow space-y-8">
+
+        <!-- INDEX -->
+        <section class="bg-white border border-amber-200 rounded-2xl p-4 sm:p-5 shadow-sm no-print">
+            <h2 class="text-sm sm:text-base font-extrabold text-amber-950 mb-3">📌 इतिहास के सभी 24 आधिकारिक टॉपिक (किसी भी टॉपिक पर क्लिक करें):</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <div class="bg-amber-50/70 p-3 rounded-xl border border-amber-200">
+                    <div class="font-extrabold text-amber-900 mb-1.5">📘 प्राचीन भारत (कक्षा 6: 1–10)</div>
+                    <div class="flex flex-wrap gap-1">
+                        <a href="#hist-1" class="px-2 py-0.5 bg-white border border-amber-300 rounded hover:bg-amber-600 hover:text-white">1. कब कहाँ कैसे</a>
+                        <a href="#hist-2" class="px-2 py-0.5 bg-white border border-amber-300 rounded hover:bg-amber-600 hover:text-white">2. प्रारंभिक समाज</a>
+                        <a href="#hist-3" class="px-2 py-0.5 bg-white border border-amber-300 rounded hover:bg-amber-600 hover:text-white">3. प्रथम किसान-पशुपालक</a>
+                        <a href="#hist-4" class="px-2 py-0.5 bg-white border border-amber-300 rounded hover:bg-amber-600 hover:text-white">4. हड़प्पा (प्रथम नगर)</a>
+                        <a href="#hist-5" class="px-2 py-0.5 bg-white border border-amber-300 rounded hover:bg-amber-600 hover:text-white">5. प्रारंभिक राज्य</a>
+                        <a href="#hist-6" class="px-2 py-0.5 bg-white border border-amber-300 rounded hover:bg-amber-600 hover:text-white">6. नए विचार (बौद्ध/जैन)</a>
+                        <a href="#hist-7" class="px-2 py-0.5 bg-white border border-amber-300 rounded hover:bg-amber-600 hover:text-white">7. मौर्य साम्राज्य</a>
+                        <a href="#hist-8" class="px-2 py-0.5 bg-white border border-amber-300 rounded hover:bg-amber-600 hover:text-white">8. सुदूर संपर्क</a>
+                        <a href="#hist-9" class="px-2 py-0.5 bg-white border border-amber-300 rounded hover:bg-amber-600 hover:text-white">9. गुप्त व हर्ष</a>
+                        <a href="#hist-10" class="px-2 py-0.5 bg-white border border-amber-300 rounded hover:bg-amber-600 hover:text-white">10. संस्कृति व विज्ञान</a>
+                    </div>
+                </div>
+                <div class="bg-emerald-50/70 p-3 rounded-xl border border-emerald-200">
+                    <div class="font-extrabold text-emerald-900 mb-1.5">📗 मध्यकालीन भारत (कक्षा 7: 11–16)</div>
+                    <div class="flex flex-wrap gap-1">
+                        <a href="#hist-11" class="px-2 py-0.5 bg-white border border-emerald-300 rounded hover:bg-emerald-600 hover:text-white">11. नए राजा व राज्य</a>
+                        <a href="#hist-12" class="px-2 py-0.5 bg-white border border-emerald-300 rounded hover:bg-emerald-600 hover:text-white">12. दिल्ली सल्तनत</a>
+                        <a href="#hist-13" class="px-2 py-0.5 bg-white border border-emerald-300 rounded hover:bg-emerald-600 hover:text-white">13. स्थापत्य कला</a>
+                        <a href="#hist-14" class="px-2 py-0.5 bg-white border border-emerald-300 rounded hover:bg-emerald-600 hover:text-white">14. मुगल साम्राज्य</a>
+                        <a href="#hist-15" class="px-2 py-0.5 bg-white border border-emerald-300 rounded hover:bg-emerald-600 hover:text-white">15. जनजाति व खानाबदोश</a>
+                        <a href="#hist-16" class="px-2 py-0.5 bg-white border border-emerald-300 rounded hover:bg-emerald-600 hover:text-white">16. क्षेत्रीय संस्कृति व भक्ति-सूफी</a>
+                    </div>
+                </div>
+                <div class="bg-rose-50/70 p-3 rounded-xl border border-rose-200">
+                    <div class="font-extrabold text-rose-900 mb-1.5">📕 आधुनिक भारत (कक्षा 8: 17–24)</div>
+                    <div class="flex flex-wrap gap-1">
+                        <a href="#hist-17" class="px-2 py-0.5 bg-white border border-rose-300 rounded hover:bg-rose-600 hover:text-white">17. कंपनी शासन</a>
+                        <a href="#hist-18" class="px-2 py-0.5 bg-white border border-rose-300 rounded hover:bg-rose-600 hover:text-white">18. ग्रामीण जीवन व नील</a>
+                        <a href="#hist-19" class="px-2 py-0.5 bg-white border border-rose-300 rounded hover:bg-rose-600 hover:text-white">19. उपनिवेशवाद व आदिवासी</a>
+                        <a href="#hist-20" class="px-2 py-0.5 bg-white border border-rose-300 rounded hover:bg-rose-600 hover:text-white">20. 1857 का विद्रोह</a>
+                        <a href="#hist-21" class="px-2 py-0.5 bg-white border border-rose-300 rounded hover:bg-rose-600 hover:text-white">21. महिलाएँ और सुधार</a>
+                        <a href="#hist-22" class="px-2 py-0.5 bg-white border border-rose-300 rounded hover:bg-rose-600 hover:text-white">22. जाति सुधार आंदोलन</a>
+                        <a href="#hist-23" class="px-2 py-0.5 bg-white border border-rose-300 rounded hover:bg-rose-600 hover:text-white">23. राष्ट्रीय आंदोलन (1885-1947)</a>
+                        <a href="#hist-24" class="px-2 py-0.5 bg-white border border-rose-300 rounded hover:bg-rose-600 hover:text-white">24. स्वतंत्रता के बाद भारत</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ANCIENT INDIA (1-10) ==================== -->
+        <section id="sec_ANCIENT" class="note-section space-y-5">
+            <div class="bg-gradient-to-r from-amber-800 to-orange-900 text-white p-5 rounded-2xl shadow-md">
+                <span class="bg-amber-300 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">NCERT कक्षा 6 • हमारे अतीत - I</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-1">प्राचीन भारत: टॉपिक 1 से 10</h2>
+            </div>
+
+            <article id="hist-1" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-1.5">1. कब, कहाँ और कैसे (When, Where and How)</h3>
+                <p>• <strong>प्रागैतिहासिक व ऐतिहासिक स्रोत:</strong> <em>पांडुलिपियाँ (Manuscripts)</em> हाथ से ताड़पत्रों या हिमालय में उगने वाले <strong>भूर्ज (Birch) पेड़ की छाल</strong> पर लिखी जाती थीं (संस्कृत, प्राकृत, तमिल में)। <em>अभिलेख (Inscriptions)</em> पत्थर या धातु जैसी कठोर सतह पर उत्कीर्ण किए जाते थे।</p>
+                <p>• <strong>प्रमुख भौगोलिक स्थल ★:</strong> नर्मदा नदी घाटी (लाखों वर्ष पूर्व के संग्राहक), <strong>सुलेमान व किरथर पहाड़ियाँ</strong> (उत्तर-पश्चिम: लगभग 8000 वर्ष पूर्व सबसे पहले <strong>गेहूँ व जौ</strong> उगाए और भेड़-बकरी-गाय पाली), <strong>गारो पहाड़ियाँ व विंध्य के उत्तर</strong> (सबसे पहले <strong>चावल/धान</strong> उगाया गया), सिंधु व सहायक नदियाँ (4700 वर्ष पूर्व प्रारंभिक नगर), गंगा व सोन नदी दक्षिण क्षेत्र = <strong>मगध</strong>।</p>
+                <p>• <strong>'इंडिया' और 'भारत' नाम:</strong> 'इंडिया' शब्द <em>इंडस</em> (संस्कृत में सिंधु) से निकला (ईरानियों व यूनानियों ने इसे हिंदोस/इंदोस कहा)। 'भरत' नाम का प्रयोग उत्तर-पश्चिम में रहने वाले एक समूह के लिए <strong>ऋग्वेद</strong> में मिलता है।</p>
+                <p>• <strong>तिथि गणना:</strong> BC/BCE (ईसा पूर्व — ईसा मसीह के जन्म से पहले, उल्टी गिनती) व AD/CE (ईसवी — जन्म के बाद); BP (वर्तमान से पहले)।</p>
+            </article>
+
+            <article id="hist-2" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-1.5">2. प्रारंभिक समाज — आखेटक व खाद्य-संग्राहक (The Earliest Societies)</h3>
+                <p>• <strong>पाषाण काल के 3 चरण:</strong> 1. <em>पुरापाषाण काल (Palaeolithic — 20 लाख से 12,000 वर्ष पूर्व)</em>: बड़े पत्थर के औजार, आग की खोज (<strong>कुरनूल गुफाएँ, आंध्र प्रदेश</strong> में राख के अवशेष ★); 2. <em>मध्यपाषाण काल (Mesolithic — 12,000 से 10,000 वर्ष पूर्व)</em>: पर्यावरणीय बदलाव, घास के मैदान बने, छोटे व तेज पत्थर के औजार जिन्हें <strong>माइक्रोलिथ (लघुपाषाण)</strong> कहते हैं; 3. <em>नवपाषाण काल (Neolithic — 10,000 वर्ष पूर्व से)</em>: पॉलिशदार औजार, ओखली-मूसल, खेती व स्थायी जीवन।</p>
+                <p>• <strong>प्रमुख स्थल:</strong> <strong>भीमबेटका (मध्य प्रदेश)</strong> — गुफा शैलचित्र (जंगली जानवरों के सुंदर चित्र); <strong>हुंसगी (कर्नाटक)</strong> — चूना पत्थर के औजार बनाने के कारखाने; <strong>पाटने (महाराष्ट्र)</strong> — शुतुरमुर्ग के अंडे के छिलके व मनके।</p>
+            </article>
+
+            <article id="hist-3" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-1.5">3. प्रथम किसान और पशुपालक (The First Farmers and Herders)</h3>
+                <p>• सबसे पहले पालतू बनाया गया जंगली जानवर <strong>कुत्ते का जंगली पूर्वज</strong> था; फिर भेड़-बकरी, मवेशी व सूअर।</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs border-collapse border border-slate-200">
+                        <thead class="bg-amber-900 text-white"><tr><th class="p-2 border">नवपाषाण स्थल</th><th class="p-2 border">वर्तमान स्थिति</th><th class="p-2 border">प्रमुख पुरातत्व साक्ष्य ★</th></tr></thead>
+                        <tbody>
+                            <tr><td class="p-2 border font-bold">मेहरगढ़</td><td class="p-2 border">बलूचिस्तान (पाकिस्तान, बोलन दर्रे के पास)</td><td class="p-2 border">सबसे पहले गेहूँ-जौ, भेड़-बकरी; चौकोर व आयताकार घर; कब्र में मृतक के साथ <strong>बकरी दफनाने</strong> के साक्ष्य।</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2 border font-bold">बुर्जहोम</td><td class="p-2 border">कश्मीर</td><td class="p-2 border">जमीन के नीचे <strong>गर्तवास (Pit-houses)</strong>, भीतर व बाहर दोनों जगह आग जलाने की जगह (मौसम के अनुसार)।</td></tr>
+                            <tr><td class="p-2 border font-bold">कोल्डिहवा व महागड़ा</td><td class="p-2 border">उत्तर प्रदेश</td><td class="p-2 border"><strong>चावल (धान)</strong> व जानवरों की हड्डियों/खुरों के निशान।</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2 border font-bold">चिरांद / दाओजली हेडिंग</td><td class="p-2 border">बिहार / असम</td><td class="p-2 border">चिरांद में हड्डी के औजार; दाओजली हेडिंग (ब्रह्मपुत्र घाटी) में खरल-मूसल, जेडाइट पत्थर व काष्ठाश्म।</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article id="hist-4" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-1.5">4. प्रथम नगर — हड़प्पा सभ्यता / सिंधु घाटी सभ्यता (The First Cities — 4700 वर्ष पूर्व)</h3>
+                <p>• <strong>नगर नियोजन:</strong> अधिकांश नगर दो भागों में थे — <em>पश्चिमी छोटा व ऊँचा भाग (नगरदुर्ग / Citadel)</em> और <em>पूर्वी बड़ा व निचला भाग (निचला नगर)</em>। पक्की ईंटों की चारदीवारी, ढकी हुई नालियाँ, समकोण पर काटती सड़कें। (अपवाद: <strong>धोलावीरा</strong>, कच्छ में <strong>तीन भागों</strong> में बँटा था!)</p>
+                <p>• <strong>प्रमुख स्थल व खोज ★:</strong><br>
+                • <strong>मोहनजोदड़ो:</strong> <em>महान स्नानागार (Great Bath)</em> — पक्की ईंट, प्लास्टर व चारकोल (तारकोल) की परत से जलरोधी; कांसे की नर्तकी।<br>
+                • <strong>हड़प्पा व लोथल:</strong> बड़े अन्नागार। <strong>कालीबंगा (राजस्थान) व लोथल (गुजरात):</strong> <em>अग्निकुंड (Fire altars)</em> व जुते हुए खेत (कालीबंगा)।<br>
+                • <strong>लोथल (भोगवा नदी, साबरमती की उपनदी):</strong> प्रसिद्ध बंदरगाह/गोदीबाड़ा व मनके बनाने का कारखाना।<br>
+                • <strong>कच्चा माल आयात:</strong> तांबा (राजस्थान व ओमान), टिन (अफगानिस्तान/ईरान — तांबा+टिन = <strong>कांसा</strong>), सोना (कर्नाटक), बहुमूल्य पत्थर (गुजरात, ईरान, अफगानिस्तान), लाजवर्द (शोरतुगई)। खेती के लिए खिलौना हल मिला है; <strong>फ़ेयॉन्स (Faience)</strong> कृत्रिम रूप से बालू व स्फटिक से बनाया जाता था। लगभग 3900 वर्ष पूर्व पतन शुरू हुआ।</p>
+            </article>
+
+            <article id="hist-5" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-1.5">5. प्रारंभिक राज्य — वैदिक काल, महापाषाण एवं महाजनपद (Early States)</h3>
+                <p>• <strong>वेद व ऋग्वेद (3500 वर्ष पूर्व):</strong> चार वेद (ऋग्वेद, सामवेद, यजुर्वेद, अथर्ववेद)। ऋग्वेद में 1000+ प्रार्थनाएँ जिन्हें <strong>'सूक्त' (अच्छी तरह बोला गया)</strong> कहते हैं; प्रमुख देवता — <em>अग्नि, इंद्र, सोम</em>। <strong>विश्वामित्र व दो नदियों (ब्यास व सतलुज)</strong> का संवाद प्रसिद्ध है। युद्ध गाय, जमीन व पानी के लिए लड़े जाते थे।</p>
+                <p>• <strong>महापाषाण कब्रें (Megaliths — 3000 वर्ष पूर्व):</strong> दक्कन, दक्षिण व उत्तर-पूर्व भारत में बड़े पत्थरों से कब्रें चिह्नित की जाती थीं (काले-लाल मिट्टी के बर्तन, लोहे के औजार)। <strong>इनामगाँव (महाराष्ट्र, भीमा की सहायक घोड़ नदी तट)</strong> एक प्रमुख ताम्रपाषाण बस्ती थी।</p>
+                <p>• <strong>जनपद व 16 महाजनपद (लगभग 2500 वर्ष पूर्व):</strong> 'अश्वमेध यज्ञ' द्वारा राजा की शक्ति प्रदर्शन। चार वर्ण बने। महाजनपदों में नियमित कर वसूला जाता था — फसल पर कर <strong>'भाग' (उपज का 1/6वाँ हिस्सा ★)</strong> सबसे महत्वपूर्ण था। <strong>मगध</strong> (बिंबिसार, अजातशत्रु, महापद्मनंद; राजगृह व बाद में पाटलिपुत्र राजधानी) सबसे शक्तिशाली बना। <strong>वज्जि (वैशाली):</strong> यहाँ राजतंत्र नहीं बल्कि <strong>'गण या संघ'</strong> शासन था जहाँ अनेक राजा मिलकर सभा में निर्णय लेते थे (बुद्ध व महावीर भी गणों से संबंधित थे)।</p>
+            </article>
+
+            <article id="hist-6" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-1.5">6. नए विचार — उपनिषद, बौद्ध धर्म एवं जैन धर्म (New Ideas)</h3>
+                <p>• <strong>उपनिषद ('गुरु के समीप बैठना'):</strong> उत्तर वैदिक ग्रंथों का हिस्सा; आत्मा व ब्रह्म की एकता (गार्गी, सत्यकाम जाबाल, शंकराचार्य)। पाणिनि ने संस्कृत व्याकरण <em>'अष्टाध्यायी'</em> की रचना की।</p>
+                <p>• <strong>बौद्ध धर्म (गौतम बुद्ध / सिद्धार्थ — शाक्य गण):</strong> ज्ञान प्राप्ति: बोधगया (पीपल वृक्ष के नीचे), प्रथम उपदेश: <strong>सारनाथ (धर्मचक्रप्रवर्तन)</strong>, मृत्यु: कुशीनगर। शिक्षा: जीवन दुखों से भरा है जिसका कारण <strong>'तृष्णा' (इच्छा/लिप्सा)</strong> है; अष्टांगिक मार्ग; उपदेश की भाषा <strong>प्राकृत</strong>; संघ के नियम <strong>विनयपिटक</strong> में संकलित हैं (सभी पुरुष व स्त्रियाँ जा सकते थे; दासों को मालिक व बच्चों को माता-पिता की अनुमति चाहिए थी)।</p>
+                <p>• <strong>जैन धर्म (वर्धमान महावीर — 24वें तीर्थंकर, वज्जि संघ के लिच्छवि कुल):</strong> 12 वर्ष की तपस्या के बाद ज्ञान; शिक्षा — सत्य, अहिंसा (किसी जीव को न मारना), अस्तेय, अपरिग्रह, ब्रह्मचर्य; उपदेश <strong>प्राकृत (अर्धमागधी)</strong> में; पल्लवी (वल्लभी, गुजरात) में 1500 वर्ष पूर्व ग्रंथ लिखे गए। दोनों धर्मों में भिक्षुओं के विश्राम के लिए <strong>विहार</strong> बने। चार आश्रम व्यवस्था (ब्रह्मचर्य, गृहस्थ, वानप्रस्थ, संन्यास)।</p>
+            </article>
+
+            <article id="hist-7" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-1.5">7. प्रथम साम्राज्य — मौर्य साम्राज्य व सम्राट अशोक (The First Empire)</h3>
+                <p>• <strong>स्थापना (लगभग 2300 वर्ष पूर्व):</strong> चंद्रगुप्त मौर्य ने चाणक्य (कौटिल्य — ग्रंथ <strong>'अर्थशास्त्र'</strong>) की सहायता से की। प्रमुख नगर: पाटलिपुत्र, तक्षशिला (उत्तर-पश्चिम का प्रवेश द्वार), उज्जैन (उत्तर से दक्षिण के मार्ग पर)।</p>
+                <p>• <strong>मेगस्थनीज (सेल्यूकस निकेटर का राजदूत):</strong> ग्रंथ <em>'इंडिका'</em>; पाटलिपुत्र की भव्यता (570 बुर्ज व 64 द्वार, लकड़ी व ईंट का दो-तीन मंजिला निर्माण) व सम्राट के जुलूस का वर्णन।</p>
+                <p>• <strong>सम्राट अशोक ★:</strong> <strong>कलिंग युद्ध (तटीय ओडिशा)</strong> की हिंसा देखकर युद्ध त्याग दिया और <strong>'धम्म'</strong> अपनाया। अशोक के अधिकांश अभिलेख <strong>प्राकृत भाषा व ब्राह्मी लिपि</strong> में हैं (कंधार अभिलेख यूनानी व अरामेइक में)। उन्होंने धम्म के प्रचार के लिए <strong>'धम्म महामात्त'</strong> अधिकारी नियुक्त किए व सीरिया, मिस्र, ग्रीस, श्रीलंका (महेंद्र व संघमित्रा) में दूत भेजे। <strong>रामपुरवा वृषभ</strong> (अब राष्ट्रपति भवन) व <strong>सारनाथ सिंह शीर्ष</strong> (राष्ट्रीय प्रतीक)।</p>
+            </article>
+
+            <article id="hist-8" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-1.5">8. सुदूर प्रदेशों से संपर्क (Contacts with Distant Lands — संगम, रेशम मार्ग, भक्ति)</h3>
+                <p>• <strong>गाँव व शहर (लगभग 2500 वर्ष पूर्व):</strong> लोहे का बढ़ता प्रयोग व सिंचाई; तमिल क्षेत्र में बड़े भूस्वामी = <strong>वेल्लालर</strong>, हलवाहे = <strong>उणवार</strong>, भूमिहीन मजदूर/दास = <strong>कडैसियार व अदिमई</strong>। उत्तरी गाँव का मुखिया = <strong>ग्राम भोजक</strong> (वंशानुगत पद)। <strong>संगम साहित्य (मदुरै में रचित तमिल साहित्य)</strong>; <strong>अरिकामेडु (पुदुचेरी)</strong> रोमन व्यापार केंद्र (एम्फोरा जार व एरेटाइन मृदभांड)।</p>
+                <p>• <strong>दक्षिण के तीन प्रमुख शासक (मुवेंदर — चोल, चेर, पांड्य):</strong> चोल (पुहार/कावेरीपट्टनम बंदरगाह), पांड्य (मदुरै — मोती के लिए प्रसिद्ध), चेर (केरल)। पश्चिम भारत में <strong>सातवाहन</strong> (प्रमुख शासक: गौतमीपुत्र श्री सातकर्णी — 'दक्षिणापथ के स्वामी')।</p>
+                <p>• <strong>रेशम मार्ग (Silk Route) व कुषाण:</strong> रेशम बनाने की तकनीक चीन में 7000 वर्ष पूर्व खोजी गई। रेशम मार्ग पर सबसे प्रसिद्ध नियंत्रण <strong>कुषाणों</strong> का था — <strong>कनिष्क</strong> (सबसे प्रसिद्ध शासक; चौथी बौद्ध परिषद; <strong>अश्वघोष</strong> ने <em>बुद्धचरित</em> लिखी)। <strong>महायान बौद्ध धर्म</strong> (बुद्ध की मूर्तियाँ, बोधिसत्व) व मथुरा-गांधार कला शैली का विकास।</p>
+                <p>• <strong>चीनी तीर्थयात्री:</strong> फाह्यान (1600 वर्ष पूर्व), ह्वेनसांग (1400 वर्ष पूर्व — नालंदा विश्वविद्यालय में अध्ययन), इत्सिंग। <strong>भक्ति मार्ग</strong> (गीता से प्रेरित, ईश्वर के प्रति व्यक्तिगत समर्पण) की शुरुआत हुई।</p>
+            </article>
+
+            <article id="hist-9" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-1.5">9. राजनीतिक विकास — गुप्त साम्राज्य, हर्षवर्धन, पल्लव व चालुक्य</h3>
+                <p>• <strong>गुप्त वंश:</strong> <strong>समुद्रगुप्त</strong> — दरबारी कवि <strong>हरिषेण</strong> ने संस्कृत में <em>प्रयाग प्रशस्ति (इलाहाबाद अशोक स्तंभ पर)</em> रची। इसमें आर्यावर्त के 9 शासकों, दक्षिणापथ के 12 शासकों (समर्पण के बाद पुनः राज्य लौटाया) का वर्णन है। चंद्रगुप्त द्वितीय (विक्रमादित्य — दरबार में कालिदास व आर्यभट्ट)।</p>
+                <p>• <strong>हर्षवर्धन (लगभग 1400 वर्ष पूर्व):</strong> थानेसर व कन्नौज के शासक; दरबारी कवि <strong>बाणभट्ट</strong> ने संस्कृत में <em>'हर्षचरित'</em> लिखा; नर्मदा के तट पर चालुक्य राजा <strong>पुलकेशिन द्वितीय</strong> ने उन्हें रोका (रवि कीर्ति की <em>एहोल प्रशस्ति</em>)।</p>
+                <p>• <strong>पल्लव (कांचीपुरम) व चालुक्य (एहोल/बादामी):</strong> दक्षिण भारत में प्रशासन की मुख्य इकाई गाँव था; कुछ पद वंशानुगत व बहु-पदीय (महा-दंडनायक, कुमार-अमात्य, संधि-विग्रहिक)। स्थानीय सभाएँ: <strong>सभा</strong> (ब्राह्मण भूस्वामी), <strong>उर</strong> (गैर-ब्राह्मण ग्राम सभा), <strong>नगरम</strong> (व्यापारियों का संगठन)।</p>
+            </article>
+
+            <article id="hist-10" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-1.5">10. संस्कृति और विज्ञान — स्तूप, मंदिर, साहित्य एवं खगोल-चिकित्सा</h3>
+                <p>• <strong>धातुकला व स्थापत्य:</strong> <strong>महरौली (दिल्ली) का लौह स्तंभ</strong> (गुप्त काल, चंद्र शासक, 1500 वर्ष बाद भी जंग नहीं लगा)। <strong>स्तूप (टीला):</strong> बीच में धातु-मंजूषा (बुद्ध के अवशेष), प्रदक्षिणा पथ, वेदिका व तोरणद्वार (साँची स्तूप, अमरावती)।</p>
+                <p>• <strong>प्रारंभिक हिंदू मंदिर:</strong> मुख्य कक्ष = <strong>गर्भगृह</strong> (मूर्ति स्थापना), ऊपर का मीनार/टावर = <strong>शिखर</strong> (भीतरगाँव, यूपी का ईंटों से बना मंदिर), भक्तों के इकट्ठा होने का सभागार = <strong>मंडप</strong>। महाबलीपुरम के एकाश्म (रथ) मंदिर व एहोल का दुर्गा मंदिर। <strong>अजंता की गुफाएँ</strong> (बौद्ध भिक्षुओं के विहार, मशालों की रोशनी में खनिज व पौधों के रंगों से चित्रकारी)।</p>
+                <p>• <strong>साहित्य व विज्ञान ★:</strong> <em>कालिदास</em> (अभिज्ञानशाकुंतलम, मेघदूत); तमिल महाकाव्य <em>सिलप्पादिकारम</em> (इलंगो) व <em>मणिमेकलै</em> (सत्तनार); <em>आर्यभट्ट</em> (आर्यभट्टीयम — पृथ्वी अपनी धुरी पर घूमती है, ग्रहण की वैज्ञानिक व्याख्या, वृत्त की परिधि); वराहमिहिर, ब्रह्मगुप्त, भास्कराचार्य; <em>चरक संहिता</em> (चिकित्सा) व <em>सुश्रुत संहिता</em> (शल्य चिकित्सा/सर्जरी); कागज का आविष्कार चीन में काई लून (1900 वर्ष पूर्व) ने किया।</p>
+            </article>
+        </section>
+
+        <!-- ==================== MEDIEVAL INDIA (11-16) ==================== -->
+        <section id="sec_MEDIEVAL" class="note-section space-y-5">
+            <div class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white p-5 rounded-2xl shadow-md">
+                <span class="bg-emerald-300 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">NCERT कक्षा 7 • हमारे अतीत - II</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-1">मध्यकालीन भारत: टॉपिक 11 से 16</h2>
+            </div>
+
+            <article id="hist-11" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-950 border-b border-slate-200 pb-1.5">11. नए राजा और राज्य (7वीं से 12वीं सदी — New Kings and Kingdoms)</h3>
+                <p>• <strong>सामंत व नए राजवंश:</strong> 7वीं सदी में बड़े भूस्वामी व योद्धा सरदार <em>सामंत</em> कहलाते थे; शक्ति बढ़ने पर वे 'महा-सामंत' या 'महा-मंडलेश्वर' घोषित कर स्वतंत्र हो गए। राष्ट्रकूट प्रमुख <strong>दंतिदुर्ग</strong> ने चालुक्य स्वामी की अधीनता अस्वीकार कर ब्राह्मणों की मदद से <strong>'हिरण्यगर्भ' (सोने का गर्भ)</strong> अनुष्ठान किया।</p>
+                <p>• <strong>त्रिपक्षीय संघर्ष:</strong> गंगा घाटी के <strong>कन्नौज</strong> नगर पर नियंत्रण के लिए <strong>गुर्जर-प्रतिहार, राष्ट्रकूट व पाल वंश</strong> के बीच सदियों तक संघर्ष। महमूद गजनवी (सोमनाथ मंदिर आक्रमण; विद्वान <strong>अल-बरूनी</strong> ने अरबी में <em>'किताब-अल-हिंद'</em> लिखी); पृथ्वीराज चौहान (तृतीय) व मुहम्मद गोरी (तराइन 1191, 1192)।</p>
+                <p>• <strong>चोल साम्राज्य ★ (अत्यंत महत्वपूर्ण):</strong> विजयालय ने मुत्तरैयर को हराकर तंजावुर बसाया। राजराज प्रथम व राजेंद्र प्रथम (गंगा घाटी पर आक्रमण कर 'गंगैकोंडचोलपुरम' बसाया)। <strong>चोल भूमि के 5 प्रकार:</strong> 1. <em>वेल्लनवगाई</em> (गैर-ब्राह्मण किसान भूमि), 2. <em>ब्रह्मदेय</em> (ब्राह्मणों को उपहार), 3. <em>शालाभोग</em> (विद्यालय रखरखाव), 4. <em>देवदान / तिरुनामत्तुक्कानी</em> (मंदिरों को), 5. <em>पल्लिच्चंदम</em> (जैन संस्थानों को)। <strong>उत्तरमेरुर अभिलेख (तमिलनाडु)</strong> में ब्रह्मदेय सभा की चुनाव प्रणाली (मिट्टी के बर्तन में ताड़पत्र की पर्चियों से लॉटरी) का वर्णन है। चोल काँस्य मूर्तियाँ विश्व प्रसिद्ध हैं।</p>
+            </article>
+
+            <article id="hist-12" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-950 border-b border-slate-200 pb-1.5">12. दिल्ली के सुल्तान — दिल्ली सल्तनत (1206–1526 ई.)</h3>
+                <p>• <strong>पाँच राजवंश क्रम से:</strong> प्रारंभिक तुर्की/गुलाम (1206–1290: कुतुबुद्दीन ऐबक, इल्तुतमिश, रजिया, बलबन) → खिलजी (1290–1320) → तुगलक (1320–1414) → सैय्यद (1414–1451) → लोदी (1451–1526)।</p>
+                <p>• <strong>प्रमुख शब्दावली व बिंदु ★:</strong> <strong>तवारीख</strong> (फारसी में सुल्तानों के इतिहास, जो नगरों में रहने वाले विद्वान लिखते थे)। <strong>रजिया सुल्तान (1236–1240):</strong> इल्तुतमिश की बेटी; इतिहासकार <em>मिन्हाज-ए-सिराज</em> ने लिखा कि वह भाइयों से अधिक योग्य थी पर महिला होने के कारण अमीरों को स्वीकार्य नहीं थी। <strong>गैरिसन शहर</strong> (सैनिकों के किलेबंद बसाव) व <strong>हिंटरलैंड</strong> (शहर से सटे भीतरी प्रदेश जो रसद देते थे)।</p>
+                <p>• <strong>अलाउद्दीन खिलजी बनाम मुहम्मद बिन तुगलक:</strong> इल्तुतमिश ने विशेष गुलामों को <strong>'बंदगाँ'</strong> कहा; अमीरों को <em>इक्ता</em> (जमीन) दी जाती थी जिसके अधिकारी <strong>इक्तादार/मुक्ति</strong> थे। अलाउद्दीन ने विशाल स्थायी सेना रखी, <em>'खराज'</em> (उपज का 50% कर), सैनिकों को <strong>नकद वेतन</strong>, बाजार नियंत्रण व दाग-चेहरा लागू किया। तुगलक ने राजधानी दिल्ली से <strong>दौलताबाद (देवगिरी)</strong> बदली, तांबे/पीतल की <strong>सांकेतिक मुद्रा</strong> चलाई और खुरासान अभियान विफल रहा। (तैमूर का आक्रमण 1398; शेरशाह सूरी का प्रशासन मॉडल अकबर ने अपनाया।)</p>
+            </article>
+
+            <article id="hist-13" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-950 border-b border-slate-200 pb-1.5">13. स्थापत्य कला — शासक और इमारतें (Architecture)</h3>
+                <p>• <strong>निर्माण तकनीकें:</strong> 7वीं–10वीं सदी में <strong>अनुप्रस्थ टोडा निर्माण (Trabeate / Corbelled)</strong> (दो ऊर्ध्वाधर स्तंभों पर क्षैतिज शहतीर — जैसे क़ुव्वत-उल-इस्लाम मस्जिद, कंदरिया महादेव मंदिर)। 12वीं सदी से <strong>चापाकार शैली (Arcuate)</strong> (मेहराब व गुंबद, चूना-पत्थर सीमेंट)।</p>
+                <p>• <strong>प्रमुख इमारतें ★:</strong> <em>कुतुब मीनार</em> (ऐबक ने पहली मंजिल, इल्तुतमिश ने बाकी); <em>कंदरिया महादेव मंदिर</em> (खजुराहो — चंदेल राजा धंगदेव 999 ई.); <em>राजराजेश्वर मंदिर</em> (तंजावुर — राजराज चोल, सबसे ऊँचा शिखर); इल्तुतमिश का <em>हौज-ए-सुल्तानी</em> (राजा का तालाब); अकबर द्वारा निर्मित <em>हुमायूँ का मकबरा</em> (चारबाग शैली व अष्टभुजीय/पिश्ताक); शाहजहाँ का <em>ताजमहल व लाल किला</em> (पिएट्रा ड्यूरा — पत्थर में रंगीन ठोस पत्थर जड़ने की कला; दीवान-ए-आम व दीवान-ए-खास को 'धरती का स्वर्ग' कहा)।</p>
+            </article>
+
+            <article id="hist-14" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-950 border-b border-slate-200 pb-1.5">14. एक साम्राज्य का निर्माण — मुगल साम्राज्य (Creation of an Empire)</h3>
+                <p>• <strong>मुगल वंशज:</strong> माता की ओर से <strong>चंगेज खान</strong> (मंगोल) और पिता की ओर से <strong>तैमूर</strong> (ईरान-तुर्की) के वंशज। <strong>बाबर (1526 पानीपत में इब्राहिम लोदी को हराया)</strong> → हुमायूँ (शेरशाह सूरी ने हराया) → अकबर (1556–1605) → जहाँगीर (नूरजहाँ) → शाहजहाँ → औरंगजेब (1658–1707)। मुगल <strong>सहदायाद (बराबर विभाजन)</strong> की परंपरा अपनाते थे, न कि ज्येष्ठाधिकार।</p>
+                <p>• <strong>मनसबदारी व जागीरदारी ★:</strong> 'मनसब' का अर्थ पद/श्रेणी था। इसमें <strong>'जात'</strong> (अधिकारी का पद व वेतन) और <strong>'सवार'</strong> (रखे जाने वाले घुड़सवारों की संख्या) तय होते थे। मनसबदारों को वेतन के रूप में राजस्व एकत्र करने की भूमि <strong>'जागीर'</strong> मिलती थी (वे उस पर रहते नहीं थे)।</p>
+                <p>• <strong>जब्ती प्रणाली व अकबर की नीतियाँ:</strong> अकबर के राजस्व मंत्री <strong>टोडरमल</strong> ने 10 साल (1570–1580) की उपज व कीमतों के आंकड़ों पर कर तय किया जिसे <em>'जब्त'</em> कहते थे। <strong>अबुल फजल</strong> ने तीन जिल्दों में <em>अकबरनामा</em> लिखा (तीसरी जिल्द <strong>आइन-ए-अकबरी</strong> है)। <strong>इबादतखाना</strong> (फतेहपुर सीकरी) में धर्म चर्चा के बाद अकबर ने <strong>'सुलह-ए-कुल' (सर्वत्र शांति एवं सहिष्णुता)</strong> की नीति अपनाई।</p>
+            </article>
+
+            <article id="hist-15" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-950 border-b border-slate-200 pb-1.5">15. सामाजिक परिवर्तन — जनजातियाँ, खानाबदोश और बसे हुए समुदाय</h3>
+                <p>• उपमहाद्वीप के अनेक समाज ब्राह्मणों के वर्ण-नियमों से बाहर थे जिन्हें <strong>जनजाति (Tribes)</strong> कहा गया। पंजाब में <strong>खोखर व गक्खर</strong> (कमाल खान गक्खर को अकबर ने मनसबदार बनाया); मुल्तान-सिंध में लंगाह व अर्घुन; उत्तर-पश्चिम में बलोच; पश्चिमी हिमालय में <strong>गड्डी गड़रिए</strong>; बिहार-झारखंड में <strong>चेर सरदार</strong> (राजा मानसिंह ने हराया), मुंडा व संथाल।</p>
+                <p>• <strong>खानाबदोश व बंजारा ★:</strong> <strong>बंजारे</strong> सबसे महत्वपूर्ण व्यापारी खानाबदोश थे, जिनके कारवाँ को <strong>'टांडा'</strong> कहा जाता था (अलाउद्दीन खिलजी व जहाँगीर इनका उपयोग अनाज ढोने में करते थे)।</p>
+                <p>• <strong>दो प्रमुख जनजातीय राज्य:</strong><br>
+                1. <strong>गोंड (गढ़ कटंगा):</strong> 70,000 गाँवों का विशाल राज्य (अकबरनामा में उल्लेख); अमन दास ने 'संग्राम शाह' की उपाधि ली; पुत्र दलपत की मृत्यु के बाद <strong>रानी दुर्गावती</strong> ने अकबर की सेना (आसफ खान) का वीरता से सामना किया।<br>
+                2. <strong>अहोम (असम, म्यांमार से 13वीं सदी में आए):</strong> भूइयाँ भूस्वामियों को हराया; राज्य बेगार श्रमिकों पर निर्भर था जिन्हें <strong>'पाइक'</strong> कहते थे; वंश/कबीलों को <strong>'खेल'</strong> कहा गया; इनकी ऐतिहासिक कृतियाँ असमिया व अहोम भाषा में <strong>'बुरंजी'</strong> कहलाती हैं।</p>
+            </article>
+
+            <article id="hist-16" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-950 border-b border-slate-200 pb-1.5">16. क्षेत्रीय संस्कृतियाँ — भक्ति, सूफी आंदोलन एवं स्थानीय परंपराएँ</h3>
+                <p>• <strong>दक्षिण भारत (7वीं–9वीं सदी):</strong> <strong>नयनार</strong> (शिव भक्त — 63 संत: अप्पार, संबंदर, मणिक्कवासगर) और <strong>अलवार</strong> (विष्णु भक्त — 12 संत: नम्मालवार, प्रमुख महिला संत <strong>आंडाल</strong>)। इनके गीत 'तेवरम/तिरुवाचकम' व 'दिव्य प्रबंधम' हैं।</p>
+                <p>• <strong>प्रमुख दार्शनिक व संत ★:</strong> <em>शंकराचार्य</em> (केरल — अद्वैतवाद), <em>रामानुज</em> (तमिलनाडु — विशिष्टाद्वैत), <em>बसवन्ना</em> (कर्नाटक — <strong>वीरशैव आंदोलन</strong>, जाति व कर्मकांड का विरोध), महाराष्ट्र के संत (ज्ञानेश्वर, नामदेव, एकनाथ, तुकाराम व अस्पृश्य महार जाति की सखूबाई — विठोबा भक्ति), <em>शंकरदेव</em> (असम — नामघर कीर्तन), <em>मीराबाई</em> (रविदास की शिष्या), <em>कबीर</em> (निराकार ईश्वर — बीजक व गुरु ग्रंथ साहिब), <em>गुरु नानक</em> (लंगर व धर्मशाल/गुरुद्वारा; 'नाम जपना, किरत करना, वंड छकना')।</p>
+                <p>• <strong>सूफीवाद:</strong> चिश्ती सिलसिला (अजमेर में ख्वाजा मोइनुद्दीन चिश्ती, निजामुद्दीन औलिया); सूफी संतों के विश्राम/प्रशिक्षण स्थल को <strong>खानकाह</strong> व गुरु-शिष्य परंपरा को <strong>सिलसिला</strong> कहते हैं।</p>
+                <p>• <strong>क्षेत्रीय संस्कृतियाँ:</strong> केरल का <strong>मणिप्रवालम</strong> ('हीरा और मूंगा' — संस्कृत + मलयालम, ग्रंथ <em>लीलातिलकम</em>); पुरी का <strong>जगन्नाथ संप्रदाय</strong> (अनंतवर्मन चोडगंग); नृत्य शैलियाँ (कथक — उत्तर भारत, भरतनाट्यम — तमिलनाडु, कथकली — केरल, कुचिपुड़ी — आंध्र, ओडिसी, मणिपुरी); <strong>काँगड़ा लघुचित्र कला (बसोहली शैली)</strong>; बंगाल में <em>मंगलकाव्य</em> व <strong>पीर</strong> परंपरा (अनादित्य देव, सत्यपीर) एवं मंदिर निर्माण (दोचाला/चौचाला)।</p>
+            </article>
+        </section>
+
+        <!-- ==================== MODERN INDIA (17-24) ==================== -->
+        <section id="sec_MODERN" class="note-section space-y-5">
+            <div class="bg-gradient-to-r from-rose-800 to-pink-950 text-white p-5 rounded-2xl shadow-md">
+                <span class="bg-amber-300 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">NCERT कक्षा 8 • हमारे अतीत - III</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-1">आधुनिक भारत: टॉपिक 17 से 24</h2>
+            </div>
+
+            <article id="hist-17" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-rose-950 border-b border-slate-200 pb-1.5">17. कंपनी शासन की स्थापना (The Establishment of Company Power)</h3>
+                <p>• <strong>औपनिवेशिक इतिहास व काल-विभाजन:</strong> 1817 में स्कॉटिश अर्थशास्त्री <strong>जेम्स मिल</strong> ने <em>'A History of British India'</em> में भारत के इतिहास को हिंदू, मुस्लिम और ब्रिटिश तीन कालखंडों में बाँटा (जो त्रुटिपूर्ण था)। अंग्रेजों ने 1904 में <strong>भारतीय राष्ट्रीय अभिलेखागार (दिल्ली)</strong> की स्थापना की।</p>
+                <p>• <strong>व्यापार से युद्धों तक:</strong> 1600 में महारानी एलिजाबेथ से चार्टर; पहली इंग्लिश फैक्ट्री <strong>1651 में हुगली नदी किनारे</strong>। <strong>प्लासी का युद्ध (1757)</strong> — रॉबर्ट क्लाइव ने मीर जाफर की गद्दारी से सिराजुद्दौला को हराया। <strong>बक्सर का युद्ध (1764)</strong> — मीर कासिम, शुजाउद्दौला व शाह आलम II पराजित; <strong>1765 में बंगाल की दीवानी</strong> कंपनी को मिली।</p>
+                <p>• <strong>विस्तार की नीतियाँ ★:</strong> 1. <strong>सहायक संधि (Subsidiary Alliance — लॉर्ड वेलेज़ली):</strong> भारतीय शासक स्वतंत्र सेना नहीं रख सकते थे, कंपनी सेना रखती व खर्च शासक देता; 2. <strong>सर्वोच्चता नीति (लॉर्ड हेस्टिंग्स)</strong> (कित्तूर की रानी चेन्नम्मा व रायन्ना का प्रतिरोध); 3. <strong>विलय नीति (Doctrine of Lapse — लॉर्ड डलहौज़ी, 1848–56):</strong> दत्तक पुत्र को उत्तराधिकार न मानकर सतारा (1848), संबलपुर, उदयपुर, नागपुर (1853), झाँसी (1854) व अवध (1856 कुशासन के आरोप में) हड़पे। मैसूर (टीपू सुल्तान — श्रीरंगपट्टनम 1799) व मराठा युद्ध (1817–19)।</p>
+                <p>• <strong>नया प्रशासन:</strong> वारेन हेस्टिंग्स ने 1772 में प्रत्येक जिले में दो अदालतें — <strong>फौजदारी अदालत (काजी/मुफ्ती)</strong> और <strong>दीवानी अदालत (कलेक्टर)</strong> स्थापित कीं; 1773 रेगुलेटिंग एक्ट से कलकत्ता में सर्वोच्च न्यायालय।</p>
+            </article>
+
+            <article id="hist-18" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-rose-950 border-b border-slate-200 pb-1.5">18. ग्रामीण जीवन और समाज — औपनिवेशिक भू-राजस्व नीतियाँ एवं नील विद्रोह</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs border-collapse border border-slate-200">
+                        <thead class="bg-rose-900 text-white"><tr><th class="p-2 border">भू-राजस्व व्यवस्था ★</th><th class="p-2 border">लागूकर्ता व वर्ष</th><th class="p-2 border">मुख्य प्रावधान व क्षेत्र</th></tr></thead>
+                        <tbody>
+                            <tr><td class="p-2 border font-bold">स्थायी बंदोबस्त (Permanent Settlement)</td><td class="p-2 border">लॉर्ड कॉर्नवालिस (1793)</td><td class="p-2 border">राजाओं व तालुकदारों को <strong>जमींदार</strong> बनाया; राजस्व हमेशा के लिए तय (बंगाल, बिहार, उड़ीसा)।</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2 border font-bold">महालवाड़ी व्यवस्था (Mahalwari)</td><td class="p-2 border">हॉल्ट मैकेंजी (1822)</td><td class="p-2 border">पूरे गाँव (महाल) का अनुमानित राजस्व समय-समय पर संशोधित; <strong>गाँव के मुखिया</strong> को वसूली का जिम्मा (उत्तरी भारत/यूपी-पंजाब)।</td></tr>
+                            <tr><td class="p-2 border font-bold">रैयतवाड़ी / मुनरो व्यवस्था (Ryotwari)</td><td class="p-2 border">अलेक्जेंडर रीड व थॉमस मुनरो</td><td class="p-2 border">जमींदार न होने से <strong>सीधे किसानों (रैयतों)</strong> से बंदोबस्त (दक्षिण भारत — मद्रास, बॉम्बे)।</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>• <strong>नील की खेती व नील विद्रोह (Blue Rebellion, 1859):</strong> नील की खेती की दो व्यवस्थाएँ थीं — <strong>'निज'</strong> (बागान मालिक अपनी खरीदी/किराए की जमीन पर उगाते; श्रम व हल-बैल की कमी से मुश्किल) और <strong>'रैयती'</strong> (किसानों से सट्टा कराकर 25% जमीन पर नील उगवाना, जिससे मिट्टी की उर्वरता खत्म हो जाती)। 1859 में बंगाल के किसानों ने विद्रोह किया; <strong>दीनबंधु मित्र ने 'नील दर्पण'</strong> नाटक लिखा; चंपारण सत्याग्रह (1917) गांधीजी का बिहार में नील किसानों के लिए पहला आंदोलन था।</p>
+            </article>
+
+            <article id="hist-19" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-rose-950 border-b border-slate-200 pb-1.5">19. उपनिवेशवाद और जनजातीय समाज (Colonialism and Tribal Societies)</h3>
+                <p>• <strong>आदिवासी आजीविका:</strong> झूम खेती (घुमंतू खेती — मध्य भारत में <strong>'बेवड़'</strong> कहलाती थी), शिकार व वनोत्पाद संग्रह (ओडिशा के <strong>खोंद</strong> समुदाय; कुसुम व पलाश के फूल), पशुपालन (पंजाब के वन गुज्जर, आंध्र के लबाड़िया, कश्मीर के बकरवाल) व स्थायी खेती (मुंडा, संथाल, गोंड)।</p>
+                <p>• <strong>औपनिवेशिक प्रभाव:</strong> आदिवासी मुखियाओं के प्रशासनिक व न्यायिक अधिकार छिन गए; वन कानूनों से आरक्षित वनों में झूम खेती व शिकार पर रोक; व्यापारी व महाजन ऊँची ब्याज दर और कम मजदूरी (हजारीबाग के रेशम उत्पादक संथाल व असम के चाय बागान/झरिया कोयला खदान) से शोषण करते। बाहरी लोगों को आदिवासी <strong>'दिकू' (Diku)</strong> कहते थे।</p>
+                <p>• <strong>प्रमुख विद्रोह व बिरसा मुंडा ★:</strong> कोल विद्रोह (1831–32), संथाल विद्रोह (1855 — सिदो-कान्हू), बस्तर विद्रोह (1910), वर्ली विद्रोह (1940)। <strong>बिरसा मुंडा</strong> (जन्म 1870 के दशक में छोटानागपुर; वैष्णव प्रचारक व मिशनरी शिक्षा) ने मुंडाओं को शराब छोड़ने, गाँव साफ रखने व डायन-जादू में विश्वास न करने को कहा; 'सफेद झंडा' बिरसा राज का प्रतीक बनाया; 1900 में हैजे से मृत्यु, किंतु छोटानागपुर काश्तकारी अधिनियम (1908) पारित कराकर आदिवासियों की जमीन सुरक्षित कराई।</p>
+            </article>
+
+            <article id="hist-20" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-rose-950 border-b border-slate-200 pb-1.5">20. 1857–58 का विद्रोह (The Revolt of 1857-58)</h3>
+                <p>• <strong>कारण:</strong> नवाबों व राजाओं की सत्ता छिनना (अवध विलय 1856, बहादुर शाह जफर अंतिम मुगल बादशाह की घोषणा); किसानों पर भारी लगान; सिपाहियों में वेतन, 1824 में समुद्र पार बर्मा जाने का विरोध (1856 का नया कानून); धार्मिक सुधारों (सती/विधवा कानून) व ईसाई मिशनरियों से धर्म परिवर्तन का भय; तात्कालिक कारण — <strong>एनफील्ड राइफल के कारतूस</strong> (गाय व सूअर की चर्बी — मंगल पांडे, बैरकपुर 29 मार्च 1857)।</p>
+                <p>• <strong>प्रमुख केंद्र व नेतृत्व ★:</strong> 10 मई 1857 मेरठ से शुरुआत → 11 मई दिल्ली (<strong>बहादुर शाह जफर</strong> व जनरल बख्त खान), कानपुर (<strong>नाना साहेब</strong> व तात्या टोपे), लखनऊ (<strong>बेगम हजरत महल</strong> व बिरजिस कद्र), झाँसी (<strong>रानी लक्ष्मीबाई</strong>), मांडला/मध्य प्रदेश (<strong>रानी अवंतीबाई लोधी</strong>), बिहार/आरा (<strong>कुँवर सिंह</strong>), फैजाबाद (मौलवी अहमदुल्लाह शाह)।</p>
+                <p>• <strong>परिणाम (1858 का भारत सरकार अधिनियम):</strong> ईस्ट इंडिया कंपनी से शासन लेकर सीधे <strong>ब्रिटिश ताज (Crown)</strong> को सौंपा गया; गवर्नर जनरल को <strong>'वायसराय'</strong> बनाया गया; भारत सचिव का पद बना; विलय नीति समाप्त कर गोद लेने की अनुमति मिली; सेना में भारतीय सिपाहियों का अनुपात घटाकर यूरोपीय सैनिक (गोरखा, सिख, पठान) बढ़ाए गए।</p>
+            </article>
+
+            <article id="hist-21" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-rose-950 border-b border-slate-200 pb-1.5">21. महिलाएँ और सुधार (Women and Reform)</h3>
+                <p>• <strong>प्रमुख समाज सुधारक एवं उपलब्धियाँ ★ (1 प्रश्न निश्चित):</strong><br>
+                • <strong>राजा राममोहन राय:</strong> <em>ब्राह्मो सभा / ब्रह्म समाज (1828, कलकत्ता)</em>; प्राचीन ग्रंथों के प्रमाण देकर लॉर्ड विलियम बेंटिंक के साथ मिलकर <strong>1829 में सती प्रथा पर पाबंदी</strong> लगवाई।<br>
+                • <strong>ईश्वरचंद्र विद्यासागर:</strong> प्राचीन ग्रंथों का हवाला देकर <strong>1856 में विधवा पुनर्विवाह अधिनियम</strong> पारित कराया। (मद्रास में वीरेशलिंगम पंतुलु व उत्तर में स्वामी दयानंद सरस्वती — आर्य समाज 1875 ने भी समर्थन किया।)<br>
+                • <strong>स्त्री शिक्षा के अग्रदूत:</strong> <strong>ज्योतिराव फुले व सावित्रीबाई फुले</strong> (पुणे में पहला बालिका विद्यालय); <strong>बेगम रुकैया सखावत हुसैन</strong> (पटना व कलकत्ता में मुस्लिम लड़कियों के लिए स्कूल); <strong>मुमताज अली</strong> (कुरान की आयतों से स्त्री शिक्षा का समर्थन); भोपाल की बेगमों ने अलीगढ़ में स्कूल खोले।<br>
+                • <strong>महिला लेखिकाएँ व संगठन:</strong> <strong>राससुंदरी देवी</strong> (पहली भारतीय आत्मकथा <em>'आमार जीबोन'</em>, 1876); <strong>ताराबाई शिंदे</strong> (पुस्तक <em>'स्त्रीपुरुषतुलना'</em> — पुरुष-महिला सामाजिक भेद की आलोचना); <strong>पंडिता रमाबाई</strong> (संस्कृत की प्रकांड विदुषी, पुणे में विधवा गृह <em>शारदा सदन</em>)।<br>
+                • <strong>बाल विवाह निरोधक अधिनियम (शारदा एक्ट, 1929):</strong> विवाह की न्यूनतम आयु लड़कों के लिए 18 व लड़कियों के लिए 14 (बाद में 18 व 21) तय हुई।</p>
+            </article>
+
+            <article id="hist-22" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-rose-950 border-b border-slate-200 pb-1.5">22. जाति व्यवस्था को चुनौती (Challenging the Caste System)</h3>
+                <p>• <strong>गैर-ब्राह्मण व दलित सुधार आंदोलन ★:</strong><br>
+                • <strong>ज्योतिराव फुले:</strong> <strong>सत्यशोधक समाज (1873)</strong> की स्थापना; पुस्तक <strong>'गुलामगिरी' (1873)</strong> — अमेरिकी गृहयुद्ध में दास प्रथा समाप्ति से लड़ने वालों को समर्पित। उन्होंने आर्यों को बाहरी आक्रमणकारी व शूद्र-अतिशूद्रों को भारत का मूल निवासी बताया।<br>
+                • <strong>श्री नारायण गुरु (केरल, एझावा जाति):</strong> नारा — <em>"ओरु जाति, ओरु मतम, ओरु दैवम मनुष्यानु"</em> (मानवता की एक जाति, एक धर्म, एक ईश्वर)।<br>
+                • <strong>डॉ. भीमराव अंबेडकर (महार जाति):</strong> 1927–1935 के बीच तीन <strong>मंदिर प्रवेश आंदोलन</strong> (महार सत्याग्रह, कालाराम मंदिर) चलाए।<br>
+                • <strong>ई.वी. रामास्वामी नायकर 'पेरियार':</strong> तमिलनाडु में <strong>स्वाभिमान आंदोलन (Self-Respect Movement)</strong> चलाया; मनुस्मृति, रामायण व गीता की जातिगत व्याख्याओं की आलोचना की।<br>
+                • <strong>अन्य सुधार संगठन:</strong> घासीदास (मध्य भारत में सतनामी आंदोलन), हरिदास ठाकुर (मतुआ पंथ, पूर्वी बंगाल), परमहंस मंडली (बॉम्बे 1840), प्रार्थना समाज (बॉम्बे 1867), रामकृष्ण मिशन (स्वामी विवेकानंद 1897), वेद समाज (मद्रास 1864), सिंह सभा आंदोलन (अमृतसर/लाहौर), अलीगढ़ आंदोलन (सर सैय्यद अहमद खान 1875)।</p>
+            </article>
+
+            <article id="hist-23" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-rose-950 border-b border-slate-200 pb-1.5">23. राष्ट्रवादी आंदोलन — भारतीय राष्ट्रीय आंदोलन 1885–1947 (The Nationalist Movement)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-rose-50/70 p-3.5 rounded-xl border border-rose-200 space-y-1.5">
+                        <p>• <strong>प्रारंभिक संगठन व कांग्रेस (1885):</strong> पूना सार्वजनिक सभा, मद्रास महाजन सभा; <strong>28 दिसंबर 1885 को बॉम्बे में भारतीय राष्ट्रीय कांग्रेस</strong> (72 प्रतिनिधि, डब्ल्यू.सी. बनर्जी प्रथम अध्यक्ष, ए.ओ. ह्यूम)। आर्म्स एक्ट (1878), वर्नाक्यूलर प्रेस एक्ट (1878), इल्बर्ट बिल विवाद (1883)।</p>
+                        <p>• <strong>नरमदल बनाम गरमदल:</strong> नरमपंथी (दादाभाई नौरोजी — <em>'Poverty and Un-British Rule in India'</em>, धन की निकासी सिद्धांत; गोखले) आवेदन-निवेदन में विश्वास रखते थे। गरमपंथी (<strong>लाल-बाल-पाल:</strong> लाजपत राय, तिलक — <em>"स्वराज मेरा जन्मसिद्ध अधिकार है"</em>, बिपिन चंद्र पाल) आत्मनिर्भरता व जन-संघर्ष के पक्षधर थे।</p>
+                        <p>• <strong>बंगाल विभाजन (1905 — लॉर्ड कर्जन):</strong> इसके विरोध में <strong>स्वदेशी व बहिष्कार आंदोलन</strong> (आंध्र में 'वंदेमातरम आंदोलन')। 1906 में ढाका में <strong>ऑल इंडिया मुस्लिम लीग</strong> की स्थापना। 1916 का लखनऊ समझौता (कांग्रेस-लीग एकता)।</p>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+                        <p>• <strong>गाँधी युग (1915 दक्षिण अफ्रीका से वापसी):</strong> चंपारण (1917 — नील), खेड़ा (1918 — लगान), अहमदाबाद (1918 — मिल मजदूर)। <strong>रौलट एक्ट (1919)</strong> के विरोध में सत्याग्रह और <strong>13 अप्रैल 1919 को जलियाँवाला बाग हत्याकांड</strong> (जनरल डायर; टैगोर ने नाइटहुड लौटाई)।</p>
+                        <p>• <strong>प्रमुख जन-आंदोलन ★:</strong> 1. <strong>खिलाफत व असहयोग आंदोलन (1920–22)</strong> (चौरी-चौरा घटना, फरवरी 1922 के बाद वापस); 2. साइमन कमीशन बहिष्कार (1927–28), <strong>भगत सिंह व HSRA</strong> (इंकलाब जिंदाबाद); 3. <strong>लाहौर अधिवेशन (1929 — पं. नेहरू):</strong> <em>पूर्ण स्वराज</em> प्रस्ताव व 26 जनवरी 1930 स्वतंत्रता दिवस; 4. <strong>दांडी मार्च (12 मार्च – 6 अप्रैल 1930) व सविनय अवज्ञा</strong> (240 मील पैदल चलकर नमक कानून तोड़ा); 5. <strong>भारत छोड़ो आंदोलन (अगस्त 1942 — 'करो या मरो')</strong>; 6. <strong>सुभाष चंद्र बोस व आज़ाद हिंद फौज (INA, 1943)</strong>। 1946 कैबिनेट मिशन व 15 अगस्त 1947 स्वतंत्रता व विभाजन।</p>
+                    </div>
+                </div>
+            </article>
+
+            <article id="hist-24" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-rose-950 border-b border-slate-200 pb-1.5">24. स्वतंत्रता के बाद का भारत (India After Independence)</h3>
+                <p>• <strong>प्रारंभिक चुनौतियाँ:</strong> लगभग 80 लाख शरणार्थियों का पुनर्वास, ~565 देशी रियासतों का एकीकरण (सरदार वल्लभभाई पटेल), आर्थिक विकास और सामाजिक एकता। 30 जनवरी 1948 को नाथूराम गोडसे द्वारा महात्मा गांधी की हत्या।</p>
+                <p>• <strong>संविधान निर्माण (26 जनवरी 1950 लागू):</strong> <strong>सार्वभौमिक वयस्क मताधिकार</strong> (21 वर्ष — बाद में 61वें संशोधन से 18 वर्ष; बिना किसी शिक्षा/संपत्ति भेद के, जो ऐतिहासिक था); विधि के समक्ष समानता; छुआछूत उन्मूलन; शक्तियों का विभाजन (<strong>तीन सूचियाँ:</strong> संघ सूची, राज्य सूची व समवर्ती सूची); हिंदी राजभाषा व अंग्रेजी को अदालतों-सरकारी कामकाज में जारी रखने पर सहमति (अंबेडकर, प्रारूप समिति अध्यक्ष)।</p>
+                <p>• <strong>राज्यों का भाषाई पुनर्गठन ★:</strong> तेलुगु भाषियों के लिए अलग आंध्र राज्य की मांग पर <strong>पोट्टी श्रीरामुलु</strong> के 58 दिन के अनशन व मृत्यु के बाद <strong>1 अक्टूबर 1953 को पहला भाषाई राज्य 'आंध्र प्रदेश'</strong> बना। राज्य पुनर्गठन आयोग (फजल अली आयोग) की सिफारिश पर <strong>1956 में 14 राज्य व 6 केंद्र शासित प्रदेश</strong> बने।</p>
+                <p>• <strong>योजना एवं विदेश नीति:</strong> 1950 में <strong>योजना आयोग</strong> (मिश्रित अर्थव्यवस्था मॉडल); 1956 की दूसरी पंचवर्षीय योजना (भिलाई इस्पात संयंत्र सोवियत सहायता से — भारी उद्योग व बांध)। 1950–60 में पं. नेहरू, नासिर, टीटो आदि ने शीतयुद्ध के दोनों गुटों से दूर <strong>गुटनिरपेक्ष आंदोलन (NAM)</strong> की नींव रखी। (नोट: भाषाई राज्यों के गठन ने भारत को तोड़ने के बजाय और मजबूत व एकीकृत किया।)</p>
+            </article>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 text-center border-t border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>CBSE CTET Paper-II — SST इतिहास (सभी 24 NCERT टॉपिक)</div>
+            <div class="flex items-center gap-4">
+                <a href="ctet_paper2_sst_geo_civics_notes.html" class="text-emerald-400 hover:underline font-bold">🌍 भूगोल, नागरिक शास्त्र &amp; पेडागोजी ➔</a>
+                <a href="ctet_paper2_sst_master.html" class="text-amber-400 hover:underline font-bold">🎯 SST क्विज़</a>
+                <a href="ctet_paper2_syllabus.html" class="text-slate-300 hover:underline">📋 सिलेबस</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sec) {
+            const sections = ['ANCIENT', 'MEDIEVAL', 'MODERN'];
+            ['ALL', ...sections].forEach(t => {
+                const btn = document.getElementById('tab_' + t);
+                if (btn) btn.classList.toggle('active', t === sec);
+            });
+            sections.forEach(s => {
+                const el = document.getElementById('sec_' + s);
+                if (el) el.classList.toggle('hidden', sec !== 'ALL' && sec !== s);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function filterTopics() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (q) ['ANCIENT', 'MEDIEVAL', 'MODERN'].forEach(s => document.getElementById('sec_' + s).classList.remove('hidden'));
+            document.querySelectorAll('.topic-card').forEach(card => {
+                card.classList.toggle('hidden', q && !card.innerText.toLowerCase().includes(q));
+            });
+        }
+    </script>
+</body>
+</html>

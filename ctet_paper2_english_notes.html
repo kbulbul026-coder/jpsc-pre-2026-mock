@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTET Paper-II Language-II English — संपूर्ण टॉपिक-वार नोट्स (30 Marks)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif; background-color: #f8fafc; scroll-behavior: smooth; }
+        .nav-tab.active { background-color: #fbbf24; color: #0f172a; font-weight: 800; box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35); }
+        .topic-card { scroll-margin-top: 135px; }
+        @media print { .no-print { display: none !important; } .note-section { display: block !important; } .topic-card { break-inside: avoid; box-shadow: none !important; } body { background: white; } }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white shadow-xl sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">Section 3 • Language - II</span>
+                    <span class="bg-blue-800 text-blue-100 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-blue-600">Q. 121 to 150</span>
+                    <span class="bg-emerald-600/80 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">Two Prose Passages + Pedagogy = 30 Marks</span>
+                </div>
+                <h1 class="text-lg sm:text-2xl font-extrabold mt-1 tracking-tight">🔤 Language - II (English) — संपूर्ण टॉपिक-वार नोट्स (Bilingual Hindi + English)</h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="relative flex-grow sm:flex-grow-0">
+                    <input type="text" id="searchInput" oninput="filterTopics()" placeholder="Search (Krashen, Skimming, CLT, Clause)..." class="w-full sm:w-64 pl-9 pr-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder-blue-200 focus:outline-none focus:bg-white focus:text-slate-900 transition">
+                    <span class="absolute left-3 top-2 text-blue-200 text-xs">🔍</span>
+                </div>
+                <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-3 py-2 rounded-xl shadow transition">🖨️ PDF / Print</button>
+                <a href="ctet_paper2_english_master.html" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-3 py-2 rounded-xl transition">🎯 English Quiz</a>
+                <a href="ctet_paper2_syllabus.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs px-3 py-2 rounded-xl transition">← Syllabus</a>
+            </div>
+        </div>
+        <div class="bg-slate-950/90 border-t border-blue-800/80">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto">
+                <button onclick="showSection('ALL')" id="tab_ALL" class="nav-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-blue-100 hover:bg-white/10 shrink-0">📚 Complete English (30 Marks)</button>
+                <button onclick="showSection('A')" id="tab_A" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-blue-100 hover:bg-white/10 shrink-0">📖 (A) Unseen Passages &amp; Grammar (15)</button>
+                <button onclick="showSection('B')" id="tab_B" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-blue-100 hover:bg-white/10 shrink-0">🎓 (B) English Pedagogy — 9 Topics (15)</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-grow space-y-8">
+
+        <!-- INDEX -->
+        <section class="bg-white border border-sky-200 rounded-2xl p-4 sm:p-5 shadow-sm no-print">
+            <h2 class="text-sm sm:text-base font-extrabold text-sky-950 mb-3">📌 Official Syllabus Quick Index (Jump to any Topic):</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div class="bg-sky-50/70 p-3 rounded-xl border border-sky-200 space-y-1">
+                    <div class="font-extrabold text-sky-900">(A) Comprehension — 15 Questions (2 Unseen Prose Passages)</div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <a href="#en-a1" class="px-2 py-0.5 bg-white border border-sky-300 rounded-md hover:bg-sky-600 hover:text-white">A1. Prose Passage Strategy (No Poem in L2)</a>
+                        <a href="#en-a2" class="px-2 py-0.5 bg-white border border-sky-300 rounded-md hover:bg-sky-600 hover:text-white">A2. Functional Grammar (Parts of Speech, Clauses, Tenses, SVA)</a>
+                        <a href="#en-a3" class="px-2 py-0.5 bg-white border border-sky-300 rounded-md hover:bg-sky-600 hover:text-white">A3. Vocabulary, Verbal Ability &amp; Literary Devices</a>
+                    </div>
+                </div>
+                <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-200 space-y-1">
+                    <div class="font-extrabold text-indigo-900">(B) Pedagogy of Language Development — 15 Questions (9 Topics)</div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <a href="#en-b1" class="px-2 py-0.5 bg-white border border-indigo-300 rounded-md hover:bg-indigo-600 hover:text-white">B1. Learning &amp; Acquisition (Krashen)</a>
+                        <a href="#en-b2" class="px-2 py-0.5 bg-white border border-indigo-300 rounded-md hover:bg-indigo-600 hover:text-white">B2. Principles &amp; Constitutional Status</a>
+                        <a href="#en-b3" class="px-2 py-0.5 bg-white border border-indigo-300 rounded-md hover:bg-indigo-600 hover:text-white">B3. Listening &amp; Speaking Role</a>
+                        <a href="#en-b4" class="px-2 py-0.5 bg-white border border-indigo-300 rounded-md hover:bg-indigo-600 hover:text-white">B4. Role of Grammar</a>
+                        <a href="#en-b5" class="px-2 py-0.5 bg-white border border-indigo-300 rounded-md hover:bg-indigo-600 hover:text-white">B5. Diverse Classroom &amp; Disorders</a>
+                        <a href="#en-b6" class="px-2 py-0.5 bg-white border border-indigo-300 rounded-md hover:bg-indigo-600 hover:text-white">B6. LSRW Sub-skills &amp; Linguistics</a>
+                        <a href="#en-b7" class="px-2 py-0.5 bg-white border border-indigo-300 rounded-md hover:bg-indigo-600 hover:text-white">B7. Evaluation</a>
+                        <a href="#en-b8" class="px-2 py-0.5 bg-white border border-indigo-300 rounded-md hover:bg-indigo-600 hover:text-white">B8. TLM &amp; Multilingual Resources</a>
+                        <a href="#en-b9" class="px-2 py-0.5 bg-white border border-indigo-300 rounded-md hover:bg-indigo-600 hover:text-white">B9. Remedial Teaching &amp; Methods</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION A -->
+        <section id="sec_A" class="note-section space-y-6">
+            <div class="bg-gradient-to-r from-sky-800 to-blue-900 text-white p-5 rounded-2xl shadow-md">
+                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">Unit (A) • 15 Marks</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Language Comprehension: Two Unseen Prose Passages (Discursive, Literary, Narrative or Scientific)</h2>
+            </div>
+
+            <!-- A1 -->
+            <article id="en-a1" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-sky-950 border-b border-slate-200 pb-2">Topic A1. Two Unseen Prose Passages — Comprehension &amp; Inference Strategy</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-2">
+                    <p><strong>महत्वपूर्ण अंतर:</strong> Language-I में एक गद्यांश + एक कविता आती है, जबकि <strong>Language-II (English) में दोनों अपठित गद्यांश (Two Prose Passages) होते हैं — कविता नहीं आती।</strong></p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-sky-50/70 p-4 rounded-xl border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sky-950">Types of Questions Asked:</h4>
+                            <p>• <strong>Factual / Direct Questions:</strong> Dates, reasons, examples directly stated in passage.</p>
+                            <p>• <strong>Main Idea / Title:</strong> Look at the 1st and last paragraph carefully.</p>
+                            <p>• <strong>Inference / Tone:</strong> Author's attitude — <em>Optimistic, Critical, Satirical, Objective, Analytical, Nostalgic</em>.</p>
+                            <p>• <strong>True/False &amp; Sequencing:</strong> Verify each statement word-by-word against the text.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                            <h4 class="font-extrabold text-slate-900">5-Step Solving Trick (10 Minutes per Passage):</h4>
+                            <p>1. Read questions first (30 sec) to locate keywords.<br>2. Skim the passage quickly, underlining dates, names, contrast words (<em>However, Although, But, Despite</em>).<br>3. Never assume outside knowledge.<br>4. Eliminate extreme options (<em>Always, Never, Only</em>).<br>5. Check vocabulary in context (same word can be Noun or Verb depending on sentence position!).</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- A2 -->
+            <article id="en-a2" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-sky-950 border-b border-slate-200 pb-2">Topic A2. Passage-Based Functional Grammar (Parts of Speech, Clauses, Tenses &amp; SVA)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h4 class="font-extrabold text-sky-900">1. Parts of Speech Identification (1–2 Qs Guaranteed ★):</h4>
+                        <p>• <strong>Noun:</strong> Subject/Object, after Articles (a/an/the) or Prepositions. Suffixes: <em>-tion, -ment, -ness, -ity, -ance</em>.</p>
+                        <p>• <strong>Adjective:</strong> Modifies Noun/Pronoun. Suffixes: <em>-ful, -less, -ous, -able, -ive, -al</em>. (e.g., <em>"a <u>fast</u> runner"</em> — fast is Adjective).</p>
+                        <p>• <strong>Adverb:</strong> Modifies Verb/Adjective/another Adverb. Often ends in <em>-ly</em> (slowly), or shows time/place/degree (<em>fast</em> in <em>"He runs <u>fast</u>"</em> is Adverb!).</p>
+                        <p>• <strong>Gerund (V-ing as Noun):</strong> <em>"<u>Swimming</u> is good"</em>. <strong>Participle (V-ing/V3 as Adj):</strong> <em>"a <u>barking</u> dog"</em>.</p>
+                        <p>• <strong>Conjunction vs Preposition:</strong> Preposition takes Noun/Pronoun (<em>"after the match"</em>); Conjunction joins two Clauses (<em>"after he arrived"</em>).</p>
+                    </div>
+                    <div class="bg-sky-50/70 p-4 rounded-xl border border-sky-200 space-y-2">
+                        <h4 class="font-extrabold text-sky-900">2. Clauses &amp; Golden Grammar Rules ★:</h4>
+                        <p>• <strong>Noun Clause:</strong> Acts as subject/object, answers <em>"What?"</em> (<em>"I know <u>that he is honest</u>."</em>)</p>
+                        <p>• <strong>Adjective / Relative Clause:</strong> Modifies a noun, begins with <em>who, which, that, whose</em> (<em>"The boy <u>who won the prize</u> is my friend."</em>)</p>
+                        <p>• <strong>Adverb Clause:</strong> Modifies verb, begins with <em>when, because, if, although, unless, until</em>.</p>
+                        <p>• <strong>Subject-Verb Agreement (SVA):</strong> <em>Each/Every/Neither/Either/One of + Plural Noun</em> takes <strong>Singular Verb</strong>; <em>As well as / Along with / Together with</em> follows <strong>1st Subject</strong>; <em>Either..or / Neither..nor</em> follows <strong>nearest subject</strong>; <em>A number of</em> = Plural, <em>The number of</em> = Singular.</p>
+                        <p>• <strong>Conditionals:</strong> Type 1 (If + V1 → will + V1); Type 2 (If + V2/were → would + V1); Type 3 (If + had + V3 → would have + V3).</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- A3 -->
+            <article id="en-a3" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-sky-950 border-b border-slate-200 pb-2">Topic A3. Vocabulary, Verbal Ability, Error Spotting &amp; Figures of Speech</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-2">
+                    <p>• <strong>Synonyms / Antonyms in Context:</strong> Always substitute the option back into the passage sentence to test meaning &amp; part of speech (Noun synonym must be Noun!).</p>
+                    <p>• <strong>Root Words &amp; Affixes:</strong> <em>Bene-</em> (good: benevolent), <em>Mal-</em> (bad: malice), <em>Chron-</em> (time: chronological), <em>Bio-</em> (life), <em>Omni-</em> (all: omniscient), <em>-phobia</em> (fear), <em>-logy</em> (study).</p>
+                    <p>• <strong>Figures of Speech (अक्सर पूछे जाने वाले):</strong> <em>Simile</em> (like/as), <em>Metaphor</em> (direct comparison without like/as), <em>Personification</em> (human traits to non-living), <em>Alliteration</em> (repeated consonant sounds), <em>Hyperbole</em> (exaggeration), <em>Oxymoron</em> (two opposite words together: <em>bitter sweet, open secret</em>), <em>Onomatopoeia</em> (sound words: <em>buzz, hiss</em>).</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- SECTION B: ENGLISH PEDAGOGY (9 TOPICS) -->
+        <section id="sec_B" class="note-section space-y-6">
+            <div class="bg-gradient-to-r from-indigo-800 to-purple-900 text-white p-5 rounded-2xl shadow-md">
+                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">Unit (B) • 15 Marks</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Pedagogy of Language Development — All 9 Syllabus Topics (हिंदी व्याख्या सहित)</h2>
+            </div>
+
+            <!-- B1 -->
+            <article id="en-b1" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-2">Topic B1. Learning and Acquisition (Stephen Krashen's Monitor Model &amp; Theorists)</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-3">
+                    <p>• <strong>Acquisition (अर्जन):</strong> Subconscious, natural process in informal environment (like L1 / Mother Tongue). Focus is on <em>meaning &amp; communication</em>, not grammar rules.<br>• <strong>Learning (अधिगम):</strong> Conscious, formal, rule-governed process in school (L2) involving textbooks, grammar &amp; error correction.</p>
+                    <div class="bg-indigo-50/70 p-4 rounded-xl border border-indigo-200 space-y-1.5">
+                        <h4 class="font-extrabold text-indigo-950">Stephen Krashen's 5 Hypotheses (CTET Most Repeated ★):</h4>
+                        <ol class="list-decimal pl-5 space-y-1">
+                            <li><strong>Acquisition-Learning Hypothesis:</strong> Acquisition is superior to formal learning for fluency.</li>
+                            <li><strong>Monitor Hypothesis:</strong> Learned grammar acts only as a 'Monitor' (editor) to check errors when we have time.</li>
+                            <li><strong>Natural Order Hypothesis:</strong> Grammar rules are acquired in a predictable natural sequence.</li>
+                            <li><strong>Input Hypothesis (i + 1) ★:</strong> Learners progress when given <strong>Comprehensible Input (i+1)</strong> — language slightly above their current competence level (<em>i</em>).</li>
+                            <li><strong>Affective Filter Hypothesis ★:</strong> Low anxiety, high motivation &amp; self-confidence = <em>low affective filter</em> = better language acquisition; fear/stress = high filter = blocks learning.</li>
+                        </ol>
+                    </div>
+                    <p><strong>Chomsky (Nativist):</strong> Innate <em>LAD (Language Acquisition Device)</em> &amp; <em>Universal Grammar</em>. <strong>B.F. Skinner (Behaviourist):</strong> Imitation, habit formation &amp; reinforcement. <strong>Vygotsky:</strong> Social interaction &amp; ZPD.</p>
+                </div>
+            </article>
+
+            <!-- B2 -->
+            <article id="en-b2" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-2">Topic B2. Principles of Language Teaching &amp; Constitutional Status of English in India</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <h4 class="font-extrabold text-indigo-900">Constitutional Status &amp; Policies ★:</h4>
+                        <p>• <strong>Article 343(1):</strong> Hindi in Devanagari script is the <em>Official Language</em> of India.<br>• <strong>Official Languages Act (1963) / Article 343(2):</strong> English is the <strong>Associate Official Language (सहायक राजभाषा)</strong> — <em>NOT National Language!</em><br>• <strong>Three-Language Formula (Kothari Commission 1964–66 / NPE 1968 / NEP 2020):</strong> Mother tongue/Regional language + Hindi (or another Indian language) + English.<br>• <strong>NCF 2005:</strong> English is a <em>Global Language</em>; in a multilingual country it should be taught as a second language through rich exposure.</p>
+                    </div>
+                    <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200 space-y-1.5">
+                        <h4 class="font-extrabold text-amber-950">Core Principles of Language Teaching:</h4>
+                        <p>Motivation &amp; Interest; Habit Formation (Palmer); Controlled Vocabulary (Selection &amp; Gradation — Frequency, Range, Availability); Oral Approach first; Contextualisation (teaching in meaningful situations); Spiral Approach; Natural Order (L-S-R-W); Multi-sensory &amp; Child-centeredness.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- B3 -->
+            <article id="en-b3" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-2">Topic B3. Role of Listening and Speaking; Function of Language &amp; How Children Use It as a Tool</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-2">
+                    <p>• <strong>Listening (Active Decoding):</strong> Builds phonemic awareness, intonation, stress, and vocabulary before speaking/reading. <em>Types:</em> Intensive (for specific info), Extensive (for gist/pleasure), Critical/Evaluative.</p>
+                    <p>• <strong>Speaking (Productive Oral Skill):</strong> Develops fluency, accuracy, pronunciation, and social interaction. Activities: Role-play, storytelling, debate, information-gap tasks, think-pair-share.</p>
+                    <p>• <strong>BICS vs CALP (Jim Cummins ★):</strong><br>
+                    1. <strong>BICS (Basic Interpersonal Communicative Skills):</strong> Everyday conversational fluency (takes ~2 years; context-embedded — playground talk).<br>
+                    2. <strong>CALP (Cognitive Academic Language Proficiency):</strong> Academic/abstract language needed for textbooks, essays &amp; science/SST exams (takes ~5–7 years; context-reduced).</p>
+                </div>
+            </article>
+
+            <!-- B4 -->
+            <article id="en-b4" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-2">Topic B4. Critical Perspective on the Role of Grammar in Learning a Language</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-sky-50/70 p-4 rounded-xl border border-sky-200 space-y-1.5">
+                        <p>• <strong>Functional / Descriptive Grammar (Preferred):</strong> Focuses on how language is <em>actually used</em> in communication (Grammar in Context — NCF 2005).<br>• <strong>Formal / Prescriptive Grammar:</strong> Rigid rules taught in isolation (memorizing definitions — discouraged).</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <p>• <strong>Inductive Method (आगमन — Best ★):</strong> Examples first → Learners discover the rule.<br>• <strong>Deductive Method (निगमन):</strong> Rule first → Examples later.<br>• <strong>Declarative vs Procedural Knowledge:</strong> Knowing rules = Declarative; <em>Applying rules naturally while speaking/writing = Procedural</em> (Goal of teaching).</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- B5 -->
+            <article id="en-b5" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-2">Topic B5. Challenges of Teaching Language in a Diverse Classroom; Language Difficulties, Errors &amp; Disorders</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-2">
+                    <p>• <strong>Challenges in India:</strong> Lack of English-rich environment, Mother Tongue Interference (MTI — e.g., pronunciation differences, direct translation), Overcrowded classrooms, Fear of making mistakes, Exam-oriented rote learning.</p>
+                    <p>• <strong>Multilingualism &amp; Translanguaging:</strong> Mother tongue is a <strong>scaffolding resource</strong>, NOT an interference to be punished. Encouraging <em>Translanguaging</em> (fluid use of L1 &amp; L2) bridges understanding.</p>
+                    <p>• <strong>Errors (त्रुटियाँ):</strong> Indicators of learning &amp; hypothesis testing (Interlanguage — Selinker). Correct constructively via recasting/feedback rather than constant interruption.<br>• <strong>Disorders:</strong> Dyslexia (reading), Dysgraphia (writing), Aphasia (speech comprehension/production), Dyspraxia (motor speech/writing).</p>
+                </div>
+            </article>
+
+            <!-- B6 -->
+            <article id="en-b6" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-2">Topic B6. Language Skills (LSRW), Sub-Skills, Vocabulary &amp; Phonetics</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-indigo-50/70 p-4 rounded-xl border border-indigo-200 space-y-1.5">
+                        <h4 class="font-extrabold text-indigo-950">Reading &amp; Listening Sub-Skills (CTET Favorites ★):</h4>
+                        <p>• <strong>Skimming:</strong> Reading quickly to get the <em>gist / general idea / central theme</em>.<br>• <strong>Scanning:</strong> Reading quickly to find <em>specific information</em> (a date, phone number, name).<br>• <strong>Intensive Reading:</strong> Slow, detailed reading for deep comprehension &amp; grammar (textbook prose).<br>• <strong>Extensive Reading:</strong> Reading longer texts (novels, stories) for <em>pleasure &amp; fluency</em>.<br>• <strong>Top-Down vs Bottom-Up Approach:</strong> <em>Bottom-up</em> = letters → words → sentences → meaning; <em>Top-down</em> = prior background knowledge &amp; prediction → text meaning.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <h4 class="font-extrabold text-slate-900">Linguistics, Vocabulary &amp; Phonetics ★:</h4>
+                        <p>• <strong>Phoneme:</strong> Smallest unit of sound (44 sounds in English: 20 vowels [12 monophthongs + 8 diphthongs] + 24 consonants).<br>• <strong>Morpheme:</strong> Smallest <em>meaningful</em> unit (e.g., <em>un-happy-ness</em> = 3 morphemes).<br>• <strong>Syntax:</strong> Rules for sentence structure (SVO order). <strong>Semantics:</strong> Study of word/sentence meaning. <strong>Pragmatics:</strong> Language in social context.<br>• <strong>Active vs Passive Vocabulary:</strong> Active = words we understand &amp; use in speaking/writing; Passive = words we recognize when reading/listening but rarely use.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- B7 -->
+            <article id="en-b7" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-2">Topic B7. Evaluating Language Comprehension and Proficiency (Speaking, Listening, Reading &amp; Writing)</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-2">
+                    <p>• <strong>Core Principle:</strong> Assessment must test <em>communicative competence</em> in authentic contexts (Continuous &amp; Comprehensive Evaluation — CCE), not rote memory.</p>
+                    <p>• <strong>Types of Tests:</strong> <em>Diagnostic Test</em> (finds learning gaps), <em>Achievement Test</em> (measures what was taught), <em>Proficiency Test</em> (overall ability, e.g., IELTS/TOEFL), <em>Aptitude Test</em> (future potential), <em>Cloze Test</em> (passage with blanks to test reading comprehension &amp; grammar).</p>
+                    <p>• <strong>Qualities of a Good Test:</strong> <em>Validity</em> (measures what it intends to measure), <em>Reliability</em> (consistent scores), <em>Objectivity</em>, <em>Practicability</em>. <strong>Tools:</strong> Portfolio, Rubrics, Anecdotal records, Peer/Self-assessment.</p>
+                </div>
+            </article>
+
+            <!-- B8 -->
+            <article id="en-b8" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-2">Topic B8. Teaching-Learning Materials (TLM): Textbook, Multi-Media &amp; Multilingual Resources</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-2">
+                    <p>• <strong>Textbook:</strong> A major tool (not the only one). Should have graded vocabulary, culturally diverse themes, open-ended activities, and attractive illustrations.</p>
+                    <p>• <strong>Authentic Materials ★:</strong> Real-life materials <em>not originally created for classroom teaching</em> — e.g., newspapers, railway timetables, restaurant menus, advertisements, brochures, letters. They expose learners to natural language.</p>
+                    <p>• <strong>Realia:</strong> Real physical objects (fruits, coins, maps, tickets) brought to class to teach vocabulary directly. <strong>Multimedia:</strong> Audio podcasts, interactive smartboards, language labs, bilingual storybooks &amp; Big Books.</p>
+                </div>
+            </article>
+
+            <!-- B9 -->
+            <article id="en-b9" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-2">Topic B9. Remedial Teaching &amp; Major Methods/Approaches of Teaching English</h3>
+                <div class="overflow-x-auto text-xs sm:text-sm">
+                    <table class="w-full border-collapse border border-slate-200">
+                        <thead class="bg-indigo-900 text-white">
+                            <tr><th class="p-2.5 border text-left">Method / Approach</th><th class="p-2.5 border text-left">Key Features &amp; Exam Clues ★</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="p-2.5 border font-bold">Grammar-Translation Method (GTM)</td><td class="p-2.5 border">Oldest classical method; L1 (Mother tongue) used heavily; unit of teaching = <em>word</em>; focus on reading/writing &amp; grammar rules; ignores speaking/listening.</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2.5 border font-bold">Direct Method</td><td class="p-2.5 border"><strong>No L1 allowed</strong>; direct bond between thought &amp; English; unit = <em>sentence</em>; inductive grammar; focus on oral fluency.</td></tr>
+                            <tr><td class="p-2.5 border font-bold">Dr. West's New Method</td><td class="p-2.5 border">Focuses primarily on <strong>Silent Reading</strong> &amp; controlled vocabulary; developed specifically for Indian students.</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2.5 border font-bold">Bilingual Method (C.J. Dodson)</td><td class="p-2.5 border">L1 used <em>only by the teacher</em> to explain difficult meanings; saves time while keeping L2 practice intact.</td></tr>
+                            <tr><td class="p-2.5 border font-bold">Audio-Lingual Method</td><td class="p-2.5 border">Based on Behaviourism (habit formation); intense pattern drills, repetition &amp; dialogue memorization.</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2.5 border font-bold">CLT (Communicative Language Teaching) ★</td><td class="p-2.5 border"><strong>Best modern approach:</strong> Focuses on <em>Communicative Competence</em> (Fluency + Appropriacy + Meaning) via pair/group work, role-play &amp; real-life tasks.</td></tr>
+                            <tr><td class="p-2.5 border font-bold">TPR (Total Physical Response)</td><td class="p-2.5 border">James Asher: coordination of speech and physical action (commands like <em>"Stand up, open the book"</em>); stress-free for beginners.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs sm:text-sm"><strong>• Remedial Teaching (उपचारात्मक शिक्षण):</strong> Follows <em>Diagnostic Testing</em>. Aimed at slow learners or students with specific gaps (e.g., tense errors, poor decoding) using individualized or small-group re-teaching with simpler TLM — <strong>never punishment or humiliation.</strong></p>
+            </article>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 text-center border-t border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>CBSE CTET Paper-II — Language - II (English) Topic-wise Notes</div>
+            <div class="flex items-center gap-4">
+                <a href="ctet_paper2_english_master.html" class="text-amber-400 hover:underline font-bold">🎯 English Quiz Portal</a>
+                <a href="ctet_paper2_syllabus.html" class="text-slate-300 hover:underline">📋 Official Syllabus</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sec) {
+            const sections = ['A', 'B'];
+            ['ALL', ...sections].forEach(t => {
+                const btn = document.getElementById('tab_' + t);
+                if (btn) btn.classList.toggle('active', t === sec);
+            });
+            sections.forEach(s => {
+                const el = document.getElementById('sec_' + s);
+                if (el) el.classList.toggle('hidden', sec !== 'ALL' && sec !== s);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function filterTopics() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (q) ['A', 'B'].forEach(s => document.getElementById('sec_' + s).classList.remove('hidden'));
+            document.querySelectorAll('.topic-card').forEach(card => {
+                card.classList.toggle('hidden', q && !card.innerText.toLowerCase().includes(q));
+            });
+        }
+    </script>
+</body>
+</html>

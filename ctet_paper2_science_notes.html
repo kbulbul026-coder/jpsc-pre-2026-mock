@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTET Paper-II विज्ञान (Science — 30 अंक) संपूर्ण टॉपिक-वार नोट्स एवं क्विज़</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif; background-color: #f8fafc; scroll-behavior: smooth; }
+        .nav-tab.active { background-color: #fbbf24; color: #0f172a; font-weight: 800; box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35); }
+        .topic-card { scroll-margin-top: 135px; }
+        @media print { .no-print { display: none !important; } .note-section { display: block !important; } .topic-card { break-inside: avoid; box-shadow: none !important; } body { background: white; } }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-gradient-to-r from-emerald-950 via-teal-950 to-slate-900 text-white shadow-xl sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">खंड 4(B) • विज्ञान</span>
+                    <span class="bg-emerald-800 text-emerald-100 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-emerald-600">विषयवस्तु (20) + पेडागोजी (10) = 30 प्रश्न</span>
+                    <span class="bg-cyan-600/80 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">NCERT कक्षा 6–8 संपूर्ण निचोड़</span>
+                </div>
+                <h1 class="text-lg sm:text-2xl font-extrabold mt-1 tracking-tight">🔬 विज्ञान (Science) — संपूर्ण टॉपिक-वार नोट्स व अभ्यास क्विज़</h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="relative flex-grow sm:flex-grow-0">
+                    <input type="text" id="searchInput" oninput="filterTopics()" placeholder="खोजें (विटामिन, अम्ल, कोशिका, दर्पण, सूक्ष्मजीव)..." class="w-full sm:w-64 pl-9 pr-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder-emerald-200 focus:outline-none focus:bg-white focus:text-slate-900 transition">
+                    <span class="absolute left-3 top-2 text-emerald-200 text-xs">🔍</span>
+                </div>
+                <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-3 py-2 rounded-xl shadow transition">🖨️ PDF / प्रिंट</button>
+                <a href="ctet_paper2_math_notes.html" class="bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs px-3 py-2 rounded-xl transition">📐 गणित नोट्स ➔</a>
+                <a href="ctet_paper2_syllabus.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs px-3 py-2 rounded-xl transition">← सिलेबस</a>
+            </div>
+        </div>
+        <div class="bg-slate-950/90 border-t border-emerald-800/80">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto">
+                <button onclick="showSection('ALL')" id="tab_ALL" class="nav-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:bg-white/10 shrink-0">📚 संपूर्ण विज्ञान (30 अंक)</button>
+                <button onclick="showSection('CONTENT')" id="tab_CONTENT" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 hover:bg-white/10 shrink-0">🧪 विषयवस्तु — 7 थीम (20 अंक)</button>
+                <button onclick="showSection('PEDAGOGY')" id="tab_PEDAGOGY" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 hover:bg-white/10 shrink-0">🎓 विज्ञान पेडागोजी — 9 टॉपिक (10 अंक)</button>
+                <button onclick="showSection('QUIZ')" id="tab_QUIZ" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 hover:bg-white/10 shrink-0">🎯 12 अभ्यास प्रश्न (Quiz)</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-grow space-y-8">
+
+        <!-- INDEX -->
+        <section class="bg-white border border-emerald-200 rounded-2xl p-4 sm:p-5 shadow-sm no-print">
+            <h2 class="text-sm sm:text-base font-extrabold text-emerald-950 mb-3">📌 आधिकारिक पाठ्यक्रम अनुक्रमणिका (टॉपिक चुनें):</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div class="bg-emerald-50/70 p-3 rounded-xl border border-emerald-200">
+                    <div class="font-extrabold text-emerald-900 mb-1.5">🧪 विषयवस्तु (Content — 20 प्रश्न • 7 थीम)</div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <a href="#sci-c1" class="px-2 py-0.5 bg-white border border-emerald-300 rounded hover:bg-emerald-600 hover:text-white">1. भोजन (स्रोत, घटक, सफाई)</a>
+                        <a href="#sci-c2" class="px-2 py-0.5 bg-white border border-emerald-300 rounded hover:bg-emerald-600 hover:text-white">2. दैनिक उपयोग की सामग्री</a>
+                        <a href="#sci-c3" class="px-2 py-0.5 bg-white border border-emerald-300 rounded hover:bg-emerald-600 hover:text-white">3. सजीवों की दुनिया</a>
+                        <a href="#sci-c4" class="px-2 py-0.5 bg-white border border-emerald-300 rounded hover:bg-emerald-600 hover:text-white">4. गतिमान वस्तुएँ, बल, दाब व ध्वनि</a>
+                        <a href="#sci-c5" class="px-2 py-0.5 bg-white border border-emerald-300 rounded hover:bg-emerald-600 hover:text-white">5. विद्युत प्रवाह, सर्किट व चुंबक</a>
+                        <a href="#sci-c6" class="px-2 py-0.5 bg-white border border-emerald-300 rounded hover:bg-emerald-600 hover:text-white">6. प्राकृतिक घटनाएँ (प्रकाश, तड़ित, भूकंप)</a>
+                        <a href="#sci-c7" class="px-2 py-0.5 bg-white border border-emerald-300 rounded hover:bg-emerald-600 hover:text-white">7. प्राकृतिक संसाधन व संरक्षण</a>
+                    </div>
+                </div>
+                <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-200">
+                    <div class="font-extrabold text-indigo-900 mb-1.5">🎓 विज्ञान पेडागोजी (Pedagogy — 10 प्रश्न • 9 टॉपिक)</div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <a href="#sci-p1" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">1. प्रकृति व संरचना</a>
+                        <a href="#sci-p2" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">2. लक्ष्य व उद्देश्य</a>
+                        <a href="#sci-p3" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">3. समझना व सराहना</a>
+                        <a href="#sci-p4" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">4. एकीकृत दृष्टिकोण</a>
+                        <a href="#sci-p5" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">5. विज्ञान की विधि (अवलोकन/खोज)</a>
+                        <a href="#sci-p6" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">6. नवाचार</a>
+                        <a href="#sci-p7" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">7. पाठ्य/सहायता सामग्री</a>
+                        <a href="#sci-p8" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">8. मूल्यांकन (3 पक्ष)</a>
+                        <a href="#sci-p9" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">9. समस्याएँ व उपचारात्मक शिक्षण</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTENT (20 MARKS) ==================== -->
+        <section id="sec_CONTENT" class="note-section space-y-6">
+            <div class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white p-5 rounded-2xl shadow-md">
+                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">भाग 1 • विषयवस्तु (20 प्रश्न)</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-1">विज्ञान विषयवस्तु — NCERT कक्षा 6, 7 व 8 के 7 मुख्य थीम</h2>
+            </div>
+
+            <!-- C1: FOOD -->
+            <article id="sci-c1" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-emerald-950 border-b border-slate-200 pb-2">1. भोजन (Food — भोजन के स्रोत, भोजन के घटक, भोजन की सफाई)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 space-y-1.5">
+                        <h4 class="font-extrabold text-emerald-950">भोजन के स्रोत व पोषक परीक्षण ★:</h4>
+                        <p>• <strong>खाने योग्य भाग:</strong> जड़ (गाजर, मूली, शकरकंद), तना (आलू, प्याज, अदरक, हल्दी), पत्ती (पालक), पुष्प (केला/सीताफल के फूल), बीज (सरसों के पत्ते व बीज दोनों)। मधुमक्खियाँ फूलों से <em>मकरंद (Nectar)</em> एकत्र कर शहद बनाती हैं।</p>
+                        <p>• <strong>पोषक तत्व परीक्षण (1 प्रश्न पक्का ★):</strong><br>
+                        1. <strong>मंड (स्टार्च / कार्बोहाइड्रेट):</strong> तनु <strong>आयोडीन घोल</strong> की 2–3 बूंद → <strong>नीला-काला रंग</strong>।<br>
+                        2. <strong>प्रोटीन:</strong> <strong>कॉपर सल्फेट ($CuSO_4$) + कास्टिक सोडा ($NaOH$)</strong> → <strong>बैंगनी (Violet) रंग</strong>।<br>
+                        3. <strong>वसा (Fat):</strong> कागज पर रगड़ने पर <strong>तेलीय पारभासी धब्बा</strong>।</p>
+                        <p>• <strong>रुक्षांश (आहारी रेशे):</strong> बिना पचे भोजन को बाहर निकालने में सहायक (साबुत अनाज, ताजे फल-सब्जियाँ)।</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <h4 class="font-extrabold text-slate-900">प्रमुख विटामिन, खनिज व अभावजन्य रोग ★:</h4>
+                        <p>• <strong>विटामिन A:</strong> कमी → क्षीणता दृष्टिहीनता (रतौंधी) | <strong>विटामिन B1:</strong> बेरी-बेरी | <strong>विटामिन C:</strong> स्कर्वी (मसूड़ों से खून) | <strong>विटामिन D:</strong> रिकेट्स (हड्डियाँ मुलायम) | <strong>विटामिन K:</strong> रक्त का थक्का न जमना। <em>जल में घुलनशील:</em> B व C; <em>वसा में घुलनशील:</em> A, D, E, K।</p>
+                        <p>• <strong>खनिज:</strong> कैल्शियम (अस्थि-दंत क्षय), आयोडीन (घेंघा/Goitre), लौह/आयरन (अरक्तता/एनीमिया — पालक, गुड़, आंवला)।</p>
+                        <p>• <strong>भोजन की सफाई व पृथक्करण विधियाँ:</strong> थ्रेशिंग (डंडियों से अनाज अलग), निष्पावन/फटकना (हवा द्वारा भारी व हल्के कण अलग), चालन (आटे से चोकर), अवसादन-निस्तारण-निस्यंदन (मिट्टी व पानी), अपकेंद्रण (दही से मक्खन), वाष्पीकरण (समुद्र से नमक), पाश्चुरीकरण (दूध को $70^\circ\text{C}$ पर 15–30 सेकंड गर्म कर तुरंत ठंडा करना — लुई पाश्चर)।</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- C2: MATERIALS -->
+            <article id="sci-c2" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-emerald-950 border-b border-slate-200 pb-2">2. सामग्री — दैनिक उपयोग की सामग्री (रेशे, प्लास्टिक, धातु-अधातु, अम्ल-क्षार, परिवर्तन व दहन)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <p>• <strong>तंतु से वस्त्र व संश्लेषित रेशे ★:</strong> प्राकृतिक (कपास — काली मिट्टी, जूट/पटसन — तने से, ऊन, रेशम — बॉम्बिक्स मोरी)। संश्लेषित: <strong>रेयॉन</strong> (काष्ठ लुगदी से — 'कृत्रिम रेशम'), <strong>नायलॉन</strong> (प्रथम पूर्ण संश्लेषित — कोयला, जल व वायु से, इस्पात के तार से मजबूत — पैराशूट/रस्सी), <strong>पॉलिएस्टर (टेरिलीन)</strong>, <strong>एक्रिलिक</strong> ('कृत्रिम ऊन')।</p>
+                        <p>• <strong>प्लास्टिक:</strong> <em>थर्मोप्लास्टिक</em> (गर्म करने पर मुड़ जाए — पॉलिथीन, PVC) बनाम <em>थर्मोसेटिंग</em> (एक बार ढलकर नरम न हो — <strong>बैकेलाइट</strong> [बिजली स्विच/बर्तन के हैंडल], <strong>मेलामाइन</strong> [आग प्रतिरोधक टाइलें])। <strong>5R सिद्धांत:</strong> Refuse, Reduce, Reuse, Repurpose, Recycle।</p>
+                        <p>• <strong>भौतिक बनाम रासायनिक परिवर्तन:</strong> भौतिक में नया पदार्थ नहीं बनता (बर्फ पिघलना, कागज फाड़ना); रासायनिक में नया पदार्थ बनता है (लोहे पर जंग लगना — गैल्वनीकरण/जस्ता लेपन से बचाव; मोमबत्ती जलने में दोनों परिवर्तन!)।</p>
+                    </div>
+                    <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200 space-y-1.5">
+                        <p>• <strong>धातु व अधातु ★:</strong> धातुएँ आघातवर्ध्य, तन्य, ध्वानिक व सुचालक (अपवाद: <strong>सोडियम/पोटैशियम</strong> चाकू से कटते हैं व मिट्टी के तेल में रखते हैं; <strong>पारा</strong> कमरे के ताप पर द्रव धातु; <strong>ब्रोमीन</strong> द्रव अधातु)। धात्विक ऑक्साइड <strong>क्षारीय</strong> व अधात्विक ऑक्साइड <strong>अम्लीय</strong> होते हैं। अभिक्रियाशील धातु कम अभिक्रियाशील को विस्थापित करती है (जैसे $CuSO_4 + Fe \rightarrow FeSO_4 + Cu$, नीले से हरा रंग)।</p>
+                        <p>• <strong>अम्ल, क्षारक एवं सूचक ★:</strong> अम्ल (खट्टे — सिरका में एसीटिक, नींबू में सिट्रिक, चींटी के डंक में फॉर्मिक) नीले लिटमस को <strong>लाल</strong> करते हैं; क्षारक (कड़वे व चिकने) लाल लिटमस को <strong>नीला</strong> करते हैं। <em>हल्दी</em> क्षार में <strong>लाल</strong> होती है; <em>गुड़हल</em> अम्ल में गहरा गुलाबी व क्षार में <strong>हरा</strong>; <em>फिनॉल्फथेलीन</em> क्षार में गुलाबी व अम्ल में रंगहीन। (उदासीनीकरण = अम्ल + क्षार → लवण + जल + ऊष्मा)।</p>
+                        <p>• <strong>दहन व ज्वाला:</strong> सबसे बाहरी पूर्ण दहन क्षेत्र (नीला) = <strong>सबसे गर्म</strong>; मध्य आंशिक दहन क्षेत्र (पीला) = मध्यम गर्म; भीतरी बिना जले मोम का क्षेत्र (काला) = सबसे कम गर्म। आदर्श ईंधन की दक्षता = कैलोरी मान (kJ/kg)।</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- C3: WORLD OF LIVING -->
+            <article id="sci-c3" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-emerald-950 border-b border-slate-200 pb-2">3. सजीवों की दुनिया (पौधे, मानव शरीर तंत्र, जनन, सूक्ष्मजीव एवं कोशिका)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 space-y-1.5">
+                        <p>• <strong>पौधे व पत्ती ★:</strong> जालीदार शिराविन्यास → मूसला जड़ (द्विबीजपत्री); समानांतर शिराविन्यास → रेशेदार/झकड़ा जड़ (एकबीजपत्री)। नर भाग = <em>पुंकेसर</em> (परागकोश+तंतु); मादा भाग = <em>स्त्रीकेसर</em> (वर्तिकाग्र+वर्तिका+अंडाशय)। <strong>अमरबेल (Cuscuta)</strong> परजीवी पादप, <strong>घटपर्णी (Pitcher Plant)</strong> कीटभक्षी, <strong>लाइकेन</strong> में शैवाल+कवक का सहजीवन।</p>
+                        <p>• <strong>शरीर में गति (संधियाँ ★):</strong> कंदुक-खल्लिका (कंधा व कूल्हा — सभी दिशाओं में), धुराग्र संधि (गर्दन व सिर), हिंज/कब्जा संधि (कोहनी व घुटना), अचल संधि (ऊपरी जबड़ा व खोपड़ी)।</p>
+                        <p>• <strong>पाचन, श्वसन, परिसंचरण:</strong> यकृत सबसे बड़ी ग्रंथि (पित्तरस — वसा पाचन); क्षुद्रांत्र में दीर्घरोम (Villi) द्वारा अवशोषण। वायवीय श्वसन (ग्लूकोज → $CO_2$ + जल + ऊर्जा); अवायवीय में पेशियों में <strong>लैक्टिक अम्ल</strong> (ऐंठन) व यीस्ट में अल्कोहल। धमनी (ऑक्सीजन युक्त रक्त, मोटी दीवार; अपवाद फुफ्फुस धमनी); शिरा (वाल्व होते हैं); जाइलम (जल व खनिज), फ्लोएम (भोजन)।</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <p>• <strong>जनन व हार्मोन ★:</strong> अलैंगिक — मुकुलन (हाइड्रा, यीस्ट), खंडन (स्पाइरोगाइरा), बीजाणु (फर्न/कवक)। <em>अंतःस्रावी ग्रंथियाँ:</em> पीयूष (मास्टर ग्रंथि — वृद्धि हार्मोन), थायरॉयड (थायरॉक्सिन — कमी से घेंघा), अग्न्याशय (इंसुलिन — कमी से मधुमेह), एड्रिनल (एड्रेनेलिन — तनाव/क्रोध हार्मोन)। मेंढक में कायांतरण थायरॉक्सिन (आयोडीन) से नियंत्रित होता है।</p>
+                        <p>• <strong>सूक्ष्मजीव (मित्र व शत्रु ★):</strong> <em>लैक्टोबैसिलस</em> (दही), <em>राइजोबियम</em> (दलहनी पौधों की जड़ों में नाइट्रोजन स्थिरीकरण), <em>पेनिसिलिन</em> (एलेक्जेंडर फ्लेमिंग 1929), <em>एडवर्ड जेनर</em> (चेचक का टीका)। रोग: <em>जीवाणु:</em> क्षय रोग, हैजा, टाइफाइड; <em>विषाणु:</em> खसरा, पोलियो, हेपेटाइटिस-A, डेंगू (मादा एडीज); <em>प्रोटोजोआ:</em> मलेरिया (मादा एनोफिलीज़)। पादप रोग: नींबू कैंकर (जीवाणु), गेहूँ की रस्ट (कवक), भिंडी की पीत (विषाणु)।</p>
+                        <p>• <strong>कोशिका:</strong> रॉबर्ट हुक (1665); पादप कोशिका में <strong>कोशिका भित्ति, क्लोरोप्लास्ट व बड़ी रिक्तिका</strong> होती है जो जंतु कोशिका में नहीं। माइटोकॉन्ड्रिया (ऊर्जा घर), केंद्रक (नियंत्रण कक्ष)।</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- C4: MOVING THINGS -->
+            <article id="sci-c4" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-emerald-950 border-b border-slate-200 pb-2">4. गतिमान वस्तुएँ, लोग और विचार (मापन, गति, बल, दाब, घर्षण व ध्वनि)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <p>• <strong>मापन व गति:</strong> दूरी का SI मात्रक = मीटर, समय = सेकंड, चाल = मीटर/सेकंड ($\text{चाल} = \text{दूरी}/\text{समय}$)। सरल लोलक का आवर्तकाल केवल उसकी <strong>लंबाई</strong> पर निर्भर करता है (द्रव्यमान पर नहीं)।</p>
+                        <p>• <strong>बल व दाब ★:</strong> $\text{दाब} = \frac{\text{बल}}{\text{क्षेत्रफल}}$ (SI मात्रक = पास्कल)। क्षेत्रफल कम करने पर दाब बढ़ता है (नुकीली कील, तेज चाकू); क्षेत्रफल बढ़ाने पर दाब घटता है (स्कूल बैग की चौड़ी पट्टी, कुली की पगड़ी)। <em>संपर्क बल:</em> पेशीय व घर्षण; <em>असंपर्क बल:</em> चुंबकीय, स्थिरवैद्युत व गुरुत्वाकर्षण।</p>
+                    </div>
+                    <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 space-y-1.5">
+                        <p>• <strong>घर्षण (Friction):</strong> घटता क्रम — <strong>स्थैतिक > सर्पी (Sliding) > लोटनिक (Rolling)</strong>। इसलिए पहिये/बॉल बेयरिंग घर्षण कम करते हैं। तरल घर्षण को 'कर्षण (Drag)' कहते हैं।</p>
+                        <p>• <strong>ध्वनि (Sound ★):</strong> कंपन से उत्पन्न; <strong>निर्वात में गमन नहीं कर सकती</strong> (चाल: ठोस > द्रव > गैस)। <strong>प्रबलता (Loudness)</strong> <strong>आयाम (Amplitude)²</strong> पर निर्भर करती है (मात्रक: डेसिबल)। <strong>तारत्व (Pitch)</strong> <strong>आवृत्ति (Frequency — हर्ट्ज Hz)</strong> पर निर्भर करता है (बच्चों/महिलाओं की आवाज का तारत्व अधिक होता है)। श्रव्यता परास: <strong>20 Hz से 20,000 Hz</strong>।</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- C5: HOW THINGS WORK -->
+            <article id="sci-c5" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-emerald-950 border-b border-slate-200 pb-2">5. चीजें कैसे काम करती हैं (विद्युत प्रवाह, सर्किट व चुंबक)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200 space-y-1.5">
+                        <p>• <strong>विद्युत प्रवाह व सर्किट:</strong> विद्युत सेल में रासायनिक ऊर्जा से विद्युत ऊर्जा (धन '+' टर्मिनल व ऋण '-' टर्मिनल)। विद्युत धारा के 3 प्रभाव: 1. <em>तापीय प्रभाव</em> (हीटर/इस्त्री — नाइक्रोम; <strong>फ्यूज तार</strong> — कम गलनांक, अब MCB); 2. <em>चुंबकीय प्रभाव</em> (हैंस क्रिश्चियन ऑर्स्टेड — विद्युत घंटी व विद्युत चुंबक); 3. <em>रासायनिक प्रभाव</em> (<strong>विद्युत लेपन / Electroplating</strong> — लोहे पर क्रोमियम/जिंक की परत)।</p>
+                        <p>• <strong>द्रवों की चालकता:</strong> आसुत जल (Distilled water) कुचालक है, पर नींबू रस/नमक/अम्ल मिलाने पर सुचालक बन जाता है। <strong>LED</strong> में लंबा तार धन (+) व छोटा ऋण (-) होता है — कम धारा में भी जलता है।</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <p>• <strong>चुंबक (Magnet ★):</strong> प्राकृतिक चुंबक = <strong>मैग्नेटाइट</strong>। चुंबक के दो ध्रुव (उत्तर व दक्षिण) — स्वतंत्र रूप से लटकाने पर सदैव उत्तर-दक्षिण दिशा में ठहरता है (कम्पास/दिक्सूचक)।</p>
+                        <p>• <strong>समान ध्रुवों में प्रतिकर्षण (N–N) व असमान में आकर्षण (N–S)</strong> — <em>प्रतिकर्षण चुंबकत्व की निश्चित पहचान है!</em></p>
+                        <p>• <strong>सावधानी:</strong> चुंबक को गर्म करने, हथौड़े से पीटने या ऊँचाई से गिराने पर उसका चुंबकत्व नष्ट हो जाता है।</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- C6: NATURAL PHENOMENA -->
+            <article id="sci-c6" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-emerald-950 border-b border-slate-200 pb-2">6. प्राकृतिक घटनाएँ (प्रकाश, दर्पण-लेंस, चक्रवात, तड़ित, भूकंप व तारे)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-cyan-50/70 p-4 rounded-xl border border-cyan-200 space-y-1.5">
+                        <p>• <strong>प्रकाश व दर्पण/लेंस ★:</strong> परावर्तन नियम: आपतन कोण ($\angle i$) = परावर्तन कोण ($\angle r$)। समतल दर्पण = सीधा, आभासी, समान आकार व पार्श्व परिवर्तित। <strong>अवतल दर्पण:</strong> टॉर्च, कार की हेडलाइट, दंत चिकित्सक (बड़ा व सीधा प्रतिबिंब पास रखने पर)। <strong>उत्तल दर्पण:</strong> वाहनों का साइड/रियर-व्यू मिरर (सदैव सीधा व छोटा, विस्तृत दृष्टि क्षेत्र)। <strong>उत्तल लेंस:</strong> आवर्धक लेंस; <strong>अवतल लेंस:</strong> सदैव आभासी, सीधा व छोटा। प्रिज्म प्रकाश को 7 रंगों (VIBGYOR) में विभक्त करता है (विक्षेपण)।</p>
+                        <p>• <strong>मानव नेत्र:</strong> कॉर्निया → आइरिस (रंग) → पुतली → लेंस → <strong>रेटिना (दृष्टिपटल — वास्तविक व उल्टा प्रतिबिंब)</strong>। सामान्य न्यूनतम स्पष्ट दूरी = <strong>25 सेमी</strong>। शलाका (कम प्रकाश) व शंकु (रंग)।</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <p>• <strong>पवन व चक्रवात:</strong> पवन हमेशा उच्च वायुदाब से निम्न वायुदाब की ओर चलती है; तेज गति की पवन से वायुदाब घटता है। चक्रवात का केंद्र शांत होता है जिसे <strong>'चक्रवात का नेत्र'</strong> कहते हैं (अमेरिका में हरिकेन, जापान/फिलीपींस में टाइफून)।</p>
+                        <p>• <strong>तड़ित व भूकंप:</strong> काँच की छड़ को रेशम से रगड़ने पर काँच पर धनावेश (बेंजामिन फ्रैंकलिन)। आवेश जांचने का यंत्र = <strong>विद्युतदर्शी (Electroscope)</strong>। सजातीय आवेश प्रतिकर्षित व विजातीय आकर्षित करते हैं। तड़ित चालक ऊँची इमारतों की रक्षा करता है। भूकंप की तीव्रता <strong>रिएक्टर पैमाने</strong> पर (लघुगणकीय पैमाना: 6 की तीव्रता 4 से 1000 गुना अधिक विनाशकारी) व <strong>सीस्मोग्राफ</strong> से दर्ज होती है।</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- C7: NATURAL RESOURCES -->
+            <article id="sci-c7" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-emerald-950 border-b border-slate-200 pb-2">7. प्राकृतिक संसाधन (मृदा, कोयला-पेट्रोलियम, प्रदूषण व जैव विविधता संरक्षण)</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    • <strong>मृदा (Soil):</strong> अपक्षय से निर्माण। <em>बलुई मृदा</em> (बड़े कण, तेज जल निकास), <em>मृण्मय/चिकनी</em> (सूक्ष्म कण, सर्वाधिक जल धारण क्षमता — धान व मटके), <em>दुमटी मृदा</em> (बालू+गाद+मृतिका+ह्यूमस — खेती हेतु सर्वोत्तम)।<br>
+                    • <strong>कोयला व पेट्रोलियम:</strong> कोयला = <em>कार्बनीकरण</em> से (कोक, कोलतार, कोयला गैस; नैफ्थलीन की गोलियाँ कोलतार से बनती हैं)। पेट्रोलियम ('काला सोना') प्रभाजी आसवन से अलग होता है — पैराफिन मोम, बिटुमेन (सड़क निर्माण), डीजल, केरोसीन, पेट्रोल। CNG व LPG स्वच्छ ईंधन हैं।<br>
+                    • <strong>प्रदूषण व जलवायु ★:</strong> ग्रीनहाउस गैसें ($CO_2$, मीथेन, जलवाष्प, नाइट्रस ऑक्साइड); <strong>अम्लीय वर्षा</strong> ($SO_2$ व $NO_2$ से सल्फ्यूरिक व नाइट्रिक अम्ल — ताजमहल का 'संगमरमर कैंसर'); ओजोन क्षरण (CFCs से)।<br>
+                    • <strong>वन एवं वन्यजीव संरक्षण ★:</strong> <strong>जैवमंडल आरक्षित क्षेत्र</strong> (जैसे पचमढ़ी — इसमें सतपुड़ा राष्ट्रीय उद्यान व बोरी-पचमढ़ी अभयारण्य शामिल)। <strong>स्थानिक प्रजातियाँ (Endemic):</strong> जो केवल एक विशेष क्षेत्र में मिलें (जैसे पचमढ़ी की विशाल गिलहरी व जंगली आम)। <strong>रेड डाटा बुक:</strong> सभी संकटापन्न (Endangered) प्रजातियों का अंतर्राष्ट्रीय रिकॉर्ड। भारत का प्रथम आरक्षित वन = <strong>सतपुड़ा राष्ट्रीय उद्यान</strong>।
+                </p>
+            </article>
+        </section>
+
+        <!-- ==================== SCIENCE PEDAGOGY (9 TOPICS) ==================== -->
+        <section id="sec_PEDAGOGY" class="note-section space-y-5">
+            <div class="bg-gradient-to-r from-indigo-800 to-purple-900 text-white p-5 rounded-2xl shadow-md">
+                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">भाग 2 • पेडागोजी (10 प्रश्न)</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-1">विज्ञान शिक्षणशास्त्र (Science Pedagogy — सभी 9 आधिकारिक टॉपिक)</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                <article id="sci-p1" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-1.5">
+                    <h3 class="font-extrabold text-base text-indigo-950 border-b border-slate-200 pb-1">1. विज्ञान की प्रकृति और संरचना ★</h3>
+                    <p>• विज्ञान ज्ञान का स्थिर संग्रह नहीं, बल्कि <strong>प्रक्रिया व उत्पाद दोनों</strong> है। इसकी मुख्य विशेषताएँ: <strong>अस्थायी/परिवर्तनशील प्रकृति (Tentative)</strong> (नए साक्ष्य मिलने पर सिद्धांत बदल सकते हैं), अनुभवजन्य साक्ष्य पर आधारित, संदेहवाद (Skepticism), वस्तुनिष्ठता, व पूर्वानुमान योग्यता।</p>
+                </article>
+                <article id="sci-p2" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-1.5">
+                    <h3 class="font-extrabold text-base text-indigo-950 border-b border-slate-200 pb-1">2. प्राकृतिक विज्ञान: लक्ष्य और उद्देश्य (NCF 2005)</h3>
+                    <p>• <strong>6 वैधताएँ ★:</strong> संज्ञानात्मक (आयु अनुरूप), विषयवस्तु (सटीकता), प्रक्रिया (खोज की विधि), ऐतिहासिक (विज्ञान का विकास), पर्यावरणीय (दैनिक परिवेश), व नैतिक (ईमानदारी, वस्तुनिष्ठता, सहयोग, अंधविश्वास से मुक्ति व जीवन की सुरक्षा)।</p>
+                </article>
+                <article id="sci-p3" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-1.5">
+                    <h3 class="font-extrabold text-base text-indigo-950 border-b border-slate-200 pb-1">3. विज्ञान को समझना और उसकी सराहना करना</h3>
+                    <p>• विज्ञान को केवल सूत्र रटने का विषय न मानकर प्रकृति के सौंदर्य, तार्किकता व मानव कल्याण में इसकी भूमिका की सराहना विकसित करना — जैसे टीकाकरण, कृषि व ऊर्जा में वैज्ञानिक योगदान।</p>
+                </article>
+                <article id="sci-p4" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-1.5">
+                    <h3 class="font-extrabold text-base text-indigo-950 border-b border-slate-200 pb-1">4. दृष्टिकोण / एकीकृत दृष्टिकोण (Integrated Approach)</h3>
+                    <p>• उच्च प्राथमिक स्तर (कक्षा 6–8) पर भौतिकी, रसायन और जीव विज्ञान को अलग-अलग न पढ़ाकर <strong>एकीकृत विज्ञान</strong> के रूप में पढ़ाया जाता है, जो बच्चों के दैनिक जीवन की थीम (भोजन, जल, आवास) से जुड़ा होता है।</p>
+                </article>
+                <article id="sci-p5" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-1.5 md:col-span-2">
+                    <h3 class="font-extrabold text-base text-indigo-950 border-b border-slate-200 pb-1">5. अवलोकन / प्रयोग / खोज (विज्ञान की विधि व शिक्षण विधियाँ ★)</h3>
+                    <p>• <strong>विज्ञान के प्रक्रिया कौशल (Process Skills):</strong> अवलोकन (Observation), वर्गीकरण, मापन, पूर्वानुमान, परिकल्पना निर्माण, चरों को नियंत्रित करना, प्रयोग, आँकड़ों की व्याख्या व निष्कर्ष।<br>
+                    • <strong>प्रमुख विधियाँ:</strong> <em>ह्यूरिस्टिक / खोज विधि</em> (एच.ई. आर्मस्ट्रांग — बच्चा स्वयं अन्वेषक), <em>प्रयोगशाला विधि</em> (करके सीखना), <em>आगमन विधि</em> (प्रयोग/उदाहरण → नियम), <em>प्रदर्शन-सह-चर्चा विधि</em>, व <em>परियोजना विधि</em>। (व्याख्यान विधि सबसे कम प्रभावी है।)</p>
+                </article>
+                <article id="sci-p6" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-1.5">
+                    <h3 class="font-extrabold text-base text-indigo-950 border-b border-slate-200 pb-1">6. नवाचार (Innovation in Science Teaching)</h3>
+                    <p>• कम लागत वाले स्थानीय संसाधनों से विज्ञान मॉडल बनाना (Low-cost improvised apparatus), विज्ञान प्रदर्शनी/क्लब, रोल-प्ले, वर्चुअल लैब, सिमुलेशन व पूछताछ-आधारित गतिविधियाँ।</p>
+                </article>
+                <article id="sci-p7" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-1.5">
+                    <h3 class="font-extrabold text-base text-indigo-950 border-b border-slate-200 pb-1">7. पाठ्य सामग्री / सहायता सामग्री (TLM)</h3>
+                    <p>• पाठ्यपुस्तक (सक्रिय गतिविधियों, 'बूझो-पहेली' जैसे संवादात्मक पात्रों वाली), विज्ञान किट, सूक्ष्मदर्शी, प्रिज्म, चार्ट, क्षेत्र भ्रमण (बोटैनिकल गार्डन/संग्रहालय), ICT व मल्टी-मीडिया।</p>
+                </article>
+                <article id="sci-p8" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-1.5">
+                    <h3 class="font-extrabold text-base text-indigo-950 border-b border-slate-200 pb-1">8. मूल्यांकन (संज्ञानात्मक / मनोगामक / भावात्मक) ★</h3>
+                    <p>• <em>संज्ञानात्मक (Cognitive):</em> अवधारणा समझ व अनुप्रयोग; <em>मनोगामक (Psychomotor):</em> उपकरण जोड़ना, चित्र बनाना, मापन व प्रयोग कौशल; <em>भावात्मक (Affective):</em> वैज्ञानिक अभिवृत्ति, ईमानदारी, पर्यावरण संवेदनशीलता। साधन: प्रायोगिक परीक्षा, रूब्रिक, पोर्टफोलियो, अवलोकन।</p>
+                </article>
+                <article id="sci-p9" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-1.5">
+                    <h3 class="font-extrabold text-base text-indigo-950 border-b border-slate-200 pb-1">9. समस्याएँ और उपचारात्मक शिक्षण</h3>
+                    <p>• समस्याएँ: प्रयोगशाला की कमी, बच्चों की पूर्व वैकल्पिक धारणाएँ/अंधविश्वास (जैसे "सर्दियों में स्वेटर ऊष्मा पैदा करता है" — भ्रांति!), जटिल शब्दावली। समाधान: <strong>संज्ञानात्मक द्वंद्व (प्रत्यक्ष प्रयोग दिखाकर भ्रांति तोड़ना)</strong> व निदान के बाद उपचारात्मक शिक्षण।</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== QUIZ (12 MCQs) ==================== -->
+        <section id="sec_QUIZ" class="note-section space-y-5">
+            <div class="bg-gradient-to-r from-slate-900 to-emerald-950 text-white p-5 rounded-2xl shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">Practice Test</span>
+                    <h2 class="text-xl font-extrabold mt-1">🎯 विज्ञान अभ्यास क्विज़ (12 CTET स्तर के प्रश्न)</h2>
+                </div>
+                <div id="quizScore" class="bg-white/10 border border-white/20 px-4 py-2 rounded-xl text-sm font-extrabold text-amber-300">स्कोर: 0 / 12</div>
+            </div>
+            <div id="quizContainer" class="space-y-4"></div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 text-center border-t border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>CBSE CTET Paper-II — विज्ञान (Science) संपूर्ण नोट्स एवं क्विज़</div>
+            <div class="flex items-center gap-4">
+                <a href="ctet_paper2_math_notes.html" class="text-cyan-400 hover:underline font-bold">📐 गणित नोट्स ➔</a>
+                <a href="ctet_paper2_syllabus.html" class="text-slate-300 hover:underline">📋 आधिकारिक सिलेबस</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sec) {
+            const sections = ['CONTENT', 'PEDAGOGY', 'QUIZ'];
+            ['ALL', ...sections].forEach(t => {
+                const btn = document.getElementById('tab_' + t);
+                if (btn) btn.classList.toggle('active', t === sec);
+            });
+            sections.forEach(s => {
+                const el = document.getElementById('sec_' + s);
+                if (el) el.classList.toggle('hidden', sec !== 'ALL' && sec !== s);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function filterTopics() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (q) ['CONTENT', 'PEDAGOGY'].forEach(s => document.getElementById('sec_' + s).classList.remove('hidden'));
+            document.querySelectorAll('.topic-card').forEach(card => {
+                card.classList.toggle('hidden', q && !card.innerText.toLowerCase().includes(q));
+            });
+        }
+
+        const questions = [
+            { q: "1. किसी खाद्य पदार्थ में प्रोटीन की उपस्थिति जांचने के लिए किन रसायनों का प्रयोग किया जाता है?", opts: ["आयोडीन घोल", "कॉपर सल्फेट + कास्टिक सोडा", "नीला लिटमस", "फिनॉल्फथेलीन"], ans: 1, exp: "प्रोटीन परीक्षण में कॉपर सल्फेट (CuSO4) और कास्टिक सोडा (NaOH) डालने पर बैंगनी (Violet) रंग आता है।" },
+            { q: "2. हमारे शरीर में अत्यधिक व्यायाम के बाद पेशियों में ऐंठन किस अम्ल के संचय से होती है?", opts: ["एसिटिक अम्ल", "लैक्टिक अम्ल", "फॉर्मिक अम्ल", "ऑक्जेलिक अम्ल"], ans: 1, exp: "अवायवीय श्वसन के कारण पेशियों में ग्लूकोज आंशिक रूप से टूटकर लैक्टिक अम्ल बनाता है।" },
+            { q: "3. गुड़हल के पुष्प का सूचक (China Rose Indicator) क्षारीय विलयन के साथ कौन-सा रंग देता है?", opts: ["गहरा गुलाबी", "हरा", "पीला", "रंगहीन"], ans: 1, exp: "गुड़हल का सूचक अम्लीय विलयन को गहरा गुलाबी (Magenta) तथा क्षारीय विलयन को हरा कर देता है।" },
+            { q: "4. निम्नलिखित में से कौन-सा एक 'थर्मोसेटिंग' प्लास्टिक है जिसका उपयोग बिजली के स्विच बनाने में होता है?", opts: ["पॉलिथीन", "PVC", "बैकेलाइट", "पॉलीस्टायरीन"], ans: 2, exp: "बैकेलाइट ऊष्मा व विद्युत का कुचालक थर्मोसेटिंग प्लास्टिक है, इसलिए स्विच और बर्तन के हैंडल इसी से बनते हैं।" },
+            { q: "5. मोमबत्ती की ज्वाला का सबसे गर्म भाग कौन-सा होता है?", opts: ["भीतरी काला क्षेत्र", "मध्य चमकीला पीला क्षेत्र", "सबसे बाहरी अदीप्त नीला क्षेत्र", "बत्ती के ठीक पास वाला भाग"], ans: 2, exp: "सबसे बाहरी क्षेत्र में ऑक्सीजन की पर्याप्त उपलब्धता से पूर्ण दहन होता है, अतः वह नीला और सबसे गर्म होता है।" },
+            { q: "6. वाहनों में पीछे का दृश्य देखने के लिए (Rear-view mirror) किस दर्पण का उपयोग होता है?", opts: ["अवतल दर्पण", "उत्तल दर्पण", "समतल दर्पण", "उत्तल लेंस"], ans: 1, exp: "उत्तल दर्पण सदैव सीधा, छोटा और विस्तृत दृष्टि क्षेत्र वाला प्रतिबिंब बनाता है।" },
+            { q: "7. यदि दो समतल वस्तुओं में घर्षण बल को बढ़ते क्रम में सजाया जाए, तो सही क्रम क्या होगा?", opts: ["स्थैतिक < सर्पी < लोटनिक", "लोटनिक < सर्पी < स्थैतिक", "सर्पी < लोटनिक < स्थैतिक", "स्थैतिक < लोटनिक < सर्पी"], ans: 1, exp: "लोटनिक घर्षण सबसे कम, सर्पी उससे अधिक, और स्थैतिक घर्षण सर्वाधिक होता है।" },
+            { q: "8. निम्नलिखित में से कौन-सा पादप 'सहजीवन' (Symbiosis) का सर्वोत्तम उदाहरण है?", opts: ["अमरबेल", "घटपर्णी", "लाइकेन (शैवाल + कवक)", "मशरूम"], ans: 2, exp: "लाइकेन में शैवाल (भोजन बनाता है) और कवक (आवास व जल-खनिज देता है) परस्पर लाभ के लिए साथ रहते हैं।" },
+            { q: "9. ध्वनि की प्रबलता (Loudness) ध्वनि तरंग के किस गुण पर निर्भर करती है?", opts: ["आवृत्ति", "आयाम (Amplitude)", "वेग", "तरंगदैर्घ्य"], ans: 1, exp: "प्रबलता आयाम के वर्ग के समानुपाती होती है, जबकि तारत्व (Pitch) आवृत्ति पर निर्भर करता है।" },
+            { q: "10. विज्ञान की 'अस्थायी प्रकृति' (Tentative Nature) का क्या अर्थ है?", opts: ["विज्ञान के नियम हमेशा के लिए अटल हैं", "नए साक्ष्य मिलने पर वैज्ञानिक सिद्धांत संशोधित या बदले जा सकते हैं", "विज्ञान केवल कल्पना है", "विज्ञान के प्रयोग विफल होते हैं"], ans: 1, exp: "विज्ञान परिवर्तनशील व स्व-सुधारक है; नए प्रमाण मिलने पर पुरानी व्याख्याएँ अद्यतन होती हैं।" },
+            { q: "11. एक शिक्षिका कक्षा में प्रयोग करके दिखाती है कि थर्मामीटर को स्वेटर के भीतर रखने पर पारा नहीं बढ़ता, ताकि छात्रों की यह भ्रांति टूटे कि 'स्वेटर स्वयं ऊष्मा उत्पन्न करता है'। यह कौन-सी रणनीति है?", opts: ["संज्ञानात्मक द्वंद्व द्वारा वैकल्पिक अवधारणा दूर करना", "रटने पर जोर", "योगात्मक मूल्यांकन", "दंड द्वारा सुधार"], ans: 0, exp: "प्रत्यक्ष प्रयोग दिखाकर छात्र की पूर्व भ्रांति में संज्ञानात्मक द्वंद्व पैदा करना विज्ञान शिक्षण का सर्वश्रेष्ठ तरीका है।" },
+            { q: "12. छात्रों द्वारा माइक्रोस्कोप को सही ढंग से सेट करना और स्लाइड बनाना, मूल्यांकन के किस पक्ष (Domain) के अंतर्गत आता है?", opts: ["संज्ञानात्मक पक्ष", "मनोगामक / क्रियात्मक पक्ष (Psychomotor)", "भावात्मक पक्ष", "शाब्दिक पक्ष"], ans: 1, exp: "उपकरणों के कुशल संचालन और हस्त-कौशल का मूल्यांकन मनोगामक (Psychomotor) पक्ष में आता है।" }
+        ];
+
+        let score = 0;
+        const answered = new Set();
+        const qc = document.getElementById('quizContainer');
+        questions.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3";
+            card.innerHTML = `<div class="font-bold text-sm sm:text-base text-slate-900">${item.q}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                    ${item.opts.map((o, oi) => `<button onclick="checkAns(${idx},${oi},this)" class="opt-btn-${idx} text-left p-3 rounded-xl border border-slate-200 hover:bg-emerald-50 transition font-medium">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}
+                </div>
+                <div id="exp-${idx}" class="hidden text-xs sm:text-sm p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950"></div>`;
+            qc.appendChild(card);
+        });
+
+        function checkAns(qi, oi, btn) {
+            if (answered.has(qi)) return;
+            answered.add(qi);
+            const item = questions[qi];
+            const btns = document.querySelectorAll('.opt-btn-' + qi);
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.ans) b.classList.add('bg-emerald-100', 'border-emerald-500', 'font-bold');
+            });
+            if (oi === item.ans) {
+                score++;
+                document.getElementById('quizScore').innerText = `स्कोर: ${score} / ${questions.length}`;
+            } else {
+                btn.classList.add('bg-rose-100', 'border-rose-500');
+            }
+            const exp = document.getElementById('exp-' + qi);
+            exp.innerHTML = `<strong>${oi === item.ans ? '✅ सही उत्तर!' : '❌ गलत उत्तर!'}</strong> ${item.exp}`;
+            exp.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

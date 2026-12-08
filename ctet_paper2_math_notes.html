@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTET Paper-II गणित (Mathematics — 30 अंक) संपूर्ण टॉपिक-वार नोट्स एवं क्विज़</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif; background-color: #f8fafc; scroll-behavior: smooth; }
+        .nav-tab.active { background-color: #fbbf24; color: #0f172a; font-weight: 800; box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35); }
+        .topic-card { scroll-margin-top: 135px; }
+        @media print { .no-print { display: none !important; } .note-section { display: block !important; } .topic-card { break-inside: avoid; box-shadow: none !important; } body { background: white; } }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-gradient-to-r from-cyan-950 via-sky-950 to-slate-900 text-white shadow-xl sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">खंड 4(B) • गणित</span>
+                    <span class="bg-cyan-800 text-cyan-100 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-cyan-600">विषयवस्तु (20) + पेडागोजी (10) = 30 प्रश्न</span>
+                    <span class="bg-emerald-600/80 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">NCERT कक्षा 6–8 + हल सहित उदाहरण</span>
+                </div>
+                <h1 class="text-lg sm:text-2xl font-extrabold mt-1 tracking-tight">📐 गणित (Mathematics) — संपूर्ण टॉपिक-वार नोट्स व अभ्यास क्विज़</h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="relative flex-grow sm:flex-grow-0">
+                    <input type="text" id="searchInput" oninput="filterTopics()" placeholder="खोजें (LCM, यूलर, क्षेत्रमिति, वैन हीले)..." class="w-full sm:w-64 pl-9 pr-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder-cyan-200 focus:outline-none focus:bg-white focus:text-slate-900 transition">
+                    <span class="absolute left-3 top-2 text-cyan-200 text-xs">🔍</span>
+                </div>
+                <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-3 py-2 rounded-xl shadow transition">🖨️ PDF / प्रिंट</button>
+                <a href="ctet_paper2_science_notes.html" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3 py-2 rounded-xl transition">🔬 विज्ञान नोट्स ➔</a>
+                <a href="ctet_paper2_syllabus.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs px-3 py-2 rounded-xl transition">← सिलेबस</a>
+            </div>
+        </div>
+        <div class="bg-slate-950/90 border-t border-cyan-800/80">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto">
+                <button onclick="showSection('ALL')" id="tab_ALL" class="nav-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-cyan-100 hover:bg-white/10 shrink-0">📚 संपूर्ण गणित (30 अंक)</button>
+                <button onclick="showSection('CONTENT')" id="tab_CONTENT" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-cyan-100 hover:bg-white/10 shrink-0">🔢 विषयवस्तु — 5 इकाइयाँ (20 अंक)</button>
+                <button onclick="showSection('PEDAGOGY')" id="tab_PEDAGOGY" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-cyan-100 hover:bg-white/10 shrink-0">🎓 गणित पेडागोजी — 7 टॉपिक (10 अंक)</button>
+                <button onclick="showSection('QUIZ')" id="tab_QUIZ" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-cyan-100 hover:bg-white/10 shrink-0">🎯 12 अभ्यास प्रश्न (Quiz)</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-grow space-y-8">
+
+        <!-- INDEX -->
+        <section class="bg-white border border-cyan-200 rounded-2xl p-4 sm:p-5 shadow-sm no-print">
+            <h2 class="text-sm sm:text-base font-extrabold text-cyan-950 mb-3">📌 आधिकारिक पाठ्यक्रम अनुक्रमणिका (टॉपिक चुनें):</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div class="bg-cyan-50/70 p-3 rounded-xl border border-cyan-200">
+                    <div class="font-extrabold text-cyan-900 mb-1.5">🔢 विषयवस्तु (Content — 20 प्रश्न)</div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <a href="#math-c1" class="px-2 py-0.5 bg-white border border-cyan-300 rounded hover:bg-cyan-600 hover:text-white">1. संख्या प्रणाली (पूर्ण, पूर्णांक, भिन्न, घात)</a>
+                        <a href="#math-c2" class="px-2 py-0.5 bg-white border border-cyan-300 rounded hover:bg-cyan-600 hover:text-white">2. बीजगणित, अनुपात-समानुपात व प्रतिशत</a>
+                        <a href="#math-c3" class="px-2 py-0.5 bg-white border border-cyan-300 rounded hover:bg-cyan-600 hover:text-white">3. ज्यामिति (2D/3D, सममिति, निर्माण)</a>
+                        <a href="#math-c4" class="px-2 py-0.5 bg-white border border-cyan-300 rounded hover:bg-cyan-600 hover:text-white">4. क्षेत्रमिति (परिमाप, क्षेत्रफल, आयतन)</a>
+                        <a href="#math-c5" class="px-2 py-0.5 bg-white border border-cyan-300 rounded hover:bg-cyan-600 hover:text-white">5. आँकड़ों का प्रबंधन व प्रायिकता</a>
+                    </div>
+                </div>
+                <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-200">
+                    <div class="font-extrabold text-indigo-900 mb-1.5">🎓 गणित शिक्षणशास्त्र (Pedagogy — 10 प्रश्न)</div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <a href="#math-p1" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">1. गणित की प्रकृति</a>
+                        <a href="#math-p2" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">2. पाठ्यचर्या में स्थान (NCF 2005)</a>
+                        <a href="#math-p3" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">3. गणित की भाषा</a>
+                        <a href="#math-p4" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">4. सामुदायिक गणित</a>
+                        <a href="#math-p5" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">5. मूल्यांकन व वैन हीले स्तर</a>
+                        <a href="#math-p6" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">6. उपचारात्मक शिक्षण</a>
+                        <a href="#math-p7" class="px-2 py-0.5 bg-white border border-indigo-300 rounded hover:bg-indigo-600 hover:text-white">7. शिक्षण की समस्याएँ व त्रुटियाँ</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTENT (20 MARKS) ==================== -->
+        <section id="sec_CONTENT" class="note-section space-y-6">
+            <div class="bg-gradient-to-r from-cyan-800 to-blue-900 text-white p-5 rounded-2xl shadow-md">
+                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">भाग 1 • विषयवस्तु (20 प्रश्न)</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-1">गणित विषयवस्तु — सूत्र, शॉर्टकट ट्रिक्स एवं हल सहित उदाहरण</h2>
+            </div>
+
+            <!-- C1: NUMBER SYSTEM -->
+            <article id="math-c1" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-cyan-950 border-b border-slate-200 pb-2">1. संख्या प्रणाली (Number System — संख्याओं को जानना, खेलना, पूर्ण, पूर्णांक, भिन्न, घात)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-cyan-50/70 p-4 rounded-xl border border-cyan-200 space-y-2">
+                        <h4 class="font-extrabold text-cyan-950">(क) संख्याओं के प्रकार व स्थानीय मान:</h4>
+                        <p>• <strong>प्राकृत संख्याएँ (N):</strong> 1, 2, 3... | <strong>पूर्ण संख्याएँ (W):</strong> 0, 1, 2, 3... (0 सबसे छोटी पूर्ण संख्या है)।</p>
+                        <p>• <strong>पूर्णांक (Z):</strong> ...-3, -2, -1, 0, 1, 2, 3... (0 न धनात्मक है, न ऋणात्मक)।</p>
+                        <p>• <strong>परिमेय (Q):</strong> p/q रूप (q ≠ 0)। <strong>अपरिमेय:</strong> √2, √3, π (पाई का मान 22/7 परिमेय सन्निकटन है, पर π स्वयं अपरिमेय है!)।</p>
+                        <p>• <strong>अभाज्य (Prime) व भाज्य ★:</strong> सबसे छोटी अभाज्य संख्या <strong>2</strong> है (एकमात्र सम अभाज्य)। 1 न भाज्य है न अभाज्य। सबसे छोटी भाज्य संख्या <strong>4</strong> है। 1 से 100 तक कुल <strong>25 अभाज्य</strong> संख्याएँ हैं।</p>
+                        <p>• <strong>स्थानीय मान बनाम जातीय मान:</strong> 5482 में 4 का स्थानीय मान = 400, जातीय मान = 4। अंतर = 396।</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h4 class="font-extrabold text-slate-900">(ख) विभाज्यता नियम एवं LCM–HCF ★:</h4>
+                        <p>• <strong>3 व 9:</strong> अंकों का योग 3 या 9 से विभाज्य हो।<br>• <strong>4:</strong> अंतिम 2 अंक 4 से कटें। <strong>8:</strong> अंतिम 3 अंक 8 से कटें।<br>• <strong>6:</strong> 2 और 3 दोनों से कटे।<br>• <strong>11 ★:</strong> (विषम स्थानों के अंकों का योग − सम स्थानों के अंकों का योग) = 0 या 11 का गुणज।</p>
+                        <p>• <strong>LCM व HCF का अचूक सूत्र ★:</strong><br>
+                        <code>पहली संख्या × दूसरी संख्या = LCM × HCF</code><br>
+                        <code>भिन्नों का LCM = अंशों का LCM / हरों का HCF</code><br>
+                        <code>भिन्नों का HCF = अंशों का HCF / हरों का LCM</code></p>
+                        <p>• <strong>योज्य तत्समक = 0</strong> (a + 0 = a); <strong>गुणनात्मक तत्समक = 1</strong> (a × 1 = a)।</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200 space-y-1.5">
+                        <h4 class="font-extrabold text-amber-950">(ग) भिन्न, दशमलव एवं घातांक नियम:</h4>
+                        <p>• <strong>भिन्नों की तुलना:</strong> क्रॉस-गुणा (तिर्यक गुणा) विधि सबसे तेज है। जैसे 3/4 और 5/7 में: 3×7=21 > 5×4=20, अतः 3/4 बड़ा है।</p>
+                        <p>• <strong>घातांक नियम (Laws of Exponents ★):</strong><br>
+                        $a^m \times a^n = a^{m+n}$ | $a^m \div a^n = a^{m-n}$ | $(a^m)^n = a^{mn}$ | $a^0 = 1$ | $a^{-m} = \frac{1}{a^m}$ | $(ab)^m = a^m b^m$।</p>
+                    </div>
+                    <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 space-y-1.5">
+                        <h4 class="font-extrabold text-emerald-950">(घ) हल सहित उदाहरण (CTET PYQ पैटर्न):</h4>
+                        <p><strong>उदा. 1:</strong> यदि 7-अंकीय संख्या <code>134x58y</code>, 72 से विभाज्य है, तो (2x+y) का मान ज्ञात करें।<br>
+                        <em>हल:</em> 72 = 8 × 9। 8 के लिए अंतिम 3 अंक <code>58y</code> कटने चाहिए → 584 ÷ 8 = 73, अतः <strong>y = 4</strong>। 9 के लिए अंकों का योग = 1+3+4+x+5+8+4 = 25+x → 27 होने के लिए <strong>x = 2</strong>। इसलिए 2x+y = 2(2)+4 = <strong>8</strong>।</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- C2: ALGEBRA & RATIO -->
+            <article id="math-c2" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-cyan-950 border-b border-slate-200 pb-2">2. बीजगणित (Algebra — व्यंजक, सर्वसमिकाएँ, समीकरण) एवं अनुपात-समानुपात</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h4 class="font-extrabold text-cyan-900">प्रमुख बीजीय सर्वसमिकाएँ (Identities ★):</h4>
+                        <p>• $(a + b)^2 = a^2 + 2ab + b^2$<br>
+                        • $(a - b)^2 = a^2 - 2ab + b^2$<br>
+                        • $a^2 - b^2 = (a + b)(a - b)$<br>
+                        • $(x + a)(x + b) = x^2 + (a + b)x + ab$<br>
+                        • <strong>शॉर्टकट ★:</strong> यदि $x + \frac{1}{x} = k$, तो $x^2 + \frac{1}{x^2} = k^2 - 2$ और $x^3 + \frac{1}{x^3} = k^3 - 3k$।</p>
+                        <p>• <strong>सजातीय पद (Like Terms):</strong> केवल समान चर व समान घात वाले पद जोड़े/घटाए जाते हैं (जैसे $3x^2y$ व $-5x^2y$)।</p>
+                    </div>
+                    <div class="bg-cyan-50/70 p-4 rounded-xl border border-cyan-200 space-y-2">
+                        <h4 class="font-extrabold text-cyan-900">अनुपात, समानुपात, प्रतिशत एवं ब्याज ★:</h4>
+                        <p>• <strong>समानुपात ($a:b :: c:d$):</strong> बाह्य पदों का गुणनफल = मध्य पदों का गुणनफल ($a \times d = b \times c$)। मध्यानुपाती = $\sqrt{ab}$।</p>
+                        <p>• <strong>सीधा व प्रतिलोम विचरण:</strong> सीधा विचरण ($x_1/y_1 = x_2/y_2$); प्रतिलोम (व्युत्क्रमानुपाती — मजदूर व दिन: $M_1 D_1 = M_2 D_2$)।</p>
+                        <p>• <strong>लाभ/हानि % हमेशा क्रय मूल्य (CP) पर</strong> व <strong>बट्टा (Discount) % हमेशा अंकित मूल्य (MP) पर</strong> निकलता है।</p>
+                        <p>• <strong>साधारण ब्याज:</strong> $SI = \frac{P \times R \times T}{100}$ | <strong>चक्रवृद्धि मिश्रधन:</strong> $A = P(1 + \frac{R}{100})^n$।</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- C3: GEOMETRY -->
+            <article id="math-c3" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-cyan-950 border-b border-slate-200 pb-2">3. ज्यामिति (Geometry — 2D/3D आकार, कोण, त्रिभुज, चतुर्भुज, सममिति व यूलर सूत्र)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-cyan-50/70 p-4 rounded-xl border border-cyan-200 space-y-2">
+                        <h4 class="font-extrabold text-cyan-950">रेखाएँ, कोण एवं बहुभुज सूत्र ★:</h4>
+                        <p>• <strong>पूरक कोण (Complementary):</strong> योग = $90^\circ$ | <strong>संपूरक कोण (Supplementary):</strong> योग = $180^\circ$ | <strong>रैखिक युग्म:</strong> $180^\circ$ | <strong>शीर्षाभिमुख कोण:</strong> आपस में बराबर।</p>
+                        <p>• <strong>समांतर रेखाएँ व तिर्यक रेखा:</strong> संगत कोण बराबर, एकांतर अंतःकोण बराबर, एक ही तरफ के अंतःकोणों का योग = $180^\circ$।</p>
+                        <p>• <strong>$n$ भुजाओं वाले बहुभुज के सूत्र ★:</strong><br>
+                        • सभी अंतःकोणों का योग = <code>(n − 2) × 180°</code><br>
+                        • सभी बहिष्कोणों का योग = हमेशा <code>360°</code><br>
+                        • विकर्णों की संख्या = <code>n(n − 3) / 2</code></p>
+                        <p>• <strong>त्रिभुज:</strong> अंतःकोण योग = $180^\circ$; बहिष्कोण = दो सम्मुख अंतःकोणों का योग; दो भुजाओं का योग > तीसरी भुजा। सर्वांगसमता कसौटियाँ: <strong>SSS, SAS, ASA, RHS</strong> (AAA सर्वांगसमता नहीं, समरूपता है!)।</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h4 class="font-extrabold text-slate-900">चतुर्भुज, 3D यूलर सूत्र व सममिति ★:</h4>
+                        <p>• <strong>चतुर्भुजों के विकर्ण गुण:</strong> समांतर चतुर्भुज में परस्पर समद्विभाजित करते हैं; आयत में बराबर व समद्विभाजित; समचतुर्भुज में $90^\circ$ पर समद्विभाजित; वर्ग में बराबर तथा $90^\circ$ पर समद्विभाजित।</p>
+                        <p>• <strong>यूलर का सूत्र (3D ठोस — 1 प्रश्न पक्का ★):</strong><br>
+                        <code>F + V − E = 2</code> (जहाँ F = फलक/Faces, V = शीर्ष/Vertices, E = किनारे/Edges)।<br>
+                        <em>उदा.:</em> घन/घनाभ में F=6, V=8, E=12 $\Rightarrow 6+8-12=2$। त्रिभुजाकार प्रिज्म में F=5, V=6, E=9।</p>
+                        <p>• <strong>सममिति (Symmetry):</strong> वृत्त में <strong>अनंत</strong> सममित रेखाएँ; समबाहु त्रिभुज में <strong>3</strong>; वर्ग में <strong>4</strong>; आयत व समचतुर्भुज में <strong>2</strong>; समद्विबाहु त्रिभुज व पतंग में <strong>1</strong>; विषमबाहु त्रिभुज व समांतर चतुर्भुज में <strong>0 सममित रेखाएँ</strong>। (निर्माण: $60^\circ, 90^\circ, 45^\circ$ व लम्ब समद्विभाजक रचना।)</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- C4: MENSURATION -->
+            <article id="math-c4" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-cyan-950 border-b border-slate-200 pb-2">4. क्षेत्रमिति (Mensuration — 2D व 3D के सभी अनिवार्य सूत्र)</h3>
+                <div class="overflow-x-auto text-xs sm:text-sm">
+                    <table class="w-full border-collapse border border-slate-200">
+                        <thead class="bg-cyan-900 text-white"><tr><th class="p-2 border text-left">आकृति (2D / 3D)</th><th class="p-2 border text-left">परिमाप / वक्र पृष्ठीय क्षेत्रफल</th><th class="p-2 border text-left">क्षेत्रफल / आयतन ★</th></tr></thead>
+                        <tbody>
+                            <tr><td class="p-2 border font-bold">आयत / वर्ग</td><td class="p-2 border">आयत: $2(l+b)$ | वर्ग: $4a$</td><td class="p-2 border">आयत: $l \times b$ | वर्ग: $a^2$ (विकर्ण $a\sqrt{2}$)</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2 border font-bold">त्रिभुज / समलंब / समचतुर्भुज</td><td class="p-2 border">तीनों भुजाओं का योग</td><td class="p-2 border">त्रिभुज: $\frac{1}{2}bh$ | समबाहु: $\frac{\sqrt{3}}{4}a^2$ | समचतुर्भुज: $\frac{1}{2}d_1 d_2$ | समलंब: $\frac{1}{2}(a+b)h$</td></tr>
+                            <tr><td class="p-2 border font-bold">वृत्त (Circle)</td><td class="p-2 border">परिधि = $2\pi r$ (अर्धवृत्त: $\pi r + 2r$)</td><td class="p-2 border">क्षेत्रफल = $\pi r^2$ | त्रिज्यखंड: $\frac{\theta}{360}\pi r^2$</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2 border font-bold">घनाभ (Cuboid)</td><td class="p-2 border">पार्श्व/4 दीवारों का क्षेत्रफल = $2(l+b)h$</td><td class="p-2 border">TSA = $2(lb+bh+hl)$ | आयतन = $l \times b \times h$</td></tr>
+                            <tr><td class="p-2 border font-bold">घन (Cube)</td><td class="p-2 border">LSA = $4a^2$ | विकर्ण = $a\sqrt{3}$</td><td class="p-2 border">TSA = $6a^2$ | आयतन = $a^3$</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2 border font-bold">बेलन (Cylinder) ★</td><td class="p-2 border">CSA = $2\pi rh$</td><td class="p-2 border">TSA = $2\pi r(r+h)$ | आयतन = $\pi r^2 h$</td></tr>
+                            <tr><td class="p-2 border font-bold">शंकु (Cone) / गोला (Sphere)</td><td class="p-2 border">शंकु CSA = $\pi rl$ ($l=\sqrt{r^2+h^2}$)</td><td class="p-2 border">शंकु आयतन = $\frac{1}{3}\pi r^2 h$ | गोला: TSA=$4\pi r^2$, आयतन=$\frac{4}{3}\pi r^3$</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs sm:text-sm"><strong>★ मात्रक रूपांतरण:</strong> $1\text{ m}^3 = 1000\text{ लीटर}$ | $1\text{ लीटर} = 1000\text{ cm}^3$ | $1\text{ हेक्टेयर} = 10,000\text{ m}^2$ | $1\text{ m}^2 = 10,000\text{ cm}^2$।</p>
+            </article>
+
+            <!-- C5: DATA HANDLING -->
+            <article id="math-c5" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-cyan-950 border-b border-slate-200 pb-2">5. आँकड़ों का प्रबंधन एवं प्रायिकता (Data Handling &amp; Probability)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <p>• <strong>परिसर (Range):</strong> अधिकतम मान − न्यूनतम मान।</p>
+                        <p>• <strong>माध्य (Mean):</strong> सभी प्रेक्षणों का योग ÷ प्रेक्षणों की कुल संख्या।</p>
+                        <p>• <strong>माध्यिका (Median ★):</strong> पहले आँकड़ों को <em>आरोही (बढ़ते) क्रम</em> में सजाएँ। विषम $n$ के लिए $\frac{n+1}{2}$ वाँ पद; सम $n$ के लिए बीच के दोनों पदों का औसत।</p>
+                        <p>• <strong>बहुलक (Mode):</strong> जो संख्या सबसे अधिक बार आए। <strong>अनुभवजन्य संबंध ★:</strong> <code>बहुलक = 3(माध्यिका) − 2(माध्य)</code>।</p>
+                    </div>
+                    <div class="bg-cyan-50/70 p-4 rounded-xl border border-cyan-200 space-y-1.5">
+                        <p>• <strong>आलेख:</strong> <em>दंड आरेख</em> (असतत डेटा), <em>आयतचित्र (Histogram)</em> (सतत वर्ग अंतराल — स्तंभ सटे होते हैं), <em>पाई चार्ट</em> (कुल कोण $360^\circ$, अतः $\text{केंद्रीय कोण} = \frac{\text{भाग}}{\text{कुल}} \times 360^\circ$)।</p>
+                        <p>• <strong>प्रायिकता (Probability):</strong> $P(E) = \frac{\text{अनुकूल परिणाम}}{\text{कुल संभावित परिणाम}}$। प्रायिकता हमेशा $0 \le P(E) \le 1$ होती है। पासा फेंकने पर कुल परिणाम 6; 2 सिक्के उछालने पर 4 (HH, HT, TH, TT); 52 पत्तों की गड्डी में 4 इक्के, 26 लाल/काले।</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== MATH PEDAGOGY (10 MARKS) ==================== -->
+        <section id="sec_PEDAGOGY" class="note-section space-y-5">
+            <div class="bg-gradient-to-r from-indigo-800 to-purple-900 text-white p-5 rounded-2xl shadow-md">
+                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">भाग 2 • पेडागोजी (10 प्रश्न)</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-1">गणित का शिक्षणशास्त्र (Mathematics Pedagogy — सभी 7 आधिकारिक टॉपिक)</h2>
+            </div>
+
+            <article id="math-p1" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-1.5">1. गणित की प्रकृति (Nature of Mathematics)</h3>
+                <p>• गणित केवल गणनाओं का विषय नहीं, बल्कि <strong>तार्किक, अमूर्त, पदानुक्रमित (Hierarchical), सटीक और सार्वभौमिक</strong> विज्ञान है। (गैलीलियो: <em>"गणित वह भाषा है जिसमें ईश्वर ने ब्रह्मांड लिखा है।"</em>; रोजर बेकन: <em>"गणित सभी विज्ञानों का सिंहद्वार व कुंजी है।"</em>)</p>
+                <p>• इसकी प्रकृति <strong>अमूर्त (Abstract)</strong> है (जिसे हम मूर्त वस्तुओं से समझना शुरू करते हैं) और यह <strong>निगमनात्मक व आगमनात्मक</strong> दोनों तर्कों का उपयोग करता है। इसके निष्कर्ष वस्तुनिष्ठ व सर्वमान्य होते हैं।</p>
+            </article>
+
+            <article id="math-p2" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-1.5">2. पाठ्यचर्या में गणित का स्थान (NCF 2005 — संकीर्ण बनाम उच्च लक्ष्य ★)</h3>
+                <p>• <strong>NCF 2005 के अनुसार गणित शिक्षण के दो लक्ष्य (अति-महत्वपूर्ण):</strong><br>
+                1. <strong>संकीर्ण लक्ष्य (Narrow Aim):</strong> संख्यात्मक क्षमता, मापन, प्रतिशत व रोजमर्रा के हिसाब-किताब से जुड़े 'उपयोगी' कौशल विकसित करना।<br>
+                2. <strong>उच्च लक्ष्य (Higher Aim ★):</strong> बच्चे के विचार संसाधनों का <strong>'गणितीयकरण' (Mathematisation of the child's thought processes)</strong> करना — अर्थात् तार्किक ढंग से सोचना, अमूर्तनों को संभालना और समस्या-समाधान की प्रवृत्ति विकसित करना।</p>
+                <p>• <strong>महान महत्वाकांक्षी, सुसंगत व महत्वपूर्ण गणित:</strong> कोठारी आयोग ने कक्षा 10 तक गणित को अनिवार्य सामान्य शिक्षा का अंग बनाया। उच्च प्राथमिक स्तर पर अंकगणित से बीजगणित और औपचारिक प्रमाण की ओर संक्रमण होता है।</p>
+            </article>
+
+            <article id="math-p3" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-1.5">3. गणित की भाषा (Language of Mathematics)</h3>
+                <p>• गणित की अपनी संक्षिप्त, सटीक व सार्वभौमिक भाषा है जिसके मुख्य अंग हैं — <strong>पद/संकल्पना, प्रत्यय, सूत्र, सिद्धांत व चिह्न/प्रतीक</strong> ($=, \neq, <, >, \perp, \parallel, \pi, \Delta$)।</p>
+                <p>• <strong>गणितीय संचार के 4 स्तर:</strong> 1. रोजमर्रा की भाषा → 2. गणितीय स्थिति की भाषा (शब्द समस्या) → 3. गणितीय समस्या समाधान की भाषा → 4. प्रतीकात्मक भाषा। शब्द समस्याओं (Word Problems) में बच्चे अक्सर भाषा की जटिलता के कारण फंसते हैं, न कि गणना के कारण।</p>
+            </article>
+
+            <article id="math-p4" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-1.5">4. सामुदायिक गणित (Community Mathematics)</h3>
+                <p>• विद्यालय से बाहर समुदाय व दैनिक जीवन में उपयोग होने वाला गणित — जैसे बाजार में लेन-देन, ब्याज, बैंक, किसान द्वारा खेत का क्षेत्रफल व बीज की मात्रा निकालना, दर्जी/बढ़ई द्वारा नाप-जोख, पारंपरिक माप।</p>
+                <p>• सामुदायिक गणित पढ़ाने से बच्चे में सामाजिक उपयोगिता, ईमानदारी, बचत व जीवन-कौशल विकसित होते हैं और गणित भय दूर होता है।</p>
+            </article>
+
+            <article id="math-p5" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-1.5">5. गणित में मूल्यांकन, जॉर्ज पोल्या एवं वैन हीले का ज्यामितीय चिंतन मॉडल ★</h3>
+                <p>• <strong>वैन हीले का ज्यामितीय चिंतन सिद्धांत (Van Hiele Model — 5 स्तर 0 से 4 ★ 1 प्रश्न पक्का):</strong><br>
+                • <em>स्तर 0 (चाक्षुषीकरण / Visualisation):</em> दिखावट के आधार पर पहचान ("यह समोसा त्रिभुज जैसा है, दरवाजा आयत जैसा है")।<br>
+                • <em>स्तर 1 (विश्लेषण / Analysis):</em> गुणों के आधार पर पहचानना ("वर्ग की 4 भुजाएँ बराबर व कोण $90^\circ$ हैं")।<br>
+                • <em>स्तर 2 (अनौपचारिक निगमन / संबंध):</em> आकृतियों के गुणों में संबंध बनाना ("सभी वर्ग आयत होते हैं")।<br>
+                • <em>स्तर 3 (औपचारिक निगमन / Deduction):</em> प्रमेय व स्वयंसिद्धों (Axioms) द्वारा औपचारिक उपपत्ति लिखना (उच्च प्राथमिक/माध्यमिक स्तर)।<br>
+                • <em>स्तर 4 (दृढ़ता / Rigour):</em> अमूर्त ज्यामितीय प्रणालियों का विश्लेषण।</p>
+                <p>• <strong>जॉर्ज पोल्या के समस्या-समाधान के 4 सोपान:</strong> 1. समस्या को समझना → 2. योजना बनाना → 3. योजना का क्रियान्वयन → 4. पुनः जांचना (Look Back)। मूल्यांकन में <em>गणितीय सोच, तर्क व प्रक्रिया</em> का आकलन करना चाहिए, न कि केवल अंतिम उत्तर का।</p>
+            </article>
+
+            <article id="math-p6" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-1.5">6. उपचारात्मक शिक्षण (Remedial Teaching in Mathematics)</h3>
+                <p>• पहले <strong>निदानात्मक परीक्षण (Diagnostic Test)</strong> द्वारा यह पता लगाया जाता है कि बच्चा किस अवधारणा में अटक रहा है (जैसे 'हासिल वाला घटाव', 'भिन्न के हर जोड़ देना', या 'ऋणात्मक पूर्णांक')।</p>
+                <p>• फिर <strong>उपचारात्मक शिक्षण</strong> में <em>मूर्त TLM सामग्री</em> (जियोबोर्ड, टैंग्राम, डाइन्स ब्लॉक, फ्रैक्शन किट, ग्राफ पेपर, गिनतारा) का उपयोग कर अवधारणा को शून्य से पुनः स्पष्ट किया जाता है।</p>
+            </article>
+
+            <article id="math-p7" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="text-base sm:text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-1.5">7. गणित शिक्षण की समस्याएँ एवं सामान्य त्रुटियाँ (Problems &amp; Errors)</h3>
+                <p>• <strong>गणित भय व विफलता के कारण:</strong> संचयी प्रकृति (यदि पिछला आधार कमजोर है तो आगे समझ नहीं आता), रटने वाली यांत्रिक विधियाँ (बिना समझे सूत्र थोपना), प्रतीकों की अमूर्तता, जेंडर रूढ़िवादिता ("लड़कियाँ गणित में कमजोर होती हैं" — मिथक!), तथा कक्षा में पर्याप्त संवाद की कमी।</p>
+                <p>• <strong>सामान्य त्रुटियों का विश्लेषण ★:</strong> यदि बच्चा $\frac{1}{2} + \frac{1}{3} = \frac{2}{5}$ लिखता है, तो उसने <em>पूर्ण संख्याओं के जोड़ के नियम को भिन्नों पर अति-सामान्यीकृत (Over-generalised)</em> कर दिया है — इसे डांटने के बजाय भिन्न पट्टी/वृत्त मॉडल से 'समान हर' की समझ देकर सुधारना चाहिए।</p>
+            </article>
+        </section>
+
+        <!-- ==================== QUIZ (12 MCQs) ==================== -->
+        <section id="sec_QUIZ" class="note-section space-y-5">
+            <div class="bg-gradient-to-r from-slate-900 to-cyan-950 text-white p-5 rounded-2xl shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">Practice Test</span>
+                    <h2 class="text-xl font-extrabold mt-1">🎯 गणित अभ्यास क्विज़ (12 CTET स्तर के प्रश्न)</h2>
+                </div>
+                <div id="quizScore" class="bg-white/10 border border-white/20 px-4 py-2 rounded-xl text-sm font-extrabold text-amber-300">स्कोर: 0 / 12</div>
+            </div>
+            <div id="quizContainer" class="space-y-4"></div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 text-center border-t border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>CBSE CTET Paper-II — गणित (Mathematics) संपूर्ण नोट्स एवं क्विज़</div>
+            <div class="flex items-center gap-4">
+                <a href="ctet_paper2_science_notes.html" class="text-emerald-400 hover:underline font-bold">🔬 विज्ञान नोट्स ➔</a>
+                <a href="ctet_paper2_syllabus.html" class="text-slate-300 hover:underline">📋 आधिकारिक सिलेबस</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sec) {
+            const sections = ['CONTENT', 'PEDAGOGY', 'QUIZ'];
+            ['ALL', ...sections].forEach(t => {
+                const btn = document.getElementById('tab_' + t);
+                if (btn) btn.classList.toggle('active', t === sec);
+            });
+            sections.forEach(s => {
+                const el = document.getElementById('sec_' + s);
+                if (el) el.classList.toggle('hidden', sec !== 'ALL' && sec !== s);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function filterTopics() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (q) ['CONTENT', 'PEDAGOGY'].forEach(s => document.getElementById('sec_' + s).classList.remove('hidden'));
+            document.querySelectorAll('.topic-card').forEach(card => {
+                card.classList.toggle('hidden', q && !card.innerText.toLowerCase().includes(q));
+            });
+        }
+
+        const questions = [
+            { q: "1. एक बहुभुज के सभी अंतःकोणों का योग 1080° है। इस बहुभुज में भुजाओं की संख्या क्या होगी?", opts: ["6", "7", "8", "9"], ans: 2, exp: "(n - 2) × 180° = 1080° ⇒ n - 2 = 6 ⇒ n = 8 (अष्टभुज)।" },
+            { q: "2. किसी घनाभ (या बहुफलक) में फलकों (F) की संख्या 7 और किनारों (E) की संख्या 15 है, तो शीर्षों (V) की संख्या क्या होगी?", opts: ["8", "10", "12", "14"], ans: 1, exp: "यूलर सूत्र: F + V - E = 2 ⇒ 7 + V - 15 = 2 ⇒ V = 10।" },
+            { q: "3. दो संख्याओं का LCM 192 और HCF 16 है। यदि एक संख्या 48 है, तो दूसरी संख्या क्या होगी?", opts: ["32", "64", "72", "96"], ans: 1, exp: "पहली × दूसरी = LCM × HCF ⇒ 48 × x = 192 × 16 ⇒ x = 64।" },
+            { q: "4. यदि किसी आँकड़े का माध्य 20 और माध्यिका 22 है, तो उसका बहुलक (Mode) कितना होगा?", opts: ["24", "26", "28", "18"], ans: 1, exp: "बहुलक = 3(माध्यिका) - 2(माध्य) = 3(22) - 2(20) = 66 - 40 = 26।" },
+            { q: "5. निम्नलिखित में से किस आकृति में एक भी सममित रेखा (Line of Symmetry) नहीं होती?", opts: ["समबाहु त्रिभुज", "समचतुर्भुज", "समांतर चतुर्भुज", "समद्विबाहु समलंब"], ans: 2, exp: "समांतर चतुर्भुज (Parallelogram) में 0 सममित रेखाएँ होती हैं (केवल घूर्णन सममिति कोटि 2 होती है)।" },
+            { q: "6. एक बेलन की त्रिज्या दोगुनी और ऊँचाई आधी कर दी जाए, तो उसके आयतन पर क्या प्रभाव पड़ेगा?", opts: ["आधा हो जाएगा", "समान रहेगा", "दोगुना हो जाएगा", "चार गुना हो जाएगा"], ans: 2, exp: "नया आयतन = π(2r)²(h/2) = π(4r²)(h/2) = 2(πr²h), अर्थात दोगुना।" },
+            { q: "7. यदि x + 1/x = 5 हो, तो x² + 1/x² का मान क्या होगा?", opts: ["25", "27", "23", "21"], ans: 2, exp: "शॉर्टकट: k² - 2 = 5² - 2 = 25 - 2 = 23।" },
+            { q: "8. निम्नलिखित में से कौन-सी संख्या 11 से पूर्णतः विभाज्य है?", opts: ["45678", "54329", "61809", "72435"], ans: 2, exp: "61809 में: विषम स्थान (6+8+9 = 23) और सम स्थान (1+0 = 1) का अंतर = 23 - 1 = 22 (11 का गुणज)।" },
+            { q: "9. NCF 2005 के अनुसार, विद्यालयी गणित शिक्षा का 'उच्च लक्ष्य' (Higher Aim) क्या है?", opts: ["पहाड़े और सूत्र कंठस्थ कराना", "बच्चे की विचार प्रक्रिया का गणितीयकरण करना", "प्रतियोगी परीक्षाओं के लिए तैयार करना", "केवल अंकगणितीय गणना तेज करना"], ans: 1, exp: "NCF 2005: संकीर्ण लक्ष्य संख्यात्मक कौशल है, जबकि उच्च लक्ष्य 'बच्चे के विचारों का गणितीयकरण' (Mathematisation) है।" },
+            { q: "10. वैन हीले के ज्यामितीय चिंतन सिद्धांत के किस स्तर पर बच्चा आकृतियों को उनकी समग्र दिखावट (जैसे 'चूड़ी वृत्त है') के आधार पर पहचानता है?", opts: ["स्तर 0: चाक्षुषीकरण (Visualisation)", "स्तर 1: विश्लेषण", "स्तर 2: अनौपचारिक निगमन", "स्तर 3: औपचारिक निगमन"], ans: 0, exp: "वैन हीले के स्तर 0 (Visualisation) में बच्चा आकृतियों को गुणों से नहीं, बल्कि बाहरी दिखावट से पहचानता है।" },
+            { q: "11. एक छात्र 1/2 + 1/3 = 2/5 लिखता है। यह त्रुटि किस बात का संकेत है?", opts: ["छात्र आलसी है", "पूर्ण संख्याओं के जोड़ नियम का भिन्नों पर अति-सामान्यीकरण", "छात्र को गिनती नहीं आती", "शिक्षक ने पर्याप्त दंड नहीं दिया"], ans: 1, exp: "बच्चे ने अंश-अंश और हर-हर को सीधे पूर्ण संख्याओं की तरह जोड़ दिया, जो तुल्य भिन्न की अवधारणा न समझने को दर्शाता है।" },
+            { q: "12. 3D आकृतियों के आयतन और पृष्ठीय क्षेत्रफल की समझ के लिए निम्नलिखित में से कौन-सा TLM सर्वाधिक उपयुक्त है?", opts: ["जियोबोर्ड", "इकाई घन (Unit Cubes) व नेट (Nets)", "गिनतारा", "टेनग्राम"], ans: 1, exp: "इकाई घन व खुलने वाले जाल (Nets) 3D ठोस के आयतन व फलकों के क्षेत्रफल को मूर्त रूप से दिखाते हैं।" }
+        ];
+
+        let score = 0;
+        const answered = new Set();
+        const qc = document.getElementById('quizContainer');
+        questions.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3";
+            card.innerHTML = `<div class="font-bold text-sm sm:text-base text-slate-900">${item.q}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                    ${item.opts.map((o, oi) => `<button onclick="checkAns(${idx},${oi},this)" class="opt-btn-${idx} text-left p-3 rounded-xl border border-slate-200 hover:bg-cyan-50 transition font-medium">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}
+                </div>
+                <div id="exp-${idx}" class="hidden text-xs sm:text-sm p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950"></div>`;
+            qc.appendChild(card);
+        });
+
+        function checkAns(qi, oi, btn) {
+            if (answered.has(qi)) return;
+            answered.add(qi);
+            const item = questions[qi];
+            const btns = document.querySelectorAll('.opt-btn-' + qi);
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.ans) b.classList.add('bg-emerald-100', 'border-emerald-500', 'font-bold');
+            });
+            if (oi === item.ans) {
+                score++;
+                document.getElementById('quizScore').innerText = `स्कोर: ${score} / ${questions.length}`;
+            } else {
+                btn.classList.add('bg-rose-100', 'border-rose-500');
+            }
+            const exp = document.getElementById('exp-' + qi);
+            exp.innerHTML = `<strong>${oi === item.ans ? '✅ सही उत्तर!' : '❌ गलत उत्तर!'}</strong> ${item.exp}`;
+            exp.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

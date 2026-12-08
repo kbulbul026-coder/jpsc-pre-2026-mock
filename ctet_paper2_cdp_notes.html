@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTET Paper-II CDP — संपूर्ण टॉपिक-वार विस्तृत नोट्स (30 अंक)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .nav-tab.active {
+            background-color: #fbbf24;
+            color: #0f172a;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35);
+        }
+        .topic-card { scroll-margin-top: 135px; }
+        @media print {
+            .no-print { display: none !important; }
+            .note-section { display: block !important; }
+            .topic-card { break-inside: avoid; box-shadow: none !important; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="bg-gradient-to-r from-teal-950 via-emerald-950 to-slate-900 text-white shadow-xl sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">खंड 1 • अनिवार्य</span>
+                    <span class="bg-teal-800 text-teal-100 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-teal-600">कक्षा VI–VIII (11–14 वर्ष)</span>
+                    <span class="bg-emerald-600/80 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">22 टॉपिक • 30 अंक</span>
+                </div>
+                <h1 class="text-lg sm:text-2xl font-extrabold mt-1 tracking-tight">🧠 बाल विकास एवं शिक्षणशास्त्र (CDP) — संपूर्ण टॉपिक-वार नोट्स</h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="relative flex-grow sm:flex-grow-0">
+                    <input type="text" id="searchInput" oninput="filterTopics()" placeholder="टॉपिक खोजें (पियाजे, ZPD, गार्डनर, ब्लूम)..." class="w-full sm:w-64 pl-9 pr-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder-teal-200 focus:outline-none focus:bg-white focus:text-slate-900 transition">
+                    <span class="absolute left-3 top-2 text-teal-200 text-xs">🔍</span>
+                </div>
+                <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-3 py-2 rounded-xl shadow transition">🖨️ PDF / प्रिंट</button>
+                <a href="ctet_paper2_cdp_master.html" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3 py-2 rounded-xl transition">🎯 CDP क्विज़</a>
+                <a href="ctet_paper2_syllabus.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs px-3 py-2 rounded-xl transition">← सिलेबस</a>
+            </div>
+        </div>
+        <div class="bg-slate-950/90 border-t border-teal-800/80">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto">
+                <button onclick="showSection('ALL')" id="tab_ALL" class="nav-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-teal-100 hover:bg-white/10 shrink-0">📚 सभी 22 टॉपिक</button>
+                <button onclick="showSection('A')" id="tab_A" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-teal-100 hover:bg-white/10 shrink-0">🌱 (A) बाल विकास (12 टॉपिक • 15 अंक)</button>
+                <button onclick="showSection('B')" id="tab_B" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-teal-100 hover:bg-white/10 shrink-0">🤝 (B) समावेशी शिक्षा (3 टॉपिक • 5 अंक)</button>
+                <button onclick="showSection('C')" id="tab_C" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-teal-100 hover:bg-white/10 shrink-0">💡 (C) अधिगम व शिक्षणशास्त्र (7 टॉपिक • 10 अंक)</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-grow space-y-8">
+
+        <!-- QUICK TOPIC INDEX -->
+        <section class="bg-white border border-teal-200 rounded-2xl p-4 sm:p-5 shadow-sm no-print">
+            <h2 class="text-sm sm:text-base font-extrabold text-teal-950 mb-3">📌 आधिकारिक पाठ्यक्रम त्वरित अनुक्रमणिका (किसी भी टॉपिक पर सीधे जाएँ):</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <div class="bg-teal-50/70 p-3 rounded-xl border border-teal-200 space-y-1">
+                    <div class="font-extrabold text-teal-900 mb-1">(A) बाल विकास (15 अंक)</div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <a href="#cdp-a1" class="px-2 py-0.5 bg-white border border-teal-300 rounded-md hover:bg-teal-600 hover:text-white">A1. विकास व अधिगम</a>
+                        <a href="#cdp-a2" class="px-2 py-0.5 bg-white border border-teal-300 rounded-md hover:bg-teal-600 hover:text-white">A2. विकास के सिद्धांत</a>
+                        <a href="#cdp-a3" class="px-2 py-0.5 bg-white border border-teal-300 rounded-md hover:bg-teal-600 hover:text-white">A3. आनुवंशिकता व वातावरण</a>
+                        <a href="#cdp-a4" class="px-2 py-0.5 bg-white border border-teal-300 rounded-md hover:bg-teal-600 hover:text-white">A4. समाजीकरण</a>
+                        <a href="#cdp-a5" class="px-2 py-0.5 bg-white border border-teal-300 rounded-md hover:bg-teal-600 hover:text-white">A5. पियाजे-कोहलबर्ग-वायगोत्स्की</a>
+                        <a href="#cdp-a6" class="px-2 py-0.5 bg-white border border-teal-300 rounded-md hover:bg-teal-600 hover:text-white">A6. बाल-केंद्रित व प्रगतिशील शिक्षा</a>
+                        <a href="#cdp-a7" class="px-2 py-0.5 bg-white border border-teal-300 rounded-md hover:bg-teal-600 hover:text-white">A7. बुद्धि व बहु-बुद्धि</a>
+                        <a href="#cdp-a8" class="px-2 py-0.5 bg-white border border-teal-300 rounded-md hover:bg-teal-600 hover:text-white">A8. भाषा और चिंतन</a>
+                        <a href="#cdp-a9" class="px-2 py-0.5 bg-white border border-teal-300 rounded-md hover:bg-teal-600 hover:text-white">A9. लिंग (Gender)</a>
+                        <a href="#cdp-a10" class="px-2 py-0.5 bg-white border border-teal-300 rounded-md hover:bg-teal-600 hover:text-white">A10. वैयक्तिक भिन्नताएँ</a>
+                        <a href="#cdp-a11" class="px-2 py-0.5 bg-white border border-teal-300 rounded-md hover:bg-teal-600 hover:text-white">A11. आकलन व CCE</a>
+                        <a href="#cdp-a12" class="px-2 py-0.5 bg-white border border-teal-300 rounded-md hover:bg-teal-600 hover:text-white">A12. उपयुक्त प्रश्न निर्माण</a>
+                    </div>
+                </div>
+                <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-200 space-y-1">
+                    <div class="font-extrabold text-indigo-900 mb-1">(B) समावेशी शिक्षा (5 अंक)</div>
+                    <div class="flex flex-col gap-1.5">
+                        <a href="#cdp-b1" class="px-2 py-1 bg-white border border-indigo-300 rounded-md hover:bg-indigo-600 hover:text-white">B1. वंचित, अलाभान्वित एवं विविध पृष्ठभूमि के शिक्षार्थी</a>
+                        <a href="#cdp-b2" class="px-2 py-1 bg-white border border-indigo-300 rounded-md hover:bg-indigo-600 hover:text-white">B2. अधिगम कठिनाइयाँ, क्षति, RTE 2009, RPWD 2016 व NEP 2020</a>
+                        <a href="#cdp-b3" class="px-2 py-1 bg-white border border-indigo-300 rounded-md hover:bg-indigo-600 hover:text-white">B3. प्रतिभाशाली, सृजनात्मक एवं विशेष रूप से सक्षम शिक्षार्थी</a>
+                    </div>
+                </div>
+                <div class="bg-amber-50/70 p-3 rounded-xl border border-amber-200 space-y-1">
+                    <div class="font-extrabold text-amber-900 mb-1">(C) अधिगम एवं शिक्षणशास्त्र (10 अंक)</div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <a href="#cdp-c1" class="px-2 py-0.5 bg-white border border-amber-300 rounded-md hover:bg-amber-600 hover:text-white">C1. सोच व असफलता</a>
+                        <a href="#cdp-c2" class="px-2 py-0.5 bg-white border border-amber-300 rounded-md hover:bg-amber-600 hover:text-white">C2. शिक्षण-अधिगम प्रक्रियाएँ</a>
+                        <a href="#cdp-c3" class="px-2 py-0.5 bg-white border border-amber-300 rounded-md hover:bg-amber-600 hover:text-white">C3. समस्या-समाधानकर्ता व अन्वेषक</a>
+                        <a href="#cdp-c4" class="px-2 py-0.5 bg-white border border-amber-300 rounded-md hover:bg-amber-600 hover:text-white">C4. वैकल्पिक अवधारणाएँ व त्रुटियाँ</a>
+                        <a href="#cdp-c5" class="px-2 py-0.5 bg-white border border-amber-300 rounded-md hover:bg-amber-600 hover:text-white">C5. संज्ञान और संवेग</a>
+                        <a href="#cdp-c6" class="px-2 py-0.5 bg-white border border-amber-300 rounded-md hover:bg-amber-600 hover:text-white">C6. अभिप्रेरणा और अधिगम</a>
+                        <a href="#cdp-c7" class="px-2 py-0.5 bg-white border border-amber-300 rounded-md hover:bg-amber-600 hover:text-white">C7. व्यक्तिगत व पर्यावरणीय कारक</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== UNIT A ==================== -->
+        <section id="sec_A" class="note-section space-y-6">
+            <div class="bg-gradient-to-r from-teal-800 to-emerald-900 text-white p-5 rounded-2xl shadow-md">
+                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">इकाई (A) • 15 प्रश्न</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-1">बाल विकास — उच्च प्राथमिक विद्यालय के बालक: 11 से 14 वर्ष (किशोरावस्था का आरंभ)</h2>
+            </div>
+
+            <!-- A1 -->
+            <article id="cdp-a1" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                    <h3 class="text-lg font-extrabold text-teal-950">टॉपिक A1. विकास की अवधारणा और अधिगम से इसका संबंध (Concept of Development &amp; Relationship with Learning)</h3>
+                    <span class="text-xs font-bold bg-teal-100 text-teal-900 px-2.5 py-1 rounded-full shrink-0">अति-महत्वपूर्ण</span>
+                </div>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-3 leading-relaxed">
+                    <p><strong>1. विकास (Development) का अर्थ:</strong> विकास एक जीवनपर्यंत चलने वाली, क्रमिक, प्रगतिशील एवं सुव्यवस्थित प्रक्रिया है जो <strong>गर्भाधान से लेकर मृत्यु तक (Womb to Tomb)</strong> चलती है। इसमें केवल शारीरिक बदलाव ही नहीं, बल्कि मानसिक, संवेगात्मक, सामाजिक और नैतिक परिपक्वता भी शामिल होती है।</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs sm:text-sm border-collapse border border-slate-200">
+                            <thead class="bg-teal-900 text-white">
+                                <tr><th class="p-2.5 border text-left">आधार</th><th class="p-2.5 border text-left">वृद्धि (Growth)</th><th class="p-2.5 border text-left">विकास (Development)</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white"><td class="p-2.5 border font-bold">प्रकृति</td><td class="p-2.5 border">केवल मात्रात्मक / परिमाणात्मक (Quantitative) — ऊँचाई, वजन, आकार।</td><td class="p-2.5 border">मात्रात्मक व गुणात्मक (Qualitative) दोनों — कार्यक्षमता व व्यवहार में सुधार।</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2.5 border font-bold">समय सीमा</td><td class="p-2.5 border">एक निश्चित आयु (परिपक्वता / लगभग 18–20 वर्ष) पर रुक जाती है।</td><td class="p-2.5 border">निरंतर (गर्भ से कब्र तक) चलने वाली प्रक्रिया।</td></tr>
+                                <tr class="bg-white"><td class="p-2.5 border font-bold">मापन</td><td class="p-2.5 border">सीधे मापा जा सकता है (सेमी, किग्रा में)।</td><td class="p-2.5 border">सीधे मापना कठिन; अवलोकन एवं व्यवहार से आकलन।</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2.5 border font-bold">संबंध</td><td class="p-2.5 border">वृद्धि विकास का ही एक छोटा भाग (संकीर्ण) है।</td><td class="p-2.5 border">व्यापक अवधारणा; वृद्धि के बिना भी विकास संभव है।</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-teal-50/70 p-4 rounded-xl border border-teal-200 space-y-1.5">
+                            <h4 class="font-extrabold text-teal-950">विकास के 4 प्रमुख आयाम (P-C-S-E):</h4>
+                            <p>• <strong>शारीरिक एवं गामक विकास (Physical &amp; Motor):</strong> स्थूल गामक कौशल (Gross Motor — दौड़ना, कूदना, तैरना) पहले विकसित होते हैं और सूक्ष्म गामक कौशल (Fine Motor — लिखना, चित्र बनाना, सुई में धागा डालना) बाद में।</p>
+                            <p>• <strong>संज्ञानात्मक विकास (Cognitive):</strong> सोचना, तर्क, स्मृति, समस्या-समाधान। 11–14 वर्ष में अमूर्त चिंतन शुरू होता है।</p>
+                            <p>• <strong>सामाजिक व नैतिक (Social &amp; Moral):</strong> मित्र-समूह (Peer Group), सहयोग, नियम।</p>
+                            <p>• <strong>संवेगात्मक (Emotional):</strong> भावनाओं पर नियंत्रण, सहानुभूति, पहचान का संकट।</p>
+                        </div>
+                        <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200 space-y-1.5">
+                            <h4 class="font-extrabold text-amber-950">अधिगम (Learning) से विकास का संबंध ★:</h4>
+                            <p>• <strong>अधिगम का अर्थ:</strong> अभ्यास एवं अनुभव के परिणामस्वरूप व्यवहार में होने वाला <em>अपेक्षाकृत स्थायी परिवर्तन</em> (परिपक्वता, थकान या नशे से आया अस्थायी बदलाव अधिगम नहीं है)।</p>
+                            <p>• <strong>परस्पर निर्भरता:</strong> विकास और अधिगम एक-दूसरे से गहराई से जुड़े हैं (अंतःसंबंधित)। परिपक्वता (Maturation) अधिगम के लिए तत्परता देती है, जबकि अधिगम विकास को नई दिशा व गति प्रदान करता है।</p>
+                            <p>• <strong>वायगोत्स्की का मत:</strong> अधिगम विकास से पहले चलता है (Learning leads development)। <strong>पियाजे का मत:</strong> विकास अधिगम से पहले चलता है (संज्ञानात्मक परिपक्वता के बाद ही सीखना होता है)।</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- A2 -->
+            <article id="cdp-a2" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-teal-950 border-b border-slate-200 pb-2">टॉपिक A2. बालकों के विकास के सिद्धांत (Principles of Child Development)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <p><strong>1. निरंतरता का सिद्धांत (Principle of Continuity):</strong> विकास कभी न रुकने वाली प्रक्रिया है (गर्भ से मृत्यु तक), यद्यपि इसकी गति कभी तेज (शैशवावस्था व किशोरावस्था) तो कभी धीमी (बाल्यावस्था) होती है।</p>
+                        <p><strong>2. विकास की दिशा का सिद्धांत ★ (Directional Principles):</strong><br>
+                        • <em>शीर्षगामी / मस्तकाधोमुखी (Cephalocaudal):</em> विकास <strong>सिर से पैर (Head to Toe)</strong> की ओर होता है (शिशु पहले सिर संभालता है, फिर बैठता है, फिर चलता है)।<br>
+                        • <em>अधोगामी / समीप-दूराभिमुख (Proximodistal):</em> विकास शरीर के <strong>केंद्र/रीढ़ की हड्डी से बाहर/छोरों (Center to Periphery)</strong> की ओर होता है (पहले कंधे व बाजू पर नियंत्रण, फिर कलाई व उंगलियों पर)।</p>
+                        <p><strong>3. एकीकरण एवं विभेदीकरण (Integration &amp; Differentiation):</strong> बच्चा पहले पूरे शरीर/हाथ को हिलाता है, फिर विशिष्ट अंगों (उंगलियों) को अलग-अलग चलाना सीखता है और बाद में उन्हें एकीकृत कर लिखना/गेंद पकड़ना सीखता है।</p>
+                        <p><strong>4. सामान्य से विशिष्ट की ओर (General to Specific):</strong> शिशु पहले सामान्य प्रतिक्रिया (पूरे हाथ से वस्तु पकड़ना) करता है, फिर विशिष्ट (अंगूठे-तर्जनी से पकड़ना)।</p>
+                    </div>
+                    <div class="bg-teal-50/60 p-4 rounded-xl border border-teal-200 space-y-2">
+                        <p><strong>5. वर्तुलाकार बनाम रेखीय प्रगति ★ (Spiral vs Linear):</strong> विकास सीधी रेखा में नहीं, बल्कि <strong>वर्तुलाकार / चक्रीय (Spiral)</strong> गति से होता है — बच्चा आगे बढ़ता है, फिर रुककर पीछे की सीखी बातों को मजबूत करता है, तब आगे बढ़ता है।</p>
+                        <p><strong>6. समान प्रतिमान (Uniform Pattern) एवं वैयक्तिक भिन्नता (Individual Differences):</strong> सभी मानव शिशुओं में विकास का <strong>क्रम/प्रतिमान (Sequence)</strong> समान होता है (जैसे रेंगना → बैठना → चलना), लेकिन उसकी <strong>दर/गति (Rate)</strong> प्रत्येक बच्चे में भिन्न होती है।</p>
+                        <p><strong>7. अंतःसंबंध का सिद्धांत (Interrelation):</strong> शारीरिक, संज्ञानात्मक, सामाजिक व संवेगात्मक विकास परस्पर जुड़े हैं (जैसे अस्वस्थ शरीर से मानसिक एकाग्रता प्रभावित होती है)।</p>
+                        <p><strong>8. पूर्वानुमेयता (Predictability):</strong> बच्चे के विकास की दिशा और गति को देखते हुए उसकी भावी क्षमताओं का अनुमान लगाया जा सकता है।</p>
+                        <p><strong>9. आनुवंशिकता एवं वातावरण की अंतःक्रिया:</strong> विकास दोनों का गुणनफल ($D = H \times E$) है।</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- A3 -->
+            <article id="cdp-a3" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-teal-950 border-b border-slate-200 pb-2">टॉपिक A3. आनुवंशिकता एवं वातावरण का प्रभाव (Influence of Heredity &amp; Environment)</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-3">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-2">
+                            <h4 class="font-extrabold text-amber-950">आनुवंशिकता / प्रकृति (Heredity / Nature):</h4>
+                            <p>• माता-पिता व पूर्वजों से जीन्स (Genes) व गुणसूत्रों (23 जोड़े = 46 Chromosomes; 22 जोड़े ऑटोसोम, 23वाँ जोड़ा लिंग गुणसूत्र — XX महिला, XY पुरुष) के माध्यम से प्राप्त स्थिर गुण।</p>
+                            <p>• यह <strong>आँखों का रंग, त्वचा, बाल, शारीरिक संरचना, मूल बौद्धिक सीमा और कुछ आनुवंशिक रोग (जैसे हीमोफीलिया, वर्णांधता, डाउन सिंड्रोम - ट्राइसोमी 21)</strong> निर्धारित करती है।</p>
+                            <p>• यह विकास की <em>संभावित सीमा (Limit)</em> तय करती है और इसे बदला नहीं जा सकता (Static)।</p>
+                        </div>
+                        <div class="bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 space-y-2">
+                            <h4 class="font-extrabold text-emerald-950">वातावरण / पोषण (Environment / Nurture):</h4>
+                            <p>• गर्भ के भीतर से लेकर जन्म के बाद का संपूर्ण भौतिक, सामाजिक, सांस्कृतिक, आर्थिक एवं शैक्षिक परिवेश (पोषण, परिवार, विद्यालय, मित्र, मीडिया)।</p>
+                            <p>• वातावरण <strong>गतिशील (Dynamic)</strong> है; यह आनुवंशिकता से मिली क्षमताओं को निखारने या दबाने का काम करता है।</p>
+                            <p>• <strong>वुडवर्थ का सूत्र ★:</strong> <code>विकास = आनुवंशिकता × वातावरण (D = H × E)</code> — दोनों का संबंध <em>योगात्मक (+) नहीं बल्कि गुणात्मक (×)</em> है। दोनों की जटिल अंतःक्रिया से ही व्यक्तित्व बनता है।</p>
+                        </div>
+                    </div>
+                    <p class="bg-slate-100 p-3 rounded-xl border border-slate-300"><strong>📌 CTET परीक्षा मंत्र (प्रकृति बनाम पोषण विवाद):</strong> यदि विकल्प में पूछा जाए कि बुद्धि/व्यक्तित्व किसका परिणाम है, तो सही उत्तर हमेशा <strong>"आनुवंशिकता और वातावरण की जटिल अंतःक्रिया (Interaction)"</strong> होता है। जुड़वाँ बच्चों (Identical Twins) के अध्ययनों से भी सिद्ध हुआ है कि अलग-अलग वातावरण मिलने पर समान जीन्स वाले बच्चों के IQ और व्यक्तित्व में अंतर आ जाता है।</p>
+                </div>
+            </article>
+
+            <!-- A4 -->
+            <article id="cdp-a4" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-teal-950 border-b border-slate-200 pb-2">टॉपिक A4. समाजीकरण की प्रक्रियाएँ: सामाजिक विश्व और बालक (Socialization Processes)</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-3">
+                    <p><strong>समाजीकरण का अर्थ:</strong> वह आजीवन प्रक्रिया जिसके द्वारा बच्चा अपने समाज के मानदंडों, मूल्यों, रीति-रिवाजों, भाषा और व्यवहार के तरीकों को सीखकर समाज का क्रियाशील सदस्य बनता है।</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs sm:text-sm border-collapse border border-slate-200">
+                            <thead class="bg-teal-900 text-white">
+                                <tr><th class="p-2.5 border text-left">समाजीकरण की एजेंसी</th><th class="p-2.5 border text-left">प्रमुख संस्थाएँ (Agencies)</th><th class="p-2.5 border text-left">भूमिका व विशेषताएँ</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="p-2.5 border font-bold">प्राथमिक (Primary)</td><td class="p-2.5 border"><strong>परिवार (सबसे महत्वपूर्ण व प्रथम पाठशाला)</strong>, आस-पड़ोस (शुरुआती वर्षों में)</td><td class="p-2.5 border">अनौपचारिक, भावनात्मक जुड़ाव, प्रारंभिक भाषा, आदतें, लिंग भूमिका की पहली समझ।</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2.5 border font-bold">द्वितीयक / गौण (Secondary)</td><td class="p-2.5 border"><strong>विद्यालय (शिक्षक), मित्र-समूह (Peer Group), मीडिया, धर्म, खेल का मैदान, कानून</strong></td><td class="p-2.5 border">औपचारिक नियम, सहयोग, प्रतिस्पर्धा, लोकतांत्रिक मूल्य। <strong>11–14 वर्ष (किशोरावस्था) में मित्र-समूह सर्वाधिक प्रभावशाली</strong> हो जाता है।</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="bg-teal-50 p-3 rounded-xl border border-teal-200"><strong>★ समाजीकरण के प्रकार:</strong> 1. <em>प्राथमिक समाजीकरण</em> (शैशव/प्रारंभिक बाल्यावस्था में परिवार द्वारा), 2. <em>द्वितीयक समाजीकरण</em> (विद्यालय व समाज द्वारा), 3. <em>प्रत्याशित समाजीकरण (Anticipatory)</em> (भविष्य की भूमिका की तैयारी, जैसे शिक्षक बनने की ट्रेनिंग), 4. <em>पुनः समाजीकरण (Resocialization)</em> (पुराने व्यवहार छोड़कर नए परिवेश में ढलना)।<br>
+                    <strong>ब्रोनफेनब्रेनर का पारिस्थितिकीय सिद्धांत:</strong> सूक्ष्म मंडल (Microsystem — परिवार/स्कूल), मध्य मंडल (Mesosystem), बाह्य मंडल (Exosystem), वृहत् मंडल (Macrosystem — संस्कृति/कानून), घटक मंडल (Chronosystem — समय)।</p>
+                </div>
+            </article>
+
+            <!-- A5 -->
+            <article id="cdp-a5" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-teal-950 border-b border-slate-200 pb-2">टॉपिक A5. प्रमुख मनोवैज्ञानिक सिद्धांत एवं समालोचनात्मक परिप्रेक्ष्य (पियाजे, कोहलबर्ग, वायगोत्स्की)</h3>
+                <div class="space-y-4 text-xs sm:text-sm text-slate-700">
+                    <!-- Piaget -->
+                    <div class="bg-teal-50/70 p-4 rounded-xl border border-teal-200 space-y-2">
+                        <h4 class="font-extrabold text-base text-teal-950">(1) जीन पियाजे (Jean Piaget — संज्ञानात्मक विकास / संज्ञानात्मक रचनावाद):</h4>
+                        <p>पियाजे ने बच्चों को <strong>'नन्हा वैज्ञानिक' (Little Scientist)</strong> कहा जो सक्रिय रूप से अपने ज्ञान का निर्माण करते हैं। मुख्य संप्रत्यय: <strong>स्कीमा (Schema)</strong> = ज्ञान की मानसिक संरचना/पैकेट; <strong>आत्मसात्करण (Assimilation)</strong> = पुराने स्कीमा में नई जानकारी जोड़ना; <strong>समायोजन (Accommodation)</strong> = नई जानकारी के अनुसार पुराने स्कीमा में बदलाव करना; <strong>संतुलन (Equilibration)</strong> = दोनों के बीच संतुलन।</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs border-collapse border border-teal-300 bg-white">
+                                <thead class="bg-teal-800 text-white">
+                                    <tr><th class="p-2 border">अवस्था (आयु)</th><th class="p-2 border">मुख्य विशेषताएँ व उपलब्धियाँ</th><th class="p-2 border">सीमाएँ / परीक्षा प्रश्न</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="p-2 border font-bold">1. संवेदी-गामक (0–2 वर्ष)</td><td class="p-2 border">इंद्रियों व गामक क्रियाओं से सीखना, अनुकरण, <strong>वस्तु स्थायित्व (Object Permanence)</strong> का विकास।</td><td class="p-2 border">लक्ष्य-निर्देशित व्यवहार।</td></tr>
+                                    <tr class="bg-teal-50/40"><td class="p-2 border font-bold">2. पूर्व-संक्रियात्मक (2–7 वर्ष)</td><td class="p-2 border">प्रतीकात्मक खेल, भाषा विकास, <strong>जीववाद (Animism)</strong>, <strong>अहं-केंद्रितता (Egocentrism)</strong>।</td><td class="p-2 border"><strong>अपलटावी गुण (Irreversibility)</strong>, <strong>केंद्रीकरण (Centration)</strong>, <strong>संरक्षण (Conservation)</strong> का अभाव।</td></tr>
+                                    <tr><td class="p-2 border font-bold">3. मूर्त संक्रियात्मक (7–11 वर्ष)</td><td class="p-2 border">तार्किक चिंतन (मूर्त वस्तुओं पर), <strong>संरक्षण</strong>, <strong>पर्यावरणीय पलटावी गुण (Reversibility)</strong>, <strong>वर्गीकरण (Classification)</strong>, <strong>क्रमबद्धता (Seriation)</strong>।</td><td class="p-2 border">केवल मूर्त/प्रत्यक्ष चीजों पर तर्क; अमूर्त चिंतन का अभाव।</td></tr>
+                                    <tr class="bg-amber-50"><td class="p-2 border font-bold">4. अमूर्त / औपचारिक संक्रियात्मक (11–15+ वर्ष) ★</td><td class="p-2 border"><strong>Paper-II (11–14 वर्ष) के लिए मुख्य:</strong> अमूर्त चिंतन, <strong>परिकल्पनात्मक-निगमनात्मक तर्क (Hypothetico-Deductive Reasoning)</strong>, वैज्ञानिक सोच, समायोज्य चिंतन।</td><td class="p-2 border">किशोर अहं-केंद्रितता (काल्पनिक दर्शक व व्यक्तिगत दंतकथा)।</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p><strong>समालोचना (Critique):</strong> पियाजे ने भाषा और संस्कृति/समाज की भूमिका को कम आंका; बच्चों की क्षमताओं को कमतर आंका (विशेषकर पूर्व-संक्रियात्मक अवस्था में); विकास को कठोर चरणों में बाँटा जबकि विकास क्रमिक भी हो सकता है।</p>
+                    </div>
+
+                    <!-- Kohlberg -->
+                    <div class="bg-indigo-50/70 p-4 rounded-xl border border-indigo-200 space-y-2">
+                        <h4 class="font-extrabold text-base text-indigo-950">(2) लॉरेंस कोहलबर्ग (Lawrence Kohlberg — नैतिक विकास सिद्धांत):</h4>
+                        <p>कोहलबर्ग ने <strong>'हाइंज की दुविधा' (Heinz Dilemma)</strong> जैसी नैतिक कहानियों के आधार पर नैतिक तर्क (Moral Reasoning) के <strong>3 स्तर (Levels) और 6 चरण (Stages)</strong> दिए:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div class="bg-white p-3 rounded-lg border border-indigo-200">
+                                <div class="font-bold text-indigo-900">1. पूर्व-पारंपरिक स्तर (4–10 वर्ष)</div>
+                                <p class="mt-1">• <strong>चरण 1 (दंड एवं आज्ञाकारिता):</strong> सजा से बचने के लिए नियम मानना।<br>• <strong>चरण 2 (साधनात्मक सापेक्षतावाद / जैसे को तैसा):</strong> "तुम मेरी मदद करो, मैं तुम्हारी करूँगा" (स्वार्थ)।</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-indigo-200">
+                                <div class="font-bold text-indigo-900">2. पारंपरिक स्तर (10–13+ वर्ष) ★</div>
+                                <p class="mt-1">• <strong>चरण 3 (अच्छा लड़का–अच्छी लड़की):</strong> दूसरों की प्रशंसा व स्वीकृति पाने के लिए अच्छा बनना।<br>• <strong>चरण 4 (सामाजिक व्यवस्था / कानून और व्यवस्था):</strong> नियमों व कर्तव्य का पालन इसलिए क्योंकि समाज चले।</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-indigo-200">
+                                <div class="font-bold text-indigo-900">3. उत्तर-पारंपरिक स्तर (13+ वर्ष)</div>
+                                <p class="mt-1">• <strong>चरण 5 (सामाजिक अनुबंध):</strong> नियम मानव कल्याण के लिए हैं; गलत होने पर बदले जा सकते हैं।<br>• <strong>चरण 6 (सार्वभौमिक नैतिक सिद्धांत):</strong> अंतरात्मा, न्याय व मानवाधिकार (कानून से भी ऊपर — जैसे गांधीजी/हाइंज)।</p>
+                            </div>
+                        </div>
+                        <p><strong>समालोचना (कैरोल गिलिगन / Carol Gilligan ★):</strong> गिलिगन ने कहा कि कोहलबर्ग का सिद्धांत <em>पुरुष-केंद्रित (Gender Biased)</em> है क्योंकि उन्होंने केवल लड़कों पर शोध किया। पुरुष 'न्याय की नैतिकता' (Morality of Justice) को महत्व देते हैं जबकि महिलाएँ <strong>'देखभाल की नैतिकता' (Ethics of Care)</strong> को प्राथमिकता देती हैं। सांस्कृतिक पूर्वाग्रह की भी आलोचना हुई।</p>
+                    </div>
+
+                    <!-- Vygotsky -->
+                    <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 space-y-2">
+                        <h4 class="font-extrabold text-base text-emerald-950">(3) लेव वायगोत्स्की (Lev Vygotsky — सामाजिक-सांस्कृतिक सिद्धांत / सामाजिक रचनावाद):</h4>
+                        <p>बच्चा ज्ञान का निर्माण <strong>सामाजिक अंतःक्रिया (Social Interaction), संस्कृति (Culture) और भाषा (Language)</strong> के माध्यम से करता है।</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>समीपस्थ विकास का क्षेत्र (ZPD — Zone of Proximal Development):</strong> बच्चा <em>स्वयं</em> क्या कर सकता है और <em>अधिक जानकार व्यक्ति (MKO — More Knowledgeable Other)</em> की मदद से क्या कर सकता है — इन दोनों के बीच का अंतर ZPD है।</li>
+                            <li><strong>पाड़ / ढाँचा / मचान (Scaffolding):</strong> सीखने के दौरान MKO (शिक्षक या सहपाठी) द्वारा दी जाने वाली <em>अस्थायी सहायता/संकेत</em> (जैसे आधा हल करके देना, संकेत देना, प्रश्न पूछना) — यह शब्द ब्रूनर ने लोकप्रिय किया।</li>
+                            <li><strong>भाषा के तीन रूप:</strong> सामाजिक वाक् (0–2 वर्ष), <strong>निजी वाक् (Private Speech — 3–6 वर्ष, खुद से बोलकर अपने कार्यों का नियमन करना ★)</strong>, और आंतरिक मौन वाक् (Inner Speech — 7+ वर्ष)। <em>पियाजे ने निजी वाक् को 'अहं-केंद्रित' व अपरिपक्व कहा, जबकि वायगोत्स्की ने इसे 'स्व-नियमन' (Self-Regulation) का अत्यंत महत्वपूर्ण उपकरण बताया!</em></li>
+                            <li><strong>अन्योन्य शिक्षण (Reciprocal Teaching) व सहयोगात्मक अधिगम (Collaborative Learning):</strong> वायगोत्स्की की देन हैं।</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- A6 -->
+            <article id="cdp-a6" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-teal-950 border-b border-slate-200 pb-2">टॉपिक A6. बाल-केंद्रित एवं प्रगतिशील शिक्षा की अवधारणाएँ (Child-Centered &amp; Progressive Education)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h4 class="font-extrabold text-teal-900">बाल-केंद्रित शिक्षा (Child-Centered Education):</h4>
+                        <p>• जनक: <strong>जॉन लॉक / रूसो</strong>; भारत में <strong>गिजूभाई बधेका व रवींद्रनाथ टैगोर</strong>। इसमें पाठ्यक्रम, शिक्षण विधि और समय-सारणी <em>बच्चे की रुचि, आयु, क्षमता और आवश्यकता</em> के अनुसार तय होती है।</p>
+                        <p>• शिक्षक 'तानाशाह/सूचना दाता' नहीं बल्कि <strong>सुगमकर्ता / सुविधादाता (Facilitator)</strong> और मार्गदर्शक होता है।</p>
+                        <p>• बच्चा सक्रिय अन्वेषक है; रटने के बजाय <strong>करके सीखने (Learning by Doing)</strong> व अनुभवजन्य अधिगम पर जोर दिया जाता है।</p>
+                    </div>
+                    <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-2">
+                        <h4 class="font-extrabold text-amber-950">प्रगतिशील शिक्षा (Progressive Education — जॉन डीवी ★):</h4>
+                        <p>• <strong>जॉन डीवी (John Dewey)</strong> ने 1896 में शिकागो में 'प्रयोगशाला विद्यालय' (Lab School) खोला। उनके अनुसार <em>"विद्यालय समाज का एक लघु रूप (Miniature Society) है"</em> और शिक्षा जीवन की तैयारी नहीं बल्कि <strong>स्वयं जीवन है</strong>।</p>
+                        <p>• मुख्य सिद्धांत: समस्या-समाधान, आलोचनात्मक चिंतन, लोकतांत्रिक कक्षा वातावरण, परियोजना विधि (किलपैट्रिक — डीवी के शिष्य), सहयोग व सामाजिक उत्तरदायित्व।</p>
+                        <p>• <strong>एनसीएफ 2005 (NCF 2005)</strong> व <strong>NEP 2020</strong> दोनों ही बाल-केंद्रित व प्रगतिशील शिक्षा पर आधारित हैं।</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- A7 -->
+            <article id="cdp-a7" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-teal-950 border-b border-slate-200 pb-2">टॉपिक A7. बुद्धि निर्माण का समालोचनात्मक परिप्रेक्ष्य एवं बहु-बुद्धि सिद्धांत (Intelligence &amp; Howard Gardner)</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-3">
+                    <p><strong>1. बुद्धि के प्रमुख सिद्धांत व IQ का समालोचनात्मक परिप्रेक्ष्य:</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>एक-कारक सिद्धांत:</strong> अल्फ्रेड बिने (पहला बुद्धि परीक्षण 1905)। <strong>IQ सूत्र (स्टर्न व टर्मन, 1916):</strong> <code>IQ = (मानसिक आयु / वास्तविक आयु) × 100</code>। (औसत IQ: 90–109; 140+ प्रतिभाशाली)।</li>
+                        <li><strong>द्वि-कारक (स्पियरमैन):</strong> सामान्य कारक (g-factor) + विशिष्ट कारक (s-factor)। <strong>त्रि-आयामी (गिलफोर्ड):</strong> विषयवस्तु × संक्रिया × उत्पाद।</li>
+                        <li><strong>त्रि-चापीय सिद्धांत (रॉबर्ट स्टर्नबर्ग):</strong> विश्लेषणात्मक (Analytical), सृजनात्मक (Creative) और व्यावहारिक (Practical) बुद्धि।</li>
+                        <li><strong>समालोचनात्मक परिप्रेक्ष्य ★:</strong> पारंपरिक IQ परीक्षण <em>सांस्कृतिक रूप से पक्षपाती (Culturally Biased)</em> होते हैं, केवल तार्किक-भाषिक क्षमताओं को मापते हैं, और बुद्धि को स्थिर (Fixed) मानते हैं — जबकि आधुनिक दृष्टिकोण के अनुसार <strong>बुद्धि बहुआयामी है</strong> और इसे केवल एक अंक (IQ) से नहीं मापा जा सकता।</li>
+                    </ul>
+                    <div class="bg-teal-50/70 p-4 rounded-xl border border-teal-200 space-y-2">
+                        <h4 class="font-extrabold text-teal-950">2. हावर्ड गार्डनर का बहु-बुद्धि सिद्धांत (Theory of Multiple Intelligences — 1983, Frames of Mind) ★:</h4>
+                        <p>गार्डनर के अनुसार बुद्धि कोई एक इकाई नहीं बल्कि <strong>8 स्वतंत्र बुद्धियों</strong> का समूह है (हर व्यक्ति में सभी होती हैं, पर किसी में एक या दो अधिक प्रबल होती हैं):</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+                            <div class="bg-white p-2.5 rounded-lg border border-teal-200"><strong>1. भाषायी (Linguistic):</strong> शब्दों व भाषा की समझ — <em>कवि, लेखक, पत्रकार, वकील</em>।</div>
+                            <div class="bg-white p-2.5 rounded-lg border border-teal-200"><strong>2. तार्किक-गणितीय (Logical):</strong> तर्क, अंक, पैटर्न — <em>वैज्ञानिक, गणितज्ञ, अकाउंटेंट</em>।</div>
+                            <div class="bg-white p-2.5 rounded-lg border border-teal-200"><strong>3. स्थानिक (Spatial):</strong> दिशा, आकृति, दृश्य कल्पना — <em>मूर्तिकार, पायलट, वास्तुकार (Architect), नाविक</em>।</div>
+                            <div class="bg-white p-2.5 rounded-lg border border-teal-200"><strong>4. शारीरिक-गतिक (Bodily-Kinesthetic):</strong> शरीर पर नियंत्रण — <em>खिलाड़ी, नर्तक, शल्य चिकित्सक (Surgeon)</em>।</div>
+                            <div class="bg-white p-2.5 rounded-lg border border-teal-200"><strong>5. संगीतात्मक (Musical):</strong> लय, सुर, ताल — <em>गायक, संगीतकार</em>।</div>
+                            <div class="bg-white p-2.5 rounded-lg border border-teal-200"><strong>6. अंतर्वैयक्तिक (Interpersonal):</strong> दूसरों की भावनाएँ समझना — <em>शिक्षक, परामर्शदाता, नेता, विक्रेता</em>।</div>
+                            <div class="bg-white p-2.5 rounded-lg border border-teal-200"><strong>7. अंतःवैयक्तिक (Intrapersonal):</strong> स्वयं की भावनाएँ व शक्ति समझना — <em>दार्शनिक, योगी, आध्यात्मिक गुरु</em>।</div>
+                            <div class="bg-white p-2.5 rounded-lg border border-teal-200"><strong>8. प्रकृतिवादी (Naturalistic - 1998):</strong> प्रकृति, पौधे, जीव पहचानना — <em>किसान, वनस्पतिशास्त्री, पर्यावरणविद</em>।</div>
+                        </div>
+                        <p class="text-xs"><em>नोट:</em> बाद में 9वीं बुद्धि 'अस्तित्ववादी (Existential)' जोड़ी गई, लेकिन NCERT/CTET में मुख्यतः 8 ही पूछी जाती हैं। शिक्षक को बहु-आयामी शिक्षण विधियाँ अपनानी चाहिए।</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- A8 -->
+            <article id="cdp-a8" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-teal-950 border-b border-slate-200 pb-2">टॉपिक A8. भाषा और चिंतन (Language and Thought — पियाजे, वायगोत्स्की व चोम्स्की)</h3>
+                <div class="overflow-x-auto text-xs sm:text-sm">
+                    <table class="w-full border-collapse border border-slate-200">
+                        <thead class="bg-teal-900 text-white">
+                            <tr><th class="p-2.5 border text-left">मनोवैज्ञानिक</th><th class="p-2.5 border text-left">भाषा और चिंतन पर मुख्य विचार ★</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="p-2.5 border font-bold">जीन पियाजे (Jean Piaget)</td><td class="p-2.5 border"><strong>चिंतन पहले आता है, भाषा बाद में (Thought precedes Language)।</strong> भाषा हमारे विचारों को केवल अभिव्यक्त करती है; चिंतन भाषा को निर्धारित करता है।</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2.5 border font-bold">लेव वायगोत्स्की (Vygotsky)</td><td class="p-2.5 border">शुरुआत (0–2 वर्ष) में भाषा और चिंतन <em>स्वतंत्र</em> होते हैं, फिर लगभग 3 वर्ष की आयु में दोनों <strong>आपस में मिल जाते (Merge)</strong> हैं। <strong>भाषा चिंतन का सबसे शक्तिशाली उपकरण है</strong> (भाषा का चिंतन पर गहरा प्रभाव पड़ता है)।</td></tr>
+                            <tr><td class="p-2.5 border font-bold">नोम चोम्स्की (Noam Chomsky)</td><td class="p-2.5 border">मनुष्य में भाषा सीखने की <strong>जन्मजात क्षमता (Innate Ability)</strong> होती है जिसे <strong>LAD (Language Acquisition Device)</strong> कहते हैं। सभी भाषाओं में एक <em>सार्वभौमिक व्याकरण (Universal Grammar)</em> होता है।</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2.5 border font-bold">बेंजामिन ली व्हार्फ (Whorf)</td><td class="p-2.5 border"><em>भाषायी सापेक्षता परिकल्पना:</em> हम जो भाषा बोलते हैं, वही हमारे चिंतन और विश्व को देखने के नजरिए को निर्धारित करती है।</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <!-- A9 -->
+            <article id="cdp-a9" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-teal-950 border-b border-slate-200 pb-2">टॉपिक A9. एक सामाजिक संरचना के रूप में लिंग (Gender as a Social Construct)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-rose-50/70 p-4 rounded-xl border border-rose-200 space-y-2">
+                        <p>• <strong>सेक्स (Sex — जैविक संरचना):</strong> जन्मजात जैविक अंतर (नर/मादा); यह प्राकृतिक व सार्वभौमिक है।</p>
+                        <p>• <strong>जेंडर / लिंग (Gender — सामाजिक संरचना ★):</strong> समाज द्वारा तय की गई भूमिकाएँ, व्यवहार, पहनावा व अपेक्षाएँ (जैसे "लड़के नहीं रोते", "लड़कियाँ गुड़िया से खेलेंगी") — यह <strong>सामाजिक निर्मित (Socially Constructed)</strong> है और समय व संस्कृति के साथ बदल सकता है।</p>
+                        <p>• <strong>लैंगिक रूढ़िवादिता (Gender Stereotype):</strong> किसी लिंग के प्रति बिना सोचे-समझे बनी स्थिर धारणा (जैसे "लड़कियाँ गणित में कमजोर होती हैं" या "लड़के खाना नहीं बना सकते")।</p>
+                        <p>• <strong>लैंगिक पक्षपात / पूर्वाग्रह (Gender Bias):</strong> लड़कों या लड़कियों में से किसी एक को अधिक अवसर या प्राथमिकता देना (जैसे केवल लड़कों से भारी काम या खेल करवाना)।</p>
+                    </div>
+                    <div class="bg-teal-50/70 p-4 rounded-xl border border-teal-200 space-y-2">
+                        <h4 class="font-extrabold text-teal-950">शैक्षणिक व्यवहार में लैंगिक रूढ़िवादिता दूर करने के उपाय:</h4>
+                        <p>• <strong>जेंडर समता (Gender Equity):</strong> निष्पक्ष व्यवहार — जहाँ ज़रूरत हो वहाँ अतिरिक्त सहयोग देकर बराबरी लाना। <strong>जेंडर समानता (Equality):</strong> समान अवसर देना।</p>
+                        <p>• <strong>कक्षा रणनीतियाँ:</strong> लड़कों और लड़कियों को <em>गैर-पारंपरिक भूमिकाओं</em> में दिखाना (जैसे महिला पायलट/वैज्ञानिक, पुरुष नर्स/शेफ), मिश्रित बैठने की व्यवस्था, खेलों व प्रश्न पूछने में समान अवसर, जेंडर-तटस्थ भाषा का प्रयोग ('चेयरमैन' की जगह 'चेयरपर्सन')।</p>
+                        <p>• <strong>छुपा हुआ पाठ्यक्रम (Hidden Curriculum):</strong> स्कूल में अनकहे नियम जिनसे जेंडर पूर्वाग्रह फैलता है — शिक्षक को इसके प्रति सजग रहना चाहिए।</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- A10 -->
+            <article id="cdp-a10" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-teal-950 border-b border-slate-200 pb-2">टॉपिक A10. शिक्षार्थियों के मध्य वैयक्तिक भिन्नताएँ (Individual Differences among Learners)</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-2">
+                    <p>कोई भी दो व्यक्ति (यहाँ तक कि जुड़वाँ भी) शारीरिक, मानसिक, भाषायी, सांस्कृतिक, संवेगात्मक या सीखने की गति में एक जैसे नहीं होते। <strong>वैयक्तिक भिन्नता के कारण:</strong> आनुवंशिकता, वातावरण, भाषा, जाति, लिंग, समुदाय, धर्म, सामाजिक-आर्थिक पृष्ठभूमि एवं अधिगम शैली (दृश्य, श्रव्य, गतिक/Kinesthetic)।</p>
+                    <p class="bg-teal-50 p-3 rounded-xl border border-teal-200"><strong>★ शिक्षक की भूमिका (CTET दृष्टि से):</strong> शिक्षक को वैयक्तिक भिन्नताओं को <em>'बाधा' नहीं बल्कि 'संसाधन/ताकत'</em> मानना चाहिए। कक्षा में <strong>विभेदित अनुदेशन (Differentiated Instruction)</strong>, लचीला समूहन (Flexible Grouping), बहुभाषी संसाधन, और विविध आकलन तरीकों का उपयोग करना चाहिए — न कि सभी को एक ही लाठी से हाँकना (One-size-fits-all गलत है) और न ही योग्यता के आधार पर स्थायी वर्गीकरण (Ability Grouping / Tracking) करना चाहिए।</p>
+                </div>
+            </article>
+
+            <!-- A11 -->
+            <article id="cdp-a11" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-teal-950 border-b border-slate-200 pb-2">टॉपिक A11. अधिगम के लिए आकलन बनाम अधिगम का आकलन, SBA एवं CCE</h3>
+                <div class="overflow-x-auto text-xs sm:text-sm">
+                    <table class="w-full border-collapse border border-slate-200">
+                        <thead class="bg-teal-900 text-white">
+                            <tr><th class="p-2.5 border text-left">प्रकार</th><th class="p-2.5 border text-left">कब और क्यों किया जाता है?</th><th class="p-2.5 border text-left">उदाहरण</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="p-2.5 border font-bold text-teal-900">1. अधिगम के लिए आकलन (Assessment FOR Learning) ★</td><td class="p-2.5 border"><strong>शिक्षण के दौरान (Formative / रचनात्मक):</strong> सीखने में सुधार, कमियाँ पहचानकर तुरंत फीडबैक देने हेतु। (लगभग 40% भार CCE में)</td><td class="p-2.5 border">कक्षा प्रश्नोत्तरी, अवलोकन, गृहकार्य फीडबैक, निदानात्मक परीक्षण।</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2.5 border font-bold text-indigo-900">2. अधिगम का आकलन (Assessment OF Learning)</td><td class="p-2.5 border"><strong>शिक्षण के अंत में (Summative / योगात्मक):</strong> ग्रेड, अंक या प्रमाणपत्र देने तथा तुलना करने हेतु।</td><td class="p-2.5 border">वार्षिक परीक्षा, बोर्ड परीक्षा, सत्रांत टेस्ट।</td></tr>
+                            <tr><td class="p-2.5 border font-bold text-amber-900">3. अधिगम के रूप में आकलन (Assessment AS Learning)</td><td class="p-2.5 border"><strong>स्व-आकलन व सहपाठी आकलन:</strong> बच्चा स्वयं अपनी सीखने की प्रक्रिया (Metacognition) पर चिंतन करता है।</td><td class="p-2.5 border">स्व-मूल्यांकन चेकलिस्ट, रिफ्लेक्टिव डायरी, Peer Review।</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                        <strong>• सतत एवं व्यापक मूल्यांकन (CCE — Continuous &amp; Comprehensive Evaluation):</strong> 'सतत' = नियमित व निरंतर (सीखने के साथ-साथ); 'व्यापक' = <em>शैक्षिक (Scholastic — विषय ज्ञान)</em> तथा <em>सह-शैक्षिक (Co-Scholastic — खेल, कला, मूल्य, जीवन कौशल)</em> दोनों पक्षों का आकलन।
+                    </div>
+                    <div class="bg-teal-50/70 p-3.5 rounded-xl border border-teal-200">
+                        <strong>• विद्यालय-आधारित आकलन (SBA) व उपकरण:</strong> बच्चे को जानने वाले शिक्षक द्वारा स्कूल में तनावमुक्त माहौल में आकलन। मुख्य उपकरण: <strong>पोर्टफोलियो (Portfolio — बच्चे के क्रमिक कार्यों का संग्रह ★)</strong>, उपाख्यानात्मक अभिलेख (Anecdotal Record), रूब्रिक (Rubrics — मानदंड तालिका), संचयी अभिलेख, चेकलिस्ट।
+                    </div>
+                </div>
+            </article>
+
+            <!-- A12 -->
+            <article id="cdp-a12" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-teal-950 border-b border-slate-200 pb-2">टॉपिक A12. शिक्षार्थियों की तैयारी के स्तर के आकलन और आलोचनात्मक चिंतन के लिए उपयुक्त प्रश्न तैयार करना</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-2">
+                    <p>प्रभावी प्रश्न वे हैं जो केवल रटी-रटाई परिभाषाएँ (Recall) नहीं पूछते, बल्कि बच्चे के <strong>आलोचनात्मक चिंतन (Critical Thinking)</strong>, विश्लेषण व सृजनात्मकता को जगाते हैं:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-amber-50/70 p-3.5 rounded-xl border border-amber-200">
+                            <strong>• मुक्त-अंत बनाम बंद-अंत प्रश्न (Open vs Closed-Ended Questions ★):</strong><br>
+                            <em>बंद-अंत (अभिसारी):</em> केवल एक निश्चित उत्तर ("भारत की राजधानी क्या है?").<br>
+                            <em>मुक्त-अंत (अपसारी):</em> अनेक संभावित उत्तर, तर्क और कल्पना की मांग ("यदि पृथ्वी पर पानी समाप्त हो जाए तो क्या होगा?", "आप अपने शहर का यातायात कैसे सुधारेंगे?") — <strong>आलोचनात्मक चिंतन बढ़ाने के लिए मुक्त-अंत प्रश्न सर्वोत्तम हैं।</strong>
+                        </div>
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                            <strong>• ब्लूम का वर्गीकरण (Bloom's Taxonomy — 1956, संशोधित 2001):</strong><br>
+                            निम्न-स्तरीय चिंतन (LOTS): 1. स्मरण (Remember), 2. समझ (Understand), 3. अनुप्रयोग (Apply)।<br>
+                            <strong>उच्च-स्तरीय चिंतन (HOTS):</strong> 4. विश्लेषण (Analyze), 5. मूल्यांकन (Evaluate), 6. सृजन (Create)। उच्च प्राथमिक स्तर पर 'क्यों' और 'कैसे' वाले HOTS प्रश्न अधिक होने चाहिए।
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== UNIT B ==================== -->
+        <section id="sec_B" class="note-section space-y-6">
+            <div class="bg-gradient-to-r from-indigo-800 to-purple-900 text-white p-5 rounded-2xl shadow-md">
+                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">इकाई (B) • 5 प्रश्न</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-1">समावेशी शिक्षा की अवधारणा तथा विशेष आवश्यकता वाले बच्चों की समझ</h2>
+            </div>
+
+            <!-- B1 -->
+            <article id="cdp-b1" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-2">टॉपिक B1. वंचित और अलाभान्वित वर्गों सहित विविध पृष्ठभूमियों के शिक्षार्थियों की आवश्यकताओं को समझना</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-2">
+                    <p><strong>समावेशी शिक्षा (Inclusive Education) का मूल मंत्र:</strong> बिना किसी भेदभाव के सभी बच्चों (सामान्य, दिव्यांग, वंचित, प्रतिभाशाली, प्रथम पीढ़ी के शिक्षार्थी) को <strong>एक ही नियमित कक्षा</strong> में उनकी आवश्यकताओं के अनुरूप सहयोग देकर पढ़ाना। इसमें <em>"बच्चा व्यवस्था के लिए नहीं, बल्कि व्यवस्था बच्चे के लिए बदलती है।"</em></p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-200">
+                            <strong>• वंचित व अलाभान्वित समूह (Disadvantaged &amp; Deprived):</strong> अनुसूचित जाति (SC), अनुसूचित जनजाति (ST), अल्पसंख्यक, आर्थिक रूप से कमजोर, प्रवासी मजदूरों के बच्चे, अनाथ, और <strong>प्रथम पीढ़ी के शिक्षार्थी (First-Generation Learners)</strong> जिनके माता-पिता विद्यालय नहीं गए हैं।
+                        </div>
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                            <strong>• शिक्षक की समावेशी रणनीतियाँ:</strong> बच्चों की मातृभाषा/स्थानीय संस्कृति का सम्मान, संदर्भित उदाहरण, उपचारात्मक शिक्षण, सहपाठी सहायता (Peer Tutoring), रूढ़िवादिता व अलगाव (Segregation) से बचना, समता (Equity) आधारित संसाधन।
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- B2 -->
+            <article id="cdp-b2" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-2">टॉपिक B2. अधिगम कठिनाइयाँ, क्षति (Impairment), RTE Act 2009, RPWD Act 2016 व NEP 2020</h3>
+                <div class="overflow-x-auto text-xs sm:text-sm">
+                    <table class="w-full border-collapse border border-slate-200">
+                        <thead class="bg-indigo-900 text-white">
+                            <tr><th class="p-2.5 border text-left">अधिगम विकार / क्षति</th><th class="p-2.5 border text-left">मुख्य लक्षण</th><th class="p-2.5 border text-left">शिक्षण समायोजन (Accommodation)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="p-2.5 border font-bold">डिस्लेक्सिया (Dyslexia) ★</td><td class="p-2.5 border"><strong>पठन विकार:</strong> अक्षरों को उल्टा पढ़ना (b को d, saw को was), शब्दों के बीच अंतर न कर पाना।</td><td class="p-2.5 border">बहु-संवेदी विधि (VAKT), ऑडियो पुस्तकें, बड़े फ़ॉन्ट, अतिरिक्त समय।</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2.5 border font-bold">डिसग्राफिया (Dysgraphia) ★</td><td class="p-2.5 border"><strong>लेखन विकार:</strong> खराब हस्तलेख, वर्तनी की अशुद्धियाँ, लिखते समय पेंसिल पर असामान्य पकड़।</td><td class="p-2.5 border">मौखिक उत्तर लेने की छूट, टाइपिंग/कंप्यूटर, मोटी ग्रिप वाली पेंसिल।</td></tr>
+                            <tr><td class="p-2.5 border font-bold">डिसकैलकुलिया (Dyscalculia) ★</td><td class="p-2.5 border"><strong>गणितीय विकार:</strong> अंकों, स्थानीय मान, जोड़-घटाव, समय या मुद्रा की गणना में कठिनाई।</td><td class="p-2.5 border">मूर्त सामग्री (गिनतारा/ब्लॉक), ग्राफ पेपर, कैलकुलेटर/दैनिक जीवन के उदाहरण।</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2.5 border font-bold">अफेज्या / डिस्फेज्या</td><td class="p-2.5 border"><strong>भाषा संप्रेषण विकार:</strong> बोलने या बोले गए शब्दों को समझने में कठिनाई।</td><td class="p-2.5 border">दृश्य कार्ड, सरल छोटे वाक्य, सांकेतिक सहयोग व धैर्य।</td></tr>
+                            <tr><td class="p-2.5 border font-bold">डिस्प्रेक्सिया (Dyspraxia)</td><td class="p-2.5 border"><strong>गामक समन्वय विकार:</strong> लिखने, कैंची चलाने, बटन लगाने, संतुलन बनाने में कठिनाई।</td><td class="p-2.5 border">व्यावसायिक चिकित्सा, हस्त-कौशल में अतिरिक्त सहयोग।</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2.5 border font-bold">ADHD (अवधान न्यूनता अतिक्रियाशीलता)</td><td class="p-2.5 border">ध्यान केंद्रित न कर पाना, अत्यधिक चंचलता, आवेगशीलता (Impulsivity)।</td><td class="p-2.5 border">छोटे व रोचक कार्य, आगे की सीट पर बैठाना, स्पष्ट नियम व गतिविधि आधारित शिक्षण।</td></tr>
+                            <tr><td class="p-2.5 border font-bold">ऑटिज्म (Autism Spectrum / ASD) ★</td><td class="p-2.5 border">सामाजिक संवाद व आँख मिलाने में कठिनाई, दोहराव वाले व्यवहार, दिनचर्या में बदलाव का विरोध।</td><td class="p-2.5 border">संरचित व पूर्वानुमेय दिनचर्या, दृश्य संकेत (Visual Schedule), शांत वातावरण।</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2.5 border font-bold">दृष्टि व श्रवण बाधिता</td><td class="p-2.5 border">कम दिखना या पूर्ण अंधता / कम सुनना या बधिरता।</td><td class="p-2.5 border">दृष्टि बाधित: <strong>ब्रेल लिपि</strong>, स्पर्शनीय मानचित्र, ऑडियो। श्रवण बाधित: <strong>सांकेतिक भाषा (Sign Language)</strong>, होंठ पढ़ना, सामने बैठाना।</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                    <div class="bg-indigo-50 p-3.5 rounded-xl border border-indigo-200">
+                        <strong>• RTE Act 2009 (लागू: 1 अप्रैल 2010):</strong> 6–14 वर्ष के सभी बच्चों को निःशुल्क व अनिवार्य शिक्षा (अनुच्छेद 21A); धारा 17: शारीरिक दंड व मानसिक प्रताड़ना पर प्रतिबंध; धारा 12(1)(c): निजी स्कूलों में 25% सीटें वंचित वर्ग के लिए; दिव्यांग बच्चों के लिए 6–18 वर्ष।
+                    </div>
+                    <div class="bg-purple-50 p-3.5 rounded-xl border border-purple-200">
+                        <strong>• RPWD Act 2016:</strong> PWD Act 1995 का स्थान लिया। इसमें दिव्यांगता की श्रेणियाँ 7 से बढ़ाकर <strong>21 प्रकार</strong> की गईं (एसिड अटैक पीड़ित, थैलेसीमिया, हीमोफीलिया, सिकल सेल, ऑटिज्म, विशिष्ट अधिगम विकार सहित)। उच्च शिक्षा में 5% व सरकारी नौकरी में 4% आरक्षण।
+                    </div>
+                    <div class="bg-amber-50 p-3.5 rounded-xl border border-amber-200">
+                        <strong>• NEP 2020 (कस्तूरीरंगन समिति):</strong> नई संरचना <strong>5+3+3+4</strong>; कक्षा 5 (संभव हो तो 8) तक मातृभाषा/स्थानीय भाषा में शिक्षा; <strong>PARAKH</strong> (राष्ट्रीय मूल्यांकन केंद्र); 360° समग्र प्रगति कार्ड; FLN (निपुण भारत) एवं व्यावसायिक शिक्षा (कक्षा 6 से कोडिंग व इंटर्नशिप)।
+                    </div>
+                </div>
+            </article>
+
+            <!-- B3 -->
+            <article id="cdp-b3" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-indigo-950 border-b border-slate-200 pb-2">टॉपिक B3. प्रतिभाशाली, सृजनात्मक एवं विशेष रूप से सक्षम शिक्षार्थियों की आवश्यकताओं को समझना</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h4 class="font-extrabold text-indigo-950">प्रतिभाशाली बालक (Gifted Learners):</h4>
+                        <p>• <strong>जोसेफ रेंजुली का 3-रिंग मॉडल ★:</strong> प्रतिभाशीलता तीन गुणों का मेल है — 1. <em>औसत से अधिक योग्यता</em>, 2. <em>उच्च कार्य-प्रतिबद्धता (Task Commitment)</em>, 3. <em>उच्च सृजनात्मकता (Creativity)</em>।</p>
+                        <p>• लक्षण: जिज्ञासु, तीव्र सीखने की गति, मौलिक विचार, उच्च शब्दकोश। यदि कक्षा में चुनौतीपूर्ण काम न मिले तो ये ऊब (Boredom) सकते हैं।</p>
+                        <p>• शिक्षण रणनीति: <strong>संवर्धन कार्यक्रम (Enrichment — गहराई से अतिरिक्त परियोजनाएँ)</strong>, त्वरण (Acceleration), स्वतंत्र शोध।</p>
+                    </div>
+                    <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200 space-y-2">
+                        <h4 class="font-extrabold text-amber-950">सृजनात्मकता (Creativity) व चिंतन के प्रकार (गिलफोर्ड ★):</h4>
+                        <p>• <strong>अपसारी चिंतन (Divergent Thinking):</strong> एक समस्या के अनेक नए, मौलिक व भिन्न समाधान सोचना — यह <strong>सृजनात्मकता</strong> से जुड़ा है (मुक्त-अंत प्रश्न)।</p>
+                        <p>• <strong>अभिसारी चिंतन (Convergent Thinking):</strong> एक ही सटीक व पारंपरिक उत्तर खोजना (बंद-अंत / MCQ प्रश्न)।</p>
+                        <p>• सृजनात्मकता के 4 तत्व (टॉरेंस): 1. <em>प्रवाह (Fluency)</em>, 2. <em>लचीलापन (Flexibility)</em>, 3. <em>मौलिकता (Originality)</em>, 4. <em>विस्तारण (Elaboration)</em>। उपाय: ब्रेनस्टॉर्मिंग (मस्तिष्क उद्वेलन)।</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== UNIT C ==================== -->
+        <section id="sec_C" class="note-section space-y-6">
+            <div class="bg-gradient-to-r from-amber-800 to-orange-900 text-white p-5 rounded-2xl shadow-md">
+                <span class="bg-amber-300 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">इकाई (C) • 10 प्रश्न</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-1">अधिगम और शिक्षणशास्त्र (Learning and Pedagogy)</h2>
+            </div>
+
+            <!-- C1 -->
+            <article id="cdp-c1" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-2">टॉपिक C1. बच्चे कैसे सोचते और सीखते हैं; विद्यालय में बच्चे 'क्यों' और 'कैसे' असफल होते हैं</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-2">
+                    <p>• <strong>बच्चे कैसे सीखते हैं:</strong> सक्रिय अन्वेषण, अनुभव, इंद्रियों, खेल, सामाजिक संवाद और अपनी पूर्व समझ को नए ज्ञान से जोड़कर (रचनावाद)। बच्चे <em>कोरी स्लेट (Tabula Rasa) या निष्क्रिय प्राप्तकर्ता</em> नहीं होते।</p>
+                    <p class="bg-rose-50 p-3.5 rounded-xl border border-rose-200"><strong>★ बच्चों की असफलता का असली कारण (CTET गोल्डन नियम):</strong> जब कोई बच्चा स्कूल में असफल होता है, तो इसका अर्थ यह नहीं कि बच्चा 'मंदबुद्धि' या 'अयोग्य' है — बल्कि <strong>"विद्यालय की व्यवस्था, शिक्षण विधि और पाठ्यक्रम उस बच्चे की आवश्यकताओं को पूरा करने में असफल रही है।"</strong> (जैसे: अप्रासंगिक पाठ्यक्रम, रटने पर जोर, भाषा की बाधा, भय का माहौल, वैयक्तिक भिन्नता की अनदेखी)।</p>
+                </div>
+            </article>
+
+            <!-- C2 -->
+            <article id="cdp-c2" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-2">टॉपिक C2. शिक्षण और अधिगम की बुनियादी प्रक्रियाएँ, सीखने की रणनीतियाँ एवं सामाजिक संदर्भ</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                        <p>• <strong>अधिगम एक सक्रिय व सामाजिक गतिविधि:</strong> सीखना एकांत में रटने से नहीं बल्कि समूह चर्चा, सहपाठी संवाद, खेल व सामुदायिक सहभागिता से गहरा होता है (सामाजिक रचनावाद)।</p>
+                        <p>• <strong>प्रमुख सीखने की रणनीतियाँ:</strong> अभ्यास, विस्तारण (Elaboration — पुराने ज्ञान से जोड़ना), संगठन (माइंड मैप/चार्ट बनाना), एवं <strong>अधिसंज्ञान (Metacognition — अपनी सोच पर सोचना व स्वयं की निगरानी करना)</strong>।</p>
+                    </div>
+                    <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-1.5">
+                        <p>• <strong>अधिगम का सामाजिक-सांस्कृतिक संदर्भ:</strong> बच्चा किस संस्कृति, भाषा और परिवेश से आता है, उसका सीधा प्रभाव उसके सीखने पर पड़ता है। इसलिए शिक्षण को बच्चों के <em>वास्तविक जीवन व सांस्कृतिक संदर्भ</em> से जोड़ना अनिवार्य है।</p>
+                        <p>• <strong>अवस्थांतरण (Transfer of Learning):</strong> एक परिस्थिति में सीखा ज्ञान दूसरी परिस्थिति में काम आए (सकारात्मक, नकारात्मक व शून्य स्थानांतरण)।</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- C3 -->
+            <article id="cdp-c3" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-2">टॉपिक C3. एक समस्या-समाधानकर्ता (Problem Solver) और 'वैज्ञानिक अन्वेषक' (Scientific Investigator) के रूप में बालक</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-2">
+                    <p>बच्चे जन्म से ही जिज्ञासु होते हैं — वे चीजों को तोड़-फोड़कर, प्रश्न पूछकर, प्रयोग करके और तर्क लगाकर दुनिया को समझते हैं।</p>
+                    <p><strong>• समस्या-समाधान के प्रमुख सोपान (Steps):</strong> 1. समस्या की पहचान करना, 2. समस्या को परिभाषित व विश्लेषित करना, 3. संभावित परिकल्पनाएँ (Hypotheses) बनाना, 4. आँकड़े/साक्ष्य एकत्र कर परीक्षण करना, 5. सर्वोत्तम समाधान चुनना व मूल्यांकन करना।</p>
+                    <p class="bg-teal-50 p-3 rounded-xl border border-teal-200"><strong>★ शिक्षक द्वारा वैज्ञानिक दृष्टिकोण विकसित करने के उपाय:</strong> खोज विधि (Discovery / Heuristic Method — आर्मस्ट्रांग), 'क्या होगा यदि...' वाले प्रश्न पूछना, प्रयोग व अवलोकन के अवसर देना, और अलग-अलग समाधान खोजने (<strong>अपसारी चिंतन</strong>) के लिए प्रोत्साहित करना। (<em>कार्यात्मक स्थिरता / Functional Fixedness</em> और <em>मानसिक सेट / Mental Set</em> समस्या समाधान में बाधा डालते हैं।)</p>
+                </div>
+            </article>
+
+            <!-- C4 -->
+            <article id="cdp-c4" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-2">टॉपिक C4. बच्चों में अधिगम की वैकल्पिक अवधारणाएँ (Alternative Conceptions) व त्रुटियों का महत्व</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-2">
+                    <p>• <strong>वैकल्पिक अवधारणाएँ (भ्रांतियाँ / Naive Theories):</strong> स्कूल आने से पहले ही बच्चे अपने दैनिक अनुभवों से दुनिया के बारे में सिद्धांत बना लेते हैं (जैसे — "पेड़ हवा चलाते हैं क्योंकि पत्ते हिलते हैं", "सूरज चलता है", "बड़े आकार की चीज हमेशा भारी होती है")। ये बच्चों की <em>तार्किक सोच का सहज रूप</em> हैं, न कि मूर्खता।</p>
+                    <p class="bg-amber-50 p-3.5 rounded-xl border border-amber-200"><strong>★ बच्चों की त्रुटियाँ (Errors) — CTET का सबसे पसंदीदा प्रश्न:</strong><br>
+                    • त्रुटियाँ अधिगम प्रक्रिया का <strong>स्वाभाविक व अनिवार्य हिस्सा</strong> हैं। ये शिक्षक को बच्चे की सोचने की प्रक्रिया में <strong>अंतर्दृष्टि (Window into Child's Thinking)</strong> देती हैं कि बच्चा कहाँ और क्यों अटक रहा है।<br>
+                    • <strong>सही प्रतिक्रिया:</strong> त्रुटियों पर डांटना या अनदेखा करना गलत है; इन्हें समझकर चर्चा और <em>संज्ञानात्मक द्वंद्व (Cognitive Conflict)</em> के माध्यम से सुधारना चाहिए।</p>
+                </div>
+            </article>
+
+            <!-- C5 -->
+            <article id="cdp-c5" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-2">टॉपिक C5. संज्ञान और संवेग (Cognition &amp; Emotions)</h3>
+                <div class="text-xs sm:text-sm text-slate-700 space-y-2">
+                    <p>• <strong>संज्ञान (Cognition):</strong> सोचना, तर्क, स्मृति, ध्यान, समस्या-समाधान। <strong>संवेग (Emotions):</strong> खुशी, भय, क्रोध, चिंता, उत्साह।</p>
+                    <p>• <strong>संज्ञान व संवेग का संबंध ★:</strong> संज्ञान और संवेग एक-दूसरे से <strong>स्वतंत्र नहीं, बल्कि परस्पर जुड़े व गुंथे हुए (Intertwined &amp; Bidirectional)</strong> हैं। <em>(केवल रॉबर्ट ज़जोंक ने कहा था कि संवेग और संज्ञान स्वतंत्र हो सकते हैं, परंतु आधुनिक शिक्षा व CTET में दोनों को परस्पर निर्भर माना जाता है।)</em></p>
+                    <p class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">• <strong>अधिगम पर प्रभाव:</strong> सकारात्मक संवेग (जिज्ञासा, आनंद, सुरक्षा, गौरव) सीखने व स्मृति को मजबूत करते हैं; जबकि अत्यधिक भय, शर्म, अपमान व परीक्षा की चिंता (Test Anxiety) मस्तिष्क की कार्यक्षमता को अवरुद्ध कर सीखने को बाधित करते हैं। शिक्षक को कक्षा में <em>भावनात्मक रूप से सुरक्षित (Emotionally Safe)</em> माहौल बनाना चाहिए।</p>
+                </div>
+            </article>
+
+            <!-- C6 -->
+            <article id="cdp-c6" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-2">टॉपिक C6. अभिप्रेरणा और अधिगम (Motivation &amp; Learning — आंतरिक/बाह्य व मास्लो का सिद्धांत)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 space-y-1.5">
+                        <h4 class="font-extrabold text-emerald-950">आंतरिक बनाम बाह्य अभिप्रेरणा ★:</h4>
+                        <p>• <strong>आंतरिक अभिप्रेरणा (Intrinsic):</strong> जब बच्चा जिज्ञासा, आनंद, संतुष्टि या ज्ञान की भूख के लिए सीखता है (सर्वश्रेष्ठ व स्थायी)।</p>
+                        <p>• <strong>बाह्य अभिप्रेरणा (Extrinsic):</strong> इनाम, टॉफी, अंक, प्रशंसा, या सजा के डर से सीखना (अल्पकालिक प्रभाव)।</p>
+                        <p>• <strong>निपुणता उन्मुख लक्ष्य (Mastery-Oriented Goals)</strong> बेहतर हैं बनाम <em>प्रदर्शन/अंक उन्मुख लक्ष्य (Performance Goals)</em>।</p>
+                        <p>• <strong>वीनर का गुणारोपण सिद्धांत:</strong> सफलता का श्रेय <em>प्रयास (अधिगम योग्य, आंतरिक व नियंत्रणीय)</em> को देना प्रेरित करता है, जबकि असफलता का कारण 'कम बुद्धि/किस्मत' मानना <em>अर्जित असहायता (Learned Helplessness)</em> लाता है।</p>
+                    </div>
+                    <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200 space-y-1.5">
+                        <h4 class="font-extrabold text-amber-950">अब्राहम मास्लो का आवश्यकता पदानुक्रम (Hierarchy of Needs, 1943):</h4>
+                        <ol class="list-decimal pl-5 space-y-0.5">
+                            <li><strong>शारीरिक आवश्यकताएँ (Physiological):</strong> भोजन, पानी, नींद, स्वास्थ्य (सबसे निचली व आधारभूत — भूखा बच्चा पढ़ नहीं सकता)।</li>
+                            <li><strong>सुरक्षा की आवश्यकता (Safety):</strong> शारीरिक व मानसिक सुरक्षा, भयमुक्त वातावरण।</li>
+                            <li><strong>प्रेम एवं अपनत्व (Love &amp; Belongingness):</strong> परिवार, मित्र, शिक्षक से स्नेह।</li>
+                            <li><strong>सम्मान की आवश्यकता (Esteem):</strong> आत्म-सम्मान, पहचान, उपलब्धि।</li>
+                            <li><strong>आत्म-सिद्धि (Self-Actualization):</strong> अपनी पूर्ण क्षमता को पाना (सर्वोच्च स्तर)।</li>
+                        </ol>
+                    </div>
+                </div>
+            </article>
+
+            <!-- C7 -->
+            <article id="cdp-c7" class="topic-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+                <h3 class="text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-2">टॉपिक C7. अधिगम में योगदान देने वाले कारक: व्यक्तिगत एवं पर्यावरणीय</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1">
+                        <h4 class="font-extrabold text-slate-900">व्यक्तिगत कारक (Personal Factors):</h4>
+                        <p>आयु व परिपक्वता, शारीरिक व मानसिक स्वास्थ्य, बुद्धि व अभिक्षमता (Aptitude), रुचि व अभिवृत्ति (Attitude), अभिप्रेरणा, पूर्व ज्ञान, संवेगात्मक स्थिति व थकान।</p>
+                    </div>
+                    <div class="bg-teal-50/70 p-4 rounded-xl border border-teal-200 space-y-1">
+                        <h4 class="font-extrabold text-teal-900">पर्यावरणीय कारक (Environmental Factors):</h4>
+                        <p>पारिवारिक माहौल व माता-पिता का सहयोग, विद्यालय का भौतिक व भावनात्मक वातावरण, शिक्षक का व्यवहार व शिक्षण विधि, सहपाठी समूह, सामाजिक-सांस्कृतिक परिवेश, शिक्षण-अधिगम सामग्री (TLM) व मीडिया।</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 text-center border-t border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>CBSE CTET Paper-II — बाल विकास एवं शिक्षणशास्त्र (CDP) संपूर्ण टॉपिक-वार नोट्स</div>
+            <div class="flex items-center gap-4">
+                <a href="ctet_paper2_cdp_master.html" class="text-amber-400 hover:underline font-bold">🎯 CDP क्विज़ पोर्टल</a>
+                <a href="ctet_paper2_syllabus.html" class="text-slate-300 hover:underline">📋 आधिकारिक सिलेबस</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sec) {
+            const sections = ['A', 'B', 'C'];
+            ['ALL', ...sections].forEach(t => {
+                const btn = document.getElementById('tab_' + t);
+                if (btn) btn.classList.toggle('active', t === sec);
+            });
+            sections.forEach(s => {
+                const el = document.getElementById('sec_' + s);
+                if (el) el.classList.toggle('hidden', sec !== 'ALL' && sec !== s);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function filterTopics() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (q) ['A', 'B', 'C'].forEach(s => document.getElementById('sec_' + s).classList.remove('hidden'));
+            document.querySelectorAll('.topic-card').forEach(card => {
+                card.classList.toggle('hidden', q && !card.innerText.toLowerCase().includes(q));
+            });
+        }
+    </script>
+</body>
+</html>
