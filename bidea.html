@@ -310,6 +310,24 @@
         .resource-list a:hover {
             text-decoration: underline;
         }
+        .video-embed-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            aspect-ratio: 16 / 9;
+            margin: 1rem auto 0;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #0f172a;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+        .video-embed-wrap iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
 
         footer {
             text-align: center;
@@ -1018,7 +1036,17 @@
             <ul class="resource-list">
                 <li>
                     <strong>मूल YouTube चर्चा:</strong>
-                    <br>[Startup ideas and frameworks to make you wealthy. - YouTube](https://youtu.be/07GKdopqtNw?si=78RKEUWNSs7MmtNC)
+                    <br><a href="https://youtu.be/07GKdopqtNw?si=78RKEUWNSs7MmtNC" target="_blank" rel="noopener noreferrer">Startup ideas and frameworks to make you wealthy. - YouTube ↗</a>
+                    <div class="video-embed-wrap">
+                        <iframe
+                            src="https://www.youtube.com/embed/07GKdopqtNw?rel=0"
+                            title="Startup ideas and frameworks to make you wealthy — YouTube"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
                 </li>
                 <li>
                     <strong>उल्लेखित ई-बुक (E-Book):</strong>
@@ -1026,7 +1054,7 @@
                 </li>
                 <li>
                     <strong>व्यक्तिगत विकास के लिए पुस्तक:</strong>
-                    <br>शिखा जी की पुस्तक: **'द वे बैक टू यू'**। यह आपको अपने 'हायर सेल्फ' से जुड़ने और जीवन की समस्याओं (स्ट्रेस, ओवरथिंकिंग) के समाधान खोजने में मदद करेगी।
+                    <br>शिखा जी की पुस्तक: <strong>'द वे बैक टू यू'</strong>। यह आपको अपने 'हायर सेल्फ' से जुड़ने और जीवन की समस्याओं (स्ट्रेस, ओवरथिंकिंग) के समाधान खोजने में मदद करेगी।
                 </li>
                 <li>
                     <strong>डीप रिसर्च के लिए खोज वाक्यांश:</strong>

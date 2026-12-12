@@ -700,6 +700,94 @@
     }
 
     /* Editorial Photos & Gallery */
+    .video-embed-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .video-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0f172a;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--card-border);
+    }
+    .video-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .video-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .video-chip-btn {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--btn-secondary-border);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .video-chip-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .video-chip-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .inline-link {
+      color: var(--secondary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-word;
+    }
+    .inline-link:hover {
+      color: var(--primary);
+    }
+    .source-links-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .source-link-item {
+      color: var(--secondary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-all;
+    }
+    .source-link-item:hover {
+      color: var(--primary);
+    }
+    @media (max-width: 860px) {
+      .video-embed-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     .portrait-card {
       background: var(--surface-container-low);
       border: var(--card-border);
@@ -914,7 +1002,7 @@
           </figure>
           <div class="brand-strip">
             <img src="assets/dr-jha/rayhope-logo.png" alt="Rayhope Global Official Logo">
-            <span class="dossier-meta">rayhopeglobal.com</span>
+            <a href="https://rayhopeglobal.com/" target="_blank" rel="noopener noreferrer" class="dossier-meta inline-link">rayhopeglobal.com ↗</a>
           </div>
           <span class="index-num">संक्षिप्त प्रोफ़ाइल</span>
           <h3 class="card-title" style="margin-bottom: var(--space-md);">प्रमुख पहचान एवं भूमिकाएँ</h3>
@@ -1251,7 +1339,7 @@
           <span class="chip chip-slate">लोकमत न्यूज़ हिंदी · ANI (26 नवम्बर 2026)</span>
           <h3 class="card-title" style="margin-top: var(--space-xs);">ऑनलाइन भ्रामक दावों के विरुद्ध डॉक्टर के नेतृत्व में हिंदी स्वास्थ्य ज्ञान</h3>
           <p style="font-size: 0.95rem; margin-top: var(--space-sm);">
-            ANI द्वारा प्रकाशित इस रिपोर्ट में बताया गया कि आज लोग डॉक्टर के पास जाने से पहले अपने फ़ोन पर स्वास्थ्य संबंधी उत्तर खोजते हैं। यदि उन्हें गलत जानकारी मिलती है, तो यह स्वास्थ्य को नुकसान पहुँचा सकती है। इसी कारण डॉ. झा Facebook (<span class="num-cell">@Dr.KumarGauravJha</span>) और YouTube के माध्यम से रोज़मर्रा की हिंदी में आहार, दिनचर्या, शुरुआती चेतावनी संकेतों और समय पर जांच के महत्व को समझाते हैं।
+            ANI द्वारा प्रकाशित इस रिपोर्ट में बताया गया कि आज लोग डॉक्टर के पास जाने से पहले अपने फ़ोन पर स्वास्थ्य संबंधी उत्तर खोजते हैं। यदि उन्हें गलत जानकारी मिलती है, तो यह स्वास्थ्य को नुकसान पहुँचा सकती है। इसी कारण डॉ. झा Facebook (<a href="https://www.facebook.com/p/Dr-Kumar-Gaurav-Jha-61562745091998/" target="_blank" rel="noopener noreferrer" class="inline-link num-cell">@Dr.KumarGauravJha</a>) और <a href="#youtube-players" class="inline-link">YouTube</a> के माध्यम से रोज़मर्रा की हिंदी में आहार, दिनचर्या, शुरुआती चेतावनी संकेतों और समय पर जांच के महत्व को समझाते हैं।
           </p>
         </article>
 
@@ -1273,16 +1361,69 @@
         <div class="card-grid">
           <div class="figure-card">
             <span class="label">डॉ. झा आधिकारिक चैनल</span>
-            <span class="sub"><strong>YouTube:</strong> <span class="num-cell">youtube.com/@Dr.KumarGauravJha-official</span></span>
-            <span class="sub"><strong>Instagram:</strong> <span class="num-cell">@dr_kumar_gaurav_jha_official</span></span>
-            <span class="sub"><strong>ईमेल:</strong> <span class="num-cell">info@drkumargauravjha.com</span></span>
+            <span class="sub"><strong>YouTube:</strong> <a href="https://www.youtube.com/@Dr.KumarGauravJha-official" target="_blank" rel="noopener noreferrer" class="inline-link num-cell">youtube.com/@Dr.KumarGauravJha-official ↗</a></span>
+            <span class="sub"><strong>Instagram:</strong> <a href="https://www.instagram.com/dr_kumar_gaurav_jha_official/" target="_blank" rel="noopener noreferrer" class="inline-link num-cell">@dr_kumar_gaurav_jha_official ↗</a></span>
+            <span class="sub"><strong>Facebook:</strong> <a href="https://www.facebook.com/p/Dr-Kumar-Gaurav-Jha-61562745091998/" target="_blank" rel="noopener noreferrer" class="inline-link num-cell">Dr-Kumar-Gaurav-Jha ↗</a></span>
+            <span class="sub"><strong>ईमेल:</strong> <a href="mailto:info@drkumargauravjha.com" class="inline-link num-cell">info@drkumargauravjha.com</a></span>
           </div>
           <div class="figure-card">
             <span class="label">रायहोप ग्लोबल आधिकारिक चैनल</span>
-            <span class="sub"><strong>YouTube:</strong> <span class="num-cell">youtube.com/@rayhope_global_marketing</span></span>
-            <span class="sub"><strong>Instagram / FB:</strong> <span class="num-cell">@rayhope_global_official</span> · <span class="num-cell">RayofhopeinMLM</span></span>
-            <span class="sub"><strong>संपर्क:</strong> <span class="num-cell">info@rayhopeglobal.com</span> · <span class="num-cell">9306122479</span></span>
+            <span class="sub"><strong>YouTube:</strong> <a href="https://www.youtube.com/@rayhope_global_marketing" target="_blank" rel="noopener noreferrer" class="inline-link num-cell">youtube.com/@rayhope_global_marketing ↗</a></span>
+            <span class="sub"><strong>Instagram / FB:</strong> <a href="https://www.instagram.com/rayhope_global_official/" target="_blank" rel="noopener noreferrer" class="inline-link num-cell">@rayhope_global_official ↗</a> · <a href="https://www.facebook.com/RayofhopeinMLM" target="_blank" rel="noopener noreferrer" class="inline-link num-cell">RayofhopeinMLM ↗</a></span>
+            <span class="sub"><strong>संपर्क:</strong> <a href="mailto:info@rayhopeglobal.com" class="inline-link num-cell">info@rayhopeglobal.com</a> · <a href="tel:+919306122479" class="inline-link num-cell">9306122479</a></span>
           </div>
+        </div>
+
+        <div id="youtube-players" class="video-embed-grid" aria-label="आधिकारिक YouTube वीडियो प्लेयर">
+          <article class="video-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="chip chip-slate">YouTube प्लेयर · @Dr.KumarGauravJha-official</span>
+              <a href="https://www.youtube.com/@Dr.KumarGauravJha-official" target="_blank" rel="noopener noreferrer" class="inline-link" style="font-size: 0.82rem;">चैनल खोलें ↗</a>
+            </div>
+            <h4 class="card-title" id="yt-title-dr">Carbohydrate Kya Hai? Simple, Complex, Fiber aur Carbs se ATP tak</h4>
+            <div class="video-frame-wrap">
+              <iframe
+                id="yt-frame-dr"
+                src="https://www.youtube.com/embed/1rZMMJR0dws?rel=0"
+                title="Dr. Kumar Gaurav Jha — Official Health Education Video"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-switcher" role="group" aria-label="डॉ. झा वीडियो चुनें">
+              <button type="button" class="video-chip-btn is-active" onclick="switchEmbedVideo('dr', '1rZMMJR0dws', 'Carbohydrate Kya Hai? Simple, Complex, Fiber aur Carbs se ATP tak', this)">पोषण मास्टरक्लास</button>
+              <button type="button" class="video-chip-btn" onclick="switchEmbedVideo('dr', '7RS8NxBMlG4', 'Glycemic Index of Carbohydrates — Dr. Kumar Gaurav Jha', this)">ग्लाइसेमिक इंडेक्स</button>
+              <button type="button" class="video-chip-btn" onclick="switchEmbedVideo('dr', 'v3Q-xlFxUVI', 'Carbohydrates se ATP tak ka Safar — Dr. Kumar Gaurav Jha', this)">Carbs से ATP</button>
+              <button type="button" class="video-chip-btn" onclick="switchEmbedVideo('dr', 'videoseries?list=UUyj6WlJ_iDLjU-meNj1UcXw', '@Dr.KumarGauravJha-official — सभी अपलोड प्लेलिस्ट', this)">सभी वीडियो प्लेलिस्ट</button>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="chip chip-gold">YouTube प्लेयर · @rayhope_global_marketing</span>
+              <a href="https://www.youtube.com/@rayhope_global_marketing" target="_blank" rel="noopener noreferrer" class="inline-link" style="font-size: 0.82rem;">चैनल खोलें ↗</a>
+            </div>
+            <h4 class="card-title" id="yt-title-rh">Advance Nutrition Masterclass Day 1 — Dr. Kumar Gaurav Jha</h4>
+            <div class="video-frame-wrap">
+              <iframe
+                id="yt-frame-rh"
+                src="https://www.youtube.com/embed/KjT1-mTyJgg?rel=0"
+                title="Rayhope Global Marketing — Official Training & Wellness Video"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-switcher" role="group" aria-label="रायहोप ग्लोबल वीडियो चुनें">
+              <button type="button" class="video-chip-btn is-active" onclick="switchEmbedVideo('rh', 'KjT1-mTyJgg', 'Advance Nutrition Masterclass Day 1 — Dr. Kumar Gaurav Jha', this)">न्यूट्रिशन मास्टरक्लास</button>
+              <button type="button" class="video-chip-btn" onclick="switchEmbedVideo('rh', 'HbSx4UnPCmk', 'Gas, Acidity aur Pet Dard ka Ayurvedic Solution — Rayhope Global', this)">आयुर्वेदिक पाचन</button>
+              <button type="button" class="video-chip-btn" onclick="switchEmbedVideo('rh', 'dLdlWlehneo', 'Direct Selling Mei Aapka Yakeen Hi Aapki Sabse Badi Presentation Hai!', this)">डायरेक्ट सेलिंग टिप्स</button>
+              <button type="button" class="video-chip-btn" onclick="switchEmbedVideo('rh', 'videoseries?list=UUSVA2HoFsgJ6YL2rTfkjpPA', '@rayhope_global_marketing — सभी अपलोड प्लेलिस्ट', this)">सभी वीडियो प्लेलिस्ट</button>
+            </div>
+          </article>
         </div>
       </div>
 
@@ -1346,7 +1487,7 @@
 
       <h2 class="section-title">इस रिपोर्ट के सभी सत्यापित आधिकारिक लिंक, डोमेन और संदर्भ स्रोत</h2>
       <p style="margin-top: var(--space-sm); color: var(--on-surface-variant);">
-        पाठकों को सत्यता की जाँच करने में आसानी हो, इसके लिए नीचे प्रत्येक आधिकारिक वेबसाइट, समाचार रिपोर्ट, कॉर्पोरेट फ़ाइलिंग और सोशल मीडिया चैनल का सटीक वेब पता (डोमेन व पाथ) दिया गया है। किसी भी कार्ड पर <strong>“पता कॉपी करें”</strong> दबाकर आप सटीक वेब पता सीधे अपने ब्राउज़र में खोल सकते हैं।
+        पाठकों को सत्यता की जाँच करने में आसानी हो, इसके लिए नीचे प्रत्येक आधिकारिक वेबसाइट, समाचार रिपोर्ट, कॉर्पोरेट फ़ाइलिंग और सोशल मीडिया चैनल का क्लिक करने योग्य वेब पता (URL) दिया गया है। आप सीधे <strong>“लिंक खोलें ↗”</strong> या <strong>“पता कॉपी करें”</strong> का उपयोग कर सकते हैं।
       </p>
 
       <div class="source-controls">
@@ -1475,11 +1616,11 @@
       },
       {
         q: `डॉ. झा के हिंदी स्वास्थ्य शिक्षा वीडियो कहाँ देखे जा सकते हैं?`,
-        a: `उनके आधिकारिक YouTube चैनल (@Dr.KumarGauravJha-official), Facebook पेज (Dr-Kumar-Gaurav-Jha) और Instagram (@dr_kumar_gaurav_jha_official) पर छोटे, सरल हिंदी स्वास्थ्य-जागरूकता वीडियो व शॉर्ट्स नियमित रूप से देखे जा सकते हैं।`
+        a: `आप ऊपर दिए गए <a href="#youtube-players" class="inline-link">YouTube वीडियो प्लेयर</a> में उनके वीडियो सीधे चला सकते हैं, या उनके आधिकारिक YouTube चैनल (<a href="https://www.youtube.com/@Dr.KumarGauravJha-official" target="_blank" rel="noopener noreferrer" class="inline-link">@Dr.KumarGauravJha-official ↗</a>), Facebook पेज (<a href="https://www.facebook.com/p/Dr-Kumar-Gaurav-Jha-61562745091998/" target="_blank" rel="noopener noreferrer" class="inline-link">Dr-Kumar-Gaurav-Jha ↗</a>) और Instagram (<a href="https://www.instagram.com/dr_kumar_gaurav_jha_official/" target="_blank" rel="noopener noreferrer" class="inline-link">@dr_kumar_gaurav_jha_official ↗</a>) पर देख सकते हैं।`
       },
       {
         q: `सेमिनार, प्रशिक्षण या मीडिया इंटरव्यू के लिए उनसे कैसे संपर्क करें?`,
-        a: `आधिकारिक वेबसाइट drkumargauravjha.com के संपर्क (Contact) पृष्ठ पर ‘Speaking / Event invite’ या ‘Media / Interview’ विकल्प चुनकर अनुरोध भेजा जा सकता है, या info@drkumargauravjha.com पर ईमेल किया जा सकता है।`
+        a: `आधिकारिक वेबसाइट <a href="https://drkumargauravjha.com/" target="_blank" rel="noopener noreferrer" class="inline-link">drkumargauravjha.com ↗</a> के संपर्क (Contact) पृष्ठ पर ‘Speaking / Event invite’ या ‘Media / Interview’ विकल्प चुनकर अनुरोध भेजा जा सकता है, या <a href="mailto:info@drkumargauravjha.com" class="inline-link">info@drkumargauravjha.com</a> पर ईमेल किया जा सकता है।`
       },
       {
         q: `डॉ. कुमार गौरव झा कहाँ आधारित हैं?`,
@@ -1487,7 +1628,7 @@
       }
     ];
 
-    // 5. Verified Sources Directory (no http:// or https:// strings)
+    // 5. Verified Sources Directory
     const sourcesData = [
       {
         id: `src-about`,
@@ -1576,8 +1717,8 @@
         catLabel: `सोशल मीडिया (रायहोप)`,
         title: `रायहोप ग्लोबल के आधिकारिक YouTube, Facebook व Instagram पेज`,
         publisher: `Rayhope Global Official · 2026`,
-        domainPath: `youtube.com/@rayhope_global_marketing | instagram.com/rayhope_global_official/`,
-        summary: `रायहोप ग्लोबल के सेमिनार, प्रशिक्षण सत्र, उत्पाद जानकारी और सामुदायिक कार्यक्रमों के आधिकारिक सोशल मीडिया हैंडल (Facebook: facebook.com/RayofhopeinMLM)।`
+        domainPath: `youtube.com/@rayhope_global_marketing | instagram.com/rayhope_global_official/ | facebook.com/RayofhopeinMLM`,
+        summary: `रायहोप ग्लोबल के सेमिनार, प्रशिक्षण सत्र, उत्पाद जानकारी और सामुदायिक कार्यक्रमों के आधिकारिक सोशल मीडिया हैंडल।`
       }
     ];
 
@@ -1818,7 +1959,11 @@
         return;
       }
 
-      grid.innerHTML = list.map((s) => `
+      grid.innerHTML = list.map((s) => {
+        const urls = s.domainPath.split(`|`).map((u) => u.trim()).filter(Boolean);
+        const primaryHref = `https://${urls[0]}`;
+        const linksHtml = urls.map((u) => `<a href="https://${u}" target="_blank" rel="noopener noreferrer" class="source-link-item">${u} ↗</a>`).join(``);
+        return `
         <article class="source-card" id="${s.id}">
           <div>
             <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
@@ -1829,19 +1974,35 @@
             <p style="font-size: 0.85rem; color: var(--secondary); font-weight: 600; margin-top: var(--space-xs); margin-bottom: var(--space-sm);">
               ${s.publisher}
             </p>
-            <div class="source-path-box">${s.domainPath}</div>
+            <div class="source-path-box source-links-wrap">${linksHtml}</div>
             <p style="font-size: 0.92rem; margin-top: var(--space-sm); margin-bottom: 0;">
               ${s.summary}
             </p>
           </div>
           <div class="source-card-footer">
-            <span class="dossier-meta">सत्यापित संदर्भ</span>
+            <a href="${primaryHref}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration: none;">
+              लिंक खोलें ↗
+            </a>
             <button type="button" class="btn" id="copy-btn-${s.id}" onclick="copySourcePath('${s.id}', this)">
               पता कॉपी करें
             </button>
           </div>
         </article>
-      `).join(``);
+      `;
+      }).join(``);
+    }
+
+    function switchEmbedVideo(channelKey, videoPath, titleText, btn) {
+      const iframe = document.getElementById(`yt-frame-${channelKey}`);
+      const titleEl = document.getElementById(`yt-title-${channelKey}`);
+      if (!iframe) return;
+      const sep = videoPath.includes(`?`) ? `&` : `?`;
+      iframe.src = `https://www.youtube.com/embed/${videoPath}${sep}rel=0`;
+      if (titleEl) titleEl.textContent = titleText;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.video-chip-btn`).forEach((b) => b.classList.remove(`is-active`));
+        btn.classList.add(`is-active`);
+      }
     }
 
     function resetSourceFilters() {
