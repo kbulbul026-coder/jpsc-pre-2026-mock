@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKMU UG Sem-III: SEC-3 Computer Software, Programming &amp; AI नोट्स (हिंदी)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f0fdfa;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #99f6e4;
+            --primary: #0f766e;
+            --primary-light: #ccfbf1;
+            --code-bg: #0f172a;
+            --code-fg: #e2e8f0;
+            --amber: #b45309;
+            --amber-bg: #fffbeb;
+            --success: #047857;
+            --success-bg: #ecfdf5;
+            --danger: #b91c1c;
+            --danger-bg: #fef2f2;
+            --shadow: 0 6px 20px rgba(15, 118, 110, 0.08);
+        }
+        [data-theme="dark"] {
+            --bg: #081515;
+            --surface: #0f2020;
+            --surface-alt: #162c2c;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: #1f4d4a;
+            --primary: #2dd4bf;
+            --primary-light: rgba(45, 212, 191, 0.14);
+            --amber: #fbbf24;
+            --amber-bg: rgba(251, 191, 36, 0.12);
+            --success: #34d399;
+            --success-bg: rgba(16, 185, 129, 0.12);
+            --danger: #f87171;
+            --danger-bg: rgba(239, 68, 68, 0.12);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans Devanagari', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; }
+        .topbar { background: linear-gradient(135deg, #134e4a, #0f766e, #047857); color: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 16px rgba(0,0,0,0.22); }
+        .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 11px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+        .h-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+        .h-btn { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.28); color: #fff; font-family: inherit; font-size: 0.78rem; font-weight: 700; padding: 6px 11px; border-radius: 9px; cursor: pointer; text-decoration: none; }
+        .qnav { background: rgba(8, 40, 38, 0.55); border-top: 1px solid rgba(255,255,255,0.12); }
+        .qnav-inner { max-width: 1120px; margin: 0 auto; padding: 7px 16px; display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
+        .qnav-inner::-webkit-scrollbar { display: none; }
+        .ql { flex-shrink: 0; color: #ccfbf1; background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; text-decoration: none; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); scroll-margin-top: 112px; }
+        .eyebrow { display: inline-block; font-size: 0.72rem; font-weight: 800; color: var(--primary); background: var(--primary-light); padding: 2px 10px; border-radius: 999px; margin-bottom: 5px; }
+        h2 { font-size: 1.28rem; font-weight: 800; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+        h3 { font-size: 1.03rem; font-weight: 800; color: var(--primary); margin: 14px 0 6px; }
+        ul, ol { padding-left: 20px; font-size: 0.91rem; }
+        li { margin-bottom: 5px; }
+        pre { background: var(--code-bg); color: var(--code-fg); padding: 13px 14px; border-radius: 12px; overflow-x: auto; font-size: 0.82rem; line-height: 1.55; margin: 8px 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+        code { background: var(--primary-light); padding: 1px 5px; border-radius: 5px; font-size: 0.86em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+        pre code { background: none; padding: 0; font-size: inherit; }
+        .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin: 10px 0; }
+        table { width: 100%; border-collapse: collapse; min-width: 580px; font-size: 0.86rem; }
+        th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+        th { background: #0f766e; color: #fff; }
+        tbody tr:nth-child(even) { background: var(--surface-alt); }
+        .sdlc-flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+        .sdlc-step { background: var(--primary-light); border: 1px solid var(--primary); color: var(--text); font-weight: 700; font-size: 0.82rem; padding: 7px 11px; border-radius: 10px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+        .box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 13px; font-size: 0.89rem; }
+        .tip { background: var(--amber-bg); border: 1px solid var(--amber); border-left: 5px solid var(--amber); border-radius: 12px; padding: 11px 14px; margin: 10px 0; font-size: 0.88rem; }
+        .quiz-q { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 13px; margin-bottom: 10px; }
+        .quiz-q p { font-weight: 700; margin-bottom: 8px; font-size: 0.92rem; }
+        .opt { display: block; width: 100%; text-align: left; font-family: inherit; font-size: 0.86rem; padding: 7px 11px; margin-bottom: 5px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+        .opt.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); font-weight: 800; }
+        .opt.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+        .ans-exp { font-size: 0.82rem; margin-top: 6px; display: none; color: var(--muted); }
+        footer { text-align: center; padding: 16px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); background: var(--surface); }
+        @media print { .topbar { display: none; } .card { box-shadow: none; break-inside: avoid; } }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div>
+                <div style="font-size: 0.72rem; font-weight: 700; color: #fde68a;">SKMU UG Semester-III • SEC-3 (Common Course) • Full Marks: 75 | Pass: 30 | 3 Hrs | Credits: 03</div>
+                <div style="font-size: 1.05rem; font-weight: 800;">Computer Software, Programming &amp; AI — सरल हिंदी नोट्स</div>
+            </div>
+            <div class="h-actions">
+                <a href="skmu-ug-sem3-hub.html" class="h-btn">⬅ Sem-III हब</a>
+                <button class="h-btn" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+                <button class="h-btn" onclick="window.print()">🖨️ PDF</button>
+            </div>
+        </div>
+        <div class="qnav">
+            <div class="qnav-inner">
+                <a class="ql" href="#u1">Unit-I: Software &amp; SDLC</a>
+                <a class="ql" href="#u2py">Unit-II: Python Basics</a>
+                <a class="ql" href="#u2oop">OOP Concepts</a>
+                <a class="ql" href="#u2algo">Search &amp; Sort कोड</a>
+                <a class="ql" href="#u3">Unit-III: AI &amp; Agents</a>
+                <a class="ql" href="#impq">📝 महत्वपूर्ण प्रश्न</a>
+                <a class="ql" href="#quiz">🎯 अभ्यास क्विज़</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- UNIT I -->
+        <section id="u1" class="card">
+            <span class="eyebrow">Unit-I • Introduction to Computer Software</span>
+            <h2>Unit-I: कंप्यूटर सॉफ़्टवेयर, SDLC और ट्रांसलेटर्स (Translators)</h2>
+
+            <h3>1. सॉफ़्टवेयर क्या है? महत्व एवं वर्गीकरण</h3>
+            <p><strong>सॉफ़्टवेयर (Software):</strong> कंप्यूटर को निर्देश देने वाले प्रोग्रामों व डेटा का समूह है जो हार्डवेयर से काम करवाता है। बिना सॉफ़्टवेयर के कंप्यूटर सिर्फ़ एक बेजान मशीन है। इसके 3 मुख्य प्रकार हैं:</p>
+            <ol>
+                <li><strong>System Software:</strong> हार्डवेयर और कंप्यूटर को चलाता है (जैसे Windows, Linux, Android, Device Drivers)।</li>
+                <li><strong>Application Software:</strong> उपयोगकर्ता के विशेष कार्य करता है (जैसे MS Word, Excel, WhatsApp, Chrome)।</li>
+                <li><strong>Utility Software:</strong> कंप्यूटर की देखभाल, सुरक्षा व गति बढ़ाता है (जैसे Antivirus, Disk Cleanup, WinZip/Backup)।</li>
+            </ol>
+
+            <h3>2. Application Software vs Utility Software (अंतर तालिका)</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>आधार</th><th>Application Software</th><th>Utility Software</th></tr></thead>
+                    <tbody>
+                        <tr><td>मुख्य उद्देश्य</td><td>उपयोगकर्ता के कार्य (लिखना, गणना, वीडियो, ब्राउज़िंग) पूरा करना।</td><td>सिस्टम का रखरखाव, सुरक्षा और प्रदर्शन सुधारना।</td></tr>
+                        <tr><td>लक्ष्य</td><td>सीधे End-User की आवश्यकता।</td><td>कंप्यूटर सिस्टम का स्वास्थ्य व प्रबंधन।</td></tr>
+                        <tr><td>उदाहरण</td><td>MS Word, PowerPoint, Tally, Photoshop, Browser।</td><td>Antivirus, Backup Tool, Disk Defragmenter, File Compressor।</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>3. SDLC (Software Development Life Cycle) के 6 चरण</h3>
+            <div class="sdlc-flow">
+                <span class="sdlc-step">1. Requirement Analysis (आवश्यकता विश्लेषण)</span> →
+                <span class="sdlc-step">2. Design (डिज़ाइन)</span> →
+                <span class="sdlc-step">3. Implementation (कोडिंग)</span> →
+                <span class="sdlc-step">4. Testing (परीक्षण)</span> →
+                <span class="sdlc-step">5. Deployment (लागू करना)</span> →
+                <span class="sdlc-step">6. Maintenance (रखरखाव)</span>
+            </div>
+            <ul>
+                <li><strong>Requirement Analysis:</strong> ग्राहक को सॉफ़्टवेयर से क्या चाहिए, यह समझना व SRS दस्तावेज़ बनाना।</li>
+                <li><strong>Design:</strong> सॉफ़्टवेयर का नक्शा (आर्किटेक्चर, डेटाबेस, स्क्रीन UI) तैयार करना।</li>
+                <li><strong>Implementation / Coding:</strong> प्रोग्रामिंग भाषा (जैसे Python, Java) में वास्तविक कोड लिखना।</li>
+                <li><strong>Testing:</strong> गलतियों (Bugs/Errors) को ढूँढ़कर ठीक करना।</li>
+                <li><strong>Deployment:</strong> तैयार सॉफ़्टवेयर को उपयोगकर्ताओं के कंप्यूटर/फ़ोन पर उपलब्ध कराना।</li>
+                <li><strong>Maintenance:</strong> भविष्य में अपडेट देना, सुरक्षा सुधारना और नई सुविधाएँ जोड़ना।</li>
+            </ul>
+
+            <h3>4. Translators: Compiler vs Interpreter vs Assembler</h3>
+            <p>कंप्यूटर केवल <strong>मशीन भाषा (0 और 1)</strong> समझता है। हमारे कोड को मशीन भाषा में बदलने वाले प्रोग्राम <strong>Translators</strong> कहलाते हैं:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>आधार</th><th>Compiler (कंपाइलर)</th><th>Interpreter (इंटरप्रेटर)</th><th>Assembler (असेंबलर)</th></tr></thead>
+                    <tbody>
+                        <tr><td>भाषा इनपुट</td><td>High-Level (C, C++, Java)</td><td>High-Level (Python, JS)</td><td>Assembly Language (ADD, MOV)</td></tr>
+                        <tr><td>अनुवाद का तरीका</td><td>पूरे प्रोग्राम को <strong>एक साथ</strong> बदलता है।</td><td>प्रोग्राम को <strong>एक-एक लाइन</strong> करके बदलता व चलाता है।</td><td>असेंबली को मशीन कोड में बदलता है।</td></tr>
+                        <tr><td>गति / त्रुटि</td><td>चलाने में तेज़; सभी त्रुटियाँ एक साथ दिखाता है।</td><td>थोड़ा धीमा; त्रुटि आते ही रुक जाता है (Debugging आसान)।</td><td>हार्डवेयर-स्तरीय कार्य हेतु बहुत तेज़।</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- UNIT II: PYTHON BASICS -->
+        <section id="u2py" class="card">
+            <span class="eyebrow">Unit-II • Python Programming</span>
+            <h2>Unit-II (A): Python परिचय, डेटा टाइप, ऑपरेटर्स व लूप्स</h2>
+            <ul>
+                <li><strong>Python की विशेषताएँ:</strong> सरल व अंग्रेज़ी जैसी भाषा (Easy to read), निःशुल्क एवं Open-Source, Interpreted (लाइन-दर-लाइन), Platform-Independent, विशाल लाइब्रेरी (AI/ML के लिए NumPy, Pandas, TensorFlow)।</li>
+                <li><strong>Variables &amp; Data Types:</strong> <code>int</code> (पूर्णांक: 10), <code>float</code> (दशमलव: 3.14), <code>str</code> (टेक्स्ट: "Ram"), <code>bool</code> (<code>True/False</code>), <code>list</code> (बदलने योग्य <code>[1,2,3]</code>), <code>tuple</code> (अपरिवर्तनीय <code>(1,2)</code>), <code>dict</code> (<code>{"a":1}</code>), <code>set</code> (अद्वितीय तत्व <code>{1,2}</code>)।</li>
+                <li><strong>Keywords:</strong> आरक्षित शब्द जिन्हें वेरिएबल नाम नहीं बना सकते (जैसे <code>if, else, for, while, def, class, True, return</code>)।</li>
+                <li><strong>Input/Output व Type Conversion:</strong> <code>input()</code> हमेशा <em>string</em> देता है, इसलिए संख्या हेतु <code>int(input())</code> या <code>float(input())</code> लगाते हैं।</li>
+            </ul>
+            <pre><code># पहला Python प्रोग्राम + Input/Output + Type Conversion
+name = input("अपना नाम लिखें: ")
+age = int(input("अपनी उम्र लिखें: "))
+print("नमस्ते", name, "| अगले वर्ष आपकी उम्र:", age + 1)</code></pre>
+
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Operator प्रकार</th><th>चिह्न (Symbols)</th><th>उदाहरण</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Arithmetic (अंकगणितीय)</strong></td><td><code>+ - * / // % **</code></td><td><code>7 // 2 = 3</code> (floor), <code>7 % 2 = 1</code> (शेष), <code>2 ** 3 = 8</code> (घात)</td></tr>
+                        <tr><td><strong>Relational (तुलनात्मक)</strong></td><td><code>== != &gt; &lt; &gt;= &lt;=</code></td><td><code>5 &gt; 3 → True</code>, <code>5 == 3 → False</code></td></tr>
+                        <tr><td><strong>Logical (तार्किक)</strong></td><td><code>and, or, not</code></td><td><code>(5&gt;2) and (3&lt;4) → True</code></td></tr>
+                        <tr><td><strong>Bitwise (बिट-स्तरीय)</strong></td><td><code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code></td><td><code>5 &amp; 3 = 1</code>, <code>5 | 3 = 7</code> (बाइनरी 101 व 011)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid-2">
+                <div class="box">
+                    <strong>Conditional Statements (if / elif / else):</strong>
+                    <pre><code>marks = 68
+if marks &gt;= 60:
+    print("First Division")
+elif marks &gt;= 45:
+    print("Second Division")
+else:
+    print("Pass / Try Again")</code></pre>
+                </div>
+                <div class="box">
+                    <strong>Loops (for, while, break, continue):</strong>
+                    <pre><code># for लूप (break और continue सहित)
+for i in range(1, 6):
+    if i == 3:
+        continue   # 3 छोड़ देगा
+    if i == 5:
+        break      # 5 पर लूप रोक देगा
+    print(i)       # आउटपुट: 1, 2, 4</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- UNIT II: OOP -->
+        <section id="u2oop" class="card">
+            <span class="eyebrow">Unit-II • Object-Oriented Programming (OOP)</span>
+            <h2>Unit-II (B): OOP की मुख्य अवधारणाएँ (Python उदाहरण सहित)</h2>
+            <ul>
+                <li><strong>Class (क्लास):</strong> एक नक्शा/ब्लूप्रिंट (जैसे <em>Student</em> डिज़ाइन)।</li>
+                <li><strong>Object (ऑब्जेक्ट):</strong> क्लास का वास्तविक उदाहरण (जैसे <em>छात्र: अमित</em>)।</li>
+                <li><strong>Constructor (<code>__init__</code>):</strong> ऑब्जेक्ट बनते ही अपने आप चलने वाला फ़ंक्शन जो शुरुआती मान सेट करता है।</li>
+                <li><strong><code>self</code> Keyword:</strong> वर्तमान ऑब्जेक्ट को दर्शाता है ताकि उसी के डेटा तक पहुँचा जा सके।</li>
+                <li><strong>Inheritance (वंशानुक्रम):</strong> एक क्लास (Child) दूसरी क्लास (Parent) के गुण अपना लेती है — कोड दोबारा उपयोग होता है।</li>
+                <li><strong>Polymorphism (बहुरूपता):</strong> एक ही नाम का फ़ंक्शन/ऑपरेटर अलग-अलग ऑब्जेक्ट पर अलग व्यवहार करे (जैसे <code>len()</code>)।</li>
+                <li><strong>Encapsulation (संयोजन/सुरक्षा):</strong> डेटा व फ़ंक्शन को एक क्लास में बाँधना और संवेदनशील डेटा को प्राइवेट (<code>__var</code>) रखना।</li>
+            </ul>
+            <pre><code># Class, Constructor, self, Inheritance, Encapsulation, Polymorphism
+class Person:
+    def __init__(self, name):
+        self.name = name        # self वर्तमान ऑब्जेक्ट के लिए
+        self.__secret = 123     # Encapsulation (private data)
+
+    def role(self):
+        return "मैं एक व्यक्ति हूँ"
+
+class Student(Person):          # Inheritance (Person से गुण लिए)
+    def role(self):             # Polymorphism (method overriding)
+        return self.name + " एक छात्र है"
+
+s = Student("रोहित")
+print(s.role())                 # आउटपुट: रोहित एक छात्र है</code></pre>
+        </section>
+
+        <!-- UNIT II: SEARCHING & SORTING -->
+        <section id="u2algo" class="card">
+            <span class="eyebrow">Unit-II • Algorithms with Python</span>
+            <h2>Unit-II (C): Searching और Sorting Algorithms (Python कोड + Complexity)</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Algorithm</th><th>मूल विचार (हिंदी में)</th><th>Best / Worst Time</th><th>शर्त</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Linear Search</strong></td><td>शुरू से अंत तक हर तत्व को एक-एक करके जाँचना।</td><td>O(1) / O(n)</td><td>कोई शर्त नहीं</td></tr>
+                        <tr><td><strong>Binary Search</strong></td><td>बीच के तत्व से तुलना कर हर बार आधा हिस्सा छोड़ देना।</td><td>O(1) / O(log n)</td><td><strong>लिस्ट Sorted होनी चाहिए</strong></td></tr>
+                        <tr><td><strong>Bubble Sort</strong></td><td>पड़ोसी तत्वों की तुलना कर बड़ा तत्व दाईं ओर भेजना।</td><td>O(n) / O(n²)</td><td>आसान, धीमा</td></tr>
+                        <tr><td><strong>Insertion Sort</strong></td><td>हर नए तत्व को पहले से क्रमबद्ध भाग में सही जगह रखना।</td><td>O(n) / O(n²)</td><td>छोटी लिस्ट में तेज़</td></tr>
+                        <tr><td><strong>Selection Sort</strong></td><td>हर बार सबसे छोटा तत्व ढूँढ़कर आगे की जगह रखना।</td><td>O(n²) / O(n²)</td><td>कम swap करता है</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid-2">
+                <div class="box">
+                    <strong>1. Linear Search:</strong>
+                    <pre><code>def linear_search(arr, target):
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+
+print(linear_search([10, 25, 30, 5], 30)) # 2</code></pre>
+                </div>
+                <div class="box">
+                    <strong>2. Binary Search (Sorted List):</strong>
+                    <pre><code>def binary_search(arr, target):
+    low, high = 0, len(arr) - 1
+    while low &lt;= high:
+        mid = (low + high) // 2
+        if arr[mid] == target: return mid
+        elif arr[mid] &lt; target: low = mid + 1
+        else: high = mid - 1
+    return -1</code></pre>
+                </div>
+                <div class="box">
+                    <strong>3. Bubble Sort:</strong>
+                    <pre><code>def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if arr[j] &gt; arr[j + 1]:
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+    return arr</code></pre>
+                </div>
+                <div class="box">
+                    <strong>4. Insertion Sort:</strong>
+                    <pre><code>def insertion_sort(arr):
+    for i in range(1, len(arr)):
+        key = arr[i]
+        j = i - 1
+        while j &gt;= 0 and arr[j] &gt; key:
+            arr[j + 1] = arr[j]
+            j -= 1
+        arr[j + 1] = key
+    return arr</code></pre>
+                </div>
+                <div class="box">
+                    <strong>5. Selection Sort:</strong>
+                    <pre><code>def selection_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        min_idx = i
+        for j in range(i + 1, n):
+            if arr[j] &lt; arr[min_idx]:
+                min_idx = j
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]
+    return arr</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- UNIT III: AI -->
+        <section id="u3" class="card">
+            <span class="eyebrow">Unit-III • Introduction to Artificial Intelligence</span>
+            <h2>Unit-III: Artificial Intelligence (AI), नैतिकता एवं Intelligent Agent</h2>
+
+            <h3>1. AI की परिभाषा, इतिहास एवं लक्ष्य</h3>
+            <p><strong>परिभाषा:</strong> Artificial Intelligence (कृत्रिम बुद्धिमत्ता) कंप्यूटर विज्ञान की वह शाखा है जो मशीनों को इंसानों की तरह <strong>सोचने, सीखने, तर्क करने और निर्णय लेने</strong> में सक्षम बनाती है।</p>
+            <ul>
+                <li><strong>इतिहास के मुख्य पड़ाव:</strong> 1950 (एलन ट्यूरिंग का <em>Turing Test</em>) → 1956 (जॉन मैकार्थी ने <em>AI</em> नाम दिया, डार्टमाउथ सम्मेलन) → 1980s (Expert Systems) → 1997 (Deep Blue ने शतरंज चैंपियन गैरी कास्परोव को हराया) → 2010s (Deep Learning) → 2022+ (Generative AI जैसे ChatGPT, Gemini)।</li>
+                <li><strong>लक्ष्य (Goals):</strong> मानव बुद्धिमत्ता की नकल करना, ज्ञान-आधारित समस्याएँ हल करना, सीखने वाली प्रणाली बनाना और मानव कार्य आसान करना।</li>
+            </ul>
+
+            <h3>2. AI के 3 प्रकार (Types of AI)</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>प्रकार</th><th>अर्थ</th><th>उदाहरण / स्थिति</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>1. Narrow AI (ANI / Weak AI)</strong></td><td>केवल एक विशेष कार्य में माहिर AI।</td><td>गूगल मैप्स, यूट्यूब सुझाव, Siri/Alexa, चेहरा पहचान (आज यही उपलब्ध है)।</td></tr>
+                        <tr><td><strong>2. General AI (AGI / Strong AI)</strong></td><td>इंसान की तरह हर तरह के बौद्धिक कार्य सीख व कर सकने वाला AI।</td><td>अभी अनुसंधान के चरण में (सैद्धांतिक)।</td></tr>
+                        <tr><td><strong>3. Super AI (ASI)</strong></td><td>इंसानी मस्तिष्क से भी बहुत अधिक बुद्धिमान AI।</td><td>काल्पनिक / भविष्य की संभावना।</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>3. AI के उपक्षेत्र व मुख्य अनुप्रयोग (Applications)</h3>
+            <div class="grid-2">
+                <div class="box">
+                    <strong>AI के उपक्षेत्र (Subfields):</strong>
+                    <ul>
+                        <li><strong>Machine Learning (ML):</strong> डेटा से सीखना।</li>
+                        <li><strong>Deep Learning:</strong> न्यूरल नेटवर्क आधारित जटिल शिक्षा।</li>
+                        <li><strong>NLP (Natural Language Processing):</strong> भाषा समझना/अनुवाद।</li>
+                        <li><strong>Computer Vision:</strong> फोटो व वीडियो पहचानना।</li>
+                        <li><strong>Robotics व Expert Systems:</strong> रोबोट व विशेषज्ञ सलाह प्रणाली।</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <strong>मुख्य अनुप्रयोग (Applications):</strong>
+                    <ul>
+                        <li><strong>Healthcare:</strong> एक्स-रे/MRI से रोग पहचान, दवा खोज।</li>
+                        <li><strong>Finance:</strong> ऑनलाइन धोखाधड़ी पहचान, क्रेडिट स्कोर, चैटबॉट।</li>
+                        <li><strong>Education:</strong> व्यक्तिगत पढ़ाई, अनुवाद, स्मार्ट ट्यूटर।</li>
+                        <li><strong>Transportation:</strong> सेल्फ़-ड्राइविंग कार, ट्रैफ़िक मार्ग (Google Maps)।</li>
+                        <li><strong>Agriculture:</strong> फसल रोग पहचान, मौसम पूर्वानुमान, ड्रोन सिंचाई।</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>4. AI में नैतिक विचार (Ethical Considerations)</h3>
+            <ul>
+                <li><strong>पक्षपात (Bias):</strong> गलत/अधूरे डेटा से AI जाति, लिंग या क्षेत्र के आधार पर भेदभाव कर सकता है।</li>
+                <li><strong>गोपनीयता (Privacy):</strong> निजी डेटा और चेहरे की जानकारी के दुरुपयोग का खतरा।</li>
+                <li><strong>रोज़गार पर प्रभाव (Job Displacement):</strong> ऑटोमेशन से कुछ पारंपरिक नौकरियाँ कम हो सकती हैं।</li>
+                <li><strong>दुरुपयोग / Deepfakes:</strong> नकली वीडियो/आवाज़ और गलत सूचनाएँ फैलाना।</li>
+                <li><strong>पारदर्शिता व उत्तरदायित्व (Transparency &amp; Accountability):</strong> AI की गलती पर ज़िम्मेदार कौन होगा?</li>
+            </ul>
+
+            <h3>5. Intelligent Agent, Architecture, Environment &amp; Rational Agent</h3>
+            <div class="tip">
+                <strong>Agent Architecture:</strong> <code>Environment</code> → (Sensors द्वारा अनुभव / Percept) → <strong>Agent Program</strong> (निर्णय) → (Actuators द्वारा कार्य / Action) → <code>Environment</code>।<br>
+                <strong>उदाहरण (Self-Driving Car):</strong> Sensors = कैमरा/रडार | Actuators = स्टीयरिंग/ब्रेक | Performance = सुरक्षित व तेज़ यात्रा।
+            </div>
+            <ul>
+                <li><strong>Environment Types (पर्यावरण के प्रकार):</strong> (1) <em>Fully vs Partially Observable</em> (पूरा दिखना बनाम आंशिक), (2) <em>Deterministic vs Stochastic</em> (निश्चित परिणाम बनाम अनिश्चित), (3) <em>Episodic vs Sequential</em> (अलग-अलग घटनाएँ बनाम पिछला कदम असर डाले), (4) <em>Static vs Dynamic</em> (स्थिर बनाम बदलता), (5) <em>Discrete vs Continuous</em> (सीमित बनाम निरंतर अवस्थाएँ), (6) <em>Single vs Multi-Agent</em>।</li>
+                <li><strong>Rational Agent (तार्किक एजेंट):</strong> वह एजेंट जो उपलब्ध जानकारी के आधार पर ऐसा कार्य चुनता है जिससे उसका <strong>प्रदर्शन (Performance Measure) अधिकतम</strong> हो — यह "सर्वज्ञ (Omniscient)" होना ज़रूरी नहीं, बल्कि सही तर्क से सर्वोत्तम निर्णय लेता है।</li>
+            </ul>
+        </section>
+
+        <!-- EXPECTED QUESTIONS -->
+        <section id="impq" class="card">
+            <span class="eyebrow">Exam Preparation</span>
+            <h2>📝 परीक्षा हेतु संभावित महत्वपूर्ण प्रश्न</h2>
+            <ol>
+                <li>Application Software और Utility Software में उदाहरण सहित अंतर स्पष्ट करें।</li>
+                <li>SDLC क्या है? इसके सभी चरणों का विस्तार से वर्णन करें।</li>
+                <li>Compiler, Interpreter और Assembler में तुलनात्मक अंतर लिखें।</li>
+                <li>Python में Data Types, Operators और Looping Constructs (<code>for, while, break, continue</code>) की व्याख्या करें।</li>
+                <li>OOP की अवधारणाएँ — Class, Object, Constructor, <code>self</code>, Inheritance, Polymorphism एवं Encapsulation — Python उदाहरण सहित समझाएँ।</li>
+                <li>Linear Search और Binary Search (या Bubble/Insertion/Selection Sort) का Python प्रोग्राम और कार्यप्रणाली लिखें।</li>
+                <li>AI की परिभाषा, इतिहास, प्रकार (Narrow, General, Super AI) और विभिन्न क्षेत्रों में अनुप्रयोगों का वर्णन करें।</li>
+                <li>AI में नैतिक चिंताओं (Ethical Considerations) पर टिप्पणी लिखें तथा Intelligent Agent व Rational Agent को समझाएँ।</li>
+            </ol>
+        </section>
+
+        <!-- QUIZ -->
+        <section id="quiz" class="card">
+            <span class="eyebrow">Self-Check</span>
+            <h2>🎯 अभ्यास MCQ क्विज़ (10 प्रश्न)</h2>
+            <div id="quizBox"></div>
+            <div id="quizScore" style="font-weight:800; color:var(--primary); margin-top:8px;"></div>
+        </section>
+    </main>
+
+    <footer>
+        <strong>SKMU UG Semester-III • SEC-3 Computer Software, Programming &amp; AI नोट्स</strong> | <a href="skmu-ug-sem3-hub.html">Sem-III हब</a> • <a href="index.html">Digital Office</a>
+    </footer>
+
+    <script>
+        const themeBtn = document.getElementById('themeBtn');
+        function applyTheme(t) { document.documentElement.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? '☀️ लाइट' : '🌙 डार्क'; }
+        applyTheme(localStorage.getItem('skmu_ug3_theme') || 'light');
+        function toggleTheme() { const n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; localStorage.setItem('skmu_ug3_theme', n); applyTheme(n); }
+
+        const questions = [
+            { q: "1. निम्न में से कौन-सा Utility Software का उदाहरण है?", opts: ["MS Word", "Antivirus", "Photoshop", "WhatsApp"], ans: 1, exp: "Antivirus सिस्टम सुरक्षा व देखभाल करता है — यह Utility Software है।" },
+            { q: "2. कौन-सा Translator पूरे प्रोग्राम को एक साथ मशीन कोड में बदलता है?", opts: ["Interpreter", "Compiler", "Editor", "Debugger"], ans: 1, exp: "Compiler एक साथ और Interpreter लाइन-दर-लाइन अनुवाद करता है।" },
+            { q: "3. Python में '7 // 2' का आउटपुट क्या होगा?", opts: ["3.5", "3", "1", "4"], ans: 1, exp: "'//' floor division ऑपरेटर है जो भागफल का पूर्णांक भाग (3) देता है।" },
+            { q: "4. Python में Constructor किस नाम से बनाया जाता है?", opts: ["__start__", "__init__", "__main__", "new()"], ans: 1, exp: "__init__() ऑब्जेक्ट बनते ही स्वतः चलता है।" },
+            { q: "5. Binary Search की अनिवार्य शर्त क्या है?", opts: ["लिस्ट में केवल सम संख्या हों", "लिस्ट पहले से Sorted होनी चाहिए", "लिस्ट छोटी हो", "कोई शर्त नहीं"], ans: 1, exp: "Binary Search तभी काम करता है जब डेटा क्रमबद्ध (sorted) हो।" },
+            { q: "6. लूप में केवल वर्तमान चक्कर (iteration) छोड़ने हेतु कौन-सा keyword है?", opts: ["break", "stop", "continue", "exit"], ans: 2, exp: "continue वर्तमान चक्कर छोड़ देता है, जबकि break पूरा लूप रोकता है।" },
+            { q: "7. Binary Search की Worst-Case Time Complexity क्या होती है?", opts: ["O(n²)", "O(n)", "O(log n)", "O(1)"], ans: 2, exp: "हर चरण में खोज क्षेत्र आधा हो जाता है → O(log n)।" },
+            { q: "8. 'Artificial Intelligence' शब्द किसने दिया था?", opts: ["चार्ल्स बैबेज", "जॉन मैकार्थी", "मार्क जुकरबर्ग", "गुइडो वैन रोसम"], ans: 1, exp: "1956 के डार्टमाउथ सम्मेलन में जॉन मैकार्थी ने AI शब्द दिया।" },
+            { q: "9. आज उपयोग होने वाला Siri / Google Maps किस प्रकार का AI है?", opts: ["Super AI", "General AI", "Narrow AI (ANI)", "None"], ans: 2, exp: "किसी एक विशेष कार्य में सक्षम AI को Narrow AI (ANI) कहते हैं।" },
+            { q: "10. Intelligent Agent वातावरण से जानकारी किसके माध्यम से लेता है?", opts: ["Actuators", "Sensors", "Compiler", "Router"], ans: 1, exp: "Sensors से महसूस (perceive) करता है और Actuators से कार्य (act) करता है।" }
+        ];
+        const qb = document.getElementById('quizBox');
+        let correctCount = 0, answered = {};
+        questions.forEach((item, i) => {
+            const div = document.createElement('div');
+            div.className = 'quiz-q';
+            const p = document.createElement('p'); p.textContent = item.q; div.appendChild(p);
+            const exp = document.createElement('div'); exp.className = 'ans-exp'; exp.textContent = 'व्याख्या: ' + item.exp;
+            item.opts.forEach((o, j) => {
+                const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'opt'; btn.textContent = o;
+                btn.onclick = () => {
+                    if (answered[i]) return;
+                    answered[i] = true;
+                    const all = div.querySelectorAll('.opt');
+                    if (j === item.ans) { btn.classList.add('correct'); correctCount++; }
+                    else { btn.classList.add('wrong'); all[item.ans].classList.add('correct'); }
+                    exp.style.display = 'block';
+                    document.getElementById('quizScore').textContent = `आपका स्कोर: ${correctCount} / ${Object.keys(answered).length} (कुल प्रश्न: ${questions.length})`;
+                };
+                div.appendChild(btn);
+            });
+            div.appendChild(exp);
+            qb.appendChild(div);
+        });
+    </script>
+</body>
+</html>

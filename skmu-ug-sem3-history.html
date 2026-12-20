@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKMU UG Sem-III: AC-1B मध्यकालीन भारतीय इतिहास संपूर्ण नोट्स (हिंदी)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fff7f7;
+            --surface: #ffffff;
+            --surface-alt: #fdf2f4;
+            --text: #1c1917;
+            --muted: #57534e;
+            --border: #fecdd3;
+            --primary: #9f1239;
+            --primary-light: #ffe4e6;
+            --accent: #b45309;
+            --accent-bg: #fffbeb;
+            --success: #047857;
+            --success-bg: #ecfdf5;
+            --danger: #b91c1c;
+            --danger-bg: #fef2f2;
+            --shadow: 0 6px 20px rgba(136, 19, 55, 0.08);
+        }
+        [data-theme="dark"] {
+            --bg: #140c10;
+            --surface: #1e1318;
+            --surface-alt: #281920;
+            --text: #f5f5f4;
+            --muted: #a8a29e;
+            --border: #4c2333;
+            --primary: #fb7185;
+            --primary-light: rgba(251, 113, 133, 0.14);
+            --accent: #fbbf24;
+            --accent-bg: rgba(251, 191, 36, 0.12);
+            --success: #34d399;
+            --success-bg: rgba(16, 185, 129, 0.12);
+            --danger: #f87171;
+            --danger-bg: rgba(239, 68, 68, 0.12);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans Devanagari', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.72; }
+        .topbar { background: linear-gradient(135deg, #581c2e, #881337, #9f1239); color: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+        .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 11px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+        .h-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+        .h-btn { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.28); color: #fff; font-family: inherit; font-size: 0.78rem; font-weight: 700; padding: 6px 11px; border-radius: 9px; cursor: pointer; text-decoration: none; }
+        .qnav { background: rgba(38, 10, 20, 0.55); border-top: 1px solid rgba(255,255,255,0.12); }
+        .qnav-inner { max-width: 1120px; margin: 0 auto; padding: 7px 16px; display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
+        .qnav-inner::-webkit-scrollbar { display: none; }
+        .ql { flex-shrink: 0; color: #ffe4e6; background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; text-decoration: none; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); scroll-margin-top: 112px; }
+        .eyebrow { display: inline-block; font-size: 0.72rem; font-weight: 800; color: var(--primary); background: var(--primary-light); padding: 2px 10px; border-radius: 999px; margin-bottom: 5px; }
+        h2 { font-size: 1.28rem; font-weight: 800; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+        h3 { font-size: 1.04rem; font-weight: 800; color: var(--primary); margin: 14px 0 6px; }
+        ul, ol { padding-left: 20px; font-size: 0.92rem; }
+        li { margin-bottom: 5px; }
+        .highlight { background: var(--accent-bg); border: 1px solid var(--accent); border-left: 5px solid var(--accent); border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 0.89rem; }
+        .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin: 10px 0; }
+        table { width: 100%; border-collapse: collapse; min-width: 580px; font-size: 0.87rem; }
+        th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+        th { background: #881337; color: #fff; }
+        tbody tr:nth-child(even) { background: var(--surface-alt); }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+        .box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 13px; font-size: 0.9rem; }
+        .quiz-q { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 13px; margin-bottom: 10px; }
+        .quiz-q p { font-weight: 700; margin-bottom: 8px; font-size: 0.92rem; }
+        .opt { display: block; width: 100%; text-align: left; font-family: inherit; font-size: 0.86rem; padding: 7px 11px; margin-bottom: 5px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+        .opt.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); font-weight: 800; }
+        .opt.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+        .ans-exp { font-size: 0.82rem; margin-top: 6px; display: none; color: var(--muted); }
+        footer { text-align: center; padding: 16px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); background: var(--surface); }
+        @media print { .topbar { display: none; } .card { box-shadow: none; break-inside: avoid; } }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div>
+                <div style="font-size: 0.72rem; font-weight: 700; color: #fde68a;">SKMU UG Semester-III • AC-1B (Elective History-1) • Ext: 75 + Int: 25 | Pass: 40 | 3 Hrs</div>
+                <div style="font-size: 1.05rem; font-weight: 800;">मध्यकालीन भारतीय इतिहास (Medieval Indian History) — संपूर्ण हिंदी नोट्स</div>
+            </div>
+            <div class="h-actions">
+                <a href="skmu-ug-sem3-hub.html" class="h-btn">⬅ Sem-III हब</a>
+                <button class="h-btn" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+                <button class="h-btn" onclick="window.print()">🖨️ PDF</button>
+            </div>
+        </div>
+        <div class="qnav">
+            <div class="qnav-inner">
+                <a class="ql" href="#unit1">Unit-I: दिल्ली सल्तनत</a>
+                <a class="ql" href="#unit2">Unit-II: मुग़ल व शेरशाह</a>
+                <a class="ql" href="#unit3">Unit-III: शिवाजी व पतन</a>
+                <a class="ql" href="#unit4">Unit-IV: भक्ति-सूफ़ी व कला</a>
+                <a class="ql" href="#timeline">📅 महत्वपूर्ण तिथियाँ</a>
+                <a class="ql" href="#impq">📝 संभावित दीर्घ प्रश्न</a>
+                <a class="ql" href="#quiz">🎯 अभ्यास क्विज़</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- UNIT I -->
+        <section id="unit1" class="card">
+            <span class="eyebrow">Unit-I • Delhi Sultanate (1206–1526 ई.)</span>
+            <h2>Unit-I: प्रारंभिक तुर्क, खिलजी, तुग़लक़, लोदी एवं सल्तनत प्रशासन</h2>
+
+            <h3>1. तुर्की आक्रमण और दिल्ली सल्तनत की स्थापना</h3>
+            <ul>
+                <li><strong>तुर्कों की सफलता के कारण:</strong> राजपूत राज्यों में राजनीतिक एकता का अभाव, जातिगत विभाजन, पुरानी युद्ध प्रणाली (हाथी आधारित सेना), तुर्कों की तेज़ घुड़सवार व धनुर्धारी सेना और कुशल नेतृत्व (महमूद गज़नवी व मुहम्मद गोरी)।</li>
+                <li><strong>मुहम्मद गोरी:</strong> तराइन का प्रथम युद्ध (1191 — पृथ्वीराज चौहान जीते), <strong>तराइन का द्वितीय युद्ध (1192 — गोरी जीते)</strong>, चंदावर युद्ध (1194 — जयचंद पराजित)।</li>
+                <li><strong>कुतुबुद्दीन ऐबक (1206–1210):</strong> ग़ुलाम/ममलूक वंश का संस्थापक, राजधानी लाहौर, उपाधि <em>लाखबख़्श</em> (लाखों का दान देने वाला)। कुतुब मीनार व कुव्वत-उल-इस्लाम मस्जिद का निर्माण शुरू कराया।</li>
+                <li><strong>इल्तुतमिश (1211–1236):</strong> दिल्ली सल्तनत का वास्तविक संस्थापक। राजधानी दिल्ली बनाई, <strong>तुर्कान-ए-चहलगानी (चालीसा)</strong> का गठन, <strong>इक़्ता व्यवस्था</strong> की शुरुआत, शुद्ध अरबी सिक्के (चाँदी का <em>टंका</em>, ताँबे का <em>जीतल</em>) और ख़लीफ़ा से वैधता (1229)।</li>
+                <li><strong>बलबन (1266–1287):</strong> चालीसा का अंत, <em>रक्त और लौह</em> की नीति, राजत्व का दैवी सिद्धांत (<em>ज़िल्ल-ए-इलाही</em>), दरबार में <strong>सिज़दा और पाबोस</strong> प्रथा, नवरोज़ उत्सव और दीवान-ए-अर्ज़ (सैन्य विभाग) की स्थापना।</li>
+            </ul>
+
+            <h3>2. खिलजी वंश (1290–1320 ई.) — अलाउद्दीन खिलजी</h3>
+            <ul>
+                <li>जलालुद्दीन खिलजी संस्थापक था; <strong>अलाउद्दीन खिलजी (1296–1316)</strong> सबसे शक्तिशाली शासक था।</li>
+                <li><strong>बाज़ार नियंत्रण नीति (Market Control):</strong> विशाल स्थायी सेना को कम वेतन में रखने हेतु वस्तुओं के मूल्य निश्चित किए। प्रमुख विभाग/अधिकारी: <em>दीवान-ए-रियासत</em>, <em>शहना-ए-मंडी</em> (बाज़ार अधीक्षक), <em>बरीद/मुनहियान</em> (गुप्तचर)। तीन मुख्य बाज़ार: गल्ला (अनाज), सराय-ए-अदल (वस्त्र/अन्य), घोड़ा-दास-मवेशी बाज़ार।</li>
+                <li><strong>सैन्य व राजस्व सुधार:</strong> स्थायी सेना को नकद वेतन, <strong>दाग़ (घोड़ों पर निशान) व चेहरा/हुलिया (सैनिकों का विवरण)</strong>, भूमि की पैमाइश (<em>मसाहत</em>), 50% खराज कर और बिचौलियों (खूत, मुकद्दम, चौधरी) के विशेषाधिकार समाप्त।</li>
+                <li><strong>दक्षिण अभियान:</strong> सेनापति मलिक काफ़ूर ने देवगिरी, वारंगल, द्वारसमुद्र और पांड्य राज्यों से कर वसूला।</li>
+            </ul>
+
+            <h3>3. तुग़लक़ (1320–1414), सैयद (1414–1451) और लोदी वंश (1451–1526)</h3>
+            <div class="grid-2">
+                <div class="box">
+                    <strong>मुहम्मद बिन तुग़लक़ (1325–1351) की 5 प्रमुख योजनाएँ:</strong>
+                    <ol style="margin-top:6px;">
+                        <li><strong>दोआब में कर वृद्धि (1326–27):</strong> अकाल के कारण किसान बर्बाद हुए।</li>
+                        <li><strong>राजधानी परिवर्तन (1327):</strong> दिल्ली से देवगिरी/दौलताबाद — लंबी दूरी व कष्ट के कारण असफल।</li>
+                        <li><strong>सांकेतिक मुद्रा (1329–30):</strong> ताँबे/काँसे के सिक्के — बड़े पैमाने पर नकली सिक्के बनने से विफल।</li>
+                        <li><strong>खुरासान अभियान:</strong> तैयारियों के बाद रद्द, भारी आर्थिक क्षति।</li>
+                        <li><strong>कराचिल अभियान:</strong> कठिन पर्वतीय मौसम से सेना नष्ट।</li>
+                    </ol>
+                    <p style="margin-top:6px;"><em>सकारात्मक कार्य:</em> <strong>दीवान-ए-अमीर कोही</strong> (कृषि विभाग) की स्थापना। इब्नबतूता इसी के समय भारत आया।</p>
+                </div>
+                <div class="box">
+                    <strong>फ़िरोज़ शाह तुग़लक़ (1351–1388):</strong>
+                    <ul>
+                        <li>कल्याणकारी कार्य: 5 बड़ी नहरें, नए नगर (फ़िरोज़ाबाद, हिसार, जौनपुर), <em>दीवान-ए-ख़ैरात</em> (दान), <em>दार-उल-शिफ़ा</em> (मुफ़्त अस्पताल), <em>दीवान-ए-बंदगान</em> (दास विभाग)।</li>
+                        <li>4 इस्लामी कर (खराज, खुम्स, ज़कात, जज़िया — ब्राह्मणों पर भी जज़िया) व सिंचाई कर <em>हक़-ए-शर्ब</em> (10%)।</li>
+                    </ul>
+                    <strong>लोदी वंश (प्रथम अफ़ग़ान साम्राज्य):</strong>
+                    <ul>
+                        <li><strong>बहलोल लोदी:</strong> संस्थापक (सरदारों को समान सम्मान)।</li>
+                        <li><strong>सिकंदर लोदी (1489–1517):</strong> 1504 में <strong>आगरा नगर</strong> बसाया, भूमि मापन हेतु <strong>गज़-ए-सिकंदरी</strong>, <em>गुलरुखी</em> उपनाम से कविता।</li>
+                        <li><strong>इब्राहिम लोदी:</strong> 1526 ई. के <strong>पानीपत के प्रथम युद्ध</strong> में बाबर से पराजित।</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>4. दिल्ली सल्तनत की प्रशासनिक व्यवस्था व इक़्ता प्रणाली</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>विभाग / पद</th><th>मुख्य कार्य</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>सुल्तान</strong></td><td>सर्वोच्च प्रशासक, सेनापति व न्यायाधीश।</td></tr>
+                        <tr><td><strong>वज़ीर (दीवान-ए-विज़ारत)</strong></td><td>प्रधानमंत्री — राजस्व, वित्त व सभी विभागों की देखरेख।</td></tr>
+                        <tr><td><strong>आरिज़-ए-मुमालिक (दीवान-ए-अर्ज़)</strong></td><td>सैन्य मंत्री — भर्ती, प्रशिक्षण, वेतन और घोड़ा निरीक्षण।</td></tr>
+                        <tr><td><strong>दीवान-ए-इंशा</strong></td><td>शाही पत्राचार (फ़रमान व आदेश तैयार करना)।</td></tr>
+                        <tr><td><strong>दीवान-ए-रिसालत</strong></td><td>धार्मिक एवं विदेशी मामले।</td></tr>
+                        <tr><td><strong>क़ाज़ी-उल-कुज़ात / सद्र-उस-सुदूर</strong></td><td>मुख्य न्यायाधीश / धार्मिक दान व वक़्फ़ की देखरेख।</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="highlight">
+                <strong>⭐ इक़्ता व्यवस्था (Iqta System) — परीक्षा का अत्यंत महत्वपूर्ण प्रश्न:</strong><br>
+                तुर्कों ने साम्राज्य के प्रशासन और सैनिक नियंत्रण के लिए भूमि का राजस्व क्षेत्र अधिकारियों (<em>इक़्तेदार / मुक़्ती / वली</em>) को सौंपा। मुक़्ती उस क्षेत्र से <strong>राजस्व वसूलता</strong> था, अपने व अपनी सेना के खर्च के बाद शेष धन (<em>फ़वाज़िल</em>) केंद्रीय ख़ज़ाने में जमा करता था। यह पद <strong>वंशानुगत नहीं</strong> था — सुल्तान मुक़्ती का तबादला कभी भी कर सकता था। प्रांतीय विभाजन: <strong>साम्राज्य → प्रांत/इक़्ता → शिक़ (ज़िला) → परगना → ग्राम (खूत/मुकद्दम/पटवारी)</strong>।
+            </div>
+        </section>
+
+        <!-- UNIT II -->
+        <section id="unit2" class="card">
+            <span class="eyebrow">Unit-II • Mughal Empire &amp; Sher Shah (1526–1707 ई.)</span>
+            <h2>Unit-II: बाबर, हुमायूँ, शेरशाह, अकबर–शाहजहाँ और औरंगज़ेब</h2>
+
+            <h3>1. बाबर (1526–1530) और हुमायूँ (1530–1556)</h3>
+            <ul>
+                <li><strong>बाबर के 4 निर्णायक युद्ध</strong> (ट्रिक: <em>पा-खा-च-घा</em>): <strong>पानीपत (1526)</strong> इब्राहिम लोदी से • <strong>खानवा (1527)</strong> राणा सांगा से • <strong>चंदेरी (1528)</strong> मेदिनी राय से • <strong>घाघरा (1529)</strong> अफ़ग़ानों से। तोपखाने व <em>तुलुगमा</em> युद्ध पद्धति का उपयोग। आत्मकथा: <em>तुज़ुक-ए-बाबरी (बाबरनामा)</em> तुर्की भाषा में।</li>
+                <li><strong>हुमायूँ:</strong> भाइयों में साम्राज्य विभाजन उसकी बड़ी भूल थी। शेरशाह सूरी से <strong>चौसा (1539)</strong> व <strong>कन्नौज/बिलग्राम (1540)</strong> युद्ध हारा और 15 वर्ष निर्वासन में रहा। 1555 में सरहिंद जीतकर दिल्ली पुनः प्राप्त की; 1556 में पुस्तकालय की सीढ़ी से गिरकर मृत्यु।</li>
+            </ul>
+
+            <h3>2. शेरशाह सूरी (1540–1545): प्रशासन एवं भू-राजस्व सुधार</h3>
+            <ul>
+                <li><strong>प्रशासन:</strong> साम्राज्य को <em>सरकार</em> (ज़िला: शिक़दार-ए-शिक़दारान व मुंसिफ़-ए-मुंसिफ़ान) → <em>परगना</em> → <em>ग्राम</em> में बाँटा।</li>
+                <li><strong>सड़क, डाक व मुद्रा:</strong> प्रसिद्ध <strong>सड़क-ए-आज़म (जीटी रोड)</strong> सोनारगाँव से पेशावर तक, यात्रियों के लिए सरायें, चाँदी का शुद्ध <strong>रुपया (178 ग्रेन)</strong> व ताँबे का <em>दाम</em> चलाया।</li>
+                <li><strong>भू-राजस्व व्यवस्था:</strong> भूमि की सही पैमाइश (<em>रय</em> प्रणाली), उपज का लगभग <strong>1/3 भाग</strong> कर। किसानों को <strong>पट्टा</strong> (कर विवरण) दिया गया और किसानों से <strong>क़बूलियत</strong> (सहमति पत्र) लिया गया। अकबर की ज़ब्ती प्रणाली की नींव शेरशाह ने ही रखी।</li>
+            </ul>
+
+            <h3>3. अकबर से शाहजहाँ: मनसबदारी, राजपूत व धार्मिक नीति</h3>
+            <div class="grid-2">
+                <div class="box">
+                    <strong>मनसबदारी प्रथा (अकबर):</strong>
+                    <ul>
+                        <li>मंगोल दशमलव प्रणाली पर आधारित सैनिक व प्रशासनिक रैंक।</li>
+                        <li>दो पद: <strong>ज़ात</strong> (व्यक्तिगत पद व वेतन) और <strong>सवार</strong> (घुड़सवार सैनिकों की संख्या)।</li>
+                        <li>वेतन नकद (<em>नक़दी</em>) या जागीर के रूप में दिया जाता था। दाग़ व चेहरा प्रथा लागू। जहाँगीर ने <em>दु-अस्पा सिह-अस्पा</em> और शाहजहाँ ने <em>माहवार (मंथली स्केल)</em> जोड़ा।</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <strong>अकबर की राजपूत व धार्मिक नीति:</strong>
+                    <ul>
+                        <li><strong>राजपूत नीति:</strong> आमेर से वैवाहिक संबंध, सम्मानजनक उच्च पद (मानसिंह, भारमल, टोडरमल), विरोधियों (मेवाड़) के प्रति कठोर पर सम्मानपूर्ण व्यवहार।</li>
+                        <li><strong>धार्मिक नीति (सुलह-ए-कुल):</strong> 1564 में जज़िया व तीर्थयात्रा कर समाप्त, फ़तेहपुर सीकरी में <em>इबादतखाना</em> (1575), <em>महज़र</em> घोषणा (1579), <strong>दीन-ए-इलाही (1582)</strong> — सभी धर्मों के अच्छे तत्वों का सार।</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="margin-top:8px; font-size:0.9rem;"><strong>जहाँगीर (1605–1627):</strong> न्याय की ज़ंजीर, नूरजहाँ का प्रभाव, चित्रकला का स्वर्ण युग। <strong>शाहजहाँ (1628–1658):</strong> मुग़ल स्थापत्य का स्वर्ण युग (ताजमहल, लाल क़िला, जामा मस्जिद), बल्ख व कंधार अभियान।</p>
+
+            <h3>4. औरंगज़ेब (1658–1707): धार्मिक एवं दक्कन नीति</h3>
+            <ul>
+                <li><strong>धार्मिक नीति:</strong> कट्टर सुन्नी दृष्टिकोण; <em>मुहतसिब</em> नियुक्त किए, नवरोज़, झरोखा दर्शन व दरबारी संगीत पर रोक, <strong>1679 में जज़िया कर पुनः लागू</strong>, कुछ मंदिरों को तोड़ने के आदेश। इससे राजपूतों, सिखों, जाटों व सतनामियों में असंतोष बढ़ा।</li>
+                <li><strong>दक्कन नीति:</strong> मराठों व शिया राज्यों पर नियंत्रण के लिए 25 वर्ष दक्कन में रहा। <strong>बीजापुर (1686)</strong> और <strong>गोलकुंडा (1687)</strong> जीते, पर संभाजी की हत्या (1689) के बाद मराठा जनयुद्ध (गुरिल्ला युद्ध) और भड़का। <em>“दक्कन का नासूर”</em> ने मुग़ल खज़ाना व सेना कमज़ोर कर दी।</li>
+            </ul>
+        </section>
+
+        <!-- UNIT III -->
+        <section id="unit3" class="card">
+            <span class="eyebrow">Unit-III • Marathas &amp; Decline of Mughals</span>
+            <h2>Unit-III: शिवाजी के अधीन मराठा उत्कर्ष एवं मुग़ल साम्राज्य का पतन</h2>
+
+            <h3>1. छत्रपति शिवाजी: प्रशासन एवं राजस्व व्यवस्था</h3>
+            <p>1627 ई. में शिवनेर दुर्ग में जन्म। 1674 में रायगढ़ में राज्याभिषेक (<em>छत्रपति</em> उपाधि)। छापामार युद्ध (<em>गुरिल्ला</em>) शैली के जनक। शिवाजी ने शासन के लिए <strong>अष्टप्रधान (8 मंत्री)</strong> नियुक्त किए:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>पद (अष्टप्रधान)</th><th>मुख्य ज़िम्मेदारी</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>1. पेशवा (मुख्य प्रधान)</strong></td><td>प्रधानमंत्री — संपूर्ण राज्य का सामान्य प्रशासन।</td></tr>
+                        <tr><td><strong>2. अमात्य (मजूमदार)</strong></td><td>वित्त एवं राजस्व मंत्री (आय-व्यय लेखा)।</td></tr>
+                        <tr><td><strong>3. मंत्री (वाकिया-नवीस)</strong></td><td>दरबारी रिकॉर्ड, गुप्तचर एवं गृह कार्य।</td></tr>
+                        <tr><td><strong>4. सचिव (सुरूनवीस)</strong></td><td>शाही पत्राचार एवं राजकीय मुहर।</td></tr>
+                        <tr><td><strong>5. सुमंत (दबीर)</strong></td><td>विदेश मंत्री (अन्य राज्यों से संबंध)।</td></tr>
+                        <tr><td><strong>6. सेनापति (सर-ए-नौबत)</strong></td><td>सेना का प्रमुख (भर्ती, अनुशासन, युद्ध)।</td></tr>
+                        <tr><td><strong>7. पंडितराव</strong></td><td>धार्मिक मामले, दान एवं विद्वानों को अनुदान।</td></tr>
+                        <tr><td><strong>8. न्यायाधीश</strong></td><td>संपूर्ण न्याय व्यवस्था (राजा के बाद सर्वोच्च)।</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul>
+                <li><strong>भू-राजस्व व्यवस्था:</strong> मलिक अंबर की प्रणाली के आधार पर <em>काठी</em> से भूमि मापन; प्रारंभ में उपज का 33% कर (बाद में अन्य कर हटाकर 40%)।</li>
+                <li><strong>दो प्रसिद्ध कर:</strong> <strong>चौथ (Chauth — 25% या 1/4)</strong>: पड़ोसी राज्यों से मराठा आक्रमण न करने के बदले सुरक्षा कर। <strong>सरदेशमुखी (Sardeshmukhi — 10% या 1/10)</strong>: शिवाजी का वंशानुगत प्रमुख होने के दावे पर आधारित अतिरिक्त कर।</li>
+            </ul>
+
+            <h3>2. मुग़लों के पतन के प्रमुख कारण (Decline of Mughals)</h3>
+            <ol>
+                <li><strong>औरंगज़ेब की धार्मिक व दक्कन नीति:</strong> राजपूत, सिख, जाट और मराठा विद्रोह तथा लंबे दक्कन युद्ध से आर्थिक दिवालियापन।</li>
+                <li><strong>कमज़ोर उत्तरवर्ती मुग़ल शासक:</strong> अयोग्य व विलासी सम्राट, दरबारी गुटबाज़ी (ईरानी, तूरानी व हिंदुस्तानी गुट)।</li>
+                <li><strong>उत्तराधिकार का निश्चित नियम न होना:</strong> हर सम्राट की मृत्यु के बाद गृहयुद्ध।</li>
+                <li><strong>जागीरदारी एवं कृषि संकट:</strong> मनसबदारों की संख्या अधिक और जागीरें कम होने से किसानों पर कर बोझ बढ़ा।</li>
+                <li><strong>विदेशी आक्रमण:</strong> <strong>नादिर शाह (1739, करनाल युद्ध)</strong> व <strong>अहमद शाह अब्दाली (पानीपत तृतीय युद्ध 1761)</strong>।</li>
+                <li><strong>क्षेत्रीय शक्तियों व यूरोपीय कंपनियों का उदय:</strong> अवध, बंगाल, हैदराबाद, सिख, मराठा व ब्रिटिश ईस्ट इंडिया कंपनी (प्लासी 1757, बक्सर 1764)।</li>
+            </ol>
+
+            <h3>3. प्रमुख उत्तरवर्ती मुग़ल शासक (Later Mughals — 1707–1857)</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>शासक</th><th>काल</th><th>मुख्य पहचान</th></tr></thead>
+                    <tbody>
+                        <tr><td>बहादुर शाह प्रथम</td><td>1707–1712</td><td>मेल-मिलाप नीति, उपाधि <em>शाह-ए-बेख़बर</em>।</td></tr>
+                        <tr><td>जहाँदार शाह</td><td>1712–1713</td><td>ज़ुल्फ़िकार खाँ की मदद से शासक, <em>लंपट मूर्ख</em>।</td></tr>
+                        <tr><td>फ़र्रुख़सियर</td><td>1713–1719</td><td>सैयद बंधुओं द्वारा स्थापित, अंग्रेज़ों को 1717 का <em>शाही फ़रमान</em>।</td></tr>
+                        <tr><td>मुहम्मद शाह (रंगीला)</td><td>1719–1748</td><td>नादिर शाह का आक्रमण (1739, मयूर सिंहासन लूटा)।</td></tr>
+                        <tr><td>शाह आलम द्वितीय</td><td>1759–1806</td><td>बक्सर का युद्ध (1764), इलाहाबाद की संधि (1765)।</td></tr>
+                        <tr><td>बहादुर शाह ज़फ़र (II)</td><td>1837–1857</td><td>अंतिम मुग़ल सम्राट, 1857 क्रांति के बाद रंगून निर्वासित।</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- UNIT IV -->
+        <section id="unit4" class="card">
+            <span class="eyebrow">Unit-IV • Culture, Art &amp; Architecture</span>
+            <h2>Unit-IV: सूफ़ी-भक्ति आंदोलन, सल्तनत व मुग़ल स्थापत्य तथा चित्रकला</h2>
+
+            <h3>1. उत्तर भारत में सूफ़ी और भक्ति आंदोलन</h3>
+            <div class="grid-2">
+                <div class="box">
+                    <strong>सूफ़ी आंदोलन (इस्लाम का रहस्यवादी रूप):</strong>
+                    <ul>
+                        <li><strong>मुख्य सिद्धांत:</strong> ईश्वर से प्रेम, गुरु (<em>पीर</em>) का मार्गदर्शन, मानव सेवा, सादगी, <em>समा</em> (भक्ति संगीत) व <em>वहदत-उल-वुजूद</em>।</li>
+                        <li><strong>प्रमुख सिलसिले:</strong> <strong>चिश्ती</strong> (ख्वाज़ा मोइनुद्दीन चिश्ती — अजमेर; बख़्तियार काकी, बाबा फ़रीद, निज़ामुद्दीन औलिया — दिल्ली; अमीर खुसरो), <strong>सुहरावर्दी</strong> (बहाउद्दीन ज़करिया), <strong>कादिरी</strong>, <strong>नक़्शबंदी</strong> (शेख़ अहमद सरहिंदी)।</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <strong>भक्ति आंदोलन (दो मुख्य धाराएँ):</strong>
+                    <ul>
+                        <li><strong>निर्गुण धारा (निराकार ईश्वर):</strong> <strong>कबीर</strong> (जाति-पाँति व कर्मकांड का विरोध), <strong>गुरु नानक</strong> (सिख धर्म, समानता व लंगर), <strong>रैदास</strong>, दादूदयाल।</li>
+                        <li><strong>सगुण धारा (साकार ईश्वर):</strong> <strong>तुलसीदास</strong> (रामचरितमानस), <strong>सूरदास</strong> (सूरसागर), <strong>मीराबाई</strong> (कृष्ण भक्ति), रामानंद (उत्तर भारत में भक्ति के प्रसारक)।</li>
+                        <li><strong>प्रभाव:</strong> जाति भेदभाव में कमी, हिंदी/अवधी/ब्रज/पंजाबी जैसी लोकभाषाओं का विकास, हिंदू-मुस्लिम समन्वय।</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>2. सल्तनत कालीन स्थापत्य कला (Indo-Islamic Architecture)</h3>
+            <p>प्रमुख विशेषताएँ: <strong>मेहराब (Arch), गुंबद (Dome), ऊँची मीनारें, ज्यामितीय व बेलबूटेदार सजावट (Arabesque) एवं सुलेख (Calligraphy)</strong> — मानव/पशु मूर्तियों की जगह। प्रमुख इमारतें: <strong>कुव्वत-उल-इस्लाम मस्जिद, कुतुब मीनार, अढ़ाई दिन का झोपड़ा (अजमेर), अलाई दरवाज़ा</strong> (सच्चा वैज्ञानिक मेहराब व गुंबद — अलाउद्दीन), तुग़लक़ाबाद का क़िला, फिरोज़शाह कोटला और लोदी काल के दोहरे गुंबद वाले मकबरे।</p>
+
+            <h3>3. मुग़ल स्थापत्य एवं चित्रकला</h3>
+            <ul>
+                <li><strong>स्थापत्य कला:</strong> सफ़ेद संगमरमर, चारबाग़ उद्यान, पिएत्रा दुरा (संगमरमर में रत्न जड़ाई)।
+                    <em>हुमायूँ का मकबरा</em> (दिल्ली, चारबाग़ शैली की शुरुआत) → अकबर: <em>आगरा का क़िला, फ़तेहपुर सीकरी (बुलंद दरवाज़ा, पंचमहल, शेख़ सलीम चिश्ती की दरगाह)</em> → शाहजहाँ: <strong>ताजमहल, लाल क़िला, जामा मस्जिद (दिल्ली), मोती मस्जिद (आगरा)</strong>।</li>
+                <li><strong>मुग़ल चित्रकला:</strong> ईरानी व भारतीय शैलियों का संगम। <strong>हुमायूँ:</strong> मीर सैयद अली व अब्दुस्समद को भारत लाया। <strong>अकबर:</strong> <em>तस्वीरखाना</em> स्थापित (दसवंत, बसावन — <em>हम्ज़नामा</em>, <em>रज़्मनामा</em>)। <strong>जहाँगीर (स्वर्ण युग):</strong> प्रकृति, पक्षी व व्यक्ति चित्रण में चरम (उस्ताद मंसूर, अबुल हसन, बिशनदास)। <strong>औरंगज़ेब:</strong> चित्रकला को प्रश्रय न मिलने से कलाकार क्षेत्रीय दरबारों (राजस्थानी/पहाड़ी शैली) में चले गए।</li>
+            </ul>
+        </section>
+
+        <!-- TIMELINE -->
+        <section id="timeline" class="card">
+            <span class="eyebrow">Quick Revision</span>
+            <h2>📅 मध्यकालीन भारत की महत्वपूर्ण तिथियाँ (1191–1761)</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>वर्ष (ई.)</th><th>महत्वपूर्ण घटना</th><th>वर्ष (ई.)</th><th>महत्वपूर्ण घटना</th></tr></thead>
+                    <tbody>
+                        <tr><td>1191 / 1192</td><td>तराइन प्रथम एवं द्वितीय युद्ध</td><td>1556</td><td>पानीपत द्वितीय युद्ध (अकबर बनाम हेमू)</td></tr>
+                        <tr><td>1206</td><td>दिल्ली सल्तनत की स्थापना (ऐबक)</td><td>1576</td><td>हल्दीघाटी का युद्ध</td></tr>
+                        <tr><td>1296</td><td>अलाउद्दीन खिलजी का राज्यारोहण</td><td>1582</td><td>अकबर द्वारा दीन-ए-इलाही</td></tr>
+                        <tr><td>1327</td><td>दिल्ली से दौलताबाद राजधानी परिवर्तन</td><td>1674</td><td>शिवाजी का राज्याभिषेक (रायगढ़)</td></tr>
+                        <tr><td>1526</td><td>पानीपत प्रथम युद्ध (बाबर विजयी)</td><td>1679</td><td>औरंगज़ेब द्वारा जज़िया पुनः लागू</td></tr>
+                        <tr><td>1527</td><td>खानवा का युद्ध (बाबर–राणा सांगा)</td><td>1707</td><td>औरंगज़ेब की मृत्यु</td></tr>
+                        <tr><td>1539 / 1540</td><td>चौसा व कन्नौज युद्ध (शेरशाह विजयी)</td><td>1739 / 1761</td><td>नादिर शाह आक्रमण / पानीपत तृतीय युद्ध</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- EXPECTED QUESTIONS -->
+        <section id="impq" class="card">
+            <span class="eyebrow">University Exam Prep</span>
+            <h2>📝 परीक्षा हेतु संभावित महत्वपूर्ण दीर्घ प्रश्न (15 अंक)</h2>
+            <ol>
+                <li>अलाउद्दीन खिलजी की <strong>बाज़ार नियंत्रण नीति</strong> एवं सैन्य सुधारों का मूल्यांकन करें।</li>
+                <li>मुहम्मद बिन तुग़लक़ की विभिन्न योजनाओं और उनकी असफलता के कारणों की विवेचना करें।</li>
+                <li>दिल्ली सल्तनत की <strong>इक़्ता व्यवस्था</strong> और केंद्रीय प्रशासन की प्रमुख विशेषताओं का वर्णन करें।</li>
+                <li>शेरशाह सूरी के <strong>प्रशासनिक एवं भू-राजस्व सुधारों</strong> का परीक्षण करें।</li>
+                <li>अकबर की <strong>मनसबदारी प्रथा</strong>, राजपूत नीति अथवा धार्मिक नीति (सुलह-ए-कुल) की समीक्षा करें।</li>
+                <li>औरंगज़ेब की धार्मिक एवं दक्कन नीतियाँ मुग़ल साम्राज्य के पतन के लिए कहाँ तक उत्तरदायी थीं?</li>
+                <li>शिवाजी के अधीन मराठा <strong>अष्टप्रधान प्रशासन</strong> और चौथ/सरदेशमुखी व्यवस्था पर प्रकाश डालें।</li>
+                <li>उत्तर भारत में सूफ़ी एवं भक्ति आंदोलन के मुख्य सिद्धांतों व सामाजिक प्रभावों की व्याख्या करें।</li>
+                <li>मुग़ल काल में स्थापत्य कला अथवा चित्रकला के विकास का वर्णन करें।</li>
+            </ol>
+        </section>
+
+        <!-- QUIZ -->
+        <section id="quiz" class="card">
+            <span class="eyebrow">Self-Check</span>
+            <h2>🎯 अभ्यास MCQ क्विज़ (10 प्रश्न)</h2>
+            <div id="quizBox"></div>
+            <div id="quizScore" style="font-weight:800; color:var(--primary); margin-top:8px;"></div>
+        </section>
+    </main>
+
+    <footer>
+        <strong>SKMU UG Semester-III • AC-1B मध्यकालीन भारतीय इतिहास नोट्स</strong> | <a href="skmu-ug-sem3-hub.html">Sem-III हब</a> • <a href="index.html">Digital Office</a>
+    </footer>
+
+    <script>
+        const themeBtn = document.getElementById('themeBtn');
+        function applyTheme(t) { document.documentElement.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? '☀️ लाइट' : '🌙 डार्क'; }
+        applyTheme(localStorage.getItem('skmu_ug3_theme') || 'light');
+        function toggleTheme() { const n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; localStorage.setItem('skmu_ug3_theme', n); applyTheme(n); }
+
+        const questions = [
+            { q: "1. दिल्ली सल्तनत में 'इक़्ता व्यवस्था' किस सुल्तान ने प्रारंभ की?", opts: ["कुतुबुद्दीन ऐबक", "इल्तुतमिश", "बलबन", "सिकंदर लोदी"], ans: 1, exp: "इल्तुतमिश ने व्यवस्थित रूप से इक़्ता व्यवस्था और टंका-जीतल सिक्के चलाए।" },
+            { q: "2. 'दाग़' और 'चेहरा' (हुलिया) प्रथा किसने शुरू की?", opts: ["अलाउद्दीन खिलजी", "फ़िरोज़ तुग़लक़", "इब्राहिम लोदी", "हुमायूँ"], ans: 0, exp: "सैन्य भ्रष्टाचार रोकने के लिए अलाउद्दीन खिलजी ने यह प्रथा शुरू की।" },
+            { q: "3. 'दीवान-ए-अमीर कोही' (कृषि विभाग) किसने बनवाया?", opts: ["बलबन", "मुहम्मद बिन तुग़लक़", "अलाउद्दीन", "अकबर"], ans: 1, exp: "कृषि सुधार हेतु मुहम्मद बिन तुग़लक़ ने इसकी स्थापना की।" },
+            { q: "4. आगरा नगर की स्थापना 1504 ई. में किसने की?", opts: ["बहलोल लोदी", "अकबर", "सिकंदर लोदी", "शाहजहाँ"], ans: 2, exp: "सिकंदर लोदी ने 1504 में आगरा बसाया और 1506 में राजधानी बनाया।" },
+            { q: "5. शेरशाह की भू-राजस्व व्यवस्था में 'क़बूलियत' क्या था?", opts: ["सड़क कर", "किसान का सहमति पत्र", "सोने का सिक्का", "सैनिक वेतन"], ans: 1, exp: "पट्टा राज्य देता था और क़बूलियत किसान द्वारा दिया गया सहमति पत्र था।" },
+            { q: "6. मनसबदारी प्रथा में 'ज़ात' किसे दर्शाता था?", opts: ["घुड़सवार संख्या", "व्यक्तिगत पद व वेतन", "धार्मिक पद", "भूमि का नाम"], ans: 1, exp: "ज़ात व्यक्तिगत पद/वेतन और सवार घुड़सवार सैनिकों की संख्या दर्शाता था।" },
+            { q: "7. शिवाजी के 'अष्टप्रधान' में विदेश मंत्री कौन कहलाता था?", opts: ["पेशवा", "अमात्य", "सुमंत (दबीर)", "पंडितराव"], ans: 2, exp: "सुमंत या दबीर विदेश मामलों की देखरेख करते थे।" },
+            { q: "8. 'चौथ' कर उपज/राजस्व का कितना भाग होता था?", opts: ["10%", "25% (1/4)", "33%", "50%"], ans: 1, exp: "चौथ 1/4 (25%) और सरदेशमुखी 1/10 (10%) था।" },
+            { q: "9. किस मुग़ल शासक का काल चित्रकला का स्वर्ण युग माना जाता है?", opts: ["बाबर", "हुमायूँ", "जहाँगीर", "औरंगज़ेब"], ans: 2, exp: "जहाँगीर स्वयं चित्रकला का पारखी था (उस्ताद मंसूर, अबुल हसन)।" },
+            { q: "10. नादिर शाह ने भारत पर आक्रमण कब किया?", opts: ["1707 ई.", "1739 ई.", "1757 ई.", "1761 ई."], ans: 1, exp: "1739 ई. में मुहम्मद शाह रंगीला के समय करनाल युद्ध के बाद।" }
+        ];
+        const qb = document.getElementById('quizBox');
+        let correctCount = 0, answered = {};
+        questions.forEach((item, i) => {
+            const div = document.createElement('div');
+            div.className = 'quiz-q';
+            const p = document.createElement('p'); p.textContent = item.q; div.appendChild(p);
+            const exp = document.createElement('div'); exp.className = 'ans-exp'; exp.textContent = 'व्याख्या: ' + item.exp;
+            item.opts.forEach((o, j) => {
+                const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'opt'; btn.textContent = o;
+                btn.onclick = () => {
+                    if (answered[i]) return;
+                    answered[i] = true;
+                    const all = div.querySelectorAll('.opt');
+                    if (j === item.ans) { btn.classList.add('correct'); correctCount++; }
+                    else { btn.classList.add('wrong'); all[item.ans].classList.add('correct'); }
+                    exp.style.display = 'block';
+                    document.getElementById('quizScore').textContent = `आपका स्कोर: ${correctCount} / ${Object.keys(answered).length} (कुल प्रश्न: ${questions.length})`;
+                };
+                div.appendChild(btn);
+            });
+            div.appendChild(exp);
+            qb.appendChild(div);
+        });
+    </script>
+</body>
+</html>

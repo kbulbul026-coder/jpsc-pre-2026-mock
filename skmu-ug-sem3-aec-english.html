@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKMU UG Sem-III: AEC-3 English Elective-1 संपूर्ण नोट्स (हिंदी व्याख्या सहित)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f0f9ff;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #cbd5e1;
+            --primary: #0369a1;
+            --primary-light: #e0f2fe;
+            --success: #047857;
+            --success-bg: #ecfdf5;
+            --amber: #b45309;
+            --amber-bg: #fffbeb;
+            --danger: #b91c1c;
+            --danger-bg: #fef2f2;
+            --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+        }
+        [data-theme="dark"] {
+            --bg: #0b1120;
+            --surface: #111827;
+            --surface-alt: #1e293b;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: #334155;
+            --primary: #38bdf8;
+            --primary-light: rgba(56, 189, 248, 0.14);
+            --success: #34d399;
+            --success-bg: rgba(16, 185, 129, 0.12);
+            --amber: #fbbf24;
+            --amber-bg: rgba(251, 191, 36, 0.12);
+            --danger: #f87171;
+            --danger-bg: rgba(239, 68, 68, 0.12);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans Devanagari', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; }
+        .topbar { background: linear-gradient(135deg, #0c4a6e, #0369a1, #1d4ed8); color: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+        .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 11px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+        .h-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+        .h-btn { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.28); color: #fff; font-family: inherit; font-size: 0.78rem; font-weight: 700; padding: 6px 11px; border-radius: 9px; cursor: pointer; text-decoration: none; }
+        .qnav { background: rgba(7, 26, 44, 0.5); border-top: 1px solid rgba(255,255,255,0.12); }
+        .qnav-inner { max-width: 1120px; margin: 0 auto; padding: 7px 16px; display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
+        .qnav-inner::-webkit-scrollbar { display: none; }
+        .ql { flex-shrink: 0; color: #e0f2fe; background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; text-decoration: none; }
+        .ql:hover { background: rgba(255,255,255,0.22); }
+        .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); scroll-margin-top: 112px; }
+        .eyebrow { display: inline-block; font-size: 0.72rem; font-weight: 800; color: var(--primary); background: var(--primary-light); padding: 2px 10px; border-radius: 999px; margin-bottom: 5px; }
+        h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+        h3 { font-size: 1.04rem; font-weight: 800; color: var(--primary); margin: 14px 0 6px; }
+        .model-box { background: var(--surface-alt); border: 1px solid var(--border); border-left: 5px solid var(--primary); border-radius: 12px; padding: 14px; margin: 10px 0; font-size: 0.92rem; }
+        .hi-mean { margin-top: 8px; padding: 8px 11px; border-radius: 9px; background: var(--amber-bg); border: 1px solid var(--amber); font-size: 0.85rem; }
+        .tip-box { background: var(--success-bg); border: 1px solid var(--success); border-left: 5px solid var(--success); border-radius: 12px; padding: 12px 14px; margin: 10px 0; font-size: 0.88rem; }
+        .warn-box { background: var(--amber-bg); border: 1px solid var(--amber); border-left: 5px solid var(--amber); border-radius: 12px; padding: 12px 14px; margin: 10px 0; font-size: 0.88rem; }
+        .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin: 10px 0; }
+        table { width: 100%; border-collapse: collapse; min-width: 580px; font-size: 0.87rem; }
+        th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+        th { background: #0369a1; color: #fff; }
+        tbody tr:nth-child(even) { background: var(--surface-alt); }
+        ul, ol { padding-left: 20px; font-size: 0.91rem; }
+        li { margin-bottom: 5px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+        .quiz-q { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 13px; margin-bottom: 10px; }
+        .quiz-q p { font-weight: 700; margin-bottom: 8px; font-size: 0.92rem; }
+        .opt { display: block; width: 100%; text-align: left; font-family: inherit; font-size: 0.86rem; padding: 7px 11px; margin-bottom: 5px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+        .opt:hover { border-color: var(--primary); }
+        .opt.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); font-weight: 800; }
+        .opt.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); font-weight: 700; }
+        .ans-exp { font-size: 0.82rem; margin-top: 6px; display: none; color: var(--muted); }
+        details { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; margin: 8px 0; }
+        summary { font-weight: 700; cursor: pointer; color: var(--primary); }
+        footer { text-align: center; padding: 16px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); background: var(--surface); }
+        @media print { .topbar { display: none; } .card { box-shadow: none; break-inside: avoid; } details { display: block; } }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div>
+                <div style="font-size: 0.72rem; font-weight: 700; color: #fde68a;">SKMU UG Semester-III • AEC-3 (English Elective-1) • Full Marks: 50 | Pass: 20</div>
+                <div style="font-size: 1.05rem; font-weight: 800;">English AEC संपूर्ण नोट्स (हिंदी माध्यम छात्रों हेतु सरल गाइड)</div>
+            </div>
+            <div class="h-actions">
+                <a href="skmu-ug-sem3-hub.html" class="h-btn">⬅ Sem-III हब</a>
+                <button class="h-btn" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+                <button class="h-btn" onclick="window.print()">🖨️ PDF</button>
+            </div>
+        </div>
+        <div class="qnav">
+            <div class="qnav-inner">
+                <a class="ql" href="#pattern">📊 परीक्षा पैटर्न</a>
+                <a class="ql" href="#para">1. Paragraph</a>
+                <a class="ql" href="#expand">2. Expansion</a>
+                <a class="ql" href="#paraphrase">3. Paraphrasing</a>
+                <a class="ql" href="#essay">4. Essay Writing</a>
+                <a class="ql" href="#sva">5. Subject-Verb</a>
+                <a class="ql" href="#modals">6. Modals</a>
+                <a class="ql" href="#degree">7. Degrees</a>
+                <a class="ql" href="#synthesis">8. Synthesis</a>
+                <a class="ql" href="#model">📝 मॉडल पेपर</a>
+                <a class="ql" href="#quiz">🎯 क्विज़</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- PATTERN -->
+        <section id="pattern" class="card">
+            <span class="eyebrow">SKMU Official Format (2025–2029)</span>
+            <h2>परीक्षा पैटर्न व हिंदी माध्यम छात्रों के लिए स्वर्णिम टिप्स</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>खंड (Group)</th><th>प्रश्नों की संख्या</th><th>अंक</th><th>महत्वपूर्ण निर्देश</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Group A (अनिवार्य)</strong></td><td>5 अति लघु प्रश्न (Very Short)</td><td>5 × 1 = <strong>5 अंक</strong></td><td>सभी 5 प्रश्न करने अनिवार्य हैं (अधिकतर Grammar या परिभाषा से)।</td></tr>
+                        <tr><td><strong>Group B (वर्णनात्मक)</strong></td><td>5 में से कोई 3 प्रश्न</td><td>3 × 15 = <strong>45 अंक</strong></td><td>प्रत्येक प्रश्न 15 अंक का (कभी-कभी छोटे उप-भागों जैसे 5+5+5 या 7.5+7.5 में बँटा हो सकता है)।</td></tr>
+                        <tr><td><strong>कुल योग</strong></td><td><strong>50 अंक (उत्तीर्णांक: 20)</strong></td><td>क्रेडिट: 02</td><td>सिलेबस पृष्ठ 4 पर <strong>1.5 घंटे</strong> और प्रश्नपत्र फ़ॉर्मेट पृष्ठ 3 पर <strong>2 घंटे</strong> लिखा है — एडमिट कार्ड/प्रश्नपत्र जाँचें।</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tip-box">
+                <strong>💡 हिंदी माध्यम छात्र English परीक्षा में अच्छे अंक कैसे लाएँ?</strong>
+                <ul>
+                    <li><strong>कठिन शब्दों से बचें:</strong> सरल, सही व्याकरण वाले छोटे वाक्य (<em>Subject + Verb + Object</em>) लिखने पर पूरे अंक मिलते हैं।</li>
+                    <li><strong>स्पष्ट ढाँचा (Structure) बनाएँ:</strong> निबंध और अनुच्छेद में हेडिंग/पैराग्राफ़ साफ़ रखें ताकि परीक्षक को उत्तर तुरंत दिखे।</li>
+                    <li><strong>उत्तर केवल English में लिखें</strong> — नीचे दिया गया हिंदी अर्थ केवल आपकी समझ के लिए है!</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- UNIT I.1 PARAGRAPH WRITING -->
+        <section id="para" class="card">
+            <span class="eyebrow">Unit I • Topic 1</span>
+            <h2>1. Paragraph Writing (अनुच्छेद लेखन)</h2>
+            <p><strong>क्या है?</strong> किसी एक विषय पर 100–150 शब्दों में एक संगठित पैराग्राफ़ लिखना। एक अच्छे पैराग्राफ़ के 3 भाग होते हैं:</p>
+            <ol>
+                <li><strong>Topic Sentence (मुख्य वाक्य):</strong> पहली पंक्ति जो विषय का परिचय दे।</li>
+                <li><strong>Supporting Sentences (सहायक वाक्य):</strong> कारण, लाभ, उदाहरण या तथ्य (5–7 वाक्य)।</li>
+                <li><strong>Concluding Sentence (निष्कर्ष वाक्य):</strong> अंतिम पंक्ति जो पूरे विचार को समेटे।</li>
+            </ol>
+
+            <h3>मॉडल 1: Importance of Education (शिक्षा का महत्व)</h3>
+            <div class="model-box">
+                <p>Education is the most powerful tool to change the world. It gives us knowledge, confidence, and the ability to think clearly. An educated person can make better decisions for family and society. Education also helps in getting good jobs and removing poverty. It teaches us good manners, discipline, and respect for others. In today's modern age, both boys and girls must receive proper education. An educated society always grows faster and remains peaceful. Therefore, we should treat education as a basic right and never stop learning throughout our lives.</p>
+                <div class="hi-mean"><strong>हिंदी सार:</strong> शिक्षा दुनिया बदलने का सबसे शक्तिशाली माध्यम है। यह ज्ञान, आत्मविश्वास, सही निर्णय लेने की क्षमता और रोज़गार दिलाती है। लड़के-लड़कियों दोनों को समान शिक्षा मिलनी चाहिए क्योंकि शिक्षित समाज ही तेज़ी से तरक्की करता है।</div>
+            </div>
+
+            <h3>मॉडल 2: Save Trees, Save Earth (पेड़ बचाएँ, पृथ्वी बचाएँ)</h3>
+            <div class="model-box">
+                <p>Trees are the true friends of human beings and nature. They give us oxygen to breathe, food to eat, wood, medicine, and cool shade. Trees also bring rain and prevent soil erosion and floods. Sadly, people are cutting forests to build roads and factories. This is causing global warming, less rainfall, and air pollution. If we want to save our future, we must stop cutting trees unnecessarily. Every student should plant at least one tree every year and take care of it. Remember, saving trees means saving our own lives.</p>
+                <div class="hi-mean"><strong>हिंदी सार:</strong> पेड़ ऑक्सीजन, भोजन, औषधि और छाया देते हैं तथा वर्षा लाकर मिट्टी का कटाव रोकते हैं। वनों की कटाई से प्रदूषण और गर्मी बढ़ रही है, इसलिए हर छात्र को प्रतिवर्ष कम-से-कम एक पेड़ लगाना चाहिए।</div>
+            </div>
+
+            <h3>मॉडल 3: Advantages and Disadvantages of Mobile Phones (मोबाइल फ़ोन के लाभ-हानि)</h3>
+            <div class="model-box">
+                <p>Mobile phones have become an essential part of our daily life. With a smartphone, we can talk to anyone, attend online classes, pay bills, and get information within seconds. It is very helpful for students preparing for exams. However, excessive use of mobile phones is harmful. It wastes time, weakens eyesight, disturbs sleep, and reduces face-to-face communication with family members. Cyber fraud and fake news are also serious problems. Thus, mobile phone is a good servant but a bad master. We should use it wisely and only when necessary.</p>
+                <div class="hi-mean"><strong>हिंदी सार:</strong> मोबाइल से संवाद, ऑनलाइन पढ़ाई और भुगतान आसान हुआ है। लेकिन ज़्यादा उपयोग से आँखें खराब, समय की बर्बादी व नींद की समस्या होती है। इसलिए इसका समझदारी से सीमित उपयोग करना चाहिए।</div>
+            </div>
+        </section>
+
+        <!-- UNIT I.2 EXPANSION -->
+        <section id="expand" class="card">
+            <span class="eyebrow">Unit I • Topic 2</span>
+            <h2>2. Expansion of Ideas (भाव-विस्तार / वाक्य विस्तार)</h2>
+            <p><strong>कैसे लिखें?</strong> परीक्षा में एक कहावत या छोटा वाक्य दिया जाएगा। उसे 4 सरल कदमों में एक पैराग्राफ़ (100–130 शब्द) में फैलाएँ: (1) कहावत का सरल अर्थ, (2) जीवन में महत्व, (3) एक छोटा उदाहरण, (4) निष्कर्ष।</p>
+
+            <h3>उदाहरण 1: “Knowledge is Power” (ज्ञान ही शक्ति है)</h3>
+            <div class="model-box">
+                <p>The proverb “Knowledge is Power” means that true strength lies in wisdom and learning, not just in physical force or money. A strong body can lift heavy weights, but a knowledgeable mind can solve big problems and guide a whole nation. Today, scientists, doctors, teachers, and engineers shape the modern world through knowledge. Money can be stolen or lost, but nobody can take away our knowledge. For example, a person who knows computer skills or languages can easily succeed anywhere in the world. Therefore, students should always work hard to gain useful knowledge, because it is the greatest power in life.</p>
+                <div class="hi-mean"><strong>सरल हिंदी भाव:</strong> असली ताकत शरीर या पैसे से नहीं बल्कि ज्ञान और समझ से आती है। धन छीना जा सकता है, पर ज्ञान कोई नहीं छीन सकता। इसलिए छात्रों को हमेशा ज्ञान अर्जित करना चाहिए।</div>
+            </div>
+
+            <h3>उदाहरण 2: “Honesty is the Best Policy” (ईमानदारी सबसे अच्छी नीति है)</h3>
+            <div class="model-box">
+                <p>This famous proverb teaches us that speaking the truth and being fair is always the best way to live. A dishonest person may earn money quickly, but sooner or later his lies are caught and he loses everyone's trust. On the other hand, an honest person enjoys peace of mind, self-respect, and true friendship. In business, school, and government offices, honest people are always trusted and respected. Even Mahatma Gandhi showed that truth and honesty have great power. Thus, we may face small difficulties by being honest, but in the end, honesty always wins.</p>
+                <div class="hi-mean"><strong>सरल हिंदी भाव:</strong> झूठा व्यक्ति जल्दी पकड़ा जाता है और भरोसा खो देता है, जबकि ईमानदार व्यक्ति को मानसिक शांति व सम्मान मिलता है। अंत में हमेशा ईमानदारी की ही जीत होती है।</div>
+            </div>
+
+            <h3>उदाहरण 3: “Time and Tide Wait for None” (समय और ज्वार किसी की प्रतीक्षा नहीं करते)</h3>
+            <div class="model-box">
+                <p>This saying reminds us that time is extremely precious and never stops for anyone. Just like ocean tides come and go on their own schedule, opportunities in life also pass away if we are lazy. We can earn back lost money and regain lost health, but lost time can never return. A student who wastes the whole year and studies only on the last night cannot get top marks. Great leaders and successful people always respect every minute. Therefore, we should make a proper timetable, avoid delaying work, and use every moment wisely.</p>
+                <div class="hi-mean"><strong>सरल हिंदी भाव:</strong> खोया पैसा या स्वास्थ्य फिर मिल सकता है, लेकिन बीता समय वापस नहीं आता। इसलिए समय की कद्र करें, काम न टालें और हर पल का सही उपयोग करें।</div>
+            </div>
+        </section>
+
+        <!-- UNIT I.3 PARAPHRASING -->
+        <section id="paraphrase" class="card">
+            <span class="eyebrow">Unit I • Topic 3</span>
+            <h2>3. Paraphrasing (कविता / पद्यांश का सरल गद्य में रूपांतरण)</h2>
+            <p><strong>नियम:</strong> (1) कविता को 2–3 बार पढ़कर मुख्य भाव समझें। (2) कठिन या काव्यात्मक शब्दों को सरल शब्दों से बदलें। (3) कविता के तुकबंदी वाले क्रम की जगह सामान्य <strong>गद्य (Prose)</strong> में लिखें। (4) मूल अर्थ न बदलें और अपनी राय न जोड़ें।</p>
+
+            <h3>अभ्यास 1 (छोटा पद्यांश)</h3>
+            <div class="model-box">
+                <p><strong>Original Poem:</strong><br>
+                <em>“Little drops of water, little grains of sand,<br>
+                Make the mighty ocean and the pleasant land.<br>
+                So the little minutes, humble though they be,<br>
+                Make the mighty ages of eternity.”</em></p>
+                <p style="margin-top:8px;"><strong>Paraphrase (Simple Prose):</strong><br>
+                The poet says that huge things are formed by very small parts. Tiny drops of water combine to create a vast ocean, and small particles of sand form the beautiful earth. In the same way, small minutes, which may seem unimportant, join together to form long periods of time and history. So, we should value small moments and small efforts.</p>
+                <div class="hi-mean"><strong>शब्दार्थ:</strong> mighty = विशाल, grains of sand = रेत के कण, humble = तुच्छ/छोटा, eternity = अनंत काल।</div>
+            </div>
+
+            <h3>अभ्यास 2</h3>
+            <div class="model-box">
+                <p><strong>Original Poem:</strong><br>
+                <em>“Work while you work, play while you play;<br>
+                That is the way to be happy and gay.<br>
+                All that you do, do with your might;<br>
+                Things done by halves are never done right.”</em></p>
+                <p style="margin-top:8px;"><strong>Paraphrase (Simple Prose):</strong><br>
+                This stanza advises us to focus fully on one activity at a time. When it is time to work, we should only work, and when it is time to play, we should enjoy playing. This habit brings true happiness. Whatever task we take up should be done with full strength and dedication, because half-hearted work is never completed properly.</p>
+                <div class="hi-mean"><strong>शब्दार्थ:</strong> gay = प्रसन्न/खुश, might = पूरी शक्ति, done by halves = अधूरे मन से किया गया कार्य।</div>
+            </div>
+
+            <h3>अभ्यास 3</h3>
+            <div class="model-box">
+                <p><strong>Original Poem:</strong><br>
+                <em>“A bird in the hand is worth two in the bush,<br>
+                Wait not for tomorrow in hurry and rush.<br>
+                Keep safe what you have, be thankful and wise,<br>
+                For chasing a dream may cost you the prize.”</em></p>
+                <p style="margin-top:8px;"><strong>Paraphrase (Simple Prose):</strong><br>
+                The stanza teaches us to value what we already possess instead of taking unnecessary risks for uncertain things. It advises us not to rush after future promises and lose today's certainty. We should protect what we have with wisdom and gratitude, because blindly running after big dreams can make us lose even our present achievements.</p>
+            </div>
+        </section>
+
+        <!-- UNIT I.4 ESSAY WRITING -->
+        <section id="essay" class="card">
+            <span class="eyebrow">Unit I • Topic 4</span>
+            <h2>4. Essay Writing (निबंध लेखन — 15 अंक के लिए परफ़ेक्ट ढाँचा)</h2>
+            <p>15 अंक के निबंध के लिए <strong>300–400 शब्द</strong> लिखें और हमेशा हेडिंग डालें: <strong>1. Introduction</strong> → <strong>2. Main Points (2–3 पैराग्राफ़)</strong> → <strong>3. Suggestions / Challenges</strong> → <strong>4. Conclusion</strong>।</p>
+
+            <details open>
+                <summary>निबंध 1: Role of Youth in Nation Building (राष्ट्र निर्माण में युवाओं की भूमिका)</summary>
+                <div class="model-box">
+                    <p><strong>1. Introduction:</strong> Youth are the real backbone and future of any nation. India has the largest young population in the world. Their energy, new ideas, courage, and honesty can make a country strong, modern, and prosperous.</p>
+                    <p style="margin-top:6px;"><strong>2. Contribution in Education and Technology:</strong> Today's youth are skilled in computers, science, and digital tools. By getting good education and using modern technology, they can create new startups, jobs, and solutions for society. Educated young people can also teach poor children and spread awareness in villages.</p>
+                    <p style="margin-top:6px;"><strong>3. Fight Against Social Evils:</strong> Young citizens have the power to remove social problems such as corruption, caste discrimination, dowry, and drug addiction. When youth refuse to give or take bribes and respect women, the whole society begins to change.</p>
+                    <p style="margin-top:6px;"><strong>4. Responsibility Towards Environment and Democracy:</strong> Youth should plant trees, keep their surroundings clean, save water, and participate actively in elections. Choosing honest leaders is a vital duty of every young voter.</p>
+                    <p style="margin-top:6px;"><strong>5. Conclusion:</strong> In short, the progress of India depends on its youth. If young people stay disciplined, avoid bad habits, work hard, and love their nation, no power can stop India from becoming a developed country.</p>
+                    <div class="hi-mean"><strong>याद करने के 5 की-पॉइंट्स:</strong> Backbone (रीढ़) • Education &amp; Startups • Remove Social Evils • Clean Environment &amp; Voting • Disciplined Future.</div>
+                </div>
+            </details>
+
+            <details>
+                <summary>निबंध 2: Impact of Social Media on Students (विद्यार्थियों पर सोशल मीडिया का प्रभाव)</summary>
+                <div class="model-box">
+                    <p><strong>1. Introduction:</strong> Social media platforms such as YouTube, WhatsApp, Instagram, and Telegram have become very popular among students. They connect millions of people across the world within seconds. Like every technology, social media has both good and bad effects.</p>
+                    <p style="margin-top:6px;"><strong>2. Positive Impacts:</strong> Social media is very useful for learning. Students can watch free video lectures, download PDF notes, join study groups, and stay updated with current affairs and exam notices. Shy students can also share their talent and ideas.</p>
+                    <p style="margin-top:6px;"><strong>3. Negative Impacts:</strong> On the other hand, overuse of social media creates serious problems. Many students waste hours watching short reels instead of studying. It causes poor concentration, eye strain, lack of sleep, anxiety, and comparison with others. Cyberbullying and fake news also harm young minds.</p>
+                    <p style="margin-top:6px;"><strong>4. Balanced Use:</strong> Students should fix a daily time limit for social media and switch off unnecessary notifications during study hours. They should follow educational channels and never share personal passwords or photos with strangers.</p>
+                    <p style="margin-top:6px;"><strong>5. Conclusion:</strong> Social media is neither completely good nor completely bad. Its result depends on how we use it. With self-control, students can turn social media into a strong friend for success.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>निबंध 3: Women Empowerment in India (भारत में महिला सशक्तिकरण)</summary>
+                <div class="model-box">
+                    <p><strong>1. Introduction:</strong> Women empowerment means giving women equal rights, freedom, respect, and opportunities in every field of life. As Swami Vivekananda said, a country cannot fly properly on only one wing—both men and women must progress together.</p>
+                    <p style="margin-top:6px;"><strong>2. Need for Empowerment:</strong> Even today, many women face inequality, lack of higher education, domestic violence, and limited financial freedom. Empowering women improves the health, education, and income of the entire family.</p>
+                    <p style="margin-top:6px;"><strong>3. Progress and Government Schemes:</strong> Indian women are shining today as doctors, teachers, scientists, soldiers, pilots, and leaders. Government schemes like <em>Beti Bachao Beti Padhao</em>, reservation in Panchayats, and self-help groups (SHGs) are helping rural women become self-reliant.</p>
+                    <p style="margin-top:6px;"><strong>4. What Society Should Do:</strong> Parents should educate daughters equally and encourage them to build careers. Safe workplaces, strict laws against crimes, and respectful mindset in families are equally important.</p>
+                    <p style="margin-top:6px;"><strong>5. Conclusion:</strong> Empowering a woman empowers an entire generation. When every daughter gets education, safety, and dignity, India will truly become strong and prosperous.</p>
+                </div>
+            </details>
+        </section>
+
+        <!-- UNIT II.1 SUBJECT-VERB AGREEMENT -->
+        <section id="sva" class="card">
+            <span class="eyebrow">Unit II • Topic 1</span>
+            <h2>5. Subject-Verb Agreement (कर्ता–क्रिया मेल)</h2>
+            <p><strong>मूल नियम:</strong> एकवचन कर्ता (Singular Subject) के साथ एकवचन क्रिया (<code>is, was, has, goes</code>) और बहुवचन कर्ता (Plural Subject) के साथ बहुवचन क्रिया (<code>are, were, have, go</code>) आती है।</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>नियम (हिंदी में)</th><th>उदाहरण</th></tr></thead>
+                    <tbody>
+                        <tr><td>1. दो कर्ता <strong>and</strong> से जुड़ें → <strong>Plural verb</strong></td><td>Ram and Shyam <strong>are</strong> good friends.</td></tr>
+                        <tr><td>2. <strong>and</strong> से जुड़े शब्द एक ही विचार/वस्तु हों → <strong>Singular</strong></td><td>Bread and butter <strong>is</strong> my breakfast. / Slow and steady <strong>wins</strong> the race.</td></tr>
+                        <tr><td>3. <strong>Each, Every, Everyone, Someone, Nobody</strong> → हमेशा <strong>Singular</strong></td><td>Each student <strong>has</strong> a book. / Everyone <strong>is</strong> ready.</td></tr>
+                        <tr><td>4. <strong>Either…or / Neither…nor</strong> → नज़दीकी कर्ता के अनुसार</td><td>Neither Ram nor his friends <strong>are</strong> coming. / Neither the boys nor Sita <strong>is</strong> present.</td></tr>
+                        <tr><td>5. <strong>As well as / Along with / Together with</strong> → पहले कर्ता के अनुसार</td><td>The teacher, along with his students, <strong>is</strong> going on a tour.</td></tr>
+                        <tr><td>6. <strong>One of the + Plural Noun</strong> → हमेशा <strong>Singular verb</strong></td><td>One of my friends <strong>lives</strong> in Dumka.</td></tr>
+                        <tr><td>7. विषयों/बीमारियों के नाम (<em>-s</em> लगे होने पर भी) → <strong>Singular</strong></td><td>Mathematics <strong>is</strong> an interesting subject. / News <strong>is</strong> good.</td></tr>
+                        <tr><td>8. <strong>A number of</strong> = Plural | <strong>The number of</strong> = Singular</td><td>A number of boys <strong>are</strong> absent. / The number of boys <strong>is</strong> forty.</td></tr>
+                        <tr><td>9. <strong>Collective Noun</strong> (एक इकाई हो) → <strong>Singular</strong></td><td>The jury <strong>has</strong> given its decision.</td></tr>
+                        <tr><td>10. दूरी/धन/समय की एक राशि → <strong>Singular</strong></td><td>Ten kilometers <strong>is</strong> a long walk. / Five hundred rupees <strong>is</strong> enough.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- UNIT II.2 MODALS -->
+        <section id="modals" class="card">
+            <span class="eyebrow">Unit II • Topic 2</span>
+            <h2>6. Modals (सहायक क्रियाएँ — सही प्रयोग)</h2>
+            <p><strong>Golden Rule:</strong> हर Modal के बाद हमेशा <strong>Verb की 1st Form (V₁)</strong> आती है (<code>can go</code>, कभी <s>can goes</s> या <s>must to go</s> नहीं)! *(केवल <code>ought to</code> और <code>used to</code> में <code>to</code> आता है)*</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Modal</th><th>हिंदी अर्थ / प्रयोग</th><th>उदाहरण</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Can</strong></td><td>क्षमता (सकता है), अनौपचारिक अनुमति</td><td>I <strong>can</strong> swim. / <strong>Can</strong> I take your pen?</td></tr>
+                        <tr><td><strong>Could</strong></td><td>भूतकाल की क्षमता, विनम्र निवेदन</td><td>He <strong>could</strong> run fast when young. / <strong>Could</strong> you help me?</td></tr>
+                        <tr><td><strong>May</strong></td><td>औपचारिक अनुमति, संभावना, शुभकामना</td><td><strong>May</strong> I come in? / It <strong>may</strong> rain today. / <strong>May</strong> God bless you!</td></tr>
+                        <tr><td><strong>Might</strong></td><td>कम संभावना (शायद ही)</td><td>He <strong>might</strong> visit us tomorrow.</td></tr>
+                        <tr><td><strong>Should</strong></td><td>सलाह, नैतिक कर्तव्य (चाहिए)</td><td>You <strong>should</strong> respect your parents.</td></tr>
+                        <tr><td><strong>Ought to</strong></td><td>गहरा नैतिक/सामाजिक कर्तव्य</td><td>We <strong>ought to</strong> obey traffic rules.</td></tr>
+                        <tr><td><strong>Must</strong></td><td>अनिवार्यता / पक्की बाध्यता (ज़रूर चाहिए)</td><td>Students <strong>must</strong> carry their admit cards.</td></tr>
+                        <tr><td><strong>Will / Shall</strong></td><td>भविष्य, वादा, निश्चय (I/We के साथ Shall पारंपरिक)</td><td>I <strong>will</strong> work hard. / <strong>Shall</strong> we begin?</td></tr>
+                        <tr><td><strong>Would</strong></td><td>विनम्र अनुरोध, पसंद (would rather/like)</td><td><strong>Would</strong> you like a cup of tea?</td></tr>
+                        <tr><td><strong>Used to</strong></td><td>भूतकाल की पुरानी आदत</td><td>He <strong>used to</strong> play cricket in childhood.</td></tr>
+                        <tr><td><strong>Need / Dare</strong></td><td>आवश्यकता / साहस (नकारात्मक में बिना 'to')</td><td>You <strong>need not</strong> worry. / How <strong>dare</strong> you lie?</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- UNIT II.3 DEGREES OF COMPARISON -->
+        <section id="degree" class="card">
+            <span class="eyebrow">Unit II • Topic 3</span>
+            <h2>7. Degrees of Comparison (अर्थ बदले बिना डिग्री परिवर्तन)</h2>
+            <p>तीन डिग्रियाँ: <strong>Positive</strong> (<code>tall</code>), <strong>Comparative</strong> (<code>taller</code>), <strong>Superlative</strong> (<code>tallest</code>)।</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>पैटर्न</th><th>Positive</th><th>Comparative</th><th>Superlative</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>A. दो वस्तुओं/व्यक्तियों की तुलना</strong></td>
+                            <td>Sita is <strong>as</strong> tall <strong>as</strong> Geeta.<br>Ram is <strong>not so</strong> clever <strong>as</strong> Mohan.</td>
+                            <td>Geeta is <strong>not taller than</strong> Sita.<br>Mohan is <strong>cleverer than</strong> Ram.</td>
+                            <td><em>(दो में Superlative नहीं बनता)</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>B. एक सबसे श्रेष्ठ (No other)</strong></td>
+                            <td><strong>No other</strong> city in India is <strong>as</strong> big <strong>as</strong> Mumbai.</td>
+                            <td>Mumbai is <strong>bigger than any other</strong> city in India.</td>
+                            <td>Mumbai is <strong>the biggest</strong> city in India.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C. बहुतों में से एक श्रेष्ठ (Very few)</strong></td>
+                            <td><strong>Very few</strong> poets are <strong>as</strong> great <strong>as</strong> Tagore.</td>
+                            <td>Tagore is <strong>greater than most other</strong> poets.</td>
+                            <td>Tagore is <strong>one of the greatest</strong> poets.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tip-box">
+                <strong>याद रखने का शॉर्टकट:</strong> <code>No other</code> ↔ <code>than any other</code> ↔ <code>the + EST</code> | <code>Very few</code> ↔ <code>than most other</code> ↔ <code>one of the + EST</code>।
+            </div>
+        </section>
+
+        <!-- UNIT II.4 SYNTHESIS -->
+        <section id="synthesis" class="card">
+            <span class="eyebrow">Unit II • Topic 4</span>
+            <h2>8. Synthesis of Sentences (दो वाक्यों को एक बनाना)</h2>
+            <p><strong>तीन तरीके हैं:</strong> (1) <strong>Simple Sentence</strong> (केवल 1 मुख्य Finite Verb), (2) <strong>Compound Sentence</strong> (FANBOYS: <em>for, and, nor, but, or, yet, so</em>), (3) <strong>Complex Sentence</strong> (<em>who, which, that, because, when, although, if</em>)।</p>
+            <div class="grid-2">
+                <div class="model-box">
+                    <strong>Simple Sentence के 4 मुख्य सूत्र:</strong>
+                    <ol style="margin-top:6px;">
+                        <li><strong>Participle (V-ing / Having + V3):</strong><br>He saw a snake. He ran away.<br>→ <strong>Seeing</strong> a snake, he ran away.</li>
+                        <li><strong>Infinitive (to + V1):</strong><br>He went to Delhi. He wanted to get a job.<br>→ He went to Delhi <strong>to get</strong> a job.</li>
+                        <li><strong>Preposition + Noun/Gerund:</strong><br>He is poor. He is honest.<br>→ <strong>In spite of</strong> being poor, he is honest.</li>
+                        <li><strong>Apposition (परिचय को अल्पविराम में):</strong><br>Tagore was a great poet. He wrote Gitanjali.<br>→ Tagore, <strong>a great poet</strong>, wrote Gitanjali.</li>
+                    </ol>
+                </div>
+                <div class="model-box">
+                    <strong>Compound व Complex के मुख्य सूत्र:</strong>
+                    <ol style="margin-top:6px;">
+                        <li><strong>Compound (but / yet / and / so):</strong><br>He worked hard. He failed.<br>→ He worked hard, <strong>but/yet</strong> he failed.</li>
+                        <li><strong>Compound (so / therefore):</strong><br>She was ill. She stayed at home.<br>→ She was ill, <strong>so</strong> she stayed at home.</li>
+                        <li><strong>Complex (because / although):</strong><br>It was raining. We cancelled the match.<br>→ We cancelled the match <strong>because</strong> it was raining.</li>
+                        <li><strong>Complex (who / which / where):</strong><br>I met a girl. She won the prize.<br>→ I met a girl <strong>who</strong> won the prize.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODEL PAPER -->
+        <section id="model" class="card">
+            <span class="eyebrow">Exam Practice</span>
+            <h2>मॉडल प्रश्नपत्र (Group A + Group B — आधिकारिक पैटर्न)</h2>
+            <p><strong>Group A (Compulsory — 5 × 1 = 5 Marks):</strong></p>
+            <ol>
+                <li>Fill in the blank: Neither the teacher nor the students ____ (is/are) present today.</li>
+                <li>Choose the correct modal: ____ I come in, Sir? (May / Must)</li>
+                <li>Write the superlative degree of <em>“beautiful”</em>.</li>
+                <li>Combine using <em>too…to</em>: He is very weak. He cannot walk.</li>
+                <li>What is the first sentence of a paragraph called?</li>
+            </ol>
+            <details>
+                <summary>Group A उत्तर कुंजी देखें</summary>
+                <ol style="margin-top:6px;">
+                    <li><strong>are</strong> (नज़दीकी कर्ता <em>students</em> plural है)</li>
+                    <li><strong>May</strong> (औपचारिक अनुमति)</li>
+                    <li><strong>most beautiful</strong></li>
+                    <li>He is <strong>too</strong> weak <strong>to</strong> walk.</li>
+                    <li><strong>Topic Sentence</strong></li>
+                </ol>
+            </details>
+            <p style="margin-top:12px;"><strong>Group B (Answer any 3 out of 5 — 3 × 15 = 45 Marks):</strong></p>
+            <ol>
+                <li>Write an essay (about 350 words) on <em>“Role of Youth in Nation Building”</em> OR <em>“Impact of Social Media on Students”</em>. [15]</li>
+                <li>Write a paragraph on <em>“Importance of Education”</em> (7.5) AND expand the idea: <em>“Time and Tide Wait for None”</em> (7.5). [15]</li>
+                <li>Paraphrase a given short poem stanza in simple prose. [15]</li>
+                <li>Do as directed (Subject-Verb Agreement + Modals — 10 sentences). [15]</li>
+                <li>Change the Degree of Comparison (5 sentences) AND synthesize sentences (5 pairs). [15]</li>
+            </ol>
+        </section>
+
+        <!-- INTERACTIVE QUIZ -->
+        <section id="quiz" class="card">
+            <span class="eyebrow">Self-Check</span>
+            <h2>🎯 त्वरित Grammar अभ्यास क्विज़ (क्लिक करके जाँचें)</h2>
+            <div id="quizBox"></div>
+            <div id="quizScore" style="font-weight:800; color:var(--primary); margin-top:8px;"></div>
+        </section>
+    </main>
+
+    <footer>
+        <strong>SKMU UG Semester-III • AEC-3 English नोट्स</strong> | <a href="skmu-ug-sem3-hub.html">Sem-III हब</a> • <a href="index.html">Digital Office</a>
+    </footer>
+
+    <script>
+        const themeBtn = document.getElementById('themeBtn');
+        function applyTheme(t) { document.documentElement.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? '☀️ लाइट' : '🌙 डार्क'; }
+        applyTheme(localStorage.getItem('skmu_ug3_theme') || 'light');
+        function toggleTheme() { const n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; localStorage.setItem('skmu_ug3_theme', n); applyTheme(n); }
+
+        const questions = [
+            { q: "1. One of my friends _____ in Ranchi.", opts: ["live", "lives", "are living", "have lived"], ans: 1, exp: "'One of + Plural Noun' के साथ हमेशा Singular verb (lives) आती है।" },
+            { q: "2. Bread and butter _____ my daily breakfast.", opts: ["are", "were", "is", "have"], ans: 2, exp: "दोनों मिलकर एक ही भोजन/विचार दिखाते हैं → is।" },
+            { q: "3. You _____ follow the traffic rules to stay safe.", opts: ["might", "should", "may", "dare"], ans: 1, exp: "सलाह या कर्तव्य के लिए 'should' सही modal है।" },
+            { q: "4. _____ I borrow your notes for one day? (Polite request)", opts: ["Must", "Could", "Need", "Used to"], ans: 1, exp: "विनम्र निवेदन (polite request) के लिए 'Could' का प्रयोग होता है।" },
+            { q: "5. Positive degree of 'Iron is the most useful metal':", opts: ["Very few metals are as useful as iron.", "No other metal is as useful as iron.", "Iron is useful than all metals.", "All metals are useful."], ans: 1, exp: "'the + Superlative' बदलता है 'No other ... as ... as' में।" },
+            { q: "6. 'Seeing the police, the thief ran away.' यह किस प्रकार का वाक्य है?", opts: ["Simple", "Compound", "Complex", "Negative"], ans: 0, exp: "इसमें केवल एक main verb (ran) है — 'Seeing' एक participle है।" },
+            { q: "7. The captain, along with his players, _____ arrived.", opts: ["have", "has", "are", "were"], ans: 1, exp: "'along with' होने पर verb पहले कर्ता (captain - singular) के अनुसार होगी।" },
+            { q: "8. Combine into Compound: He is poor. He is honest.", opts: ["In spite of poverty, he is honest.", "He is poor, yet he is honest.", "Although he is poor, he is honest.", "Being poor, he is honest."], ans: 1, exp: "'yet / but' जोड़ने से Compound sentence बनता है।" }
+        ];
+        const qb = document.getElementById('quizBox');
+        let correctCount = 0, answered = {};
+        questions.forEach((item, i) => {
+            const div = document.createElement('div');
+            div.className = 'quiz-q';
+            const p = document.createElement('p');
+            p.textContent = item.q;
+            div.appendChild(p);
+            const exp = document.createElement('div');
+            exp.className = 'ans-exp';
+            exp.textContent = 'व्याख्या: ' + item.exp;
+            item.opts.forEach((o, j) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'opt';
+                btn.textContent = o;
+                btn.onclick = () => {
+                    if (answered[i]) return;
+                    answered[i] = true;
+                    const all = div.querySelectorAll('.opt');
+                    if (j === item.ans) { btn.classList.add('correct'); correctCount++; }
+                    else { btn.classList.add('wrong'); all[item.ans].classList.add('correct'); }
+                    exp.style.display = 'block';
+                    document.getElementById('quizScore').textContent = `आपका स्कोर: ${correctCount} / ${Object.keys(answered).length} (कुल प्रश्न: ${questions.length})`;
+                };
+                div.appendChild(btn);
+            });
+            div.appendChild(exp);
+            qb.appendChild(div);
+        });
+    </script>
+</body>
+</html>
