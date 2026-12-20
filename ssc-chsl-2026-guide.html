@@ -914,6 +914,109 @@
             .hero { background: #0f4c81 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .tab-panel { display: block !important; margin-top: 14px; }
         }
+    
+        /* === TABLE OF CONTENTS (INDEX) === */
+        h3[id], section[id] { scroll-margin-top: 118px; }
+        .toc-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+            border-radius: 16px;
+            box-shadow: var(--shadow, 0 6px 20px rgba(15, 23, 42, 0.06));
+            overflow: hidden;
+            scroll-margin-top: 118px;
+        }
+        .toc-summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 13px 18px;
+            background: var(--primary-light, rgba(76, 29, 149, 0.09));
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.98rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            user-select: none;
+        }
+        .toc-summary::-webkit-details-marker { display: none; }
+        .toc-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+        .toc-count {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+        .toc-box[open] .toc-chevron { transform: rotate(180deg); }
+        .toc-chevron { display: inline-block; transition: transform 0.2s; }
+        .toc-grid {
+            padding: 14px 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+        }
+        .toc-group {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 13px;
+        }
+        .toc-h2 {
+            display: block;
+            font-size: 0.89rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            line-height: 1.4;
+        }
+        .toc-h2:hover { text-decoration: underline; }
+        .toc-sublist {
+            list-style: none;
+            margin-top: 6px;
+            padding-left: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .toc-sublist li { margin-bottom: 0; }
+        .toc-h3 {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 2px 0 2px 10px;
+            border-left: 2px solid var(--border);
+            line-height: 1.38;
+        }
+        .toc-h3:hover { color: var(--primary); border-left-color: var(--primary); }
+        .toc-fab {
+            position: fixed;
+            right: 16px;
+            bottom: 18px;
+            z-index: 45;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 9px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        [data-theme="dark"] .toc-fab { color: #0b1120; }
+        .toc-fab:hover { opacity: 0.92; text-decoration: none; transform: translateY(-1px); }
+        @media print { .toc-fab { display: none !important; } .toc-box { box-shadow: none; break-inside: avoid; } }
     </style>
 </head>
 <body>
@@ -980,6 +1083,19 @@
                 🔒 <strong>गोपनीयता सुरक्षा सूचना:</strong> इस सार्वजनिक गाइड में किसी भी अभ्यर्थी का रोल नंबर, रजिस्ट्रेशन नंबर, नाम, पासवर्ड/जन्मतिथि, पता या पहचान चिह्न <strong>नहीं</strong> जोड़ा गया है। अपनी व्यक्तिगत जानकारी व परीक्षा केंद्र का सटीक पता केवल अपने प्रिंटेड ई-एडमिट कार्ड से देखें।
             </div>
         </section>
+
+        <!-- TOC-START -->
+        <details open class="toc-box" id="page-index">
+            <summary class="toc-summary">
+                <span>📋 विषय-सूची (Index — सीधे किसी भी टॉपिक पर जाएँ)</span>
+                <span class="toc-meta"><span class="toc-count">8 खंड</span><span class="toc-chevron">▼</span></span>
+            </summary>
+            <div class="toc-grid">
+                <div class="toc-group"><a class="toc-h2" href="#schedule">1. परीक्षा तिथि, शिफ्ट व समय-सारिणी (Eastern Region • Shift-III)</a></div><div class="toc-group"><a class="toc-h2" href="#pattern">2. परीक्षा पैटर्न और सबसे ज़रूरी बदलाव — 15-मिनट सेक्शनल टाइमर</a></div><div class="toc-group"><a class="toc-h2" href="#rules">3. एडमिट कार्ड के सभी 13 महत्वपूर्ण निर्देश (आसान हिंदी में)</a></div><div class="toc-group"><a class="toc-h2" href="#checklist">4. परीक्षा दस्तावेज़ एवं बैग चेकलिस्ट (आपके ब्राउज़र में सेव)</a></div><div class="toc-group"><a class="toc-h2" href="#plan">5. अंतिम 2 दिनों की स्मार्ट तैयारी योजना (20 → 21 → 22 दिसंबर)</a></div><div class="toc-group"><a class="toc-h2" href="#subjects">6. हिंदी माध्यम अभ्यर्थियों के लिए विषय-वार 15-मिनट रणनीति</a></div><div class="toc-group"><a class="toc-h2" href="#tools">7. लाइव अभ्यास उपकरण — 15-मिनट सेक्शनल टाइमर व स्कोर कैलकुलेटर</a></div><div class="toc-group"><a class="toc-h2" href="#helpline">8. महत्वपूर्ण हेल्पलाइन एवं आधिकारिक स्रोत (एडमिट कार्ड से)</a></div>
+            </div>
+        </details>
+        <!-- TOC-END -->
+
 
         <!-- 1. EXAM SCHEDULE -->
         <section id="schedule" class="card-section">
@@ -1774,5 +1890,7 @@
         }
         calcScore();
     </script>
+    <!-- TOC-FAB -->
+    <a href="#page-index" class="toc-fab" aria-label="विषय-सूची पर जाएँ">☰ इंडेक्स ↑</a>
 </body>
 </html>

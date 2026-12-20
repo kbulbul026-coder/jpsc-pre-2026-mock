@@ -82,6 +82,109 @@
         .ans-exp { font-size: 0.82rem; margin-top: 6px; display: none; color: var(--muted); }
         footer { text-align: center; padding: 16px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); background: var(--surface); }
         @media print { .topbar { display: none; } .card { box-shadow: none; break-inside: avoid; } }
+    
+        /* === TABLE OF CONTENTS (INDEX) === */
+        h3[id], section[id] { scroll-margin-top: 118px; }
+        .toc-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+            border-radius: 16px;
+            box-shadow: var(--shadow, 0 6px 20px rgba(15, 23, 42, 0.06));
+            overflow: hidden;
+            scroll-margin-top: 118px;
+        }
+        .toc-summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 13px 18px;
+            background: var(--primary-light, rgba(76, 29, 149, 0.09));
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.98rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            user-select: none;
+        }
+        .toc-summary::-webkit-details-marker { display: none; }
+        .toc-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+        .toc-count {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+        .toc-box[open] .toc-chevron { transform: rotate(180deg); }
+        .toc-chevron { display: inline-block; transition: transform 0.2s; }
+        .toc-grid {
+            padding: 14px 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+        }
+        .toc-group {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 13px;
+        }
+        .toc-h2 {
+            display: block;
+            font-size: 0.89rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            line-height: 1.4;
+        }
+        .toc-h2:hover { text-decoration: underline; }
+        .toc-sublist {
+            list-style: none;
+            margin-top: 6px;
+            padding-left: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .toc-sublist li { margin-bottom: 0; }
+        .toc-h3 {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 2px 0 2px 10px;
+            border-left: 2px solid var(--border);
+            line-height: 1.38;
+        }
+        .toc-h3:hover { color: var(--primary); border-left-color: var(--primary); }
+        .toc-fab {
+            position: fixed;
+            right: 16px;
+            bottom: 18px;
+            z-index: 45;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 9px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        [data-theme="dark"] .toc-fab { color: #0b1120; }
+        .toc-fab:hover { opacity: 0.92; text-decoration: none; transform: translateY(-1px); }
+        @media print { .toc-fab { display: none !important; } .toc-box { box-shadow: none; break-inside: avoid; } }
     </style>
 </head>
 <body>
@@ -111,12 +214,24 @@
     </header>
 
     <main class="container">
+        <!-- TOC-START -->
+        <details open class="toc-box" id="page-index">
+            <summary class="toc-summary">
+                <span>📋 विषय-सूची (Index — सीधे किसी भी टॉपिक पर जाएँ)</span>
+                <span class="toc-meta"><span class="toc-count">7 खंड • 9 विषय</span><span class="toc-chevron">▼</span></span>
+            </summary>
+            <div class="toc-grid">
+                <div class="toc-group"><a class="toc-h2" href="#u1">Unit-I: कंप्यूटर सॉफ़्टवेयर, SDLC और ट्रांसलेटर्स (Translators)</a><ul class="toc-sublist"><li><a class="toc-h3" href="#u1-t1">1. सॉफ़्टवेयर क्या है? महत्व एवं वर्गीकरण</a></li><li><a class="toc-h3" href="#u1-t2">2. Application Software vs Utility Software (अंतर तालिका)</a></li><li><a class="toc-h3" href="#u1-t3">3. SDLC (Software Development Life Cycle) के 6 चरण</a></li><li><a class="toc-h3" href="#u1-t4">4. Translators: Compiler vs Interpreter vs Assembler</a></li></ul></div><div class="toc-group"><a class="toc-h2" href="#u2py">Unit-II (A): Python परिचय, डेटा टाइप, ऑपरेटर्स व लूप्स</a></div><div class="toc-group"><a class="toc-h2" href="#u2oop">Unit-II (B): OOP की मुख्य अवधारणाएँ (Python उदाहरण सहित)</a></div><div class="toc-group"><a class="toc-h2" href="#u2algo">Unit-II (C): Searching और Sorting Algorithms (Python कोड + Complexity)</a></div><div class="toc-group"><a class="toc-h2" href="#u3">Unit-III: Artificial Intelligence (AI), नैतिकता एवं Intelligent Agent</a><ul class="toc-sublist"><li><a class="toc-h3" href="#u3-t1">1. AI की परिभाषा, इतिहास एवं लक्ष्य</a></li><li><a class="toc-h3" href="#u3-t2">2. AI के 3 प्रकार (Types of AI)</a></li><li><a class="toc-h3" href="#u3-t3">3. AI के उपक्षेत्र व मुख्य अनुप्रयोग (Applications)</a></li><li><a class="toc-h3" href="#u3-t4">4. AI में नैतिक विचार (Ethical Considerations)</a></li><li><a class="toc-h3" href="#u3-t5">5. Intelligent Agent, Architecture, Environment &amp; Rational Agent</a></li></ul></div><div class="toc-group"><a class="toc-h2" href="#impq">📝 परीक्षा हेतु संभावित महत्वपूर्ण प्रश्न</a></div><div class="toc-group"><a class="toc-h2" href="#quiz">🎯 अभ्यास MCQ क्विज़ (10 प्रश्न)</a></div>
+            </div>
+        </details>
+        <!-- TOC-END -->
+
         <!-- UNIT I -->
         <section id="u1" class="card">
             <span class="eyebrow">Unit-I • Introduction to Computer Software</span>
             <h2>Unit-I: कंप्यूटर सॉफ़्टवेयर, SDLC और ट्रांसलेटर्स (Translators)</h2>
 
-            <h3>1. सॉफ़्टवेयर क्या है? महत्व एवं वर्गीकरण</h3>
+            <h3 id="u1-t1">1. सॉफ़्टवेयर क्या है? महत्व एवं वर्गीकरण</h3>
             <p><strong>सॉफ़्टवेयर (Software):</strong> कंप्यूटर को निर्देश देने वाले प्रोग्रामों व डेटा का समूह है जो हार्डवेयर से काम करवाता है। बिना सॉफ़्टवेयर के कंप्यूटर सिर्फ़ एक बेजान मशीन है। इसके 3 मुख्य प्रकार हैं:</p>
             <ol>
                 <li><strong>System Software:</strong> हार्डवेयर और कंप्यूटर को चलाता है (जैसे Windows, Linux, Android, Device Drivers)।</li>
@@ -124,7 +239,7 @@
                 <li><strong>Utility Software:</strong> कंप्यूटर की देखभाल, सुरक्षा व गति बढ़ाता है (जैसे Antivirus, Disk Cleanup, WinZip/Backup)।</li>
             </ol>
 
-            <h3>2. Application Software vs Utility Software (अंतर तालिका)</h3>
+            <h3 id="u1-t2">2. Application Software vs Utility Software (अंतर तालिका)</h3>
             <div class="table-wrap">
                 <table>
                     <thead><tr><th>आधार</th><th>Application Software</th><th>Utility Software</th></tr></thead>
@@ -136,7 +251,7 @@
                 </table>
             </div>
 
-            <h3>3. SDLC (Software Development Life Cycle) के 6 चरण</h3>
+            <h3 id="u1-t3">3. SDLC (Software Development Life Cycle) के 6 चरण</h3>
             <div class="sdlc-flow">
                 <span class="sdlc-step">1. Requirement Analysis (आवश्यकता विश्लेषण)</span> →
                 <span class="sdlc-step">2. Design (डिज़ाइन)</span> →
@@ -154,7 +269,7 @@
                 <li><strong>Maintenance:</strong> भविष्य में अपडेट देना, सुरक्षा सुधारना और नई सुविधाएँ जोड़ना।</li>
             </ul>
 
-            <h3>4. Translators: Compiler vs Interpreter vs Assembler</h3>
+            <h3 id="u1-t4">4. Translators: Compiler vs Interpreter vs Assembler</h3>
             <p>कंप्यूटर केवल <strong>मशीन भाषा (0 और 1)</strong> समझता है। हमारे कोड को मशीन भाषा में बदलने वाले प्रोग्राम <strong>Translators</strong> कहलाते हैं:</p>
             <div class="table-wrap">
                 <table>
@@ -330,14 +445,14 @@ print(linear_search([10, 25, 30, 5], 30)) # 2</code></pre>
             <span class="eyebrow">Unit-III • Introduction to Artificial Intelligence</span>
             <h2>Unit-III: Artificial Intelligence (AI), नैतिकता एवं Intelligent Agent</h2>
 
-            <h3>1. AI की परिभाषा, इतिहास एवं लक्ष्य</h3>
+            <h3 id="u3-t1">1. AI की परिभाषा, इतिहास एवं लक्ष्य</h3>
             <p><strong>परिभाषा:</strong> Artificial Intelligence (कृत्रिम बुद्धिमत्ता) कंप्यूटर विज्ञान की वह शाखा है जो मशीनों को इंसानों की तरह <strong>सोचने, सीखने, तर्क करने और निर्णय लेने</strong> में सक्षम बनाती है।</p>
             <ul>
                 <li><strong>इतिहास के मुख्य पड़ाव:</strong> 1950 (एलन ट्यूरिंग का <em>Turing Test</em>) → 1956 (जॉन मैकार्थी ने <em>AI</em> नाम दिया, डार्टमाउथ सम्मेलन) → 1980s (Expert Systems) → 1997 (Deep Blue ने शतरंज चैंपियन गैरी कास्परोव को हराया) → 2010s (Deep Learning) → 2022+ (Generative AI जैसे ChatGPT, Gemini)।</li>
                 <li><strong>लक्ष्य (Goals):</strong> मानव बुद्धिमत्ता की नकल करना, ज्ञान-आधारित समस्याएँ हल करना, सीखने वाली प्रणाली बनाना और मानव कार्य आसान करना।</li>
             </ul>
 
-            <h3>2. AI के 3 प्रकार (Types of AI)</h3>
+            <h3 id="u3-t2">2. AI के 3 प्रकार (Types of AI)</h3>
             <div class="table-wrap">
                 <table>
                     <thead><tr><th>प्रकार</th><th>अर्थ</th><th>उदाहरण / स्थिति</th></tr></thead>
@@ -349,7 +464,7 @@ print(linear_search([10, 25, 30, 5], 30)) # 2</code></pre>
                 </table>
             </div>
 
-            <h3>3. AI के उपक्षेत्र व मुख्य अनुप्रयोग (Applications)</h3>
+            <h3 id="u3-t3">3. AI के उपक्षेत्र व मुख्य अनुप्रयोग (Applications)</h3>
             <div class="grid-2">
                 <div class="box">
                     <strong>AI के उपक्षेत्र (Subfields):</strong>
@@ -373,7 +488,7 @@ print(linear_search([10, 25, 30, 5], 30)) # 2</code></pre>
                 </div>
             </div>
 
-            <h3>4. AI में नैतिक विचार (Ethical Considerations)</h3>
+            <h3 id="u3-t4">4. AI में नैतिक विचार (Ethical Considerations)</h3>
             <ul>
                 <li><strong>पक्षपात (Bias):</strong> गलत/अधूरे डेटा से AI जाति, लिंग या क्षेत्र के आधार पर भेदभाव कर सकता है।</li>
                 <li><strong>गोपनीयता (Privacy):</strong> निजी डेटा और चेहरे की जानकारी के दुरुपयोग का खतरा।</li>
@@ -382,7 +497,7 @@ print(linear_search([10, 25, 30, 5], 30)) # 2</code></pre>
                 <li><strong>पारदर्शिता व उत्तरदायित्व (Transparency &amp; Accountability):</strong> AI की गलती पर ज़िम्मेदार कौन होगा?</li>
             </ul>
 
-            <h3>5. Intelligent Agent, Architecture, Environment &amp; Rational Agent</h3>
+            <h3 id="u3-t5">5. Intelligent Agent, Architecture, Environment &amp; Rational Agent</h3>
             <div class="tip">
                 <strong>Agent Architecture:</strong> <code>Environment</code> → (Sensors द्वारा अनुभव / Percept) → <strong>Agent Program</strong> (निर्णय) → (Actuators द्वारा कार्य / Action) → <code>Environment</code>।<br>
                 <strong>उदाहरण (Self-Driving Car):</strong> Sensors = कैमरा/रडार | Actuators = स्टीयरिंग/ब्रेक | Performance = सुरक्षित व तेज़ यात्रा।
@@ -464,5 +579,7 @@ print(linear_search([10, 25, 30, 5], 30)) # 2</code></pre>
             qb.appendChild(div);
         });
     </script>
+    <!-- TOC-FAB -->
+    <a href="#page-index" class="toc-fab" aria-label="विषय-सूची पर जाएँ">☰ इंडेक्स ↑</a>
 </body>
 </html>

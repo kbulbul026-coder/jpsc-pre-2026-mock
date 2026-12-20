@@ -81,6 +81,109 @@
         summary { font-weight: 700; cursor: pointer; color: var(--primary); }
         footer { text-align: center; padding: 16px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); background: var(--surface); }
         @media print { .topbar { display: none; } .card { box-shadow: none; break-inside: avoid; } details { display: block; } }
+    
+        /* === TABLE OF CONTENTS (INDEX) === */
+        h3[id], section[id] { scroll-margin-top: 118px; }
+        .toc-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+            border-radius: 16px;
+            box-shadow: var(--shadow, 0 6px 20px rgba(15, 23, 42, 0.06));
+            overflow: hidden;
+            scroll-margin-top: 118px;
+        }
+        .toc-summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 13px 18px;
+            background: var(--primary-light, rgba(76, 29, 149, 0.09));
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.98rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            user-select: none;
+        }
+        .toc-summary::-webkit-details-marker { display: none; }
+        .toc-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+        .toc-count {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+        .toc-box[open] .toc-chevron { transform: rotate(180deg); }
+        .toc-chevron { display: inline-block; transition: transform 0.2s; }
+        .toc-grid {
+            padding: 14px 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+        }
+        .toc-group {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 13px;
+        }
+        .toc-h2 {
+            display: block;
+            font-size: 0.89rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            line-height: 1.4;
+        }
+        .toc-h2:hover { text-decoration: underline; }
+        .toc-sublist {
+            list-style: none;
+            margin-top: 6px;
+            padding-left: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .toc-sublist li { margin-bottom: 0; }
+        .toc-h3 {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 2px 0 2px 10px;
+            border-left: 2px solid var(--border);
+            line-height: 1.38;
+        }
+        .toc-h3:hover { color: var(--primary); border-left-color: var(--primary); }
+        .toc-fab {
+            position: fixed;
+            right: 16px;
+            bottom: 18px;
+            z-index: 45;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 9px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        [data-theme="dark"] .toc-fab { color: #0b1120; }
+        .toc-fab:hover { opacity: 0.92; text-decoration: none; transform: translateY(-1px); }
+        @media print { .toc-fab { display: none !important; } .toc-box { box-shadow: none; break-inside: avoid; } }
     </style>
 </head>
 <body>
@@ -114,6 +217,18 @@
     </header>
 
     <main class="container">
+        <!-- TOC-START -->
+        <details open class="toc-box" id="page-index">
+            <summary class="toc-summary">
+                <span>📋 विषय-सूची (Index — सीधे किसी भी टॉपिक पर जाएँ)</span>
+                <span class="toc-meta"><span class="toc-count">11 खंड • 9 विषय</span><span class="toc-chevron">▼</span></span>
+            </summary>
+            <div class="toc-grid">
+                <div class="toc-group"><a class="toc-h2" href="#pattern">परीक्षा पैटर्न व हिंदी माध्यम छात्रों के लिए स्वर्णिम टिप्स</a></div><div class="toc-group"><a class="toc-h2" href="#para">1. Paragraph Writing (अनुच्छेद लेखन)</a><ul class="toc-sublist"><li><a class="toc-h3" href="#para-t1">मॉडल 1: Importance of Education (शिक्षा का महत्व)</a></li><li><a class="toc-h3" href="#para-t2">मॉडल 2: Save Trees, Save Earth (पेड़ बचाएँ, पृथ्वी बचाएँ)</a></li><li><a class="toc-h3" href="#para-t3">मॉडल 3: Advantages and Disadvantages of Mobile Phones (मोबाइल फ़ोन के लाभ-हानि)</a></li></ul></div><div class="toc-group"><a class="toc-h2" href="#expand">2. Expansion of Ideas (भाव-विस्तार / वाक्य विस्तार)</a><ul class="toc-sublist"><li><a class="toc-h3" href="#expand-t1">उदाहरण 1: “Knowledge is Power” (ज्ञान ही शक्ति है)</a></li><li><a class="toc-h3" href="#expand-t2">उदाहरण 2: “Honesty is the Best Policy” (ईमानदारी सबसे अच्छी नीति है)</a></li><li><a class="toc-h3" href="#expand-t3">उदाहरण 3: “Time and Tide Wait for None” (समय और ज्वार किसी की प्रतीक्षा नहीं करते)</a></li></ul></div><div class="toc-group"><a class="toc-h2" href="#paraphrase">3. Paraphrasing (कविता / पद्यांश का सरल गद्य में रूपांतरण)</a><ul class="toc-sublist"><li><a class="toc-h3" href="#paraphrase-t1">अभ्यास 1 (छोटा पद्यांश)</a></li><li><a class="toc-h3" href="#paraphrase-t2">अभ्यास 2</a></li><li><a class="toc-h3" href="#paraphrase-t3">अभ्यास 3</a></li></ul></div><div class="toc-group"><a class="toc-h2" href="#essay">4. Essay Writing (निबंध लेखन — 15 अंक के लिए परफ़ेक्ट ढाँचा)</a></div><div class="toc-group"><a class="toc-h2" href="#sva">5. Subject-Verb Agreement (कर्ता–क्रिया मेल)</a></div><div class="toc-group"><a class="toc-h2" href="#modals">6. Modals (सहायक क्रियाएँ — सही प्रयोग)</a></div><div class="toc-group"><a class="toc-h2" href="#degree">7. Degrees of Comparison (अर्थ बदले बिना डिग्री परिवर्तन)</a></div><div class="toc-group"><a class="toc-h2" href="#synthesis">8. Synthesis of Sentences (दो वाक्यों को एक बनाना)</a></div><div class="toc-group"><a class="toc-h2" href="#model">मॉडल प्रश्नपत्र (Group A + Group B — आधिकारिक पैटर्न)</a></div><div class="toc-group"><a class="toc-h2" href="#quiz">🎯 त्वरित Grammar अभ्यास क्विज़ (क्लिक करके जाँचें)</a></div>
+            </div>
+        </details>
+        <!-- TOC-END -->
+
         <!-- PATTERN -->
         <section id="pattern" class="card">
             <span class="eyebrow">SKMU Official Format (2025–2029)</span>
@@ -151,19 +266,19 @@
                 <li><strong>Concluding Sentence (निष्कर्ष वाक्य):</strong> अंतिम पंक्ति जो पूरे विचार को समेटे।</li>
             </ol>
 
-            <h3>मॉडल 1: Importance of Education (शिक्षा का महत्व)</h3>
+            <h3 id="para-t1">मॉडल 1: Importance of Education (शिक्षा का महत्व)</h3>
             <div class="model-box">
                 <p>Education is the most powerful tool to change the world. It gives us knowledge, confidence, and the ability to think clearly. An educated person can make better decisions for family and society. Education also helps in getting good jobs and removing poverty. It teaches us good manners, discipline, and respect for others. In today's modern age, both boys and girls must receive proper education. An educated society always grows faster and remains peaceful. Therefore, we should treat education as a basic right and never stop learning throughout our lives.</p>
                 <div class="hi-mean"><strong>हिंदी सार:</strong> शिक्षा दुनिया बदलने का सबसे शक्तिशाली माध्यम है। यह ज्ञान, आत्मविश्वास, सही निर्णय लेने की क्षमता और रोज़गार दिलाती है। लड़के-लड़कियों दोनों को समान शिक्षा मिलनी चाहिए क्योंकि शिक्षित समाज ही तेज़ी से तरक्की करता है।</div>
             </div>
 
-            <h3>मॉडल 2: Save Trees, Save Earth (पेड़ बचाएँ, पृथ्वी बचाएँ)</h3>
+            <h3 id="para-t2">मॉडल 2: Save Trees, Save Earth (पेड़ बचाएँ, पृथ्वी बचाएँ)</h3>
             <div class="model-box">
                 <p>Trees are the true friends of human beings and nature. They give us oxygen to breathe, food to eat, wood, medicine, and cool shade. Trees also bring rain and prevent soil erosion and floods. Sadly, people are cutting forests to build roads and factories. This is causing global warming, less rainfall, and air pollution. If we want to save our future, we must stop cutting trees unnecessarily. Every student should plant at least one tree every year and take care of it. Remember, saving trees means saving our own lives.</p>
                 <div class="hi-mean"><strong>हिंदी सार:</strong> पेड़ ऑक्सीजन, भोजन, औषधि और छाया देते हैं तथा वर्षा लाकर मिट्टी का कटाव रोकते हैं। वनों की कटाई से प्रदूषण और गर्मी बढ़ रही है, इसलिए हर छात्र को प्रतिवर्ष कम-से-कम एक पेड़ लगाना चाहिए।</div>
             </div>
 
-            <h3>मॉडल 3: Advantages and Disadvantages of Mobile Phones (मोबाइल फ़ोन के लाभ-हानि)</h3>
+            <h3 id="para-t3">मॉडल 3: Advantages and Disadvantages of Mobile Phones (मोबाइल फ़ोन के लाभ-हानि)</h3>
             <div class="model-box">
                 <p>Mobile phones have become an essential part of our daily life. With a smartphone, we can talk to anyone, attend online classes, pay bills, and get information within seconds. It is very helpful for students preparing for exams. However, excessive use of mobile phones is harmful. It wastes time, weakens eyesight, disturbs sleep, and reduces face-to-face communication with family members. Cyber fraud and fake news are also serious problems. Thus, mobile phone is a good servant but a bad master. We should use it wisely and only when necessary.</p>
                 <div class="hi-mean"><strong>हिंदी सार:</strong> मोबाइल से संवाद, ऑनलाइन पढ़ाई और भुगतान आसान हुआ है। लेकिन ज़्यादा उपयोग से आँखें खराब, समय की बर्बादी व नींद की समस्या होती है। इसलिए इसका समझदारी से सीमित उपयोग करना चाहिए।</div>
@@ -176,19 +291,19 @@
             <h2>2. Expansion of Ideas (भाव-विस्तार / वाक्य विस्तार)</h2>
             <p><strong>कैसे लिखें?</strong> परीक्षा में एक कहावत या छोटा वाक्य दिया जाएगा। उसे 4 सरल कदमों में एक पैराग्राफ़ (100–130 शब्द) में फैलाएँ: (1) कहावत का सरल अर्थ, (2) जीवन में महत्व, (3) एक छोटा उदाहरण, (4) निष्कर्ष।</p>
 
-            <h3>उदाहरण 1: “Knowledge is Power” (ज्ञान ही शक्ति है)</h3>
+            <h3 id="expand-t1">उदाहरण 1: “Knowledge is Power” (ज्ञान ही शक्ति है)</h3>
             <div class="model-box">
                 <p>The proverb “Knowledge is Power” means that true strength lies in wisdom and learning, not just in physical force or money. A strong body can lift heavy weights, but a knowledgeable mind can solve big problems and guide a whole nation. Today, scientists, doctors, teachers, and engineers shape the modern world through knowledge. Money can be stolen or lost, but nobody can take away our knowledge. For example, a person who knows computer skills or languages can easily succeed anywhere in the world. Therefore, students should always work hard to gain useful knowledge, because it is the greatest power in life.</p>
                 <div class="hi-mean"><strong>सरल हिंदी भाव:</strong> असली ताकत शरीर या पैसे से नहीं बल्कि ज्ञान और समझ से आती है। धन छीना जा सकता है, पर ज्ञान कोई नहीं छीन सकता। इसलिए छात्रों को हमेशा ज्ञान अर्जित करना चाहिए।</div>
             </div>
 
-            <h3>उदाहरण 2: “Honesty is the Best Policy” (ईमानदारी सबसे अच्छी नीति है)</h3>
+            <h3 id="expand-t2">उदाहरण 2: “Honesty is the Best Policy” (ईमानदारी सबसे अच्छी नीति है)</h3>
             <div class="model-box">
                 <p>This famous proverb teaches us that speaking the truth and being fair is always the best way to live. A dishonest person may earn money quickly, but sooner or later his lies are caught and he loses everyone's trust. On the other hand, an honest person enjoys peace of mind, self-respect, and true friendship. In business, school, and government offices, honest people are always trusted and respected. Even Mahatma Gandhi showed that truth and honesty have great power. Thus, we may face small difficulties by being honest, but in the end, honesty always wins.</p>
                 <div class="hi-mean"><strong>सरल हिंदी भाव:</strong> झूठा व्यक्ति जल्दी पकड़ा जाता है और भरोसा खो देता है, जबकि ईमानदार व्यक्ति को मानसिक शांति व सम्मान मिलता है। अंत में हमेशा ईमानदारी की ही जीत होती है।</div>
             </div>
 
-            <h3>उदाहरण 3: “Time and Tide Wait for None” (समय और ज्वार किसी की प्रतीक्षा नहीं करते)</h3>
+            <h3 id="expand-t3">उदाहरण 3: “Time and Tide Wait for None” (समय और ज्वार किसी की प्रतीक्षा नहीं करते)</h3>
             <div class="model-box">
                 <p>This saying reminds us that time is extremely precious and never stops for anyone. Just like ocean tides come and go on their own schedule, opportunities in life also pass away if we are lazy. We can earn back lost money and regain lost health, but lost time can never return. A student who wastes the whole year and studies only on the last night cannot get top marks. Great leaders and successful people always respect every minute. Therefore, we should make a proper timetable, avoid delaying work, and use every moment wisely.</p>
                 <div class="hi-mean"><strong>सरल हिंदी भाव:</strong> खोया पैसा या स्वास्थ्य फिर मिल सकता है, लेकिन बीता समय वापस नहीं आता। इसलिए समय की कद्र करें, काम न टालें और हर पल का सही उपयोग करें।</div>
@@ -201,7 +316,7 @@
             <h2>3. Paraphrasing (कविता / पद्यांश का सरल गद्य में रूपांतरण)</h2>
             <p><strong>नियम:</strong> (1) कविता को 2–3 बार पढ़कर मुख्य भाव समझें। (2) कठिन या काव्यात्मक शब्दों को सरल शब्दों से बदलें। (3) कविता के तुकबंदी वाले क्रम की जगह सामान्य <strong>गद्य (Prose)</strong> में लिखें। (4) मूल अर्थ न बदलें और अपनी राय न जोड़ें।</p>
 
-            <h3>अभ्यास 1 (छोटा पद्यांश)</h3>
+            <h3 id="paraphrase-t1">अभ्यास 1 (छोटा पद्यांश)</h3>
             <div class="model-box">
                 <p><strong>Original Poem:</strong><br>
                 <em>“Little drops of water, little grains of sand,<br>
@@ -213,7 +328,7 @@
                 <div class="hi-mean"><strong>शब्दार्थ:</strong> mighty = विशाल, grains of sand = रेत के कण, humble = तुच्छ/छोटा, eternity = अनंत काल।</div>
             </div>
 
-            <h3>अभ्यास 2</h3>
+            <h3 id="paraphrase-t2">अभ्यास 2</h3>
             <div class="model-box">
                 <p><strong>Original Poem:</strong><br>
                 <em>“Work while you work, play while you play;<br>
@@ -225,7 +340,7 @@
                 <div class="hi-mean"><strong>शब्दार्थ:</strong> gay = प्रसन्न/खुश, might = पूरी शक्ति, done by halves = अधूरे मन से किया गया कार्य।</div>
             </div>
 
-            <h3>अभ्यास 3</h3>
+            <h3 id="paraphrase-t3">अभ्यास 3</h3>
             <div class="model-box">
                 <p><strong>Original Poem:</strong><br>
                 <em>“A bird in the hand is worth two in the bush,<br>
@@ -481,5 +596,7 @@
             qb.appendChild(div);
         });
     </script>
+    <!-- TOC-FAB -->
+    <a href="#page-index" class="toc-fab" aria-label="विषय-सूची पर जाएँ">☰ इंडेक्स ↑</a>
 </body>
 </html>

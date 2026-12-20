@@ -239,6 +239,109 @@
             background: var(--surface);
         }
         @media print { .topbar { display: none; } .section { box-shadow: none; } }
+    
+        /* === TABLE OF CONTENTS (INDEX) === */
+        h3[id], section[id] { scroll-margin-top: 118px; }
+        .toc-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+            border-radius: 16px;
+            box-shadow: var(--shadow, 0 6px 20px rgba(15, 23, 42, 0.06));
+            overflow: hidden;
+            scroll-margin-top: 118px;
+        }
+        .toc-summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 13px 18px;
+            background: var(--primary-light, rgba(76, 29, 149, 0.09));
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.98rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            user-select: none;
+        }
+        .toc-summary::-webkit-details-marker { display: none; }
+        .toc-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+        .toc-count {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+        .toc-box[open] .toc-chevron { transform: rotate(180deg); }
+        .toc-chevron { display: inline-block; transition: transform 0.2s; }
+        .toc-grid {
+            padding: 14px 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+        }
+        .toc-group {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 13px;
+        }
+        .toc-h2 {
+            display: block;
+            font-size: 0.89rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            line-height: 1.4;
+        }
+        .toc-h2:hover { text-decoration: underline; }
+        .toc-sublist {
+            list-style: none;
+            margin-top: 6px;
+            padding-left: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .toc-sublist li { margin-bottom: 0; }
+        .toc-h3 {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 2px 0 2px 10px;
+            border-left: 2px solid var(--border);
+            line-height: 1.38;
+        }
+        .toc-h3:hover { color: var(--primary); border-left-color: var(--primary); }
+        .toc-fab {
+            position: fixed;
+            right: 16px;
+            bottom: 18px;
+            z-index: 45;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 9px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        [data-theme="dark"] .toc-fab { color: #0b1120; }
+        .toc-fab:hover { opacity: 0.92; text-decoration: none; transform: translateY(-1px); }
+        @media print { .toc-fab { display: none !important; } .toc-box { box-shadow: none; break-inside: avoid; } }
     </style>
 </head>
 <body>
@@ -269,8 +372,21 @@
             </div>
         </section>
 
+        <!-- TOC-START -->
+        <details open class="toc-box" id="page-index">
+            <summary class="toc-summary">
+                <span>📋 विषय-सूची (Index — सीधे किसी भी टॉपिक पर जाएँ)</span>
+                <span class="toc-meta"><span class="toc-count">3 खंड</span><span class="toc-chevron">▼</span></span>
+            </summary>
+            <div class="toc-grid">
+                <div class="toc-group"><a class="toc-h2" href="#ready-notes">📚 तैयार संपूर्ण नोट्स — 5/6 पेपर्स पूर्ण (क्लिक कर पढ़ना शुरू करें)</a></div><div class="toc-group"><a class="toc-h2" href="#papers-table">🗂️ Semester-III के सभी 6 पेपर्स की परीक्षा योजना</a></div><div class="toc-group"><a class="toc-h2" href="#revision-tracker">✅ मेरा रिविज़न ट्रैकर (आपकी प्रगति इस डिवाइस में सेव रहती है)</a></div>
+            </div>
+        </details>
+        <!-- TOC-END -->
+
+
         <!-- 5 READY NOTE PORTALS -->
-        <section class="section">
+        <section id="ready-notes" class="section">
             <h2>📚 तैयार संपूर्ण नोट्स — 5/6 पेपर्स पूर्ण (क्लिक कर पढ़ना शुरू करें)</h2>
             <div class="grid-3">
                 <div class="note-card c-emerald">
@@ -346,7 +462,7 @@
         </section>
 
         <!-- ALL 6 PAPERS OVERVIEW -->
-        <section class="section">
+        <section id="papers-table" class="section">
             <h2>🗂️ Semester-III के सभी 6 पेपर्स की परीक्षा योजना</h2>
             <div class="table-wrap">
                 <table>
@@ -411,7 +527,7 @@
         </section>
 
         <!-- REVISION TRACKER -->
-        <section class="section">
+        <section id="revision-tracker" class="section">
             <h2>✅ मेरा रिविज़न ट्रैकर (आपकी प्रगति इस डिवाइस में सेव रहती है)</h2>
             <div class="check-grid" id="tracker">
                 <label class="chk"><input type="checkbox" data-k="ie1"> <span>MJ-3 Indian Economy: Unit I–IV पूरा</span></label>
@@ -459,5 +575,7 @@
             });
         });
     </script>
+    <!-- TOC-FAB -->
+    <a href="#page-index" class="toc-fab" aria-label="विषय-सूची पर जाएँ">☰ इंडेक्स ↑</a>
 </body>
 </html>
