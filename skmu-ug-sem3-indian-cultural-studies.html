@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKMU UG Sem-III: MDC-III भारतीय सांस्कृतिक अध्ययन (Indian Cultural Studies) संपूर्ण हिंदी नोट्स</title>
+    <meta name="description" content="सिदो कान्हु मुर्मू विश्वविद्यालय (SKMU), दुमका — FYUGP (NEP-2020) UG Semester-III, MDC-III: Indian Cultural Studies (भारतीय सांस्कृतिक अध्ययन) के संपूर्ण हिंदी नोट्स, तुलनात्मक तालिकाएँ, महत्वपूर्ण प्रश्न व MCQ क्विज़।">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fff7ed;
+            --surface: #ffffff;
+            --surface-alt: #ffedd5;
+            --surface-soft: #fffbf5;
+            --text: #1c1917;
+            --muted: #57534e;
+            --border: #fed7aa;
+            --primary: #9a3412;
+            --primary-light: #ffedd5;
+            --amber: #b45309;
+            --amber-bg: #fffbeb;
+            --success: #047857;
+            --success-bg: #ecfdf5;
+            --danger: #b91c1c;
+            --danger-bg: #fef2f2;
+            --shadow: 0 6px 20px rgba(154, 52, 18, 0.08);
+        }
+        [data-theme="dark"] {
+            --bg: #160f0b;
+            --surface: #211610;
+            --surface-alt: #2d1e16;
+            --surface-soft: #261912;
+            --text: #f5f5f4;
+            --muted: #b8aba4;
+            --border: #593522;
+            --primary: #fb923c;
+            --primary-light: rgba(251, 146, 60, 0.14);
+            --amber: #fbbf24;
+            --amber-bg: rgba(251, 191, 36, 0.12);
+            --success: #34d399;
+            --success-bg: rgba(16, 185, 129, 0.12);
+            --danger: #f87171;
+            --danger-bg: rgba(239, 68, 68, 0.12);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans Devanagari', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.76; }
+        .topbar { background: linear-gradient(135deg, #7c2d12, #9a3412, #b45309); color: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 16px rgba(0,0,0,0.24); }
+        .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 11px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+        .h-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+        .h-btn { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.28); color: #fff; font-family: inherit; font-size: 0.78rem; font-weight: 700; padding: 6px 11px; border-radius: 9px; cursor: pointer; text-decoration: none; }
+        .qnav { background: rgba(0,0,0,0.28); border-top: 1px solid rgba(255,255,255,0.12); }
+        .qnav-inner { max-width: 1120px; margin: 0 auto; padding: 7px 16px; display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
+        .qnav-inner::-webkit-scrollbar { display: none; }
+        .ql { flex-shrink: 0; color: #ffedd5; background: rgba(255,255,255,0.12); padding: 4px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; text-decoration: none; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); scroll-margin-top: 112px; }
+        .eyebrow { display: inline-block; font-size: 0.72rem; font-weight: 800; color: var(--primary); background: var(--primary-light); padding: 2px 10px; border-radius: 999px; margin-bottom: 6px; }
+        .unit-title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 9px; margin-bottom: 12px; }
+        .unit-title-row h2, .card > h2 { font-size: 1.26rem; font-weight: 800; }
+        .card > h2 { border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 12px; }
+        .wc-badge { background: var(--primary-light); color: var(--primary); border: 1px solid var(--border); font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+        .prose h3 { font-size: 1.03rem; font-weight: 800; color: var(--primary); margin: 16px 0 6px; }
+        .prose p { margin-bottom: 10px; font-size: 0.94rem; text-align: justify; }
+        .prose ul, .prose ol, .card > ol, .card > ul { padding-left: 22px; margin-bottom: 10px; font-size: 0.93rem; }
+        .prose li, .card > ol li, .card > ul li { margin-bottom: 5px; }
+        .callout { background: var(--amber-bg); border: 1px solid var(--amber); border-left: 5px solid var(--amber); border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 0.89rem; }
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; }
+        .meta-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 0.84rem; }
+        .meta-box strong { display: block; color: var(--primary); font-size: 0.76rem; }
+        .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin: 12px 0; }
+        table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.87rem; }
+        th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+        th { background: #9a3412; color: #fff; font-weight: 700; }
+        tbody tr:nth-child(even) { background: var(--surface-soft); }
+        .quiz-q { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 13px; margin-bottom: 10px; }
+        .quiz-q p { font-weight: 700; margin-bottom: 8px; font-size: 0.92rem; }
+        .opt { display: block; width: 100%; text-align: left; font-family: inherit; font-size: 0.86rem; padding: 7px 11px; margin-bottom: 5px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+        .opt.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); font-weight: 800; }
+        .opt.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+        .ans-exp { font-size: 0.82rem; margin-top: 6px; display: none; color: var(--muted); }
+        footer { text-align: center; padding: 16px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); background: var(--surface); }
+        @media print { .topbar { display: none; } .card { box-shadow: none; break-inside: avoid; } }
+
+        /* === TABLE OF CONTENTS (INDEX) === */
+        h3[id], section[id] { scroll-margin-top: 118px; }
+        .toc-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+            border-radius: 16px;
+            box-shadow: var(--shadow, 0 6px 20px rgba(15, 23, 42, 0.06));
+            overflow: hidden;
+            scroll-margin-top: 118px;
+        }
+        .toc-summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 13px 18px;
+            background: var(--primary-light, rgba(154, 52, 18, 0.09));
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.98rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            user-select: none;
+        }
+        .toc-summary::-webkit-details-marker { display: none; }
+        .toc-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+        .toc-count {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+        .toc-box[open] .toc-chevron { transform: rotate(180deg); }
+        .toc-chevron { display: inline-block; transition: transform 0.2s; }
+        .toc-grid {
+            padding: 14px 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+        }
+        .toc-group {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 13px;
+        }
+        .toc-h2 {
+            display: block;
+            font-size: 0.89rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            line-height: 1.4;
+        }
+        .toc-h2:hover { text-decoration: underline; }
+        .toc-sublist {
+            list-style: none;
+            margin-top: 6px;
+            padding-left: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .toc-sublist li { margin-bottom: 0; }
+        .toc-h3 {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 2px 0 2px 10px;
+            border-left: 2px solid var(--border);
+            line-height: 1.38;
+        }
+        .toc-h3:hover { color: var(--primary); border-left-color: var(--primary); }
+        .toc-fab {
+            position: fixed;
+            right: 16px;
+            bottom: 18px;
+            z-index: 45;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 9px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        [data-theme="dark"] .toc-fab { color: #0b1120; }
+        .toc-fab:hover { opacity: 0.92; text-decoration: none; transform: translateY(-1px); }
+        @media print { .toc-fab { display: none !important; } .toc-box { box-shadow: none; break-inside: avoid; } }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div>
+                <div style="font-size: 0.72rem; font-weight: 700; color: #fde68a;">SKMU UG Semester-III • MDC-III (Multidisciplinary) • Full Marks: 75 | Pass: 30 | 3 Hrs | Credits: 03</div>
+                <div style="font-size: 1.05rem; font-weight: 800;">भारतीय सांस्कृतिक अध्ययन (Indian Cultural Studies) — सरल व संतुलित हिंदी नोट्स</div>
+            </div>
+            <div class="h-actions">
+                <a href="skmu-ug-sem3-hub.html" class="h-btn">⬅ Sem-III हब</a>
+                <button class="h-btn" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+                <button class="h-btn" onclick="window.print()">🖨️ PDF</button>
+            </div>
+        </div>
+        <div class="qnav"><div class="qnav-inner">
+            <a class="ql" href="#overview">📋 पाठ्यक्रम</a>
+            <a class="ql" href="#unit1">Unit-1</a>
+            <a class="ql" href="#unit2">Unit-2</a>
+            <a class="ql" href="#unit3">Unit-3</a>
+            <a class="ql" href="#readings">📚 संदर्भ ग्रंथ</a>
+            <a class="ql" href="#impq">📝 महत्वपूर्ण प्रश्न</a>
+            <a class="ql" href="#quiz">🎯 अभ्यास क्विज़</a>
+        </div></div>
+    </header>
+
+    <main class="container">
+        <!-- TOC-START -->
+        <details open class="toc-box" id="page-index">
+            <summary class="toc-summary">
+                <span>📋 विषय-सूची (Index — सीधे किसी भी टॉपिक पर जाएँ)</span>
+                <span class="toc-meta"><span class="toc-count">7 खंड • 19 विषय</span><span class="toc-chevron">▼</span></span>
+            </summary>
+            <div class="toc-grid">
+                <div class="toc-group"><a class="toc-h2" href="#overview">📋 परीक्षा योजना एवं पाठ्यक्रम रूपरेखा</a></div>
+                <div class="toc-group"><a class="toc-h2" href="#unit1">Unit-1: परिचय — संस्कृति अध्ययन, समाजशास्त्रीय दृष्टिकोण व ऐतिहासिक विकास</a><ul class="toc-sublist"><li><a class="toc-h3" href="#unit1-t1">1. सांस्कृतिक अध्ययन क्या है? प्रमुख दृष्टिकोण</a></li><li><a class="toc-h3" href="#unit1-t2">2. मानवशास्त्रीय और समाजशास्त्रीय दृष्टिकोण: आदान-प्रदान, आत्मसात्करण, एकीकरण व समन्वयवाद</a></li><li><a class="toc-h3" href="#unit1-t3">3. सांस्कृतिक विविधता, बहुसंस्कृतिवाद और पहचान</a></li><li><a class="toc-h3" href="#unit1-t4">4. संस्कृति, शक्ति और ज्ञान (Culture, Power &amp; Knowledge)</a></li><li><a class="toc-h3" href="#unit1-t5">5. ऐतिहासिक परिप्रेक्ष्य: वैदिक, बौद्ध और जैन तत्व</a></li><li><a class="toc-h3" href="#unit1-t6">6. यूनानी, फ़ारसी और अरबी प्रभाव</a></li><li><a class="toc-h3" href="#unit1-t7">7. संस्कृतिकरण और पश्चिमीकरण (M. N. Srinivas)</a></li></ul></div>
+                <div class="toc-group"><a class="toc-h2" href="#unit2">Unit-2: विशिष्ट उदाहरण — साहित्यिक रूपों की विविधता</a><ul class="toc-sublist"><li><a class="toc-h3" href="#unit2-t1">1. दो रामायण: वाल्मीकि (संस्कृत) बनाम कम्बन (तमिल)</a></li><li><a class="toc-h3" href="#unit2-t2">2. भक्ति और सूफ़ी आंदोलन: दक्षिण से उत्तर भारत तक</a></li><li><a class="toc-h3" href="#unit2-t3">3. प्रमुख भक्ति एवं सूफ़ी संत-कवियों का तुलनात्मक परिचय</a></li><li><a class="toc-h3" href="#unit2-t4">4. आधुनिक भारतीय साहित्य: टैगोर (गीतांजलि)</a></li><li><a class="toc-h3" href="#unit2-t5">5. मुंशी प्रेमचंद: शतरंज के खिलाड़ी</a></li><li><a class="toc-h3" href="#unit2-t6">6. ओमप्रकाश वाल्मीकि: जूठन</a></li></ul></div>
+                <div class="toc-group"><a class="toc-h2" href="#unit3">Unit-3: संताल परगना के आदिवासियों के विशेष संदर्भ में सांस्कृतिक अध्ययन</a><ul class="toc-sublist"><li><a class="toc-h3" href="#unit3-t1">1. संताल परगना की आदिवासी संस्कृति का परिचय</a></li><li><a class="toc-h3" href="#unit3-t2">2. मौखिक परंपराएँ: लोककथाएँ, लोकगीत, कहावतें और पहेलियाँ</a></li><li><a class="toc-h3" href="#unit3-t3">3. भौतिक एवं प्रथागत लोक-संस्कृति: शिल्प व खानपान</a></li><li><a class="toc-h3" href="#unit3-t4">4. त्योहार, पारंपरिक खेल, लोक-चिकित्सा व अनुष्ठान</a></li><li><a class="toc-h3" href="#unit3-t5">5. प्रदर्शनकारी कलाएँ: लोक नाट्य, संगीत और नृत्य</a></li><li><a class="toc-h3" href="#unit3-t6">6. सांस्कृतिक संरक्षण, लोक-साहित्य और समकालीन प्रासंगिकता</a></li></ul></div>
+                <div class="toc-group"><a class="toc-h2" href="#readings">📚 अनुशंसित संदर्भ पुस्तकें (Suggested Readings)</a></div>
+                <div class="toc-group"><a class="toc-h2" href="#impq">📝 परीक्षा हेतु संभावित महत्वपूर्ण दीर्घ प्रश्न (15 अंक)</a></div>
+                <div class="toc-group"><a class="toc-h2" href="#quiz">🎯 अभ्यास MCQ क्विज़ (10 प्रश्न)</a></div>
+            </div>
+        </details>
+        <!-- TOC-END -->
+
+        <section id="overview" class="card">
+            <span class="eyebrow">SKMU Dumka • FYUGP Common Course (MDC-III)</span>
+            <h2>📋 परीक्षा योजना एवं पाठ्यक्रम उद्देश्य</h2>
+            <p style="font-size:0.93rem;">यह पेपर सिदो कान्हु मुर्मू विश्वविद्यालय (SKMU), दुमका के आधिकारिक <strong>FYUGP / NEP-2020</strong> पाठ्यक्रम के अंतर्गत <strong>Semester-III</strong> का बहुविषयक (Multidisciplinary — <strong>MDC-III</strong>) सामान्य कोर्स है। इसमें केवल विश्वविद्यालय की अंतिम सेमेस्टर परीक्षा (End-Semester Examination) आयोजित होती है।</p>
+            <div class="meta-grid">
+                <div class="meta-box"><strong>सेमेस्टर / कोर्स</strong>Semester-III • MDC-III</div>
+                <div class="meta-box"><strong>पेपर नाम</strong>Indian Cultural Studies</div>
+                <div class="meta-box"><strong>कुल अंक / उत्तीर्णांक</strong>75 अंक / 30 अंक</div>
+                <div class="meta-box"><strong>परीक्षा अवधि</strong>3 घंटे (केवल End-Sem)</div>
+                <div class="meta-box"><strong>क्रेडिट / शिक्षण घंटे</strong>Theory-03 / 45 घंटे</div>
+            </div>
+            <div class="callout">
+                <strong>🎯 पाठ्यक्रम का मुख्य उद्देश्य:</strong> भारतीय संदर्भ में संस्कृति अध्ययन की अवधारणाओं को समझना; वैदिक, जैन, बौद्ध, यूनानी, फ़ारसी, अरबी और पश्चिमी प्रभावों का विश्लेषण करना; रामायण की विविध परंपराओं, भक्ति-सूफ़ी आंदोलनों और आधुनिक साहित्य के सांस्कृतिक संदेशों को परखना; तथा विशेष रूप से <strong>संताल परगना के आदिवासियों</strong> की मौखिक, भौतिक और प्रदर्शनकारी लोक-संस्कृति को सम्मानजनक व वैज्ञानिक दृष्टि से पढ़ना।
+            </div>
+        </section>
+
+        <!-- UNIT 1 -->
+        <section id="unit1" class="card">
+            <span class="eyebrow">Unit-1 • Introduction to Indian Cultural Studies</span>
+            <div class="unit-title-row">
+                <h2>Unit-1: परिचय — संस्कृति अध्ययन, समाजशास्त्रीय दृष्टिकोण व ऐतिहासिक विकास</h2>
+                <span class="wc-badge" id="wc-u1">1,448 शब्द</span>
+            </div>
+            <div class="prose">
+                <h3 id="unit1-t1">1. सांस्कृतिक अध्ययन क्या है? प्रमुख दृष्टिकोण</h3>
+                <p>सरल शब्दों में, <strong>संस्कृति (Culture)</strong> केवल नृत्य, गीत, धर्म या मंदिर-मस्जिद तक सीमित नहीं है, बल्कि हमारे जीवन जीने का पूरा तरीका है—हमारी भाषा, खानपान, पहनावा, विचार, विश्वास, त्योहार, रीति-रिवाज, नैतिक मूल्य, कला और रोज़मर्रा की आदतें सब संस्कृति का हिस्सा हैं। <strong>सांस्कृतिक अध्ययन (Cultural Studies)</strong> एक आधुनिक और बहुविषयक (Interdisciplinary) विषय है, जो इतिहास, समाजशास्त्र, मानवशास्त्र, साहित्य, मीडिया और राजनीति के सहयोग से यह समझता है कि संस्कृति कैसे बनती है, कैसे बदलती है और समाज में शक्ति-संबंधों को कैसे प्रभावित करती है।</p>
+                <p>औपचारिक रूप से सांस्कृतिक अध्ययन का विकास 1960 के दशक में इंग्लैंड के <strong>बर्मिंघम स्कूल (Centre for Contemporary Cultural Studies)</strong> में हुआ, जहाँ <strong>रेमंड विलियम्स (Raymond Williams)</strong>, रिचर्ड हॉगार्ट और <strong>स्टुअर्ट हॉल (Stuart Hall)</strong> जैसे विचारकों ने यह क्रांतिकारी विचार रखा कि “संस्कृति सामान्य जीवन की चीज़ है (Culture is ordinary)”। अर्थात केवल उच्च वर्ग का शास्त्रीय साहित्य या संगीत ही संस्कृति नहीं है, बल्कि आम मज़दूरों, किसानों, महिलाओं और आदिवासियों की परंपराएँ व लोकप्रिय संस्कृति (Popular Culture) भी उतनी ही महत्वपूर्ण हैं।</p>
+                <p>स्टुअर्ट हॉल ने अपने प्रसिद्ध लेख <em>Cultural Studies: Two Paradigms</em> में संस्कृति अध्ययन के दो प्रमुख दृष्टिकोण (Paradigms) बताए हैं: (1) <strong>सांस्कृतिकतावाद (Culturalism):</strong> जो मानवीय अनुभव, परंपरा और जीवन-शैली को महत्व देता है; और (2) <strong>संरचनावाद (Structuralism):</strong> जो भाषा, प्रतीकों, मिथकों और सामाजिक व्यवस्था की अदृश्य संरचनाओं के अध्ययन पर ज़ोर देता है। जॉन स्टोरी (John Storey) ने संस्कृति को जीवन-पद्धति, बौद्धिक-कलात्मक विकास और अर्थ-निर्माण की प्रक्रिया के रूप में परिभाषित किया है। भारत जैसे विविध देश में सांस्कृतिक अध्ययन हमें यह समझने में मदद करता है कि शास्त्रीय परंपराएँ, लोक-संस्कृतियाँ और आधुनिक मीडिया एक-दूसरे से कैसे जुड़ती और टकराती हैं।</p>
+
+                <h3 id="unit1-t2">2. मानवशास्त्रीय और समाजशास्त्रीय दृष्टिकोण: आदान-प्रदान, आत्मसात्करण, एकीकरण व समन्वयवाद</h3>
+                <p>मानवशास्त्र (Anthropology) में <strong>एडवर्ड बी. टायलर</strong> ने 1871 में संस्कृति की पहली प्रसिद्ध परिभाषा दी—संस्कृति वह जटिल संपूर्णता है जिसमें ज्ञान, विश्वास, कला, नैतिकता, कानून, रीति-रिवाज और वे सभी आदतें शामिल हैं जो मनुष्य समाज के सदस्य के रूप में सीखता है। समाजशास्त्र (Sociology) संस्कृति को समाज में व्यक्तियों के व्यवहार को जोड़ने और नियंत्रित करने वाले साझा मूल्यों व मानदंडों के रूप में देखता है। जब अलग-अलग संस्कृतियाँ एक-दूसरे के संपर्क में आती हैं, तो चार प्रमुख प्रक्रियाएँ होती हैं:</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>प्रक्रिया (Concept)</th><th>सरल अर्थ</th><th>भारतीय उदाहरण</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>सांस्कृतिक आदान-प्रदान (Cultural Exchange)</strong></td><td>दो या अधिक संस्कृतियों का आपसी लेन-देन, जिसमें दोनों की अपनी पहचान बनी रहती है।</td><td>मसाले, गणित (शून्य), योग का विदेशों में प्रचार तथा आलू, टमाटर, चाय व छापेखाने का भारत में आना।</td></tr>
+                            <tr><td><strong>आत्मसात्करण (Assimilation)</strong></td><td>एक छोटे या नए समुदाय का धीरे-धीरे प्रमुख संस्कृति में पूरी तरह घुल-मिल जाना।</td><td>प्राचीन काल में शक, हूण और कुषाण समुदायों का भारतीय समाज व परंपराओं में समा जाना।</td></tr>
+                            <tr><td><strong>एकीकरण (Integration)</strong></td><td>विविध समूहों का अपनी विशिष्ट पहचान बनाए रखते हुए एक साझा राष्ट्रीय ढाँचे में मिलजुलकर रहना।</td><td>भारतीय संविधान के तहत विभिन्न भाषाई, धार्मिक और जनजातीय राज्यों का “अनेकता में एकता” में जुड़ना।</td></tr>
+                            <tr><td><strong>समन्वयवाद (Syncretism)</strong></td><td>अलग-अलग धार्मिक या सांस्कृतिक तत्वों के मेल से एक नई साझा परंपरा का जन्म।</td><td>सूफ़ी-भक्ति धारा, कव्वाली, इंडो-इस्लामिक स्थापत्य (ताजमहल, कुतुब मीनार), उर्दू भाषा व <em>गंगा-जमुनी तहज़ीब</em>।</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 id="unit1-t3">3. सांस्कृतिक विविधता, बहुसंस्कृतिवाद और पहचान</h3>
+                <p>भारत विश्व में सांस्कृतिक विविधता का सबसे अनूठा उदाहरण है। यहाँ सैकड़ों भाषाएँ व बोलियाँ, सभी प्रमुख विश्व धर्म, हज़ारों जातियाँ, 700 से अधिक अनुसूचित जनजातियाँ और अलग-अलग भौगोलिक जीवन-शैलियाँ एक साथ मौजूद हैं। <strong>बहुसंस्कृतिवाद (Multiculturalism)</strong> यह नीति व विचारधारा है कि समाज में सभी सांस्कृतिक समूहों—चाहे वे बहुसंख्यक हों या अल्पसंख्यक—को समान सम्मान, भाषाई आज़ादी, धार्मिक स्वतंत्रता और विकास का अवसर मिलना चाहिए। भारतीय संविधान के मौलिक अधिकार (विशेषतः अनुच्छेद 25–30) इस बहुसांस्कृतिक मूल्यों की रक्षा करते हैं।</p>
+                <p><strong>पहचान (Identity)</strong> कोई जन्म से जड़ या स्थायी चीज़ नहीं है; स्टुअर्ट हॉल के अनुसार यह एक लगातार बनने वाली प्रक्रिया है। एक ही व्यक्ति एक साथ भारतीय, झारखंडी, संताल या बंगाली, महिला या पुरुष, छात्र और नागरिक जैसी कई पहचानें रखता है। जब विविधता को सम्मान मिलता है तो समाज समृद्ध होता है; लेकिन जब एक संस्कृति को दूसरे पर थोपा जाता है तो पहचान का संकट और सामाजिक तनाव पैदा होता है।</p>
+
+                <h3 id="unit1-t4">4. संस्कृति, शक्ति और ज्ञान (Culture, Power &amp; Knowledge)</h3>
+                <p>आधुनिक सांस्कृतिक अध्ययन की सबसे महत्वपूर्ण खोज यह है कि संस्कृति कभी भी “तटस्थ” नहीं होती; वह हमेशा <strong>शक्ति (Power)</strong> और <strong>ज्ञान (Knowledge)</strong> से जुड़ी रहती है। इतालवी विचारक <strong>एंतोनियो ग्राम्शी (Antonio Gramsci)</strong> ने <strong>‘सांस्कृतिक आधिपत्य’ (Cultural Hegemony)</strong> की अवधारणा दी। इसके अनुसार शासक वर्ग हमेशा लाठी या सेना के बल पर शासन नहीं करता, बल्कि शिक्षा, साहित्य, धर्म, कला और मीडिया के माध्यम से अपने विचारों को “सामान्य ज्ञान (Common Sense)” बना देता है, जिससे सामान्य लोग स्वयं उन्हें सही मानकर स्वीकार कर लेते हैं।</p>
+                <p>इसी तरह फ्रांसीसी दार्शनिक <strong>मिशेल फूको (Michel Foucault)</strong> ने बताया कि <em>शक्ति और ज्ञान एक-दूसरे के पूरक हैं</em>। समाज में जिसे “सही इतिहास”, “शुद्ध भाषा” या “सभ्य जीवन” कहा जाता है, वह प्रायः उन लोगों के द्वारा तय होता है जिनके पास सत्ता होती है। भारत में इसका उदाहरण औपनिवेशिक काल में लॉर्ड मैकाले की शिक्षा नीति (1835) में दिखता है, जिसने अंग्रेज़ी ज्ञान को श्रेष्ठ और भारतीय व आदिवासी ज्ञान-परंपराओं को पिछड़ा सिद्ध करने का प्रयास किया। इसी प्रकार, सदियों तक दलितों और आदिवासियों की मौखिक परंपराओं, चिकित्सा ज्ञान और साहित्य को “मुख्यधारा” से बाहर रखा गया। आज सांस्कृतिक अध्ययन इन्हीं हाशिये की आवाज़ों (Marginalized Voices) को ज्ञान के रूप में पुनः प्रतिष्ठित करता है।</p>
+
+                <h3 id="unit1-t5">5. ऐतिहासिक परिप्रेक्ष्य: वैदिक, बौद्ध और जैन तत्व</h3>
+                <p>भारतीय संस्कृति एक बहती नदी की तरह है जिसमें विभिन्न युगों की धाराएँ आकर मिली हैं। <strong>वैदिक संस्कृति (लगभग 1500–600 ईसा पूर्व)</strong> ने हमें वेद, उपनिषद, संस्कृत भाषा, यज्ञ परंपरा, <em>ऋत</em> (ब्रह्मांडीय व्यवस्था), <em>वसुधैव कुटुम्बकम</em>, प्रकृति-पूजा (सूर्य, अग्नि, वायु, उषा) तथा दर्शन की गहरी परंपरा दी। वैदिक काल में कर्म, धर्म और आश्रम व्यवस्था जैसे विचार विकसित हुए, परंतु उत्तर-वैदिक काल में वर्ण-व्यवस्था कठोर होती गई और कर्मकांड बढ़ गए।</p>
+                <p>ईसा पूर्व छठी शताब्दी में इसी जटिलता के विरुद्ध <strong>बौद्ध और जैन धर्म</strong> का उदय हुआ। <strong>गौतम बुद्ध</strong> ने चार आर्य सत्य, अष्टांगिक मार्ग, करुणा, मैत्री और मध्यम मार्ग का उपदेश दिया; उन्होंने जनभाषा <strong>पाली</strong> को अपनाया और जातिगत भेदभाव का विरोध किया। अजंता-एलोरा, साँची स्तूप, नालंदा-तक्षशिला विश्वविद्यालय तथा अशोक का <em>धम्म</em> बौद्ध संस्कृति की अमूल्य देन हैं। वहीं <strong>महावीर स्वामी और जैन परंपरा</strong> ने <strong>अहिंसा</strong>, सत्य, अस्तेय, अपरिग्रह और <strong>अनेकांतवाद</strong> (सत्य के अनेक पहलू हैं) के सिद्धांत दिए। प्राकृत व अपभ्रंश साहित्य, दिलवाड़ा मंदिर और शाकाहारी जीवन-शैली भारतीय संस्कृति में जैन तत्वों की जीवंत मिसाल हैं।</p>
+
+                <h3 id="unit1-t6">6. यूनानी, फ़ारसी और अरबी प्रभाव</h3>
+                <p>प्राचीन एवं मध्यकालीन भारत कभी अलग-थलग नहीं रहा; व्यापार, यात्राओं और राजनीतिक संपर्कों से विदेशी संस्कृतियों ने भारतीय संस्कृति को और समृद्ध किया:</p>
+                <ul>
+                    <li><strong>यूनानी (Greek) प्रभाव:</strong> सिकंदर के आक्रमण (326 ईसा पूर्व) और इंडो-ग्रीक शासकों के संपर्क से उत्तर-पश्चिम भारत में प्रसिद्ध <strong>गांधार कला शैली</strong> का जन्म हुआ, जिसमें बुद्ध की मूर्तियों को यूनानी यथार्थवाद के साथ उकेरा गया। ज्योतिष विज्ञान (होरा शास्त्र, राशि-चक्र), सिक्का-निर्माण कला और नाट्यकला (<em>यवनिका</em> शब्द) पर भी यूनानी प्रभाव स्पष्ट दिखता है।</li>
+                    <li><strong>फ़ारसी (Persian) प्रभाव:</strong> दिल्ली सल्तनत और मुग़ल काल में फ़ारसी राजभाषा बनी। इससे भारतीय प्रशासन, शिष्टाचार, पहनावे (कुर्ता-पायजामा, शेरवानी), भोजन (बिरयानी, कबाब, पुलाव, शर्बत), संगीत (ग़ज़ल, क़व्वाली, सितार-तबला का विकास), लघुचित्रकला (Miniature Painting) और बाग़-शैली की वास्तुकला (चारबाग़, मेहराब, गुंबद) का अभूतपूर्व विकास हुआ।</li>
+                    <li><strong>अरबी (Arabic) प्रभाव:</strong> इस्लाम के आगमन और अरब व्यापारियों (विशेषतः केरल व पश्चिमी तट) के माध्यम से भारत में सूफ़ी दर्शन, काग़ज़ व किताब-निर्माण तकनीक, खगोलशास्त्र तथा यूनानी चिकित्सा प्रणाली (Unani Medicine) का प्रसार हुआ। दूसरी ओर अरबों ने भारत से <strong>दशमलव प्रणाली, शून्य, आयुर्वेद और पंचतंत्र</strong> जैसी अमूल्य धरोहरें विश्व भर में पहुँचाईं।</li>
+                </ul>
+
+                <h3 id="unit1-t7">7. संस्कृतिकरण और पश्चिमीकरण (M. N. Srinivas)</h3>
+                <p>प्रसिद्ध भारतीय समाजशास्त्री <strong>एम. एन. श्रीनिवास (M. N. Srinivas)</strong> ने अपनी पुस्तक <em>Social Change in Modern India</em> में आधुनिक भारत में होने वाले सांस्कृतिक बदलावों को समझाने के लिए दो प्रसिद्ध अवधारणाएँ दीं:</p>
+                <ul>
+                    <li><strong>संस्कृतिकरण (Sanskritization):</strong> वह प्रक्रिया जिसके द्वारा कोई निचली जाति या समूह अपनी सामाजिक प्रतिष्ठा बढ़ाने के लिए किसी उच्च जाति (विशेषकर ‘द्विज’ या प्रभु जाति) के रीति-रिवाज, कर्मकांड, विचारधारा, शाकाहार और जीवन-शैली को अपना लेता है। उदाहरणार्थ, मांसाहार छोड़ना, जनेऊ पहनना या संस्कृत मंत्रों से विवाह करना। यह प्रक्रिया सामाजिक गतिशीलता तो लाती है, किंतु इससे जाति-व्यवस्था का मूल ढाँचा समाप्त नहीं होता।</li>
+                    <li><strong>पश्चिमीकरण (Westernization):</strong> ब्रिटिश शासन के डेढ़ सौ वर्षों के संपर्क के कारण भारतीय समाज, तकनीक, संस्थानों, विचारधाराओं और मूल्यों में आए वे परिवर्तन जो पश्चिम (विशेषतः ब्रिटेन) से आए। इसके अंतर्गत आधुनिक शिक्षा, रेल-डाक, छापाखाना, आधुनिक कानून व लोकतंत्र, अंग्रेज़ी भाषा, मानवाधिकार और तर्कसंगत वैज्ञानिक सोच का विस्तार हुआ। पश्चिमीकरण ने भारत में जातिगत ऊँच-नीच और सती-प्रथा जैसी कुरीतियों के विरुद्ध सामाजिक सुधार आंदोलनों (राजा राममोहन राय, ज्योतिराव फुले, डॉ. भीमराव आंबेडकर) को भी शक्ति दी।</li>
+                </ul>
+                <div class="callout">
+                    <strong>💡 परीक्षा टिप (संक्षेप अंतर):</strong> संस्कृतिकरण पारंपरिक ढाँचे के भीतर <em>स्थिति सुधारने</em> की प्रक्रिया है (यह अधिकतर स्थानीय/जातीय स्तर पर होती है), जबकि पश्चिमीकरण <em>आधुनिकता, विज्ञान, कानून और समानता</em> के मूल्यों को अपनाने की व्यापक प्रक्रिया है।
+                </div>
+            </div>
+        </section>
+
+        <!-- UNIT 2 -->
+        <section id="unit2" class="card">
+            <span class="eyebrow">Unit-2 • Specific Instances: Diversity of Literary Forms</span>
+            <div class="unit-title-row">
+                <h2>Unit-2: विशिष्ट उदाहरण — साहित्यिक रूपों की विविधता</h2>
+                <span class="wc-badge" id="wc-u2">1,322 शब्द</span>
+            </div>
+            <div class="prose">
+                <h3 id="unit2-t1">1. दो रामायण: वाल्मीकि (संस्कृत) बनाम कम्बन (तमिल)</h3>
+                <p>विद्वान ए. के. रामानुजन के प्रसिद्ध निबंध <em>“Three Hundred Ramayanas”</em> की भाँति यह समझना ज़रूरी है कि भारत में रामायण एक नहीं, बल्कि अनेक भाषाओं और सांस्कृतिक रंगों में रची गई है। उनमें से दो महान महाकाव्य—<strong>महर्षि वाल्मीकि की संस्कृत रामायण</strong> (आदिकाव्य, लगभग 500–200 ईसा पूर्व से विकसित) और <strong>कविचक्रवर्ती कम्बन की तमिल कम्ब रामायणम</strong> (<em>इरामवतारम</em>, 12वीं शताब्दी)—दो अलग-अलग युगों, भाषाओं और संस्कृतियों की श्रेष्ठ अभिव्यक्ति हैं।</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>तुलना का आधार</th><th>वाल्मीकि रामायण (संस्कृत)</th><th>कम्ब रामायणम (तमिल)</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>रचनाकाल व भाषा</strong></td><td>प्राचीन भारत (लगभग 500–200 ईसा पूर्व); शास्त्रीय संस्कृत।</td><td>12वीं शताब्दी (चोल काल); संगम-समृद्ध तमिल।</td></tr>
+                            <tr><td><strong>राम का स्वरूप</strong></td><td>मुख्य रूप से एक <strong>आदर्श मानव व मर्यादा पुरुषोत्तम</strong> राजकुमार (अधिकतर काव्य में मानवीय गुणों पर बल)।</td><td>प्रारंभ से ही <strong>परमेश्वर (विष्णु के अवतार)</strong> और भक्ति-भावना के केंद्र।</td></tr>
+                            <tr><td><strong>अयोध्या व भूगोल</strong></td><td>उत्तर भारतीय कोसल राज्य, गंगा-सरयू और वन्य परिवेश का वर्णन।</td><td>काव्य में तमिल <em>तिणै</em> (पाँच भौगोलिक प्रदेशों) और चोल समाज की समृद्धि, सिंचाई व सौंदर्य का चित्रण।</td></tr>
+                            <tr><td><strong>विवाह पूर्व प्रेम</strong></td><td>राम और सीता की पहली भेंट धनुष-यज्ञ के समय होती है।</td><td>तमिल संगम <em>अगम</em> (प्रेम) परंपरा के अनुसार विवाह से पहले ही दोनों की निगाहें मिलती हैं और प्रेम जागता है।</td></tr>
+                            <tr><td><strong>अहल्या प्रसंग</strong></td><td>गौतम ऋषि के शाप से अहल्या अदृश्य/तपस्यारत हो जाती है और राम के आगमन से पवित्र होती है।</td><td>लोकप्रचलित रूप में अहल्या पत्थर बन जाती है और राम के चरण-स्पर्श से पुनः जीवन पाती है।</td></tr>
+                            <tr><td><strong>रावण व शूर्पणखा</strong></td><td>रावण को महान विद्वान किंतु अहंकारी व दुष्ट शासक के रूप में दर्शाया गया है।</td><td>कम्बन ने रावण की कला, संगीत, वीरोचित गरिमा और त्रासद व्यक्तित्व का अधिक संवेदनशील व गहरा चित्रण किया है।</td></tr>
+                            <tr><td><strong>अंत व कांड</strong></td><td>सात कांड (बालकांड से उत्तरकांड तक — उत्तरकांड कई विद्वान बाद में जुड़ा मानते हैं)।</td><td>छह कांड (युद्धकांड पर समाप्त; राम के राज्याभिषेक का मंगलमय अंत)।</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>इस तुलना से सिद्ध होता है कि क्षेत्रीय भाषाओं में कथा का केवल अनुवाद नहीं हुआ, बल्कि <strong>स्थानीय संस्कृति, भक्ति-भावना और सौंदर्यबोध</strong> के अनुसार कथा का सृजनात्मक पुनर्सृजन (Creative Retelling) हुआ। यही भारत की साहित्यिक एकता में विविधता का सबसे सुंदर प्रमाण है।</p>
+
+                <h3 id="unit2-t2">2. भक्ति और सूफ़ी आंदोलन: दक्षिण से उत्तर भारत तक</h3>
+                <p>मध्यकालीन भारत (लगभग 7वीं से 17वीं शताब्दी) में <strong>भक्ति और सूफ़ी आंदोलनों</strong> ने भारतीय समाज में एक नई आध्यात्मिक और सामाजिक क्रांति को जन्म दिया। दोनों आंदोलनों का मूल संदेश था—<strong>ईश्वर एक है, सच्चा मार्ग प्रेम और समर्पण है, बाहरी कर्मकांड व्यर्थ हैं और जाति, लिंग व धर्म के आधार पर सभी मनुष्य समान हैं।</strong></p>
+                <p>भक्ति आंदोलन की शुरुआत <strong>दक्षिण भारत (तमिलनाडु)</strong> में 7वीं–9वीं शताब्दी में <strong>आलवार</strong> (विष्णु भक्त) और <strong>नयनार</strong> (शिव भक्त) संतों ने की। बाद में 12वीं शताब्दी में कर्नाटक में बसवन्ना के नेतृत्व में वीरशैव/लिंगायत आंदोलन चला। तत्पश्चात यह धारा महाराष्ट्र होते हुए रामानंद, कबीर, नानक, मीरा, सूरदास और तुलसीदास के माध्यम से उत्तर भारत तक फैली। वहीं इस्लाम के भीतर प्रेम, सहिष्णुता और मानव-सेवा पर आधारित <strong>सूफ़ी आंदोलन</strong> (चिश्ती, सुहरावर्दी आदि सिलसिले) भारत में फला-फूला। दोनों ने संस्कृत या अरबी-फ़ारसी के बजाय <strong>आम जनता की बोलियों</strong> (तमिल, कन्नड़, अवधी, ब्रज, पंजाबी, हिंदवी/सधुक्कड़ी) में रचनाएँ कीं, जिससे साहित्य जन-जन तक पहुँचा।</p>
+
+                <h3 id="unit2-t3">3. प्रमुख भक्ति एवं सूफ़ी संत-कवियों का तुलनात्मक परिचय</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>संत / कवि</th><th>क्षेत्र व परंपरा</th><th>प्रमुख योगदान, रचना व सामाजिक संदेश</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>आंडाल (Andal)</strong></td><td>तमिलनाडु (8वीं–9वीं शती); एकमात्र महिला आलवार संत</td><td>रचनाएँ: <em>तिरुप्पावै</em> व <em>नाच्चियार तिरुमोझि</em>। विष्णु (रंगनाथ) को प्रियतम मानकर प्रेम-भक्ति की और पितृसत्तात्मक बंधनों से परे स्त्री आध्यात्मिक स्वतंत्रता का उदाहरण बनीं।</td></tr>
+                            <tr><td><strong>अक्का महादेवी (Akka Mahadevi)</strong></td><td>कर्नाटक (12वीं शती); वीरशैव (शिव भक्त)</td><td><em>चन्नमल्लिकार्जुन</em> (शिव) को अपना पति मानकर सांसारिक विवाह त्याग दिया। उनके कन्नड़ <em>वचन</em> सामाजिक रूढ़ियों, जातिवाद और स्त्री-दमन के विरुद्ध तीखे विद्रोह की आवाज़ हैं।</td></tr>
+                            <tr><td><strong>गुरु नानक देव (1469–1539)</strong></td><td>पंजाब; निर्गुण भक्ति व सिख धर्म के संस्थापक</td><td><em>एक ओंकार</em> (एकेश्वरवाद), <em>किरत करो, नाम जपो, वंड छको</em> और <em>लंगर</em> प्रथा। हिंदू-मुस्लिम एकता, जाति-विरोध और नारी सम्मान का संदेश दिया।</td></tr>
+                            <tr><td><strong>कबीरदास (15वीं शती)</strong></td><td>काशी (उत्तर भारत); निर्गुण संत</td><td><em>बीजक</em> (साखी, सबद, रमैनी)। तीखे दोहों में मूर्तिपूजा, रोज़ा-नमाज़ के पाखंड और जातिवाद पर समान रूप से प्रहार किया; सहज मानव-प्रेम पर बल दिया।</td></tr>
+                            <tr><td><strong>मीराबाई (16वीं शती)</strong></td><td>राजस्थान (मेड़ता/मेवाड़); सगुण कृष्ण भक्ति</td><td>राजघराने की मर्यादाओं व विधवा-दमन की जंजीरें तोड़कर कृष्ण को अपना आराध्य माना। उनके राजस्थानी-ब्रज-गुजराती पद नारी-स्वतंत्रता और निश्छल प्रेम के प्रतीक हैं।</td></tr>
+                            <tr><td><strong>सूरदास (15वीं–16वीं शती)</strong></td><td>ब्रज क्षेत्र; सगुण कृष्ण भक्ति (अष्टछाप)</td><td>प्रसिद्ध ग्रंथ: <em>सूरसागर, सूरसारावली, साहित्य लहरी</em>। बाल-लीला, वात्सल्य और राधा-कृष्ण प्रेम का जैसा जीवंत वर्णन ब्रजभाषा में सूर ने किया, वह विश्व साहित्य में दुर्लभ है।</td></tr>
+                            <tr><td><strong>अमीर ख़ुसरो (1253–1325)</strong></td><td>दिल्ली/उत्तर भारत; चिश्ती सूफ़ी (निज़ामुद्दीन औलिया के शिष्य)</td><td>‘तूती-ए-हिंद’ (भारत का तोता)। हिंदवी (खड़ी बोली), पहेलियों, मुकरियों, क़व्वाली और सितार-तबला की सांस्कृतिक विरासत को जोड़कर भारत को “धरती का स्वर्ग” कहा।</td></tr>
+                            <tr><td><strong>मलिक मुहम्मद जायसी (16वीं शती)</strong></td><td>अमेठी (जायस); सूफ़ी प्रेमाख्यान परंपरा</td><td>महाकाव्य: <em>पद्मावत</em> (अवधी, 1540 ई.)। लौकिक प्रेमकथा के माध्यम से ईश्वर के प्रति आध्यात्मिक प्रेम, विरह और भारतीय लोक-संस्कृति का अद्भुत समन्वय प्रस्तुत किया।</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 id="unit2-t4">4. आधुनिक भारतीय साहित्य: टैगोर (गीतांजलि)</h3>
+                <p>19वीं–20वीं शताब्दी में औपनिवेशिकता, राष्ट्रीय आंदोलन, शिक्षा सुधार और सामाजिक न्याय के प्रश्नों ने <strong>आधुनिक भारतीय साहित्य</strong> को नया आकार दिया। <strong>रवींद्रनाथ टैगोर (1861–1941)</strong> ने बांग्ला कविता-संग्रह <strong>‘गीतांजलि’ (Song Offerings)</strong> के लिए <strong>1913 में साहित्य का नोबेल पुरस्कार</strong> प्राप्त किया—वे यह सम्मान पाने वाले पहले गैर-यूरोपीय (एशियाई) रचनाकार थे।</p>
+                <p><em>गीतांजलि</em> की कविताएँ किसी संकीर्ण धार्मिक दायरे में बँधी नहीं हैं; वे ईश्वर, प्रकृति और आम मनुष्य के बीच गहरे प्रेम का संवाद हैं। टैगोर कहते हैं कि ईश्वर मंदिर के अंधेरे कोने में बंद नहीं है, बल्कि वह वहीं है जहाँ “किसान कड़ी धूप में हल चला रहा है और मज़दूर पत्थर तोड़ रहा है।” उनकी प्रसिद्ध कविता <em>“Where the mind is without fear” (जहाँ मन निर्भय हो)</em> एक ऐसे स्वतंत्र भारत का सपना देखती है जहाँ ज्ञान मुक्त हो, समाज संकीर्ण दीवारों में न बँटा हो और सत्य की आवाज़ गूँजती हो। इस प्रकार <em>गीतांजलि</em> भारतीय उपनिषद-परंपरा, बाउल लोकगीतों और आधुनिक विश्व-मानवतावाद (Universal Humanism) का अद्भुत संगम है।</p>
+
+                <h3 id="unit2-t5">5. मुंशी प्रेमचंद: शतरंज के खिलाड़ी</h3>
+                <p>हिंदी-उर्दू कथा-साहित्य के सम्राट <strong>मुंशी प्रेमचंद</strong> की प्रसिद्ध कहानी <strong>‘शतरंज के खिलाड़ी’ (1924)</strong> ऐतिहासिक संदर्भ में पतनशील सामंती संस्कृति पर एक तीखा व्यंग्य है। कहानी <strong>1856 के अवध (लखनऊ)</strong> की पृष्ठभूमि पर आधारित है, जब नवाब वाजिद अली शाह के शासन पर ब्रिटिश ईस्ट इंडिया कंपनी का संकट मँडरा रहा था।</p>
+                <p>कहानी के दो मुख्य पात्र—<strong>मिर्ज़ा सज्जाद अली और मीर रौशन अली</strong>—ज़मींदार वर्ग के प्रतीक हैं। दोनों दिन-रात शतरंज खेलने में इतने डूबे रहते हैं कि उन्हें न अपने परिवार की चिंता है, न समाज की और न ही अपने देश की आज़ादी की। जब अंग्रेज़ सेना लखनऊ में घुसकर नवाब को बंदी बना ले जाती है, तब भी ये दोनों सुनसान मस्जिद के पास शतरंज की बाज़ी बचाने में लगे रहते हैं। अंत में खेल के एक छोटे से वज़ीर के लिए दोनों आपस में तलवार निकालकर एक-दूसरे को मार डालते हैं। प्रेमचंद इस कहानी के माध्यम से यह गहरा सांस्कृतिक संदेश देते हैं कि जब किसी समाज का नेतृत्व और अभिजात वर्ग विलासिता, निष्क्रियता और पलायनवाद में डूब जाता है, तो राष्ट्र अपनी स्वतंत्रता और सम्मान खो देता है।</p>
+
+                <h3 id="unit2-t6">6. ओमप्रकाश वाल्मीकि: जूठन</h3>
+                <p>आधुनिक भारतीय दलित साहित्य की सबसे प्रभावशाली आत्मकथाओं में से एक <strong>ओमप्रकाश वाल्मीकि (1950–2013)</strong> की कृति <strong>‘जूठन’ (1997)</strong> है। यह रचना पारंपरिक आत्मकथाओं की तरह किसी महान व्यक्ति की उपलब्धियों का बखान नहीं है, बल्कि यह एक वंचित समुदाय के सामूहिक संघर्ष, अपमान और आत्मसम्मान की पीड़ादायक किंतु प्रेरक गवाही है।</p>
+                <p>शीर्षक <strong>‘जूठन’</strong> स्वयं उस क्रूर जाति-व्यवस्था का प्रतीक है जिसमें सदियों तक दलितों को उच्च वर्गों की शादी-ब्याह की बची हुई जूठी पत्तलों पर निर्भर रहना पड़ा। वाल्मीकि ने अपने बचपन के अनुभवों—स्कूल के हेडमास्टर द्वारा उनसे पढ़ाई के बजाय पूरा स्कूल झड़वाना, सहपाठियों का भेदभाव, प्यास लगने पर पानी का घड़ा न छू पाना और अपने परिवार की मेहनत व पीड़ा—को अत्यंत ईमानदारी और बिना किसी दिखावे के लिखा है। <em>जूठन</em> हमें यह सोचने पर मजबूर करती है कि भारतीय संस्कृति का अध्ययन तब तक अधूरा है जब तक हम जातिगत उत्पीड़न के सच को स्वीकार नहीं करते और <strong>शिक्षा, डॉ. आंबेडकर के विचारों व मानवाधिकारों</strong> के माध्यम से एक समतामूलक समाज की ओर नहीं बढ़ते।</p>
+            </div>
+        </section>
+
+        <!-- UNIT 3 -->
+        <section id="unit3" class="card">
+            <span class="eyebrow">Unit-3 • Cultural Studies with Reference to Adivasis of Santal Parganas</span>
+            <div class="unit-title-row">
+                <h2>Unit-3: संताल परगना के आदिवासियों के विशेष संदर्भ में सांस्कृतिक अध्ययन</h2>
+                <span class="wc-badge" id="wc-u3">1,238 शब्द</span>
+            </div>
+            <div class="prose">
+                <h3 id="unit3-t1">1. संताल परगना की आदिवासी संस्कृति का परिचय</h3>
+                <p>झारखंड का <strong>संताल परगना प्रमंडल</strong> (दुमका, साहिबगंज, गोड्डा, पाकुड़, देवघर और जामताड़ा) आदिवासी इतिहास, संस्कृति और संघर्ष का एक जीवंत केंद्र है। यहाँ मुख्य रूप से <strong>संताल (Santal)</strong> जनजाति के साथ-साथ <strong>पहाड़िया (सौरिया व माल पहाड़िया), मुंडा, उराँव, महली और लोहरा</strong> समुदाय सदियों से प्रकृति के साथ गहरे सह-अस्तित्व में रहते आए हैं। संताल भाषा <strong>‘संताली’</strong> को भारतीय संविधान की आठवीं अनुसूची में स्थान प्राप्त है और इसकी अपनी प्रसिद्ध लिपि <strong>‘ओल चिकी’</strong> (पंडित रघुनाथ मुर्मू द्वारा 1925 में विकसित) है।</p>
+                <p>आदिवासी संस्कृति को मुख्यधारा की पुस्तक-केंद्रित संस्कृति की तुलना में कमतर मानना एक औपनिवेशिक भूल थी। सांस्कृतिक अध्ययन और लोकवार्ता (Folklore &amp; Ethnography) की दृष्टि से संताल परगना का आदिवासी समाज <strong>समानता, सामूहिक श्रम, प्रकृति-पूजा (सिंगबोंगा / मरांग बुरु / जाहेर एरा), सामुदायिक स्वशासन (माँझी-परगनैत व्यवस्था)</strong> और गहरी लोक-संवेदना का उत्कृष्ट उदाहरण है।</p>
+
+                <h3 id="unit3-t2">2. मौखिक परंपराएँ: लोककथाएँ, लोकगीत, कहावतें और पहेलियाँ</h3>
+                <p>सदियों से बिना लिखित ग्रंथों के भी आदिवासी समाज ने अपना इतिहास, दर्शन, नीति-नियम और वैज्ञानिक ज्ञान पीढ़ी-दर-पीढ़ी <strong>मौखिक परंपरा (Oral Tradition)</strong> के माध्यम से सहेजा है:</p>
+                <ul>
+                    <li><strong>लोककथाएँ (Folktales / कहानी):</strong> संताल समाज में सृष्टि-उत्पत्ति की प्रसिद्ध कथा <em>‘पिलचु हड़ाम और पिलचु बुढ़ी’</em> और उनके सात पुत्र-पुत्रियों से संताल गोत्रों (पेरिस — हांसदा, मुर्मू, सोरेन, टुडू, किस्कू, मरांडी, बास्के आदि) की उत्पत्ति की गाथा प्रचलित है। इसके अतिरिक्त जंगल, पशु-पक्षियों (जैसे सियार की चालाकी, पक्षियों की मित्रता), बहादुर पूर्वजों और 1855 के संताल हुल (सिदो-कान्हु, चाँद-भैरव, फूलो-झानो) से जुड़ी गाथाएँ नैतिक शिक्षा व ऐतिहासिक स्मृति को जीवित रखती हैं।</li>
+                    <li><strong>लोकगीत (Folk Songs / सेरेंग):</strong> आदिवासी जीवन जन्म से मृत्यु तक गीतों से जुड़ा है। ये गीत ऋतुओं, खेती और पर्वों के अनुसार अलग-अलग होते हैं—जैसे <strong>बाहा गीत</strong> (फूलों और वसंत के स्वागत में), <strong>सोहराय गीत</strong> (फसल कटाई व पशु-धन के सम्मान में), <strong>करम गीत</strong> (प्रकृति व भाई-बहन के प्रेम में), <strong>दोंग गीत</strong> (विवाह अवसर पर), <strong>दासांय गीत</strong> (गुरु-शिष्य परंपरा व पूर्वजों की खोज) तथा <strong>हुल गीत</strong> (अन्याय व शोषण के विरुद्ध संघर्ष की प्रेरणा)।</li>
+                    <li><strong>कहावतें / लोकोक्तियाँ (Proverbs / कता):</strong> ये संक्षिप्त वाक्यों में समाज के गहरे अनुभव, कृषि-ज्ञान, मौसम के संकेतों और नैतिक सीख को व्यक्त करती हैं। उदाहरण के लिए, एकता, मेहनत, अतिथि-सत्कार और लालच से बचने की सीख संताली कहावतों में सजीव ढंग से मिलती है।</li>
+                    <li><strong>पहेलियाँ (Riddles / कुडुम):</strong> संताल परगना के गाँवों में शाम को आग के पास बैठकर बच्चे और बड़े पहेलियाँ बुझाते हैं। ये न केवल मनोरंजन करती हैं, बल्कि बच्चों में तर्कशक्ति, अवलोकन क्षमता और पेड़-पौधों, औज़ारों व जीव-जंतुओं के प्रति समझ भी विकसित करती हैं।</li>
+                </ul>
+
+                <h3 id="unit3-t3">3. भौतिक एवं प्रथागत लोक-संस्कृति: शिल्प व खानपान</h3>
+                <p><strong>भौतिक लोक-संस्कृति (Material Folklore)</strong> का अर्थ है वे वस्तुएँ जो समाज अपने हाथों से बनाता और उपयोग करता है:</p>
+                <ul>
+                    <li><strong>पारंपरिक शिल्प और कलाएँ (Crafts &amp; Art):</strong> दुमका व संताल परगना में मिट्टी के घरों की दीवारों पर प्राकृतिक रंगों (गेरु, कोयला, चूना, हल्दी, पत्तों का रस) से बनाई जाने वाली <strong>सोहराय और कोहबर भित्तिचित्र कला</strong> विश्व-प्रसिद्ध है। इसके अलावा <strong>जादोपटिया चित्रकला</strong> (संताल समाज के जादो कलाकारों द्वारा स्क्रॉल पर कथा-चित्रण), <strong>बाँस और बेंत का काम</strong> (महली समुदाय द्वारा टोकरी, सूप, डलिया, चटाई), <strong>लौह व ढोकरा धातु शिल्प</strong> (लोहरा/मल्हार कलाकारों द्वारा कृषि औज़ार व पीतल की आकृतियाँ) तथा पत्तों से बने पत्तल-दोने पर्यावरण-अनुकूल कौशल के प्रमाण हैं।</li>
+                    <li><strong>खानपान परंपराएँ (Food Traditions):</strong> आदिवासी भोजन अत्यंत पौष्टिक, प्राकृतिक और ऋतु-आधारित होता है। इसमें <em>ढेकी-कूटा चावल</em>, मोटे अनाज (मड़ुआ, कोदो, मकई), जंगल से मिलने वाले कंद-मूल, साग (चकोर साग, सहजन, पुटकल, कोयनार), मशरूम (खूखड़ी/पुटु), <strong>पीठा, धुस्का, लेटो (खिचड़ी), छिलका रोटी</strong> और सखुआ-महुआ के खाद्य उत्पाद प्रमुख हैं। उत्सवों व अनुष्ठानों में चावल से बना पारंपरिक पेय <strong>‘हँड़िया’</strong> सामाजिक भाईचारे और पूर्वजों के सम्मान (बोंगा अर्पण) का प्रतीक होता है।</li>
+                </ul>
+
+                <h3 id="unit3-t4">4. त्योहार, पारंपरिक खेल, लोक-चिकित्सा व अनुष्ठान</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>तत्व (Customary Folklore)</th><th>प्रमुख स्वरूप एवं सांस्कृतिक महत्व</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>प्रमुख त्योहार (Festivals)</strong></td><td><strong>सोहराय</strong> (संतालों का सबसे बड़ा पर्व, पूस/जनवरी में 5 दिन — फसल, गाय-बैल और भाई-बहन का सम्मान), <strong>बाहा</strong> (फाल्गुन/वसंत में सखुआ-महुआ फूलों के खिलने का पर्व), <strong>एरोक</strong> (धान बुवाई शुरू होने पर), <strong>करम</strong> (भादो में प्रकृति व युवा उमंग), <strong>हरियाड़ सिम</strong> (फसल की हरियाली पर), और <strong>मकर/सकरात</strong>।</td></tr>
+                            <tr><td><strong>पारंपरिक खेल (Games)</strong></td><td><strong>तीरंदाजी (धनुष-बाण)</strong> जो शिकार-कौशल और एकाग्रता से जुड़ा है; <em>गिल्ली-डंडा, काँचा, कुश्ती/दंगल, खो-खो जैसे समूह खेल, रस्साकशी</em> और गाँव के अखाड़े में होने वाले मेलों व खेल-प्रतियोगिताओं से सामुदायिक एकता बढ़ती है।</td></tr>
+                            <tr><td><strong>लोक-चिकित्सा (Folk Medicine)</strong></td><td>पीढ़ियों से संचित <strong>वनस्पति व जड़ी-बूटी ज्ञान (Ethnomedicine)</strong>। गाँव के जानकार/पारंपरिक वैद्य बुखार, साँप-बिच्छू काटे, हड्डी टूटने, चर्म रोग और प्रसव-देखभाल में सखुआ, नीम, हल्दी, तुलसी, करंज, गिलोय व स्थानीय जंगली जड़ों का उपयोग करते हैं। यह अमूल्य पारंपरिक ज्ञान जैव-विविधता से गहरा जुड़ा है।</td></tr>
+                            <tr><td><strong>अनुष्ठान व स्वशासन (Rituals)</strong></td><td>संताल गाँव में दो पवित्र स्थल होते हैं—<strong>जाहेर थान</strong> (पवित्र सखुआ वन, जहाँ <em>नायके</em> या पुजारी पूजा कराते हैं) और <strong>माँझी थान</strong> (ग्राम-मुखिया व पूर्वजों का स्थान)। <em>माँझी-परगनैत व्यवस्था</em> (माँझी, प्रमाणिक, जोगमाँझी, गोडैत, परगनैत) सामाजिक विवादों को संवाद व सहमति से सुलझाती है। जन्म (<em>जन्म छटियार</em>), विवाह (<em>बापला</em> — जहाँ दहेज प्रथा नहीं बल्कि प्रतीकात्मक <em>गोनोङ/वधू-मूल्य</em> होता है) और मृत्यु (<em>तेल नहान व भांडान</em>) के अनूठे संस्कार हैं।</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 id="unit3-t5">5. प्रदर्शनकारी कलाएँ: लोक नाट्य, संगीत और नृत्य</h3>
+                <p>संताल परगना के गाँवों के केंद्र में स्थित खुला प्रांगण या <strong>अखाड़ा (Akhra)</strong> आदिवासी प्रदर्शनकारी कलाओं की जीवंत पाठशाला है। यहाँ कोई दर्शक और कलाकार के बीच की ऊँची दीवार नहीं होती—पूरा गाँव एक साथ गाता और नाचता है:</p>
+                <ul>
+                    <li><strong>लोक संगीत और वाद्य यंत्र (Music &amp; Instruments):</strong> प्रमुख वाद्य हैं—<strong>मांदर (तुमदक)</strong> जो मिट्टी व चमड़े से बनता है और आदिवासी ताल की धड़कन है; <strong>टमक (नगाड़ा)</strong> जो गहरी गूँज पैदा करता है; <strong>तिरियो (बाँस की बाँसुरी)</strong>; <strong>बनम</strong> (तार वाला एक पारंपरिक वाद्य, जिससे मधुर लोकगाथाएँ सुनाई जाती हैं); तथा <em>घुँघरू, करताल/जाल, सिंगा (सींग)</em>। गीतों के बोलों में खेती, जंगल, नदी, प्रेम, विरह और सामाजिक सम्मान की सहज अभिव्यक्ति होती है।</li>
+                    <li><strong>लोक नृत्य (Folk Dance):</strong> संताल व क्षेत्रीय आदिवासियों के नृत्य प्रायः <strong>सामूहिक व अर्ध-गोलाकार (कदम से कदम मिलाकर)</strong> होते हैं, जो समानता और एकता के प्रतीक हैं। प्रमुख नृत्य हैं—<strong>लागड़े</strong> (सबसे लोकप्रिय सामाजिक नृत्य), <strong>दोंग</strong> (विवाह अवसर पर), <strong>बाहा</strong> (पवित्र वसंत नृत्य, शांत व शालीन), <strong>सोहराय</strong> (उल्लासपूर्ण फसल नृत्य), <strong>दासांय</strong> (मोर-पंख व भुआं के साथ), <strong>झूमर</strong> और <strong>डमकच</strong>।</li>
+                    <li><strong>लोक नाट्य (Folk Drama):</strong> <strong>जात्रा</strong>, पारंपरिक स्वांग, डमकच में हास्य-संवाद, दासांय व बाहा के आनुष्ठानिक अभिनय तथा मेले-हाटों में गाथा-गायन नाट्य की प्रमुख शैलियाँ हैं। इनके माध्यम से पौराणिक कथाओं, ऐतिहासिक नायकों (तिलका माँझी, सिदो-कान्हु) और दहेज-विरोध या शराबबंदी जैसे सामाजिक संदेशों को मनोरंजक रूप में पहुँचाया जाता है।</li>
+                </ul>
+
+                <h3 id="unit3-t6">6. सांस्कृतिक संरक्षण, लोक-साहित्य और समकालीन प्रासंगिकता</h3>
+                <p>वैश्वीकरण, तीव्र शहरीकरण, खनन, विस्थापन और सोशल मीडिया के प्रभाव में आज संताल परगना की अनेक मौखिक कथाएँ, लोक-चिकित्सा पद्धतियाँ, पुराने वाद्य यंत्र और पारंपरिक शिल्प संकट में हैं। यदि इन्हें समय रहते दर्ज (Document) और संरक्षित न किया गया, तो मानवता की एक अमूल्य पर्यावरण-अनुकूल ज्ञान-परंपरा लुप्त हो सकती है।</p>
+                <p>इसलिए आज विश्वविद्यालयों, स्थानीय समुदायों और युवा पीढ़ी की बड़ी भूमिका है कि वे—(1) गाँव के बुज़ुर्गों से लोकगीतों, कहावतों, पहेलियों और जड़ी-बूटी ज्ञान का डिजिटल अभिलेखीकरण करें; (2) <strong>ओल चिकी लिपि</strong> व मातृभाषा में प्राथमिक शिक्षा को बढ़ावा दें; (3) सोहराय-कोहबर, जादोपटिया और बाँस शिल्पकारों को उचित बाज़ार व भौगोलिक संकेतक (GI) पहचान दिलाएँ; तथा (4) आदिवासी संस्कृति को केवल “संग्रहालय की वस्तु” या “मनोरंजन” न मानकर एक <strong>जीवंत, आधुनिक और टिकाऊ जीवन-दर्शन</strong> के रूप में सम्मान दें।</p>
+                <div class="callout">
+                    <strong>🌿 संताल परगना का विश्व को संदेश:</strong> जहाँ आधुनिक दुनिया जलवायु संकट, असमानता और अकेलेपन से जूझ रही है, वहाँ संताल परगना की आदिवासी संस्कृति सिखाती है—<em>जंगल व नदी से केवल उतना लो जितनी आवश्यकता हो, अकेले नहीं बल्कि समूह में आगे बढ़ो और उत्सव हर ऋतु व श्रम का सम्मान करते हुए मनाओ।</em>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUGGESTED READINGS -->
+        <section id="readings" class="card">
+            <span class="eyebrow">Official Syllabus References</span>
+            <h2>📚 अनुशंसित संदर्भ पुस्तकें (Suggested Readings)</h2>
+            <ul>
+                <li><strong>Storey, John</strong> – <em>What is Cultural Studies?: A Reader</em> (Bloomsbury, 2017)</li>
+                <li><strong>Hall, Stuart</strong> – <em>Cultural Studies: Two Paradigms</em></li>
+                <li><strong>Basham, A. L.</strong> – <em>The Wonder That Was India</em> (Vol. I &amp; II, Picador India)</li>
+                <li><strong>Thapar, Romila</strong> – <em>Cultural Pasts: Essays in Early Indian History</em></li>
+                <li><strong>Srinivas, M. N.</strong> – <em>Social Change in Modern India</em></li>
+                <li><strong>Goldman, Robert P. &amp; Sutherland, Sally J.</strong> – <em>The Ramayana of Valmiki</em> (Princeton University Press)</li>
+                <li><strong>Ramanujan, A. K.</strong> – <em>Speaking of Siva</em> (Penguin)</li>
+                <li><strong>Hawley, John Stratton</strong> – <em>A Storm of Songs: India and the Idea of Bhakti Movement</em> (Harvard University Press)</li>
+            </ul>
+        </section>
+
+        <!-- IMPORTANT QUESTIONS -->
+        <section id="impq" class="card">
+            <span class="eyebrow">University Exam Prep (75 Marks Pattern)</span>
+            <h2>📝 परीक्षा हेतु संभावित महत्वपूर्ण दीर्घ प्रश्न (15 अंक)</h2>
+            <ol>
+                <li>सांस्कृतिक अध्ययन (Cultural Studies) क्या है? इसके प्रमुख दृष्टिकोणों (विशेषतः स्टुअर्ट हॉल व बर्मिंघम स्कूल) की व्याख्या करें।</li>
+                <li>सांस्कृतिक आदान-प्रदान, आत्मसात्करण, एकीकरण और समन्वयवाद (Syncretism) को भारतीय उदाहरणों सहित स्पष्ट करें।</li>
+                <li>संस्कृति, शक्ति और ज्ञान के पारस्परिक संबंध की व्याख्या करते हुए ग्राम्शी व फूको के विचारों का उल्लेख करें।</li>
+                <li>भारतीय संस्कृति पर वैदिक, बौद्ध व जैन परंपराओं तथा यूनानी, फ़ारसी व अरबी प्रभावों का ऐतिहासिक मूल्यांकन करें।</li>
+                <li>एम. एन. श्रीनिवास द्वारा प्रतिपादित संस्कृतिकरण (Sanskritization) और पश्चिमीकरण (Westernization) की अवधारणाओं की तुलना करें।</li>
+                <li>वाल्मीकि की संस्कृत रामायण और कम्बन की तमिल कम्ब रामायणम की तुलना करते हुए भारत की साहित्यिक विविधता पर प्रकाश डालें।</li>
+                <li>दक्षिण से उत्तर भारत तक भक्ति और सूफ़ी आंदोलनों के विकास तथा प्रमुख संत-कवियों (आंडाल, अक्का महादेवी, कबीर, नानक, मीरा, सूरदास, अमीर ख़ुसरो, जायसी) के योगदान की विवेचना करें।</li>
+                <li>संताल परगना के आदिवासियों की मौखिक परंपराओं, भौतिक एवं प्रथागत लोक-संस्कृति (शिल्प, पर्व, खानपान, लोक-चिकित्सा, अनुष्ठान) तथा प्रदर्शनकारी कलाओं (गीत, संगीत, नृत्य, नाट्य) का विस्तृत वर्णन करें।</li>
+            </ol>
+        </section>
+
+        <!-- MCQ QUIZ -->
+        <section id="quiz" class="card">
+            <span class="eyebrow">Self-Check</span>
+            <h2>🎯 अभ्यास MCQ क्विज़ (10 प्रश्न)</h2>
+            <div id="quizBox"></div>
+            <div id="quizScore" style="font-weight:800; color:var(--primary); margin-top:8px;"></div>
+        </section>
+    </main>
+
+    <footer>
+        <strong>SKMU UG Semester-III • MDC-III भारतीय सांस्कृतिक अध्ययन नोट्स</strong> | <a href="skmu-ug-sem3-hub.html">Sem-III हब</a> • <a href="index.html">Digital Office</a>
+    </footer>
+
+    <script>
+        const themeBtn = document.getElementById('themeBtn');
+        function applyTheme(t) { document.documentElement.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? '☀️ लाइट' : '🌙 डार्क'; }
+        applyTheme(localStorage.getItem('skmu_ug3_theme') || 'light');
+        function toggleTheme() { const n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; localStorage.setItem('skmu_ug3_theme', n); applyTheme(n); }
+
+        const questions = [
+            { q: "1. 'Cultural Studies: Two Paradigms' किस प्रसिद्ध विचारक का लेख है?", opts: ["एडवर्ड टायलर", "स्टुअर्ट हॉल", "एम. एन. श्रीनिवास", "रोमिला थापर"], ans: 1, exp: "स्टुअर्ट हॉल ने सांस्कृतिकतावाद (Culturalism) और संरचनावाद (Structuralism) नामक दो दृष्टिकोण बताए।" },
+            { q: "2. दो संस्कृतियों के मेल से नई साझा परंपरा (जैसे गंगा-जमुनी तहज़ीब) का बनना क्या कहलाता है?", opts: ["आत्मसात्करण", "समन्वयवाद (Syncretism)", "पश्चिमीकरण", "आधिपत्य"], ans: 1, exp: "अलग-अलग धार्मिक-सांस्कृतिक तत्वों का सर्जनात्मक मेल Syncretism कहलाता है।" },
+            { q: "3. 'सांस्कृतिक आधिपत्य' (Cultural Hegemony) की अवधारणा किसने दी?", opts: ["मिशेल फूको", "एंतोनियो ग्राम्शी", "जॉन स्टोरी", "रवींद्रनाथ टैगोर"], ans: 1, exp: "एंतोनियो ग्राम्शी ने बताया कि शासक वर्ग विचारधारा व संस्कृति द्वारा सहमति बनाता है।" },
+            { q: "4. 'संस्कृतिकरण' (Sanskritization) और 'पश्चिमीकरण' की अवधारणा किस समाजशास्त्री की है?", opts: ["ए. एल. बाशम", "एम. एन. श्रीनिवास", "रामचंद्र शुक्ल", "ए. के. रामानुजन"], ans: 1, exp: "एम. एन. श्रीनिवास ने 'Social Change in Modern India' में ये अवधारणाएँ प्रस्तुत कीं।" },
+            { q: "5. कम्बन ने प्रसिद्ध 'कम्ब रामायणम' (इरामवतारम) किस भाषा में लिखी?", opts: ["संस्कृत", "कन्नड़", "तमिल", "तेलुगु"], ans: 2, exp: "12वीं शताब्दी में कम्बन ने तमिल भाषा और संगम परंपरा में रामायणम की रचना की।" },
+            { q: "6. कर्नाटक के वीरशैव आंदोलन की प्रसिद्ध महिला संत और वचनकार कौन थीं?", opts: ["आंडाल", "अक्का महादेवी", "मीराबाई", "ललद्यद"], ans: 1, exp: "अक्का महादेवी ने 'चन्नमल्लिकार्जुन' (शिव) को आराध्य मानकर कन्नड़ वचन रचे।" },
+            { q: "7. 'पद्मावत' महाकाव्य के रचनाकार कौन-से सूफ़ी कवि थे?", opts: ["अमीर ख़ुसरो", "मलिक मुहम्मद जायसी", "कबीर", "सूरदास"], ans: 1, exp: "जायसी ने 1540 ई. में अवधी भाषा में 'पद्मावत' की रचना की।" },
+            { q: "8. 'जूठन' किस विधा की कृति है और इसके लेखक कौन हैं?", opts: ["कविता — टैगोर", "कहानी — प्रेमचंद", "आत्मकथा — ओमप्रकाश वाल्मीकि", "उपन्यास — जायसी"], ans: 2, exp: "ओमप्रकाश वाल्मीकि की आत्मकथा 'जूठन' (1997) दलित अनुभव व संघर्ष का महत्वपूर्ण दस्तावेज़ है।" },
+            { q: "9. 'शतरंज के खिलाड़ी' कहानी किस ऐतिहासिक घटना की पृष्ठभूमि पर लिखी गई है?", opts: ["1857 का विद्रोह", "1856 में अवध का ब्रिटिश विलय", "बक्सर का युद्ध", "बंगाल विभाजन"], ans: 1, exp: "प्रेमचंद की इस कहानी में 1856 के लखनऊ के पतनशील नवाबी व ज़मींदारी समाज पर व्यंग्य है।" },
+            { q: "10. संताली भाषा की लिपि 'ओल चिकी' का विकास किसने किया था?", opts: ["सिदो-कान्हु", "बिरसा मुंडा", "पंडित रघुनाथ मुर्मू", "तिलका माँझी"], ans: 2, exp: "पंडित रघुनाथ मुर्मू ने 1925 में संताली भाषा के लिए 'ओल चिकी' लिपि का आविष्कार किया।" }
+        ];
+        const qb = document.getElementById('quizBox');
+        let correctCount = 0, answered = {};
+        questions.forEach((item, i) => {
+            const div = document.createElement('div');
+            div.className = 'quiz-q';
+            const p = document.createElement('p'); p.textContent = item.q; div.appendChild(p);
+            const exp = document.createElement('div'); exp.className = 'ans-exp'; exp.textContent = 'व्याख्या: ' + item.exp;
+            item.opts.forEach((o, j) => {
+                const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'opt'; btn.textContent = o;
+                btn.onclick = () => {
+                    if (answered[i]) return;
+                    answered[i] = true;
+                    const all = div.querySelectorAll('.opt');
+                    if (j === item.ans) { btn.classList.add('correct'); correctCount++; }
+                    else { btn.classList.add('wrong'); all[item.ans].classList.add('correct'); }
+                    exp.style.display = 'block';
+                    document.getElementById('quizScore').textContent = `आपका स्कोर: ${correctCount} / ${Object.keys(answered).length} (कुल प्रश्न: ${questions.length})`;
+                };
+                div.appendChild(btn);
+            });
+            div.appendChild(exp);
+            qb.appendChild(div);
+        });
+    </script>
+    <!-- TOC-FAB -->
+    <a href="#page-index" class="toc-fab" aria-label="विषय-सूची पर जाएँ">☰ इंडेक्स ↑</a>
+</body>
+</html>
