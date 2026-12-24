@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JHTET 2026 OMR रिपोर्ट (डेमो / नमूना) — अपनी रिपोर्ट के लिए WhatsApp करें: 8210932813</title>
+<meta property="og:title" content="JHTET 2026 OMR विश्लेषण रिपोर्ट (डेमो) — अपनी रिपोर्ट के लिए WhatsApp करें: 8210932813">
+<meta property="og:description" content="विषयवार अंक, डिजिटल OMR मिलान, स्टार/दोहरी कुंजी व 150 प्रश्नों की खोज/फ़िल्टर के साथ विस्तृत हिंदी HTML रिपोर्ट का नमूना।">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kbulbul026-coder.github.io/jpsc-pre-2026-mock/jhtet-2026-omr-demo.html">
+<meta name="description" content="JHTET 2026 OMR शीट की विस्तृत हिंदी HTML विश्लेषण रिपोर्ट का नमूना। अपनी रिपोर्ट प्राप्त करने हेतु अपनी OMR शीट WhatsApp नंबर 8210932813 पर भेजें।">
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --primary-border: #bfdbfe;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --ok-border: #a7f3d0;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --bad-border: #fecaca;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --warn-border: #fde68a;
+    --shadow: 0 1px 3px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.04);
+    --radius: 14px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #60a5fa;
+    --primary-soft: rgba(59,130,246,.15);
+    --primary-border: rgba(96,165,250,.35);
+    --ok: #34d399;
+    --ok-soft: rgba(16,185,129,.14);
+    --ok-border: rgba(52,211,153,.35);
+    --bad: #f87171;
+    --bad-soft: rgba(239,68,68,.14);
+    --bad-border: rgba(248,113,113,.35);
+    --warn: #fbbf24;
+    --warn-soft: rgba(245,158,11,.15);
+    --warn-border: rgba(251,191,36,.35);
+    --shadow: 0 2px 10px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--primary);
+  }
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all .15s ease;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover { opacity: .92; color: #fff; }
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 24px 24px 22px;
+    box-shadow: 0 10px 30px rgba(29,78,216,.22);
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    pointer-events: none;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 {
+    margin: 0 0 4px;
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    margin: 0;
+    opacity: .9;
+    font-size: 0.92rem;
+  }
+  .hero-score-box {
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.28);
+    backdrop-filter: blur(8px);
+    padding: 14px 20px;
+    border-radius: 14px;
+    text-align: center;
+    min-width: 190px;
+  }
+  .hero-score-val {
+    font-size: 2.3rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .hero-score-val small {
+    font-size: 1.15rem;
+    font-weight: 600;
+    opacity: .85;
+  }
+  .hero-score-meta {
+    font-size: 0.82rem;
+    opacity: .92;
+    margin-top: 4px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .meta-item {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 10px;
+    padding: 9px 12px;
+  }
+  .meta-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    opacity: .78;
+    margin-bottom: 2px;
+  }
+  .meta-value {
+    font-size: 0.9rem;
+    font-weight: 700;
+    word-break: break-word;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .kpi-val {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin: 4px 0 2px;
+    line-height: 1.1;
+  }
+  .kpi-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .kpi.ok .kpi-val { color: var(--ok); }
+  .kpi.bad .kpi-val { color: var(--bad); }
+  .kpi.warn .kpi-val { color: var(--warn); }
+  .kpi.pri .kpi-val { color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .card h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+  }
+  .card-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .alert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .alert {
+    padding: 13px 15px;
+    border-radius: 12px;
+    font-size: 0.86rem;
+    border: 1px solid;
+  }
+  .alert strong { display: block; margin-bottom: 3px; }
+  .alert.warn { background: var(--warn-soft); border-color: var(--warn-border); }
+  .alert.ok { background: var(--ok-soft); border-color: var(--ok-border); }
+  .alert.info { background: var(--primary-soft); border-color: var(--primary-border); }
+
+  /* Section breakdown */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  th, td {
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+  }
+  th {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--muted);
+    background: var(--surface-2);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr.sec-row { cursor: pointer; transition: background .12s; }
+  tr.sec-row:hover { background: var(--primary-soft); }
+  tr.total-row td {
+    font-weight: 800;
+    background: var(--surface-2);
+    border-top: 2px solid var(--border);
+    border-bottom: none;
+  }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .center { text-align: center; }
+  .bar-stack {
+    display: flex;
+    height: 12px;
+    min-width: 130px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .bar-ok { background: var(--ok); }
+  .bar-bad { background: var(--bad); }
+  .bar-star { background: var(--warn); }
+
+  /* Option distribution */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 860px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  .dist-row {
+    display: grid;
+    grid-template-columns: 36px 1fr 1fr 78px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 0.84rem;
+  }
+  .dist-opt {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .mini-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .mini-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .mini-bar-bg {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .mini-bar-fill { height: 100%; border-radius: 999px; }
+  .mini-bar-fill.cand { background: #2563eb; }
+  .mini-bar-fill.key { background: #0d9488; }
+  .insight-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.88rem;
+  }
+  .insight-list li { margin-bottom: 8px; }
+
+  /* Visual OMR Sheet Grid */
+  .omr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .omr-block {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  .omr-block-title {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+  }
+  .omr-rows { padding: 6px 8px; }
+  .omr-r {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 4px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .omr-r:hover { background: var(--surface); }
+  .omr-q { width: 32px; font-weight: 700; color: var(--muted); }
+  .omr-bubbles { display: flex; gap: 5px; }
+  .b {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .b.cand-ok {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+  .b.cand-bad {
+    background: var(--bad);
+    border-color: var(--bad);
+    color: #fff;
+  }
+  .b.cand-star {
+    background: var(--warn);
+    border-color: var(--warn);
+    color: #fff;
+  }
+  .b.key-hint {
+    border: 2px solid var(--ok);
+    color: var(--ok);
+    background: var(--ok-soft);
+  }
+  .omr-st { width: 18px; text-align: center; font-weight: 800; }
+  .st-ok { color: var(--ok); }
+  .st-bad { color: var(--bad); }
+  .st-star { color: var(--warn); }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+
+  /* Filter Toolbar */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .chip {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .chip:hover { border-color: var(--primary); }
+  .chip.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .search-input, .select-input {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 0.84rem;
+    outline: none;
+  }
+  .search-input:focus, .select-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .status-badge.correct {
+    background: var(--ok-soft);
+    color: var(--ok);
+    border: 1px solid var(--ok-border);
+  }
+  .status-badge.wrong {
+    background: var(--bad-soft);
+    color: var(--bad);
+    border: 1px solid var(--bad-border);
+  }
+  .status-badge.star {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border: 1px solid var(--warn-border);
+  }
+  .ans-pill {
+    display: inline-block;
+    min-width: 26px;
+    text-align: center;
+    padding: 2px 7px;
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .ans-pill.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
+  .ans-pill.bad { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-border); }
+  .ans-pill.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+  .q-bubble-row { display: inline-flex; gap: 4px; align-items: center; }
+  .footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 22px;
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    .no-print { display: none !important; }
+    .card, .kpi { box-shadow: none; break-inside: avoid; }
+    .hero { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .b, .bar-ok, .bar-bad, .bar-star, .status-badge, .ans-pill, .mini-bar-fill {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .container { max-width: 100%; padding: 8px; }
+  }
+</style>
+<style>
+  body {
+    font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", "Mangal", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding-bottom: 84px;
+  }
+  .demo-ribbon {
+    background: linear-gradient(90deg, #b45309 0%, #d97706 50%, #b45309 100%);
+    color: #fff;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(217,119,6,.25);
+    letter-spacing: 0.01em;
+  }
+  .wa-cta-card {
+    background: linear-gradient(135deg, #065f46 0%, #059669 55%, #16a34a 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 22px 22px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 28px rgba(5,150,105,.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .wa-cta-card::after {
+    content: "";
+    position: absolute;
+    right: -55px;
+    bottom: -55px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.09);
+    pointer-events: none;
+  }
+  .wa-cta-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+  @media (max-width: 820px) {
+    .wa-cta-inner { grid-template-columns: 1fr; }
+  }
+  .wa-cta-card h2 {
+    margin: 0 0 6px;
+    font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+    color: #fff;
+  }
+  .wa-cta-card p {
+    margin: 0 0 12px;
+    font-size: 0.92rem;
+    opacity: 0.95;
+  }
+  .wa-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media (max-width: 580px) {
+    .wa-steps { grid-template-columns: 1fr; }
+  }
+  .wa-step {
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 11px;
+    padding: 9px 11px;
+    font-size: 0.8rem;
+  }
+  .wa-step b { display: block; margin-bottom: 2px; font-size: 0.84rem; }
+  .wa-action-box {
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+  }
+  .wa-number {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin: 2px 0 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 11px;
+    background: #fff;
+    color: #065f46;
+    font-weight: 800;
+    font-size: 0.94rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,.15);
+    transition: transform .15s ease, opacity .15s ease;
+  }
+  .wa-btn:hover { transform: translateY(-1px); opacity: 0.96; }
+  .wa-copy-btn {
+    margin-top: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.18);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.35);
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .wa-copy-btn:hover { background: rgba(255,255,255,.28); }
+  .wa-privacy {
+    margin-top: 8px;
+    font-size: 0.74rem;
+    opacity: 0.9;
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .feat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.83rem;
+    box-shadow: var(--shadow);
+  }
+  .feat b { display: block; color: var(--primary); margin-bottom: 3px; font-size: 0.88rem; }
+  .sticky-wa {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 20px rgba(15,23,42,.12);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    z-index: 999;
+  }
+  .sticky-wa-text {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .sticky-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #16a34a;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.86rem;
+    padding: 9px 18px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(22,163,74,.3);
+  }
+  .sticky-wa-btn:hover { background: #15803d; }
+  .toast {
+    position: fixed;
+    bottom: 76px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+    z-index: 1000;
+  }
+  .toast.show { opacity: 1; }
+  @media print {
+    body { padding-bottom: 0; }
+    .sticky-wa, .toast { display: none !important; }
+    .wa-cta-card, .demo-ribbon { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="demo-ribbon">
+    ⚠️ यह केवल एक नमूना (डेमो) रिपोर्ट है — इसमें दिखाए गए नाम, रोल नंबर और अंक काल्पनिक हैं। अपनी असली रिपोर्ट के लिए OMR शीट WhatsApp करें: 8210932813
+  </div>
+
+  <div class="topbar no-print">
+    <div class="topbar-brand">
+      <span>झारखण्ड शिक्षक पात्रता परीक्षा (JHTET) 2026 — डेमो OMR रिपोर्ट</span>
+      <span class="pill-badge">नमूना पूर्वावलोकन (Sample)</span>
+    </div>
+    <div class="actions">
+      <a class="btn" href="index.html" style="text-decoration:none;">← मुख्य पोर्टल</a>
+      <button class="btn" type="button" onclick="copyShareLink(this)">🔗 लिंक कॉपी</button>
+      <button class="btn" id="themeBtn" type="button">🌓 डार्क मोड</button>
+      <button class="btn btn-primary" onclick="window.print()" type="button">🖨 प्रिंट / PDF सहेजें</button>
+    </div>
+  </div>
+
+  <!-- WhatsApp Call-to-Action Banner -->
+  <section class="wa-cta-card">
+    <div class="wa-cta-inner">
+      <div>
+        <h2>📲 अपनी JHTET 2026 OMR शीट की ऐसी ही विस्तृत रिपोर्ट पाएं!</h2>
+        <p>क्या आप भी जानना चाहते हैं कि आपके <b>किस विषय में कितने सही/गलत</b> हैं, कौन-सा प्रश्न <b>स्टार (*) या दोहरी कुंजी</b> वाला है, और कुल कितना स्कोर बन रहा है? नीचे दिए गए WhatsApp नंबर पर अपनी OMR शीट भेजें।</p>
+        <div class="wa-steps">
+          <div class="wa-step"><b>1️⃣ साफ फोटो भेजें</b>अपनी OMR शीट की पूरी, सीधी और स्पष्ट फोटो/स्क्रीनशॉट भेजें।</div>
+          <div class="wa-step"><b>2️⃣ विवरण बताएं</b>(वैकल्पिक) अपनी बुकलेट सीरीज़ (S/T/U/V) व भाषा-2 लिख दें।</div>
+          <div class="wa-step"><b>3️⃣ HTML रिपोर्ट पाएं</b>आपको ऐसी ही इंटरैक्टिव, ऑफ़लाइन खुलने वाली रिपोर्ट भेजी जाएगी।</div>
+        </div>
+      </div>
+      <div class="wa-action-box">
+        <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:.08em;opacity:.9;">WhatsApp नंबर</div>
+        <div class="wa-number">8210932813</div>
+        <a class="wa-btn" href="https://wa.me/918210932813?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%21%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%80%20JHTET%202026%20OMR%20%E0%A4%B6%E0%A5%80%E0%A4%9F%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%82%E0%A4%9A%20%E0%A4%95%E0%A4%B0%E0%A4%95%E0%A5%87%20%E0%A4%90%E0%A4%B8%E0%A5%80%20%E0%A4%B9%E0%A5%80%20%E0%A4%B5%E0%A4%BF%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%83%E0%A4%A4%20HTML%20%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F%20%E0%A4%A4%E0%A5%88%E0%A4%AF%E0%A4%BE%E0%A4%B0%20%E0%A4%95%E0%A4%B0%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%85%E0%A4%AA%E0%A4%A8%E0%A5%80%20OMR%20%E0%A4%B6%E0%A5%80%E0%A4%9F%20%E0%A4%95%E0%A5%80%20%E0%A4%B8%E0%A4%BE%E0%A4%AB%20%E0%A4%AB%E0%A5%8B%E0%A4%9F%E0%A5%8B/%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%A8%E0%A4%B6%E0%A5%89%E0%A4%9F%20%E0%A4%AD%E0%A5%87%E0%A4%9C%20%E0%A4%B0%E0%A4%B9%E0%A4%BE/%E0%A4%B0%E0%A4%B9%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4" target="_blank" rel="noopener">💬 WhatsApp पर OMR भेजें</a>
+        <button class="wa-copy-btn" type="button" onclick="copyNumber()">📋 नंबर कॉपी करें (8210932813)</button>
+        <div class="wa-privacy">🔒 आपकी OMR शीट की जानकारी केवल आपकी रिपोर्ट बनाने हेतु उपयोग की जाएगी।</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Highlights -->
+  <section class="feature-grid">
+    <div class="feat"><b>📊 विषयवार पूरा विश्लेषण</b>CDP, SST/Math-Science, कंप्यूटर, हिंदी, अंग्रेज़ी और क्षेत्रीय भाषा के अलग-अलग अंक व प्रतिशत।</div>
+    <div class="feat"><b>🟢 डिजिटल OMR शीट मिलान</b>सही (हरा), गलत (लाल + सही उत्तर का हरा घेरा) और स्टार (*) प्रश्न एक नज़र में देखें।</div>
+    <div class="feat"><b>🔍 150 प्रश्नों की खोज व फ़िल्टर</b>सही, गलत, स्टार/दोहरी कुंजी और S/T/U/V संदर्भ संख्या के साथ तुरंत जांचें।</div>
+    <div class="feat"><b>📱 मोबाइल व प्रिंट फ्रेंडली</b>ब्राउज़र में बिना इंटरनेट खुलती है — डार्क मोड व 1-क्लिक PDF प्रिंट के साथ।</div>
+  </section>
+
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>झारखण्ड शिक्षक पात्रता परीक्षा (JHTET) – 2026 <span style="font-size:0.65em;opacity:.85;">[डेमो]</span></h1>
+        <p class="hero-sub">लेवल-2 (कक्षा VI–VIII) &bull; सामाजिक अध्ययन शिक्षक &bull; नमूना OMR मूल्यांकन रिपोर्ट</p>
+      </div>
+      <div class="hero-score-box">
+        <div class="hero-score-val">106<small> / 150</small></div>
+        <div class="hero-score-meta">70.67% औपबंधिक अंक (डेमो)</div>
+        <div class="hero-score-meta" style="font-size:.74rem;opacity:.85;">(Q47* मिलने पर 107 / 150 &bull; 71.33%)</div>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-item"><div class="meta-label">अभ्यर्थी का नाम (डेमो)</div><div class="meta-value">आपका नाम यहाँ दिखेगा</div></div>
+      <div class="meta-item"><div class="meta-label">पिता का नाम (डेमो)</div><div class="meta-value">पिता का नाम (नमूना)</div></div>
+      <div class="meta-item"><div class="meta-label">रोल नंबर</div><div class="meta-value">240000000 (डेमो)</div></div>
+      <div class="meta-item"><div class="meta-label">आवेदन संख्या</div><div class="meta-value">JHTET26XXXXXXX</div></div>
+      <div class="meta-item"><div class="meta-label">प्रश्न पुस्तिका श्रृंखला</div><div class="meta-value">Series S (नमूना)</div></div>
+      <div class="meta-item"><div class="meta-label">चयनित भाषाएँ</div><div class="meta-value">भाषा-1: हिंदी/अंग्रेज़ी | भाषा-2: क्षेत्रीय</div></div>
+      <div class="meta-item"><div class="meta-label">परीक्षा केंद्र</div><div class="meta-value">XXXXX — डेमो परीक्षा केंद्र</div></div>
+      <div class="meta-item"><div class="meta-label">OMR शीट संख्या</div><div class="meta-value">0000000 (प्रथम पाली)</div></div>
+    </div>
+  </section>
+
+  <section class="kpi-grid">
+    <div class="kpi pri">
+      <div class="kpi-label">कुल प्रयास</div>
+      <div class="kpi-val">150 / 150</div>
+      <div class="kpi-sub">उदाहरण डेटा &bull; 0 खाली</div>
+    </div>
+    <div class="kpi ok">
+      <div class="kpi-label">सही उत्तर</div>
+      <div class="kpi-val">106</div>
+      <div class="kpi-sub">दोहरी कुंजी Q62 (B &amp; C) सहित</div>
+    </div>
+    <div class="kpi bad">
+      <div class="kpi-label">गलत उत्तर</div>
+      <div class="kpi-val">43</div>
+      <div class="kpi-sub">कोई नकारात्मक अंकन नहीं</div>
+    </div>
+    <div class="kpi warn">
+      <div class="kpi-label">लंबित (स्टार *)</div>
+      <div class="kpi-val">1</div>
+      <div class="kpi-sub">Q47* अंतिम कुंजी लंबित</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">सटीकता (* को छोड़कर)</div>
+      <div class="kpi-val">71.1%</div>
+      <div class="kpi-sub">149 निर्णीत प्रश्नों में 106 सही</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">OMR जांच शुद्धता</div>
+      <div class="kpi-val">100%</div>
+      <div class="kpi-sub">दोहरी (दृश्य + स्वचालित) जांच</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>विशेष उत्तरकुंजी सूचनाएँ (उदाहरण)</h2>
+        <div class="card-sub">असली रिपोर्ट में आपकी श्रृंखला (S/T/U/V) के अनुसार वास्तविक स्टार (*) व दोहरी कुंजी प्रश्न दिखाए जाएंगे</div>
+      </div>
+    </div>
+    <div class="alert-grid">
+      <div class="alert warn">
+        <strong>&#9733; प्रश्न 47 (सामाजिक अध्ययन, डेमो) — स्टार चिह्नित (<code>*</code>)</strong>
+        नमूना उत्तर <b>A</b>। आधिकारिक कुंजी में <code>*</code> होने पर उसका निर्णय अंतिम उत्तरकुंजी के समय होता है — दोनों संभावित स्कोर (<b>106</b> और <b>107</b>) साफ दिखते हैं।
+      </div>
+      <div class="alert ok">
+        <strong>&#10003; प्रश्न 62 (सामाजिक अध्ययन, डेमो) — दोहरी कुंजी (<code>B &amp; C</code>)</strong>
+        जहाँ दो विकल्प मान्य हों (जैसे <b>B &amp; C</b>), वहाँ दोनों में से कोई भी चुनने पर <b>+1 अंक</b> ऑटोमैटिक जुड़ता है।
+      </div>
+      <div class="alert info">
+        <strong>&#9432; सभी भाषाओं व स्ट्रीम के लिए उपलब्ध</strong>
+        Level-1 / Level-2, Social Studies या Math-Science, तथा संथाली, खोरठा, नागपुरी, मुंडारी, हो, कुरमाली, कुड़ुख, बंगाली, उड़िया आदि सभी भाषाओं की रिपोर्ट बन सकती है।
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>विषयवार प्रदर्शन विवरण (डेमो)</h2>
+        <div class="card-sub">किसी भी विषय की पंक्ति पर क्लिक करके नीचे की प्रश्न तालिका फ़िल्टर करके देखें।</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>विषय / अनुभाग</th>
+            <th class="center">PDF पृष्ठ</th>
+            <th class="center">प्रश्न संख्या</th>
+            <th class="num">कुल</th>
+            <th class="num">सही</th>
+            <th class="num">गलत</th>
+            <th class="num">स्टार (*)</th>
+            <th>प्रदर्शन बार</th>
+            <th class="num">प्रतिशत</th>
+          </tr>
+        </thead>
+        <tbody id="sectionTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>विकल्प वितरण (डेमो अभ्यर्थी बनाम कुंजी)</h2>
+          <div class="card-sub">आपकी रिपोर्ट में यह दिखाता है कि आपने A, B, C, D कितनी बार चुना और कितने सही हुए</div>
+        </div>
+      </div>
+      <div id="distContainer"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>मुख्य निष्कर्ष (उदाहरण)</h2>
+          <div class="card-sub">आपकी असली OMR के आधार पर स्वतः तैयार निष्कर्ष</div>
+        </div>
+      </div>
+      <ul class="insight-list">
+        <li><b>सबसे मजबूत विषय (डेमो):</b> भाषा-2: क्षेत्रीय भाषा (डेमो) — <b>23 / 30 (76.7%)</b>।</li>
+        <li><b>सुधार की गुंजाइश (डेमो):</b> भाषा-1: अंग्रेज़ी (English) — <b>9 / 15 (60.0%)</b>।</li>
+        <li><b>विकल्प पैटर्न (डेमो):</b> A: 33, B: 35, C: 41, D: 41 — साथ ही प्रत्येक विकल्प की सटीकता प्रतिशत भी।</li>
+        <li><b>संभावित स्कोर सीमा (डेमो):</b> <b>106 / 150</b> से <b>107 / 150</b> (स्टार प्रश्न पर अंतिम निर्णय अनुसार)।</li>
+        <li><b>अपनी असली रिपोर्ट बनवाने हेतु:</b> अपनी OMR शीट WhatsApp नंबर <b>8210932813</b> पर भेजें।</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>डिजिटल OMR शीट तुलना ग्रिड (डेमो)</h2>
+        <div class="card-sub">रंगीन गोलों से देखें कि असली रिपोर्ट में आपकी पूरी OMR शीट कैसे दिखाई देती है</div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><span class="b cand-ok">B</span> सही उत्तर</span>
+      <span><span class="b cand-bad">A</span> गलत उत्तर</span>
+      <span><span class="b key-hint">C</span> आधिकारिक सही उत्तर</span>
+      <span><span class="b cand-star">D</span> स्टार चिह्नित (<code>*</code>) लंबित</span>
+    </div>
+    <div class="omr-grid" id="omrGrid"></div>
+  </section>
+
+  <section class="card" id="detailSection">
+    <div class="card-header">
+      <div>
+        <h2>प्रश्न-दर-प्रश्न विस्तृत तालिका — डेमो (<span id="visibleCount">150</span> / 150)</h2>
+        <div class="card-sub">नीचे फ़िल्टर व खोज बॉक्स चलाकर इस रिपोर्ट की सुविधाएँ खुद आज़माएँ।</div>
+      </div>
+    </div>
+    <div class="controls no-print">
+      <button class="chip active" data-status="all">सभी (150)</button>
+      <button class="chip" data-status="correct">✓ सही (106)</button>
+      <button class="chip" data-status="wrong">✗ गलत (43)</button>
+      <button class="chip" data-status="special">★ विशेष / दोहरी कुंजी (2)</button>
+      <select class="select-input" id="secFilter" aria-label="विषय के अनुसार फ़िल्टर करें">
+        <option value="all">सभी विषय</option>
+        <option value="CDP">बाल विकास एवं शिक्षाशास्त्र (1–30)</option>
+        <option value="SST">सामाजिक अध्ययन (31–80)</option>
+        <option value="COMP">कंप्यूटर (81–90)</option>
+        <option value="HIN">हिंदी (91–105)</option>
+        <option value="ENG">अंग्रेज़ी (106–120)</option>
+        <option value="LANG2">भाषा-2: क्षेत्रीय भाषा (151–180)</option>
+      </select>
+      <input class="search-input" id="searchInput" type="search" placeholder="प्रश्न खोजें (जैसे 47, 62, 151)..." />
+      <button class="btn" id="resetBtn" type="button">रीसेट</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="center">प्रश्न (Series S)</th>
+            <th class="center">अन्य संदर्भ (T / U / V)</th>
+            <th>विषय / अनुभाग</th>
+            <th class="center">अभ्यर्थी का उत्तर</th>
+            <th class="center">आधिकारिक कुंजी</th>
+            <th class="center">गोले (OMR)</th>
+            <th class="center">परिणाम</th>
+          </tr>
+        </thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Bottom WhatsApp CTA -->
+  <section class="wa-cta-card" style="margin-top:18px;">
+    <div class="wa-cta-inner">
+      <div>
+        <h2>अपनी वास्तविक रिपोर्ट प्राप्त करने के लिए तैयार हैं?</h2>
+        <p>अपनी <b>JHTET 2026 OMR शीट</b> की साफ फोटो या स्क्रीनशॉट अभी WhatsApp नंबर <b>8210932813</b> पर भेजें और ऐसी ही विस्तृत, रंगीन और ऑफ़लाइन HTML रिपोर्ट अपने फोन पर प्राप्त करें।</p>
+      </div>
+      <div class="wa-action-box">
+        <div class="wa-number">8210932813</div>
+        <a class="wa-btn" href="https://wa.me/918210932813?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%21%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%80%20JHTET%202026%20OMR%20%E0%A4%B6%E0%A5%80%E0%A4%9F%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%82%E0%A4%9A%20%E0%A4%95%E0%A4%B0%E0%A4%95%E0%A5%87%20%E0%A4%90%E0%A4%B8%E0%A5%80%20%E0%A4%B9%E0%A5%80%20%E0%A4%B5%E0%A4%BF%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%83%E0%A4%A4%20HTML%20%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F%20%E0%A4%A4%E0%A5%88%E0%A4%AF%E0%A4%BE%E0%A4%B0%20%E0%A4%95%E0%A4%B0%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%85%E0%A4%AA%E0%A4%A8%E0%A5%80%20OMR%20%E0%A4%B6%E0%A5%80%E0%A4%9F%20%E0%A4%95%E0%A5%80%20%E0%A4%B8%E0%A4%BE%E0%A4%AB%20%E0%A4%AB%E0%A5%8B%E0%A4%9F%E0%A5%8B/%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%A8%E0%A4%B6%E0%A5%89%E0%A4%9F%20%E0%A4%AD%E0%A5%87%E0%A4%9C%20%E0%A4%B0%E0%A4%B9%E0%A4%BE/%E0%A4%B0%E0%A4%B9%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4" target="_blank" rel="noopener">💬 अभी WhatsApp करें</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    ⚠️ <strong>अस्वीकरण:</strong> यह पृष्ठ केवल <strong>डेमो / नमूना पूर्वावलोकन</strong> है; इसमें प्रदर्शित नाम, रोल नंबर, केंद्र और स्कोर पूर्णतः काल्पनिक हैं। अंतिम आधिकारिक परिणाम हेतु झारखण्ड अधिविद्य परिषद् (JAC), राँची की वेबसाइट व अंतिम उत्तरकुंजी देखें।
+  </footer>
+</div>
+
+<!-- Sticky bottom WhatsApp bar -->
+<div class="sticky-wa no-print">
+  <span class="sticky-wa-text">ऐसी ही अपनी असली HTML रिपोर्ट के लिए OMR भेजें → <b>8210932813</b></span>
+  <a class="sticky-wa-btn" href="https://wa.me/918210932813?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%21%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%80%20JHTET%202026%20OMR%20%E0%A4%B6%E0%A5%80%E0%A4%9F%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%82%E0%A4%9A%20%E0%A4%95%E0%A4%B0%E0%A4%95%E0%A5%87%20%E0%A4%90%E0%A4%B8%E0%A5%80%20%E0%A4%B9%E0%A5%80%20%E0%A4%B5%E0%A4%BF%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%83%E0%A4%A4%20HTML%20%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F%20%E0%A4%A4%E0%A5%88%E0%A4%AF%E0%A4%BE%E0%A4%B0%20%E0%A4%95%E0%A4%B0%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%85%E0%A4%AA%E0%A4%A8%E0%A5%80%20OMR%20%E0%A4%B6%E0%A5%80%E0%A4%9F%20%E0%A4%95%E0%A5%80%20%E0%A4%B8%E0%A4%BE%E0%A4%AB%20%E0%A4%AB%E0%A5%8B%E0%A4%9F%E0%A5%8B/%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%A8%E0%A4%B6%E0%A5%89%E0%A4%9F%20%E0%A4%AD%E0%A5%87%E0%A4%9C%20%E0%A4%B0%E0%A4%B9%E0%A4%BE/%E0%A4%B0%E0%A4%B9%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4" target="_blank" rel="noopener">💬 WhatsApp पर भेजें</a>
+</div>
+
+<div class="toast" id="toast">✅ WhatsApp नंबर 8210932813 कॉपी हो गया!</div>
+
+<script>
+const RECORDS = [{"q": 1, "ref_hi": "T-8 / U-14 / V-20", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 2, "ref_hi": "T-9 / U-15 / V-21", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 3, "ref_hi": "T-10 / U-16 / V-22", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "C", "key": "D", "status": "wrong", "special": false}, {"q": 4, "ref_hi": "T-11 / U-17 / V-23", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 5, "ref_hi": "T-12 / U-18 / V-24", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 6, "ref_hi": "T-13 / U-19 / V-25", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "B", "key": "D", "status": "wrong", "special": false}, {"q": 7, "ref_hi": "T-14 / U-20 / V-26", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "B", "key": "C", "status": "wrong", "special": false}, {"q": 8, "ref_hi": "T-15 / U-21 / V-27", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 9, "ref_hi": "T-16 / U-22 / V-28", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "D", "key": "A", "status": "wrong", "special": false}, {"q": 10, "ref_hi": "T-17 / U-23 / V-29", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 11, "ref_hi": "T-18 / U-24 / V-30", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 12, "ref_hi": "T-19 / U-25 / V-1", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 13, "ref_hi": "T-20 / U-26 / V-2", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "B", "key": "C", "status": "wrong", "special": false}, {"q": 14, "ref_hi": "T-21 / U-27 / V-3", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 15, "ref_hi": "T-22 / U-28 / V-4", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 16, "ref_hi": "T-23 / U-29 / V-5", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 17, "ref_hi": "T-24 / U-30 / V-6", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 18, "ref_hi": "T-25 / U-1 / V-7", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 19, "ref_hi": "T-26 / U-2 / V-8", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 20, "ref_hi": "T-27 / U-3 / V-9", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 21, "ref_hi": "T-28 / U-4 / V-10", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 22, "ref_hi": "T-29 / U-5 / V-11", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "C", "key": "D", "status": "wrong", "special": false}, {"q": 23, "ref_hi": "T-30 / U-6 / V-12", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 24, "ref_hi": "T-1 / U-7 / V-13", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "C", "key": "A", "status": "wrong", "special": false}, {"q": 25, "ref_hi": "T-2 / U-8 / V-14", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 26, "ref_hi": "T-3 / U-9 / V-15", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 27, "ref_hi": "T-4 / U-10 / V-16", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "B", "key": "C", "status": "wrong", "special": false}, {"q": 28, "ref_hi": "T-5 / U-11 / V-17", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 29, "ref_hi": "T-6 / U-12 / V-18", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 30, "ref_hi": "T-7 / U-13 / V-19", "sec": "CDP", "sec_label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "page": 1, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 31, "ref_hi": "T-38 / U-44 / V-50", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 32, "ref_hi": "T-39 / U-45 / V-51", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 33, "ref_hi": "T-40 / U-46 / V-52", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "A", "key": "C", "status": "wrong", "special": false}, {"q": 34, "ref_hi": "T-41 / U-47 / V-53", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 35, "ref_hi": "T-42 / U-48 / V-54", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 36, "ref_hi": "T-43 / U-49 / V-55", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "C", "key": "D", "status": "wrong", "special": false}, {"q": 37, "ref_hi": "T-44 / U-50 / V-56", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 38, "ref_hi": "T-45 / U-51 / V-57", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 39, "ref_hi": "T-46 / U-52 / V-58", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 40, "ref_hi": "T-47 / U-53 / V-59", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 41, "ref_hi": "T-48 / U-54 / V-60", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "B", "key": "C", "status": "wrong", "special": false}, {"q": 42, "ref_hi": "T-49 / U-55 / V-61", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "C", "key": "A", "status": "wrong", "special": false}, {"q": 43, "ref_hi": "T-50 / U-56 / V-62", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 44, "ref_hi": "T-51 / U-57 / V-63", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 45, "ref_hi": "T-52 / U-58 / V-64", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 46, "ref_hi": "T-53 / U-59 / V-65", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 47, "ref_hi": "T-54 / U-60 / V-66", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "A", "key": "*", "status": "star", "special": true}, {"q": 48, "ref_hi": "T-55 / U-61 / V-67", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 49, "ref_hi": "T-56 / U-62 / V-68", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 50, "ref_hi": "T-57 / U-63 / V-69", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "A", "key": "C", "status": "wrong", "special": false}, {"q": 51, "ref_hi": "T-58 / U-64 / V-70", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "B", "status": "wrong", "special": false}, {"q": 52, "ref_hi": "T-59 / U-65 / V-71", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 53, "ref_hi": "T-60 / U-66 / V-72", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 54, "ref_hi": "T-61 / U-67 / V-73", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 55, "ref_hi": "T-62 / U-68 / V-74", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "B", "key": "A", "status": "wrong", "special": false}, {"q": 56, "ref_hi": "T-63 / U-69 / V-75", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "C", "key": "A", "status": "wrong", "special": false}, {"q": 57, "ref_hi": "T-64 / U-70 / V-76", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 58, "ref_hi": "T-65 / U-71 / V-77", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "A", "key": "B", "status": "wrong", "special": false}, {"q": 59, "ref_hi": "T-66 / U-72 / V-78", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 60, "ref_hi": "T-67 / U-73 / V-79", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "A", "status": "wrong", "special": false}, {"q": 61, "ref_hi": "T-68 / U-74 / V-80", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 62, "ref_hi": "T-69 / U-75 / V-31", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "B", "key": "B & C", "status": "correct", "special": true}, {"q": 63, "ref_hi": "T-70 / U-76 / V-32", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 64, "ref_hi": "T-71 / U-77 / V-33", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 65, "ref_hi": "T-72 / U-78 / V-34", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 66, "ref_hi": "T-73 / U-79 / V-35", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 67, "ref_hi": "T-74 / U-80 / V-36", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 68, "ref_hi": "T-75 / U-31 / V-37", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "C", "key": "B", "status": "wrong", "special": false}, {"q": 69, "ref_hi": "T-76 / U-32 / V-38", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "B", "status": "wrong", "special": false}, {"q": 70, "ref_hi": "T-77 / U-33 / V-39", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 71, "ref_hi": "T-78 / U-34 / V-40", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 72, "ref_hi": "T-79 / U-35 / V-41", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 73, "ref_hi": "T-80 / U-36 / V-42", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "A", "key": "B", "status": "wrong", "special": false}, {"q": 74, "ref_hi": "T-31 / U-37 / V-43", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 75, "ref_hi": "T-32 / U-38 / V-44", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 76, "ref_hi": "T-33 / U-39 / V-45", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 77, "ref_hi": "T-34 / U-40 / V-46", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "D", "key": "B", "status": "wrong", "special": false}, {"q": 78, "ref_hi": "T-35 / U-41 / V-47", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 79, "ref_hi": "T-36 / U-42 / V-48", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "A", "key": "D", "status": "wrong", "special": false}, {"q": 80, "ref_hi": "T-37 / U-43 / V-49", "sec": "SST", "sec_label": "सामाजिक अध्ययन (Social Studies)", "page": 3, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 81, "ref_hi": "T-88 / U-84 / V-90", "sec": "COMP", "sec_label": "कंप्यूटर (Computer)", "page": 4, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 82, "ref_hi": "T-89 / U-85 / V-81", "sec": "COMP", "sec_label": "कंप्यूटर (Computer)", "page": 4, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 83, "ref_hi": "T-90 / U-86 / V-82", "sec": "COMP", "sec_label": "कंप्यूटर (Computer)", "page": 4, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 84, "ref_hi": "T-81 / U-87 / V-83", "sec": "COMP", "sec_label": "कंप्यूटर (Computer)", "page": 4, "cand": "B", "key": "C", "status": "wrong", "special": false}, {"q": 85, "ref_hi": "T-82 / U-88 / V-84", "sec": "COMP", "sec_label": "कंप्यूटर (Computer)", "page": 4, "cand": "A", "key": "C", "status": "wrong", "special": false}, {"q": 86, "ref_hi": "T-83 / U-89 / V-85", "sec": "COMP", "sec_label": "कंप्यूटर (Computer)", "page": 4, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 87, "ref_hi": "T-84 / U-90 / V-86", "sec": "COMP", "sec_label": "कंप्यूटर (Computer)", "page": 4, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 88, "ref_hi": "T-85 / U-81 / V-87", "sec": "COMP", "sec_label": "कंप्यूटर (Computer)", "page": 4, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 89, "ref_hi": "T-86 / U-82 / V-88", "sec": "COMP", "sec_label": "कंप्यूटर (Computer)", "page": 4, "cand": "D", "key": "B", "status": "wrong", "special": false}, {"q": 90, "ref_hi": "T-87 / U-83 / V-89", "sec": "COMP", "sec_label": "कंप्यूटर (Computer)", "page": 4, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 91, "ref_hi": "T-98 / U-104 / V-95", "sec": "HIN", "sec_label": "भाषा-1: हिंदी (Hindi)", "page": 5, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 92, "ref_hi": "T-99 / U-105 / V-96", "sec": "HIN", "sec_label": "भाषा-1: हिंदी (Hindi)", "page": 5, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 93, "ref_hi": "T-100 / U-91 / V-97", "sec": "HIN", "sec_label": "भाषा-1: हिंदी (Hindi)", "page": 5, "cand": "C", "key": "D", "status": "wrong", "special": false}, {"q": 94, "ref_hi": "T-101 / U-92 / V-98", "sec": "HIN", "sec_label": "भाषा-1: हिंदी (Hindi)", "page": 5, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 95, "ref_hi": "T-102 / U-93 / V-99", "sec": "HIN", "sec_label": "भाषा-1: हिंदी (Hindi)", "page": 5, "cand": "C", "key": "D", "status": "wrong", "special": false}, {"q": 96, "ref_hi": "T-103 / U-94 / V-100", "sec": "HIN", "sec_label": "भाषा-1: हिंदी (Hindi)", "page": 5, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 97, "ref_hi": "T-104 / U-95 / V-101", "sec": "HIN", "sec_label": "भाषा-1: हिंदी (Hindi)", "page": 5, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 98, "ref_hi": "T-105 / U-96 / V-102", "sec": "HIN", "sec_label": "भाषा-1: हिंदी (Hindi)", "page": 5, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 99, "ref_hi": "T-91 / U-97 / V-103", "sec": "HIN", "sec_label": "भाषा-1: हिंदी (Hindi)", "page": 5, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 100, "ref_hi": "T-92 / U-98 / V-104", "sec": "HIN", "sec_label": "भाषा-1: हिंदी (Hindi)", "page": 5, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 101, "ref_hi": "T-93 / U-99 / V-105", "sec": "HIN", "sec_label": "भाषा-1: हिंदी (Hindi)", "page": 5, "cand": "C", "key": "B", "status": "wrong", "special": false}, {"q": 102, "ref_hi": "T-94 / U-100 / V-91", "sec": "HIN", "sec_label": "भाषा-1: हिंदी (Hindi)", "page": 5, "cand": "B", "key": "C", "status": "wrong", "special": false}, {"q": 103, "ref_hi": "T-95 / U-101 / V-92", "sec": "HIN", "sec_label": "भाषा-1: हिंदी (Hindi)", "page": 5, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 104, "ref_hi": "T-96 / U-102 / V-93", "sec": "HIN", "sec_label": "भाषा-1: हिंदी (Hindi)", "page": 5, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 105, "ref_hi": "T-97 / U-103 / V-94", "sec": "HIN", "sec_label": "भाषा-1: हिंदी (Hindi)", "page": 5, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 106, "ref_hi": "T-113 / U-119 / V-110", "sec": "ENG", "sec_label": "भाषा-1: अंग्रेज़ी (English)", "page": 6, "cand": "A", "key": "D", "status": "wrong", "special": false}, {"q": 107, "ref_hi": "T-114 / U-120 / V-111", "sec": "ENG", "sec_label": "भाषा-1: अंग्रेज़ी (English)", "page": 6, "cand": "D", "key": "C", "status": "wrong", "special": false}, {"q": 108, "ref_hi": "T-115 / U-106 / V-112", "sec": "ENG", "sec_label": "भाषा-1: अंग्रेज़ी (English)", "page": 6, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 109, "ref_hi": "T-116 / U-107 / V-113", "sec": "ENG", "sec_label": "भाषा-1: अंग्रेज़ी (English)", "page": 6, "cand": "A", "key": "D", "status": "wrong", "special": false}, {"q": 110, "ref_hi": "T-117 / U-108 / V-114", "sec": "ENG", "sec_label": "भाषा-1: अंग्रेज़ी (English)", "page": 6, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 111, "ref_hi": "T-118 / U-109 / V-115", "sec": "ENG", "sec_label": "भाषा-1: अंग्रेज़ी (English)", "page": 6, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 112, "ref_hi": "T-119 / U-110 / V-116", "sec": "ENG", "sec_label": "भाषा-1: अंग्रेज़ी (English)", "page": 6, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 113, "ref_hi": "T-120 / U-111 / V-117", "sec": "ENG", "sec_label": "भाषा-1: अंग्रेज़ी (English)", "page": 6, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 114, "ref_hi": "T-106 / U-112 / V-118", "sec": "ENG", "sec_label": "भाषा-1: अंग्रेज़ी (English)", "page": 6, "cand": "B", "key": "A", "status": "wrong", "special": false}, {"q": 115, "ref_hi": "T-107 / U-113 / V-119", "sec": "ENG", "sec_label": "भाषा-1: अंग्रेज़ी (English)", "page": 6, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 116, "ref_hi": "T-108 / U-114 / V-120", "sec": "ENG", "sec_label": "भाषा-1: अंग्रेज़ी (English)", "page": 6, "cand": "B", "key": "C", "status": "wrong", "special": false}, {"q": 117, "ref_hi": "T-109 / U-115 / V-106", "sec": "ENG", "sec_label": "भाषा-1: अंग्रेज़ी (English)", "page": 6, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 118, "ref_hi": "T-110 / U-116 / V-107", "sec": "ENG", "sec_label": "भाषा-1: अंग्रेज़ी (English)", "page": 6, "cand": "C", "key": "A", "status": "wrong", "special": false}, {"q": 119, "ref_hi": "T-111 / U-117 / V-108", "sec": "ENG", "sec_label": "भाषा-1: अंग्रेज़ी (English)", "page": 6, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 120, "ref_hi": "T-112 / U-118 / V-109", "sec": "ENG", "sec_label": "भाषा-1: अंग्रेज़ी (English)", "page": 6, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 151, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 152, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 153, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 154, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 155, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 156, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "C", "key": "A", "status": "wrong", "special": false}, {"q": 157, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 158, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "C", "key": "B", "status": "wrong", "special": false}, {"q": 159, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 160, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 161, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "C", "key": "A", "status": "wrong", "special": false}, {"q": 162, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 163, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 164, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "B", "key": "A", "status": "wrong", "special": false}, {"q": 165, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 166, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 167, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "C", "key": "A", "status": "wrong", "special": false}, {"q": 168, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 169, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 170, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 171, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "B", "key": "C", "status": "wrong", "special": false}, {"q": 172, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 173, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 174, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "D", "key": "C", "status": "wrong", "special": false}, {"q": 175, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "B", "key": "B", "status": "correct", "special": false}, {"q": 176, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 177, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "D", "key": "D", "status": "correct", "special": false}, {"q": 178, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "A", "key": "A", "status": "correct", "special": false}, {"q": 179, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "C", "key": "C", "status": "correct", "special": false}, {"q": 180, "ref_hi": "सामान्य कुंजी", "sec": "LANG2", "sec_label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "page": 13, "cand": "C", "key": "C", "status": "correct", "special": false}];
+const SECTIONS = [{"code": "CDP", "label": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "range": "1–30", "page": 1, "total": 30, "correct": 22, "wrong": 8, "star": 0, "pct": 73.3}, {"code": "SST", "label": "सामाजिक अध्ययन (Social Studies)", "range": "31–80", "page": 3, "total": 50, "correct": 34, "wrong": 15, "star": 1, "pct": 68.0}, {"code": "COMP", "label": "कंप्यूटर (Computer)", "range": "81–90", "page": 4, "total": 10, "correct": 7, "wrong": 3, "star": 0, "pct": 70.0}, {"code": "HIN", "label": "भाषा-1: हिंदी (Hindi)", "range": "91–105", "page": 5, "total": 15, "correct": 11, "wrong": 4, "star": 0, "pct": 73.3}, {"code": "ENG", "label": "भाषा-1: अंग्रेज़ी (English)", "range": "106–120", "page": 6, "total": 15, "correct": 9, "wrong": 6, "star": 0, "pct": 60.0}, {"code": "LANG2", "label": "भाषा-2: क्षेत्रीय भाषा (डेमो)", "range": "151–180", "page": 13, "total": 30, "correct": 23, "wrong": 7, "star": 0, "pct": 76.7}];
+const OPT_DIST = {"A": {"cand": 33, "key": 36, "hit": 24}, "B": {"cand": 35, "key": 32, "hit": 23}, "C": {"cand": 41, "key": 40, "hit": 26}, "D": {"cand": 41, "key": 42, "hit": 33}};
+
+
+function copyShareLink(btn) {
+  const url = 'https://kbulbul026-coder.github.io/jpsc-pre-2026-mock/jhtet-2026-omr-demo.html';
+  const done = () => {
+    const t = document.getElementById('toast');
+    t.textContent = '✅ रिपोर्ट लिंक कॉपी हो गया!';
+    t.classList.add('show');
+    if (btn) { const orig = btn.innerHTML; btn.innerHTML = '✓ कॉपी हुआ'; setTimeout(() => { btn.innerHTML = orig; t.textContent = '✅ WhatsApp नंबर 8210932813 कॉपी हो गया!'; }, 2000); }
+    setTimeout(() => t.classList.remove('show'), 2200);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done).catch(() => { fallbackCopy(url); done(); });
+  } else { fallbackCopy(url); done(); }
+}
+
+function copyNumber() {
+  const num = '8210932813';
+  const showToast = () => {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(num).then(showToast).catch(() => {
+      fallbackCopy(num); showToast();
+    });
+  } else {
+    fallbackCopy(num); showToast();
+  }
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+}
+
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  themeBtn.textContent = isDark ? '🌓 डार्क मोड' : '☀️ लाइट मोड';
+});
+
+const secBody = document.getElementById('sectionTableBody');
+SECTIONS.forEach(s => {
+  const okW = (s.correct / s.total * 100).toFixed(2);
+  const badW = (s.wrong / s.total * 100).toFixed(2);
+  const stW = (s.star / s.total * 100).toFixed(2);
+  const tr = document.createElement('tr');
+  tr.className = 'sec-row';
+  tr.title = `${s.label} फ़िल्टर करने के लिए क्लिक करें`;
+  tr.innerHTML = `
+    <td><strong>${s.label}</strong></td>
+    <td class="center">पृ. ${s.page}</td>
+    <td class="center">${s.range}</td>
+    <td class="num">${s.total}</td>
+    <td class="num" style="color:var(--ok);font-weight:700;">${s.correct}</td>
+    <td class="num" style="color:var(--bad);font-weight:700;">${s.wrong}</td>
+    <td class="num" style="color:${s.star ? 'var(--warn)' : 'var(--muted)'};font-weight:700;">${s.star}</td>
+    <td>
+      <div class="bar-stack" title="${s.correct} सही, ${s.wrong} गलत, ${s.star} लंबित">
+        <div class="bar-ok" style="width:${okW}%"></div>
+        <div class="bar-bad" style="width:${badW}%"></div>
+        <div class="bar-star" style="width:${stW}%"></div>
+      </div>
+    </td>
+    <td class="num"><strong>${s.pct.toFixed(1)}%</strong></td>
+  `;
+  tr.addEventListener('click', () => {
+    secFilter.value = s.code;
+    renderDetail();
+    document.getElementById('detailSection').scrollIntoView({ behavior: 'smooth' });
+  });
+  secBody.appendChild(tr);
+});
+const trTot = document.createElement('tr');
+trTot.className = 'total-row';
+trTot.innerHTML = `
+  <td>कुल योग (डेमो)</td>
+  <td class="center">—</td>
+  <td class="center">1–120, 151–180</td>
+  <td class="num">150</td>
+  <td class="num" style="color:var(--ok);">106</td>
+  <td class="num" style="color:var(--bad);">43</td>
+  <td class="num" style="color:var(--warn);">1</td>
+  <td>
+    <div class="bar-stack">
+      <div class="bar-ok" style="width:70.67%"></div>
+      <div class="bar-bad" style="width:28.67%"></div>
+      <div class="bar-star" style="width:0.67%"></div>
+    </div>
+  </td>
+  <td class="num">70.7%</td>
+`;
+secBody.appendChild(trTot);
+
+const distEl = document.getElementById('distContainer');
+const maxOpt = 48;
+['A','B','C','D'].forEach(opt => {
+  const d = OPT_DIST[opt];
+  const hitRate = d.cand ? Math.round(d.hit / d.cand * 100) : 0;
+  const row = document.createElement('div');
+  row.className = 'dist-row';
+  row.innerHTML = `
+    <div class="dist-opt">${opt}</div>
+    <div class="mini-bar-wrap">
+      <div class="mini-bar-label"><span>डेमो अभ्यर्थी</span><strong>${d.cand}</strong></div>
+      <div class="mini-bar-bg"><div class="mini-bar-fill cand" style="width:${(d.cand/maxOpt*100).toFixed(1)}%"></div></div>
+    </div>
+    <div class="mini-bar-wrap">
+      <div class="mini-bar-label"><span>डेमो कुंजी</span><strong>${d.key}</strong></div>
+      <div class="mini-bar-bg"><div class="mini-bar-fill key" style="width:${(d.key/maxOpt*100).toFixed(1)}%"></div></div>
+    </div>
+    <div style="text-align:right;font-size:0.78rem;color:var(--muted);">
+      <strong style="color:var(--ok);">${d.hit}</strong> सही<br>(${hitRate}%)
+    </div>
+  `;
+  distEl.appendChild(row);
+});
+
+function bubbleHTML(r) {
+  const keyOpts = r.key === '*' ? [] : r.key.split('&').map(x => x.trim());
+  return ['A','B','C','D'].map(opt => {
+    let cls = 'b';
+    if (r.cand === opt) {
+      cls += r.status === 'correct' ? ' cand-ok' : (r.status === 'star' ? ' cand-star' : ' cand-bad');
+    } else if (r.status === 'wrong' && keyOpts.includes(opt)) {
+      cls += ' key-hint';
+    }
+    return `<span class="${cls}">${opt}</span>`;
+  }).join('');
+}
+
+const omrBlocks = [
+  { title: 'बाल विकास (1–30)', qs: [1,30], score: '22/30' },
+  { title: 'सामाजिक अध्ययन (31–55)', qs: [31,55], score: '17/25 + 1*' },
+  { title: 'सामाजिक अध्ययन (56–80)', qs: [56,80], score: '17/25' },
+  { title: 'कंप्यूटर (81–90)', qs: [81,90], score: '7/10' },
+  { title: 'हिंदी (91–105) व अंग्रेज़ी (106–120)', qs: [91,120], score: '20/30' },
+  { title: 'भाषा-2 क्षेत्रीय (151–180)', qs: [151,180], score: '23/30' },
+];
+const omrGrid = document.getElementById('omrGrid');
+omrBlocks.forEach(bl => {
+  const rows = RECORDS.filter(r => r.q >= bl.qs[0] && r.q <= bl.qs[1]);
+  const div = document.createElement('div');
+  div.className = 'omr-block';
+  div.innerHTML = `
+    <div class="omr-block-title"><span>${bl.title}</span><span>${bl.score}</span></div>
+    <div class="omr-rows">
+      ${rows.map(r => {
+        const st = r.status === 'correct' ? '<span class="omr-st st-ok">✓</span>'
+                 : r.status === 'star' ? '<span class="omr-st st-star">★</span>'
+                 : '<span class="omr-st st-bad">✗</span>';
+        return `<div class="omr-r" title="प्रश्न ${r.q} (डेमो): OMR=${r.cand} | कुंजी=${r.key}">
+          <span class="omr-q">${r.q}</span>
+          <span class="omr-bubbles">${bubbleHTML(r)}</span>
+          ${st}
+        </div>`;
+      }).join('')}
+    </div>
+  `;
+  omrGrid.appendChild(div);
+});
+
+let activeStatus = 'all';
+const secFilter = document.getElementById('secFilter');
+const searchInput = document.getElementById('searchInput');
+const detailBody = document.getElementById('detailBody');
+const visibleCount = document.getElementById('visibleCount');
+
+document.querySelectorAll('.chip[data-status]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.chip[data-status]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeStatus = btn.dataset.status;
+    renderDetail();
+  });
+});
+secFilter.addEventListener('change', renderDetail);
+searchInput.addEventListener('input', renderDetail);
+document.getElementById('resetBtn').addEventListener('click', () => {
+  activeStatus = 'all';
+  document.querySelectorAll('.chip[data-status]').forEach(b => b.classList.toggle('active', b.dataset.status === 'all'));
+  secFilter.value = 'all';
+  searchInput.value = '';
+  renderDetail();
+});
+
+function renderDetail() {
+  const sec = secFilter.value;
+  const term = searchInput.value.trim().toLowerCase();
+  const filtered = RECORDS.filter(r => {
+    if (activeStatus === 'correct' && r.status !== 'correct') return false;
+    if (activeStatus === 'wrong' && r.status !== 'wrong') return false;
+    if (activeStatus === 'special' && !r.special) return false;
+    if (sec !== 'all' && r.sec !== sec) return false;
+    if (term) {
+      const hay = `${r.q} ${r.ref_hi} ${r.sec_label} ${r.cand} ${r.key}`.toLowerCase();
+      if (!hay.includes(term)) return false;
+    }
+    return true;
+  });
+  visibleCount.textContent = filtered.length;
+  detailBody.innerHTML = filtered.map(r => {
+    const candCls = r.status === 'correct' ? 'ok' : (r.status === 'star' ? 'warn' : 'bad');
+    const keyCls = r.key === '*' ? 'warn' : (r.key.includes('&') ? 'ok' : '');
+    const badge = r.status === 'correct'
+      ? `<span class="status-badge correct">✓ सही${r.special ? ' (दोहरी)' : ''}</span>`
+      : r.status === 'star'
+      ? `<span class="status-badge star">★ लंबित (*)</span>`
+      : `<span class="status-badge wrong">✗ गलत</span>`;
+    return `<tr>
+      <td class="center"><strong>${r.q}</strong></td>
+      <td class="center" style="font-size:0.78rem;color:var(--muted);white-space:nowrap;">${r.ref_hi}</td>
+      <td>${r.sec_label} <span style="font-size:0.74rem;color:var(--muted);">(पृ. ${r.page})</span></td>
+      <td class="center"><span class="ans-pill ${candCls}">${r.cand}</span></td>
+      <td class="center"><span class="ans-pill ${keyCls}">${r.key}</span></td>
+      <td class="center"><span class="q-bubble-row">${bubbleHTML(r)}</span></td>
+      <td class="center">${badge}</td>
+    </tr>`;
+  }).join('');
+  if (!filtered.length) {
+    detailBody.innerHTML = `<tr><td colspan="7" class="center" style="padding:26px;color:var(--muted);">कोई मिलान वाला प्रश्न नहीं मिला। कृपया फ़िल्टर साफ़ करके पुनः प्रयास करें।</td></tr>`;
+  }
+}
+renderDetail();
+</script>
+</body>
+</html>
