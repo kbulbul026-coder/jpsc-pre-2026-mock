@@ -615,7 +615,7 @@
     <!-- Master Subject Index (विषय-सूची) -->
     <section class="master-index-box" id="masterIndex">
         <div class="index-header" onclick="toggleIndex()">
-            <h2>📑 संपूर्ण विषय-सूची (Master Subject Index — 14 पोर्टल)</h2>
+            <h2>📑 संपूर्ण विषय-सूची (Master Subject Index — 15 पोर्टल)</h2>
             <button class="toggle-btn" id="indexToggleBtn">छुपाएँ ▲</button>
         </div>
         <div class="index-content" id="indexBody">
@@ -624,6 +624,10 @@
             <div class="index-group">
                 <h3>🏆 महा-मॉक एवं सामाजिक अध्ययन (SST)</h3>
                 <ul class="index-list">
+                    <li class="index-item" style="background: #fef2f2; border-color: #fecaca;">
+                        <a href="#card-15" class="index-jump" onclick="resetFilter()" style="color: #991b1b; font-weight: 700;"><span class="index-num" style="background: #dc2626; color: #fff;">15</span> वास्तविक प्रश्न-पत्र टेस्ट (Set S/T/U/V • 1 Nov 2026)</a>
+                        <a href="jtet-2026-paper2-real-test.html" class="direct-open" style="background: #dc2626;">खोलें ➔</a>
+                    </li>
                     <li class="index-item">
                         <a href="#card-1" class="index-jump" onclick="resetFilter()"><span class="index-num">1</span> SST महा-मॉक (150 प्रश्न)</a>
                         <a href="jtet26_as_per_Syllabus.html" class="direct-open">खोलें ➔</a>
@@ -709,13 +713,23 @@
     </section>
 
     <div class="filter-tabs" id="education">
-        <button class="tab-btn active" id="allTabBtn" onclick="filterByCategory('all', this)">सभी (14)</button>
+        <button class="tab-btn active" id="allTabBtn" onclick="filterByCategory('all', this)">सभी (15)</button>
         <button class="tab-btn" onclick="filterByCategory('mock', this)">🏆 150-प्रश्न महा-मॉक</button>
         <button class="tab-btn" onclick="filterByCategory('core', this)">📘 मुख्य विषय (SST/CDP/पेडागोजी/हिंदी/English/कंप्यूटर)</button>
         <button class="tab-btn" onclick="filterByCategory('lang', this)">🌾 जनजातीय व क्षेत्रीय भाषा</button>
     </div>
 
     <div class="container" id="cardContainer">
+
+        <!-- 15. JTET 2026 Paper-2 Real Question-Answer Test Web App (Set S/T/U/V) -->
+        <div class="card" id="card-15" data-category="mock" style="border-color: #dc2626; box-shadow: 0 6px 20px rgba(220, 38, 38, 0.16); background: linear-gradient(160deg, #fff5f5 0%, #ffffff 55%);">
+            <div>
+                <div class="badge" style="color: #991b1b; background: #fee2e2; font-weight: bold; border: 1px solid #fecaca;">🆕 #15 • वास्तविक प्रश्न-पत्र (01 नवंबर 2026 • Set S/T/U/V)</div>
+                <h2 style="color: #0f172a;">JTET 2026 Paper-2 वास्तविक प्रश्न टेस्ट<br><span style="font-size: 1.05rem; color: #dc2626;">(Set S, T, U, V • उत्तर-कुंजी व स्कोर विश्लेषक)</span></h2>
+                <p style="color: #475569;">1 नवंबर 2026 की प्रथम पाली के वास्तविक प्रश्नों पर आधारित 150-प्रश्न मॉक टेस्ट! <strong>गणित-विज्ञान</strong> व <strong>सामाजिक अध्ययन (SST)</strong> दोनों विकल्प, 3 मोड (परीक्षा / अभ्यास / उत्तर-कुंजी), श्रेणीवार कट-ऑफ विश्लेषण और CSV स्कोर रिपोर्ट डाउनलोड।</p>
+            </div>
+            <a href="jtet-2026-paper2-real-test.html" class="btn" style="background: linear-gradient(135deg, #dc2626, #b91c1c); color: #ffffff; border: none; font-weight: bold; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);">वास्तविक टेस्ट / उत्तर-कुंजी खोलें ➔</a>
+        </div>
 
         <!-- 1. JHTET 2026 Paper-2 Full 150-Question Mock Test (As Per Official Syllabus) Card -->
         <div class="card" id="card-1" data-category="mock" style="border-color: #4f46e5; box-shadow: 0 4px 18px rgba(79, 70, 229, 0.16); background: #ffffff;">
@@ -969,7 +983,7 @@
         }
 
         function sharePortal() {
-            const shareText = "🎯 JHTET 2026 परीक्षा तैयारी पोर्टल (संपूर्ण 14 विषय इंडेक्स): 150-प्रश्नों के सिलेबस आधारित मॉक टेस्ट, संपूर्ण पेडागोजी (English/Hindi/CDP/ज्ञानसेतु), SST (इतिहास, भूगोल, नागरिक शास्त्र, अर्थशास्त्र), कंप्यूटर, खोरठा और संथाली मास्टर गाइड यहाँ से पढ़ें:";
+            const shareText = "🎯 JHTET 2026 परीक्षा तैयारी पोर्टल (संपूर्ण 15 विषय इंडेक्स): 01 नवंबर 2026 वास्तविक प्रश्न-पत्र टेस्ट (Set S/T/U/V), 150-प्रश्नों के सिलेबस आधारित मॉक टेस्ट, संपूर्ण पेडागोजी (English/Hindi/CDP/ज्ञानसेतु), SST (इतिहास, भूगोल, नागरिक शास्त्र, अर्थशास्त्र), कंप्यूटर, खोरठा और संथाली मास्टर गाइड यहाँ से पढ़ें:";
             const shareUrl = window.location.href;
             if (navigator.share) {
                 navigator.share({
