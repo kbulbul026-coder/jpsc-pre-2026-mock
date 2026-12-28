@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>Cashflow India v1.0.3 — खेल-खेल में वित्तीय साक्षरता और आर्थिक आज़ादी</title>
+  <meta name="description" content="Cashflow India v1.0.3 — रोबर्ट कियोसाकी के वित्तीय सिद्धांतों पर आधारित हिंदी-अंग्रेज़ी एंड्रॉइड बोर्ड गेम सिम्युलेटर, इंटरएक्टिव कैशफ्लो कार्ड, E-S-B-I क्वाड्रेंट और रैट रेस से आज़ादी का गाइड।">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Digital Office — Paresh Kumar Hansda">
+  <meta property="og:title" content="Cashflow India v1.0.3 — खेल-खेल में वित्तीय साक्षरता और आर्थिक आज़ादी">
+  <meta property="og:description" content="असली पैसा दाँव पर लगाए बिना आर्थिक आज़ादी का अभ्यास करें — APK डाउनलोड (v1.0.3), इंटरएक्टिव सिम्युलेटर और हिंदी वित्तीय शिक्षा गाइड।">
+  <meta property="og:url" content="https://kbulbul026-coder.github.io/jpsc-pre-2026-mock/cashflow-india.html">
+  <meta property="og:locale" content="hi_IN">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Style: Showroom tokens */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #59595e;
+
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      --primary: #006bd6;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0050a3;
+      --secondary: #bf4800;
+      --secondary-container: #fdf0e6;
+      --tertiary: #1d1d1f;
+      --error: #c41021;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #1d7a34;
+      --positive-container: #e7f6eb;
+      --warning: #9a5b00;
+      --warning-container: #fef5e4;
+      --error-container: #fdebec;
+      --focus: #006bd6;
+
+      /* Data series */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #1d7a34;
+      --data-4: #7a389c;
+      --data-context: #9a9aa0;
+
+      /* Fonts (Devanagari first for Hindi legibility) */
+      --font-headline: 'Noto Sans Devanagari', 'Inter Tight', sans-serif;
+      --font-body: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --headline-tracking: 0;
+      --figure-tracking: -0.02em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --focus-ring: 0 0 0 3px var(--primary-container), 0 0 0 5px var(--focus);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    /* Accessibility focus */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout containers */
+    .container {
+      max-width: 1120px;
+      margin-inline: auto;
+      padding-inline: var(--space-lg);
+    }
+    .container * { min-width: 0; }
+
+    .measure {
+      max-width: 65ch;
+      margin-inline: auto;
+    }
+
+    .band {
+      padding-block: var(--space-2xl);
+      background: var(--background);
+    }
+    .band.alt {
+      background: var(--surface-container-low);
+    }
+    .band.alt .tile {
+      background: var(--background);
+    }
+    .band.alt .tile-soft {
+      background: var(--surface-container-low);
+    }
+
+    /* Top utility strip inside header */
+    .site-header {
+      padding-block: var(--space-md);
+      background: var(--background);
+    }
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* Showroom Headline Stack */
+    .headline-stack {
+      text-align: center;
+      padding-block: var(--space-lg) var(--space-xl);
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .headline-stack h1,
+    .headline-stack h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0 auto;
+      max-width: 24ch;
+    }
+    .headline-stack h1 { font-size: var(--display-size); }
+    .headline-stack h2 { font-size: var(--headline-size); }
+    .headline-stack .lede {
+      color: var(--on-surface-variant);
+      max-width: 56ch;
+      margin: var(--space-md) auto 0;
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      font-weight: 400;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    p { margin: 0 0 var(--space-md); }
+    p:last-child { margin-bottom: 0; }
+
+    /* Buttons (Showroom Pill Actions) */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 0;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding-inline: var(--space-md);
+    }
+    .btn-quiet:hover {
+      background: var(--primary-container);
+    }
+    .link-more {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      padding-inline: var(--space-sm);
+    }
+    .link-more:hover { text-decoration: underline; }
+    .link-more::after { content: " \203A"; margin-inline-start: 4px; }
+
+    /* Tiles (Borderless 20px) */
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: 0;
+    }
+    .tile-interactive {
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .tile-interactive:hover {
+      box-shadow: var(--tile-shadow-hover);
+      transform: translateY(-2px);
+    }
+    .tile.figure {
+      text-align: center;
+      padding: var(--space-lg);
+    }
+    .tile.figure .label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+    }
+    .tile.figure .value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .tile.figure .caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .asymmetric-split-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      padding: 0.25rem 0.75rem;
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .chip-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .chip-warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .chip-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .chip-orange {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    /* Download Package Inspector */
+    .release-panel {
+      margin-top: var(--space-xl);
+      max-width: 880px;
+      margin-inline: auto;
+    }
+    .release-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: 4px;
+      border-radius: var(--rounded-full);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: 0.5rem 1.125rem;
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn.active {
+      background: var(--background);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
+    }
+    .band.alt .seg-btn.active {
+      background: var(--surface-container-low);
+    }
+    .code-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      margin-block: var(--space-md);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .status-note {
+      font-size: var(--label-size);
+      color: var(--positive);
+      font-weight: 600;
+      min-height: 1.4em;
+      margin-top: var(--space-xs);
+    }
+    .step-list {
+      margin: var(--space-md) 0 0;
+      padding-inline-start: 1.25rem;
+      color: var(--on-surface);
+    }
+    .step-list li {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Feature icon badge */
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-md);
+    }
+    .icon-badge.orange {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .icon-badge.green {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Tables (Showroom hairline style) */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+    th {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .input-control, .select-control {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      width: 100%;
+    }
+    .select-control { padding-inline-end: 2.25rem; }
+    .range-control {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Interactive Cash Flow Pattern SVG Panel */
+    .svg-stage {
+      width: 100%;
+      min-height: 290px;
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .band:not(.alt) .svg-stage {
+      background: var(--surface-container-low);
+    }
+
+    /* Financial Statement Mini-Ledger */
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .ledger-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .band.alt .ledger-box {
+      background: var(--background);
+    }
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-block: 6px;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.93rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .ledger-row:last-child { border-bottom: 0; }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-block: var(--space-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.escaped {
+      background: var(--positive);
+    }
+
+    /* ESBI Quadrant Grid */
+    .quadrant-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .quad-btn {
+      text-align: left;
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      border: 2px solid transparent;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .quad-btn:hover {
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .quad-btn.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .quad-letter {
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .quad-btn.right-side .quad-letter {
+      color: var(--positive);
+    }
+    .quad-btn.right-side.active {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+
+    /* Chart container */
+    .chart-box {
+      position: relative;
+      min-height: 280px;
+      height: 280px;
+      width: 100%;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Collapsible details */
+    details.inline-note {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .band.alt details.inline-note {
+      background: var(--background);
+    }
+    details.inline-note summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    .section-spacer { margin-top: var(--space-2xl); }
+    .stack-md { display: flex; flex-direction: column; gap: var(--space-md); }
+
+    @media (max-width: 780px) {
+      .asymmetric-split,
+      .asymmetric-split-wide {
+        grid-template-columns: 1fr;
+      }
+      .quadrant-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding-inline: var(--space-md); }
+      .band { padding-block: var(--space-xl); }
+      .tile { padding: var(--space-lg) var(--space-md); }
+      .action-row { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="#top" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Cashflow India · v1.0.3</span>
+      </a>
+      <nav class="nav-links" aria-label="मुख्य अनुभाग">
+        <a href="index.html" class="nav-pill">← मुख्य पोर्टल</a>
+        <a href="#download" class="nav-pill">डाउनलोड</a>
+        <a href="#features" class="nav-pill">विशेषताएँ</a>
+        <a href="#why-needed" class="nav-pill">सिमुलेशन क्यों</a>
+        <a href="#philosophy" class="nav-pill">कियोसाकी दर्शन</a>
+        <a href="#knowledge" class="nav-pill">वित्तीय ज्ञान</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- BAND 1: HERO & DOWNLOAD SECTION -->
+    <section id="download" class="band">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">एंड्रॉइड मोबाइल बोर्ड गेम सिम्युलेटर · संस्करण v1.0.3</span>
+          <h1>असली पैसा दाँव पर लगाए बिना आर्थिक आज़ादी का अभ्यास करें</h1>
+          <p class="lede">
+            <strong>Cashflow India</strong> रोबर्ट कियोसाकी के विश्व-प्रसिद्ध वित्तीय सिद्धांतों पर आधारित एक हिंदी-अंग्रेज़ी मोबाइल बोर्ड गेम है — जहाँ आप झारखंड और भारतीय परिदृश्य के सौदों के ज़रिए संपत्ति बनाना, कर्ज़ समझना और रैट रेस से बाहर निकलना सीखते हैं।
+          </p>
+
+          <div class="action-row">
+            <a href="https://github.com/kbulbul026-coder/cashflow_india/releases/download/v1.0.3/app-release.apk" target="_blank" rel="noopener" class="btn btn-primary" id="btn-apk" onclick="selectDownloadPackage('apk')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>APK डाउनलोड करें (v1.0.3 · 49 MB)</span>
+            </a>
+            <a href="https://github.com/kbulbul026-coder/cashflow_india/archive/refs/tags/v1.0.3.zip" target="_blank" rel="noopener" class="btn btn-secondary" id="btn-zip" onclick="selectDownloadPackage('zip')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 8v13H3V8"/>
+                <path d="M1 3h22v5H1z"/>
+                <path d="M10 12h4"/>
+              </svg>
+              <span>ZIP सोर्स कोड (v1.0.3)</span>
+            </a>
+            <a href="#features" class="link-more">गेम की विशेषताएँ देखें</a>
+          </div>
+        </div>
+
+        <!-- Inline Interactive Release & Download Details -->
+        <div class="tile release-panel" id="release-inspector" aria-live="polite">
+          <div class="release-header">
+            <div>
+              <span class="chip" id="pkg-badge">चयनित पैकेज: Signed Android APK</span>
+              <h3 style="margin-top: var(--space-sm);" id="pkg-title">app-release.apk (49.2 MB)</h3>
+            </div>
+            <div class="segmented" role="group" aria-label="डाउनलोड पैकेज प्रकार चुनें">
+              <button type="button" class="seg-btn active" id="tab-apk" onclick="selectDownloadPackage('apk')">Signed APK (v1.0.3)</button>
+              <button type="button" class="seg-btn" id="tab-zip" onclick="selectDownloadPackage('zip')">ZIP Archive (v1.0.3)</button>
+            </div>
+          </div>
+
+          <p id="pkg-desc">
+            सीधे एंड्रॉइड फ़ोन पर इंस्टॉल करने के लिए तैयार, डिजिटल रूप से हस्ताक्षरित (Signed) APK फ़ाइल। इसमें हिंदी और अंग्रेज़ी दोनों भाषाओं के कार्ड, साउंड इफेक्ट्स और ऑफ़लाइन AI बॉट्स शामिल हैं।
+          </p>
+
+          <div class="code-strip">
+            <span>GitHub रिलीज़: <a href="https://github.com/kbulbul026-coder/cashflow_india/releases/tag/v1.0.3" target="_blank" rel="noopener" style="color: var(--primary); text-decoration: none;"><strong id="repo-path-text">github.com/kbulbul026-coder/cashflow_india/releases/tag/v1.0.3</strong></a></span>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <a id="direct-dl-link" href="https://github.com/kbulbul026-coder/cashflow_india/releases/download/v1.0.3/app-release.apk" target="_blank" rel="noopener" class="btn btn-primary" style="min-height: 40px; padding: 0.4rem 1rem;">सीधे APK डाउनलोड करें</a>
+              <button type="button" class="btn btn-secondary" style="min-height: 40px; padding: 0.4rem 1rem;" onclick="copyRepoPath()">लिंक कॉपी करें</button>
+              <button type="button" class="btn btn-secondary" style="min-height: 40px; padding: 0.4rem 1rem;" onclick="downloadReleaseGuide()">रिलीज़ गाइड (.txt)</button>
+            </div>
+          </div>
+          <div class="status-note" id="download-status-msg"></div>
+
+          <ol class="step-list" id="pkg-steps">
+            <li>ऊपर दिए गए बटन या <a href="https://github.com/kbulbul026-coder/cashflow_india/releases/tag/v1.0.3" target="_blank" rel="noopener" style="color: var(--primary);"><strong>kbulbul026-coder/cashflow_india (v1.0.3)</strong></a> रिलीज़ पेज से <code>app-release.apk</code> डाउनलोड करें।</li>
+            <li>अपने एंड्रॉइड डिवाइस की सेटिंग में जाकर फ़ाइल मैनेजर/ब्राउज़र के लिए "Install unknown apps" की अनुमति दें।</li>
+            <li>APK फ़ाइल पर टैप करके इंस्टॉल करें और बिना इंटरनेट के भी सोलो या पास-एंड-प्ले मोड में खेलना शुरू करें।</li>
+          </ol>
+        </div>
+
+        <!-- 4 Headline Metric Tiles -->
+        <div class="grid-4 section-spacer">
+          <div class="tile figure reveal">
+            <div class="label">वर्तमान रिलीज़</div>
+            <div class="value">v1.0.3</div>
+            <div class="caption">Signed APK व ZIP उपलब्ध</div>
+          </div>
+          <div class="tile figure reveal">
+            <div class="label">खेलने के तरीके</div>
+            <div class="value">1–6</div>
+            <div class="caption">सोलो, AI बॉट व पास-एंड-प्ले</div>
+          </div>
+          <div class="tile figure reveal">
+            <div class="label">भाषा समर्थन</div>
+            <div class="value">2 भाषाएँ</div>
+            <div class="caption">हिंदी व अंग्रेज़ी द्विभाषी</div>
+          </div>
+          <div class="tile figure reveal">
+            <div class="label">बोर्ड चक्र</div>
+            <div class="value">2 ट्रैक</div>
+            <div class="caption">रैट रेस और फास्ट ट्रैक</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 2: GAME FEATURES PROMOTION -->
+    <section id="features" class="band alt">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">गेम की प्रमुख विशेषताएँ</span>
+          <h2>भारतीय परिवारों और सीखने वालों के लिए डिज़ाइन किया गया बोर्ड गेम</h2>
+          <p class="lede">
+            Cashflow India पारंपरिक फाइनेंस बोर्ड गेम के हर आवश्यक नियम को सरल मोबाइल इंटरफ़ेस, स्थानीय भारतीय संदर्भों और लाइव अकाउंटिंग के साथ जोड़ता है।
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="tile tile-interactive reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>सोलो मोड (1 खिलाड़ी)</h3>
+            <p>अकेले अपने समय के अनुसार खेलें, अलग-अलग पेशों की रणनीति आज़माएँ और रैट रेस से बाहर निकलने के तेज़ रास्ते खोजें।</p>
+          </article>
+
+          <article class="tile tile-interactive reveal">
+            <div class="icon-badge green" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>पास एंड प्ले (2–6 खिलाड़ी)</h3>
+            <p>एक ही फ़ोन पर परिवार और दोस्तों के साथ बारी-बारी से खेलें। गेम नाइट को मनोरंजन के साथ वित्तीय चर्चा का मंच बनाएँ।</p>
+          </article>
+
+          <article class="tile tile-interactive reveal">
+            <div class="icon-badge orange" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+            </div>
+            <h3>AI बॉट प्रतिद्वंद्वी</h3>
+            <p>सोलो या कम खिलाड़ियों के साथ खेलते समय बुद्धिमान AI बॉट्स को शामिल करें, जो सौदे खरीदते हैं और बाज़ार की चालें चलते हैं।</p>
+          </article>
+
+          <article class="tile tile-interactive reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            </div>
+            <h3>हिंदी व अंग्रेज़ी समर्थन</h3>
+            <p>द्विभाषी इंटरफ़ेस के साथ हर कार्ड, नियम और स्टेटमेंट को हिंदी या अंग्रेज़ी में पढ़ें, ताकि परिवार का हर सदस्य आसानी से समझ सके।</p>
+          </article>
+
+          <article class="tile tile-interactive reveal">
+            <div class="icon-badge orange" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h3>झारखंड व भारतीय संदर्भ कार्ड</h3>
+            <p>रांची, जमशेदपुर, धनबाद और भारतीय बाज़ार के वास्तविक उदाहरण — किराए के फ्लैट, स्थानीय व्यवसाय, म्यूचुअल फंड और भारतीय डूडैड्स।</p>
+          </article>
+
+          <article class="tile tile-interactive reveal">
+            <div class="icon-badge green" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <h3>कम खर्च व उच्च वेतन पेशे</h3>
+            <p>कम खर्च वाले पेशों से लेकर उच्च वेतन वाले डॉक्टर या इंजीनियर तक — समझें कि आज़ादी वेतन के आकार से नहीं, खर्च व पैसिव आय के अंतर से मिलती है।</p>
+          </article>
+
+          <article class="tile tile-interactive reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </div>
+            <h3>साउंड इफेक्ट्स</h3>
+            <p>पासे की चाल, पे-चेक मिलने, डील खरीदने और रैट रेस टूटने पर स्पष्ट ऑडियो फ़ीडबैक, जिसे ज़रूरत के अनुसार बंद भी किया जा सकता है।</p>
+          </article>
+
+          <article class="tile tile-interactive reveal">
+            <div class="icon-badge green" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3>लाइव फाइनेंशियल स्टेटमेंट</h3>
+            <p>हर खिलाड़ी का अपना इनकम स्टेटमेंट और बैलेंस शीट। हर सौदे, लोन और डूडैड का तुरंत प्रभाव आँखों के सामने देखें।</p>
+          </article>
+        </div>
+
+        <!-- Interactive Bilingual Card & Audio Preview -->
+        <div class="tile section-spacer">
+          <div class="asymmetric-split">
+            <div>
+              <span class="chip-orange chip">इंटरैक्टिव कार्ड व ऑडियो प्रीव्यू</span>
+              <h3 style="margin-top: var(--space-sm);">देखें कैसे काम करते हैं द्विभाषी भारतीय कार्ड और साउंड इफेक्ट्स</h3>
+              <p>
+                गेम के अंदर आप किसी भी समय भाषा बदल सकते हैं। दाईं ओर दिए गए प्रीव्यू में कार्ड बदलें, भाषा चुनें और गेम के सिंथेसाइज़्ड ऑडियो सिग्नल आज़माएँ।
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+                <div class="segmented" role="group" aria-label="कार्ड भाषा चुनें">
+                  <button type="button" class="seg-btn active" id="lang-hi-btn" onclick="setCardPreviewLang('hi')">हिंदी</button>
+                  <button type="button" class="seg-btn" id="lang-en-btn" onclick="setCardPreviewLang('en')">English</button>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="nextSampleCard()">अगला कार्ड देखें</button>
+                <button type="button" class="btn btn-quiet" onclick="playGameSound('chime')">साउंड टेस्ट करें</button>
+              </div>
+            </div>
+
+            <div class="tile-soft" style="border-radius: var(--rounded-lg); padding: var(--space-lg);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+                <span class="chip" id="preview-card-type">छोटा सौदा · झारखंड संदर्भ</span>
+                <span style="font-size: var(--label-size); color: var(--on-surface-variant);" id="preview-card-index">कार्ड 1 / 3</span>
+              </div>
+              <h3 id="preview-card-title">रांची (लालपुर) में 1BHK किराए का फ्लैट</h3>
+              <p id="preview-card-body" style="color: var(--on-surface-variant);">
+                छात्रों और नौकरीपेशा लोगों की लगातार माँग वाला इलाका। कम डाउन पेमेंट में सकारात्मक मासिक कैशफ्लो का अवसर।
+              </p>
+              <div class="ledger-box" style="margin-top: var(--space-md);">
+                <div class="ledger-row"><span id="lbl-cost">कुल कीमत</span><strong id="val-cost">₹18,00,000</strong></div>
+                <div class="ledger-row"><span id="lbl-down">डाउन पेमेंट</span><strong id="val-down">₹2,50,000</strong></div>
+                <div class="ledger-row"><span id="lbl-cf">मासिक शुद्ध कैशफ्लो</span><strong style="color: var(--positive);" id="val-cf">+₹6,500 / माह</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 3: WHY THIS GAME IS NEEDED IN REAL LIFE -->
+    <section id="why-needed" class="band">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">वास्तविक जीवन में आवश्यकता</span>
+          <h2>स्कूल नौकरी सिखाते हैं — पैसे का प्रबंधन हमें खुद सीखना पड़ता है</h2>
+          <p class="lede">
+            असली ज़िंदगी में वित्तीय गलतियों की कीमत वर्षों की बचत और मानसिक शांति होती है। सिमुलेशन आपको बिना किसी आर्थिक नुकसान के अनुभव कमाने देता है।
+          </p>
+        </div>
+
+        <div class="asymmetric-split">
+          <div class="stack-md">
+            <div class="tile">
+              <h3>असली पैसा जोखिम में डाले बिना "टीचेबल मोमेंट"</h3>
+              <p>
+                किताबें पढ़कर हम नियम याद कर सकते हैं, लेकिन जब हमें अपने ही पैसों से जुड़ा निर्णय तुरंत लेना होता है, तब असली आदतें सामने आती हैं। शैक्षिक अनुसंधान दिखाते हैं कि जब आर्थिक पाठ किसी निर्णय के ठीक उसी पल ("Teachable Moment") में सीखा जाए, तो वह व्यवहार में गहराई से उतरता है।
+              </p>
+              <p>
+                <strong>Cashflow India</strong> में हर पासे के बाद आपको निर्णय लेना होता है: क्या आप इस डील के लिए लोन लेंगे? क्या आपके पास आकस्मिक खर्च (Doodad) या नौकरी छूटने (Downsized) से बचने के लिए नकदी का सुरक्षा कवच है?
+              </p>
+            </div>
+            <div class="tile">
+              <h3>पहचानें अपनी "मनी हैबिट्स" (पैसों की आदतें)</h3>
+              <p>
+                पहली बार खेलते समय अधिकतर लोग ठीक वही गलतियाँ करते हैं जो वे अपने वास्तविक जीवन में करते हैं — कभी लालच में बड़ा कर्ज़ ले लेना, कभी डर के कारण अच्छे अवसर छोड़ देना, या हाथ में नकदी आते ही दिखावे पर खर्च कर देना। गेम इस पैटर्न को बिना किसी असली नुकसान के आईने की तरह दिखा देता है।
+              </p>
+            </div>
+          </div>
+
+          <div class="tile">
+            <h3>असली जीवन बनाम सिमुलेशन में सीख</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>वित्तीय स्थिति</th>
+                    <th>बिना अभ्यास (असली जोखिम)</th>
+                    <th>Cashflow India में सीख</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>इंपल्सिव खर्च (Doodad)</strong></td>
+                    <td>EMI और क्रेडिट कार्ड से वर्षों का बोझ</td>
+                    <td>तुरंत दिखता है कि एक शौक कैसे डाउन पेमेंट बर्बाद करता है</td>
+                  </tr>
+                  <tr>
+                    <td><strong>नौकरी छूटना (Downsized)</strong></td>
+                    <td>बिना बचत के भारी तनाव और कर्ज़</td>
+                    <td>नकदी रिज़र्व (Cash Cushion) रखने का महत्व समझ आता है</td>
+                  </tr>
+                  <tr>
+                    <td><strong>रियल एस्टेट लीवरेज</strong></td>
+                    <td>बिना गणित समझे गलत प्रॉपर्टी खरीदना</td>
+                    <td>Cash-on-Cash Return और सकारात्मक कैशफ्लो का अभ्यास</td>
+                  </tr>
+                  <tr>
+                    <td><strong>पारिवारिक चर्चा</strong></td>
+                    <td>पैसे पर बात करना तनावपूर्ण या टालने वाला विषय</td>
+                    <td>परिवार व बच्चे खेल-खेल में बैलेंस शीट पढ़ना सीखते हैं</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 4: ROBERT KIYOSAKI'S FINANCIAL PHILOSOPHY -->
+    <section id="philosophy" class="band alt">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">रोबर्ट कियोसाकी का वित्तीय दर्शन</span>
+          <h2>"अमीर लोग पैसे के लिए काम नहीं करते — वे ऐसी संपत्तियाँ बनाते हैं जो उनके लिए काम करें"</h2>
+          <p class="lede">
+            <em>रिच डैड पुअर डैड</em> और मूल <em>CASHFLOW 101</em> बोर्ड गेम के वे चार आधारभूत सिद्धांत जिन पर यह पूरा सिमुलेशन खड़ा है।
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="tile reveal">
+            <span class="chip">सिद्धांत 01</span>
+            <h3 style="margin-top: var(--space-sm);">सैलरी का आकार नहीं, कैशफ्लो की दिशा तय करती है अमीरी</h3>
+            <p>
+              ज़्यादातर लोग सोचते हैं कि बड़ी तनख्वाह मिलने से उनकी आर्थिक समस्याएँ हल हो जाएँगी। लेकिन कियोसाकी दिखाते हैं कि वेतन बढ़ने पर लोग अक्सर बड़ा घर, महँगी गाड़ी और ज़्यादा कर्ज़ (Liabilities) ले लेते हैं। परिणाम वही रहता है: महीने के अंत में हाथ खाली। अमीरी इस बात से तय होती है कि आपकी आय का कितना हिस्सा संपत्ति कॉलम में जा रहा है।
+            </p>
+          </article>
+
+          <article class="tile reveal">
+            <span class="chip chip-positive">सिद्धांत 02</span>
+            <h3 style="margin-top: var(--space-sm);">सट्टेबाज़ी के बजाय नियमित मासिक कैशफ्लो को प्राथमिकता</h3>
+            <p>
+              "कम दाम पर खरीदो और महँगे में बेचो" (Buy Low, Sell High) अक्सर बाज़ार की भविष्यवाणी पर आधारित एक जुआ बन जाता है। रिच डैड दर्शन आपको ऐसे निवेश चुनना सिखाता है जो कीमत बढ़ने या घटने के बावजूद हर महीने नियमित <strong>पैसिव इनकम</strong> (किराया, डिविडेंड, बिज़नेस मुनाफ़ा) देते रहें।
+            </p>
+          </article>
+
+          <article class="tile reveal">
+            <span class="chip chip-orange">सिद्धांत 03</span>
+            <h3 style="margin-top: var(--space-sm);">"बचत करने वाले हार जाते हैं" — मुद्रास्फीति और पैसे का वेग</h3>
+            <p>
+              बैंक खाते में निष्क्रिय पड़ी नकदी महँगाई के साथ धीरे-धीरे अपनी कीमत खोती है। अमीर लोग नकदी को रोककर रखने के बजाय उसे <strong>Velocity of Money</strong> में लगाते हैं: एक संपत्ति में निवेश करें, उससे प्राप्त कैशफ्लो से मूल पूँजी निकालें, संपत्ति पर नियंत्रण बनाए रखें और उसी पूँजी से अगली संपत्ति खरीदें।
+            </p>
+          </article>
+
+          <article class="tile reveal">
+            <span class="chip">सिद्धांत 04</span>
+            <h3 style="margin-top: var(--space-sm);">वित्तीय शिक्षा और भावनात्मक बुद्धिमत्ता (Financial &amp; Emotional IQ)</h3>
+            <p>
+              वित्तीय स्वतंत्रता केवल गणित नहीं, मानसिक अनुशासन है। डर और लालच पर नियंत्रण रखना, देरी से संतुष्टि (Delayed Gratification) अपनाना, और कठिन दौर में घबराने के बजाय सही सौदों की पहचान करना — यही गुण लंबी अवधि में संपत्ति निर्माण को संभव बनाते हैं।
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 5: DETAILED FINANCIAL KNOWLEDGE -->
+    <section id="knowledge" class="band">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">संपूर्ण वित्तीय ज्ञान मार्गदर्शिका</span>
+          <h2>वे 6 बुनियादी नियम जो आपकी आर्थिक स्थिति की दिशा बदल देते हैं</h2>
+          <p class="lede">
+            नीचे दिए गए इंटरैक्टिव मॉड्यूल्स के ज़रिए संपत्ति बनाम देनदारी, कैशफ्लो पैटर्न, अच्छा बनाम बुरा कर्ज़, रैट रेस से फास्ट ट्रैक की यात्रा और E/S/B/I क्वाड्रंट को स्वयं परखें।
+          </p>
+        </div>
+
+        <!-- 5A: ASSETS VS LIABILITIES & CASH FLOW PATTERNS -->
+        <div class="tile" id="patterns-module">
+          <div class="asymmetric-split-wide">
+            <div>
+              <span class="chip">1. संपत्ति बनाम देनदारी व कैशफ्लो पैटर्न</span>
+              <h3 style="margin-top: var(--space-sm);">आपका पैसा किस दिशा में बहता है?</h3>
+              <p>
+                <strong>संपत्ति (Asset)</strong> वह हर चीज़ है जो आपकी जेब में पैसा डालती है (किराए का फ्लैट, डिविडेंड शेयर, व्यवसाय)।
+                <strong>देनदारी (Liability)</strong> वह है जो आपकी जेब से पैसा निकालती है (खुद के रहने का होम लोन, कार की EMI, क्रेडिट कार्ड बिल और अनावश्यक डूडैड्स)।
+              </p>
+              <p>
+                तीनों आर्थिक वर्गों का अंतर वेतन से नहीं, बल्कि इस बात से तय होता है कि <em>इनकम स्टेटमेंट</em> और <em>बैलेंस शीट</em> के बीच पैसा किस रास्ते चलता है। नीचे कोई पैटर्न चुनें:
+              </p>
+
+              <div class="segmented" role="group" aria-label="कैशफ्लो पैटर्न चुनें" style="margin-top: var(--space-sm);">
+                <button type="button" class="seg-btn active" id="pat-poor" onclick="setCashFlowPattern('poor')">गरीब वर्ग का पैटर्न</button>
+                <button type="button" class="seg-btn" id="pat-middle" onclick="setCashFlowPattern('middle')">मध्यम वर्ग (रैट रेस)</button>
+                <button type="button" class="seg-btn" id="pat-rich" onclick="setCashFlowPattern('rich')">अमीर वर्ग का पैटर्न</button>
+              </div>
+
+              <div class="ledger-box" style="margin-top: var(--space-md);" id="pattern-explanation">
+                <h3 id="pattern-title" style="font-size: 1.05rem;">गरीब वर्ग का कैशफ्लो पैटर्न</h3>
+                <p id="pattern-desc" style="margin-bottom: var(--space-xs); color: var(--on-surface-variant);">
+                  वेतन (Earned Income) आता है और तुरंत रोज़मर्रा के खर्चों (किराया, भोजन, बिल) में बाहर निकल जाता है। न कोई संपत्ति बनती है, न कोई सुरक्षा बचती है। नौकरी जाने पर पूरा ढाँचा ढह जाता है।
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <div class="svg-stage">
+                <svg id="cashflow-svg" viewBox="0 0 520 310" width="100%" role="img" aria-label="इनकम स्टेटमेंट और बैलेंस शीट कैशफ्लो आरेख">
+                  <defs>
+                    <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+                    </marker>
+                    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--positive)"></path>
+                    </marker>
+                    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)"></path>
+                    </marker>
+                  </defs>
+
+                  <!-- Top Box: Income Statement -->
+                  <rect x="30" y="16" width="460" height="122" rx="14" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="260" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">इनकम स्टेटमेंट (Income Statement)</text>
+                  <line x1="30" y1="48" x2="490" y2="48" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <text x="50" y="72" font-size="13" font-weight="600" fill="var(--primary)">आय (Income)</text>
+                  <text x="50" y="92" font-size="12" fill="var(--on-surface-variant)" id="svg-income-src">नौकरी का वेतन (Earned Income)</text>
+                  <line x1="30" y1="98" x2="490" y2="98" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+                  <text x="50" y="120" font-size="13" font-weight="600" fill="var(--error)">खर्च (Expenses)</text>
+                  <text x="165" y="120" font-size="12" fill="var(--on-surface-variant)" id="svg-expense-src">टैक्स, भोजन, किराया, बिल</text>
+
+                  <!-- Bottom Box: Balance Sheet -->
+                  <rect x="30" y="168" width="460" height="126" rx="14" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="260" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">बैलेंस शीट (Balance Sheet)</text>
+                  <line x1="30" y1="200" x2="490" y2="200" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="260" y1="200" x2="260" y2="294" stroke="var(--outline-variant)" stroke-width="1"/>
+
+                  <text x="145" y="224" text-anchor="middle" font-size="13" font-weight="700" fill="var(--positive)">संपत्तियाँ (Assets)</text>
+                  <text x="145" y="246" text-anchor="middle" font-size="11.5" fill="var(--on-surface-variant)" id="svg-assets-txt">कोई आय देने वाली संपत्ति नहीं</text>
+                  <text x="145" y="266" text-anchor="middle" font-size="11" fill="var(--positive)" id="svg-assets-sub"></text>
+
+                  <text x="375" y="224" text-anchor="middle" font-size="13" font-weight="700" fill="var(--error)">देनदारियाँ (Liabilities)</text>
+                  <text x="375" y="246" text-anchor="middle" font-size="11.5" fill="var(--on-surface-variant)" id="svg-liab-txt">लगभग शून्य / छोटा कर्ज़</text>
+                  <text x="375" y="266" text-anchor="middle" font-size="11" fill="var(--error)" id="svg-liab-sub"></text>
+
+                  <!-- Dynamic Flow Paths -->
+                  <path id="flow-poor" d="M 380 76 C 455 76, 455 120, 395 120" fill="none" stroke="var(--error)" stroke-width="3.5" marker-end="url(#arrow-red)"/>
+                  <path id="flow-middle-1" d="M 390 76 C 470 76, 480 245, 445 245" fill="none" stroke="var(--error)" stroke-width="3.5" marker-end="url(#arrow-red)" opacity="0"/>
+                  <path id="flow-middle-2" d="M 330 232 C 295 232, 295 126, 330 120" fill="none" stroke="var(--error)" stroke-width="3.5" marker-end="url(#arrow-red)" opacity="0"/>
+                  <path id="flow-rich-1" d="M 110 218 C 40 218, 40 76, 75 76" fill="none" stroke="var(--positive)" stroke-width="4" marker-end="url(#arrow-green)" opacity="0"/>
+                  <path id="flow-rich-2" d="M 210 76 C 245 76, 235 118, 215 118" fill="none" stroke="var(--primary)" stroke-width="3" marker-end="url(#arrow-active)" opacity="0"/>
+                  <path id="flow-rich-3" d="M 180 84 C 215 135, 195 190, 175 210" fill="none" stroke="var(--positive)" stroke-width="3" stroke-dasharray="5 4" marker-end="url(#arrow-green)" opacity="0"/>
+                </svg>
+              </div>
+              <p style="font-size: var(--label-size); color: var(--on-surface-variant); margin-top: var(--space-sm);">
+                <strong>आय के 3 प्रकार:</strong> (1) <em>Earned Income</em> — नौकरी/समय के बदले वेतन; (2) <em>Portfolio Income</em> — शेयर खरीद-बिक्री का मुनाफ़ा; (3) <strong>Passive Income</strong> — किराया, डिविडेंड व बिज़नेस से बिना रोज़ काम किए आने वाला कैशफ्लो।
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5B: GOOD DEBT VS BAD DEBT + CHART.JS -->
+        <div class="tile section-spacer" id="debt-module">
+          <div class="asymmetric-split">
+            <div>
+              <span class="chip chip-orange">2. अच्छा कर्ज़ बनाम बुरा कर्ज़</span>
+              <h3 style="margin-top: var(--space-sm);">कर्ज़ दुश्मन है या लीवरेज? कैशफ्लो से परखें</h3>
+              <p>
+                <strong>बुरा कर्ज़ (Bad Debt)</strong> वह है जिसे आप उपभोग की चीज़ों (फोन, छुट्टी, महँगी कार, डूडैड्स) पर खर्च करते हैं और किस्त खुद अपनी सैलरी से चुकाते हैं। <strong>अच्छा कर्ज़ (Good Debt)</strong> वह है जब आप बैंक के पैसे (OPM) से कोई संपत्ति खरीदते हैं और उस संपत्ति से आने वाला किराया या मुनाफ़ा कर्ज़ की किस्त चुकाने के बाद भी आपकी जेब में पैसा छोड़ता है।
+              </p>
+
+              <div class="segmented" role="group" aria-label="कर्ज़ उदाहरण प्रीसेट" style="margin-bottom: var(--space-md);">
+                <button type="button" class="seg-btn active" id="debt-preset-flat" onclick="applyDebtPreset('flat')">किराए का फ्लैट (अच्छा कर्ज़)</button>
+                <button type="button" class="seg-btn" id="debt-preset-car" onclick="applyDebtPreset('car')">लग्ज़री कार EMI (बुरा कर्ज़)</button>
+                <button type="button" class="seg-btn" id="debt-preset-shop" onclick="applyDebtPreset('shop')">किराना/दुकान यूनिट (अच्छा कर्ज़)</button>
+              </div>
+
+              <div class="grid-2" style="gap: var(--space-md);">
+                <div class="field-group">
+                  <label class="field-label" for="debt-income-num">संपत्ति से मासिक आय (₹)</label>
+                  <input type="number" id="debt-income-num" class="input-control" value="22000" min="0" max="200000" step="500" oninput="syncDebtIncomeFromNum(this.value)">
+                  <input type="range" id="debt-income-slider" class="range-control" value="22000" min="0" max="100000" step="500" oninput="syncDebtIncomeFromSlider(this.value)" aria-label="संपत्ति से मासिक आय स्लाइडर">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="debt-emi-num">मासिक EMI + रखरखाव खर्च (₹)</label>
+                  <input type="number" id="debt-emi-num" class="input-control" value="14500" min="0" max="200000" step="500" oninput="syncDebtEmiFromNum(this.value)">
+                  <input type="range" id="debt-emi-slider" class="range-control" value="14500" min="0" max="100000" step="500" oninput="syncDebtEmiFromSlider(this.value)" aria-label="मासिक EMI और खर्च स्लाइडर">
+                </div>
+              </div>
+
+              <div class="ledger-box" style="margin-top: var(--space-md);">
+                <div class="ledger-row">
+                  <span>निर्णय वर्गीकरण</span>
+                  <span class="chip chip-positive" id="debt-verdict-chip">अच्छा कर्ज़ (सकारात्मक कैशफ्लो)</span>
+                </div>
+                <div class="ledger-row">
+                  <span>शुद्ध मासिक कैशफ्लो</span>
+                  <strong id="debt-net-monthly" style="color: var(--positive);">+₹7,500 / माह</strong>
+                </div>
+                <div class="ledger-row">
+                  <span>12 महीनों का कुल प्रभाव</span>
+                  <strong id="debt-net-yearly">+₹90,000</strong>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-size: 1.05rem;">12 महीनों में संचयी नकदी प्रभाव (₹)</h3>
+              <p style="font-size: var(--label-size); color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+                अच्छा कर्ज़ हर महीने आपकी पूँजी बढ़ाता है, जबकि बुरा कर्ज़ हर महीने आपकी जेब खाली करता है।
+              </p>
+              <div class="chart-box">
+                <canvas id="debtChart" aria-label="12 महीनों में अच्छा बनाम बुरा कर्ज़ नकदी प्रभाव चार्ट"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5C: RAT RACE VS FAST TRACK + INTERACTIVE FINANCIAL STATEMENT SIMULATOR -->
+        <div class="tile section-spacer" id="simulator-module">
+          <div style="margin-bottom: var(--space-lg);">
+            <span class="chip chip-positive">3. रैट रेस बनाम फास्ट ट्रैक · लाइव सिमुलेटर</span>
+            <h3 style="margin-top: var(--space-sm);">पेशा चुनें, सौदे खरीदें और देखें कि आप रैट रेस से कैसे बाहर निकलते हैं</h3>
+            <p style="color: var(--on-surface-variant);">
+              रोबर्ट कियोसाकी के खेल में दो चक्र होते हैं: <strong>रैट रेस</strong> (आंतरिक चक्र — वेतन, बिल, टैक्स, छोटे-बड़े सौदे और डूडैड) और <strong>फास्ट ट्रैक</strong> (बाहरी चक्र — जहाँ बड़े व्यवसाय और सपने खरीदे जाते हैं)। बाहर निकलने का एक ही सूत्र है: <strong>पैसिव इनकम &gt; कुल मासिक खर्च</strong>।
+            </p>
+          </div>
+
+          <div class="asymmetric-split">
+            <!-- Controls & Profession -->
+            <div class="stack-md">
+              <div class="field-group">
+                <label class="field-label" for="prof-select">अपना शुरुआती पेशा चुनें (कम खर्च बनाम उच्च वेतन)</label>
+                <select id="prof-select" class="select-control" onchange="selectProfession(this.value)">
+                  <option value="clerk">कार्यालय सहायक / क्लर्क (कम खर्च — वेतन ₹28,000, खर्च ₹18,000)</option>
+                  <option value="engineer">सॉफ़्टवेयर इंजीनियर (मध्यम — वेतन ₹85,000, खर्च ₹56,000)</option>
+                  <option value="doctor">वरिष्ठ डॉक्टर (उच्च वेतन — वेतन ₹1,60,000, खर्च ₹1,22,000)</option>
+                </select>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+                <button type="button" class="btn btn-primary" onclick="simAction('small')">+ छोटा सौदा (₹25,000 → +₹4,500/माह)</button>
+                <button type="button" class="btn btn-secondary" onclick="simAction('big')">+ बड़ा सौदा (₹1,20,000 → +₹18,000/माह)</button>
+                <button type="button" class="btn btn-secondary" onclick="simAction('doodad')">- डूडैड कार्ड (-₹20,000 नकदी व +₹2,500 खर्च)</button>
+                <button type="button" class="btn btn-quiet" onclick="simAction('payday')">पे-डे (Paycheck) प्राप्त करें</button>
+                <button type="button" class="btn btn-quiet" onclick="resetSimulator()">पेशे को रीसेट करें</button>
+              </div>
+              <div class="status-note" id="sim-action-msg"></div>
+
+              <!-- Escape Progress -->
+              <div class="ledger-box">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+                  <strong>रैट रेस से बाहर निकलने की प्रगति (पैसिव आय ÷ कुल खर्च)</strong>
+                  <span id="sim-progress-pct" style="font-weight: 700;">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="sim-progress-bar"></div>
+                </div>
+                <p id="sim-escape-banner" style="font-size: var(--label-size); color: var(--on-surface-variant); margin: 0;">
+                  बाहर निकलने के लिए आपको कुल मासिक खर्च से अधिक पैसिव इनकम बनानी होगी।
+                </p>
+              </div>
+            </div>
+
+            <!-- Live Financial Statement -->
+            <div class="ledger-grid">
+              <div class="ledger-box">
+                <h3 style="font-size: 1rem; margin-bottom: var(--space-xs);">इनकम स्टेटमेंट (मासिक)</h3>
+                <div class="ledger-row"><span>सक्रिय वेतन (Salary)</span><strong id="st-salary">₹28,000</strong></div>
+                <div class="ledger-row"><span>पैसिव इनकम (Passive)</span><strong id="st-passive" style="color: var(--positive);">₹0</strong></div>
+                <div class="ledger-row"><span>कुल आय (Total Income)</span><strong id="st-total-inc">₹28,000</strong></div>
+                <div class="ledger-row"><span>कुल खर्च (Total Expenses)</span><strong id="st-expenses" style="color: var(--error);">₹18,000</strong></div>
+                <div class="ledger-row" style="padding-top: 10px;"><span><strong>मासिक कैशफ्लो (Payday)</strong></span><strong id="st-cashflow" style="color: var(--primary);">₹10,000</strong></div>
+              </div>
+
+              <div class="ledger-box">
+                <h3 style="font-size: 1rem; margin-bottom: var(--space-xs);">बैलेंस शीट व स्थिति</h3>
+                <div class="ledger-row"><span>हाथ में नकदी (Cash)</span><strong id="st-cash">₹45,000</strong></div>
+                <div class="ledger-row"><span>खरीदी गई संपत्तियाँ</span><strong id="st-assets-count">0 सौदे</strong></div>
+                <div class="ledger-row"><span>डूडैड/जीवनशैली झटके</span><strong id="st-doodads-count">0 बार</strong></div>
+                <div class="ledger-row"><span>वर्तमान ट्रैक</span><strong id="st-track">रैट रेस</strong></div>
+                <div class="ledger-row" style="padding-top: 10px;"><span><strong>फास्ट ट्रैक आय (100x)</strong></span><strong id="st-fasttrack">लॉक</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top: var(--space-xl);">
+            <table>
+              <thead>
+                <tr>
+                  <th>तुलना का बिंदु</th>
+                  <th>रैट रेस (आंतरिक चक्र)</th>
+                  <th>फास्ट ट्रैक (बाहरी चक्र)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>मुख्य उद्देश्य</strong></td>
+                  <td>पैसिव इनकम को कुल मासिक खर्चों से ऊपर ले जाना</td>
+                  <td>अपना चुना हुआ <em>Dream</em> खरीदना या बड़ा मासिक बिज़नेस कैशफ्लो जोड़ना</td>
+                </tr>
+                <tr>
+                  <td><strong>शुरुआती नियम व पासा</strong></td>
+                  <td>1 पासा (Charity पर 10% दान देने से 3 टर्न तक 2 पासे)</td>
+                  <td>2 पासे; शुरुआती CASHFLOW Day आय = रैट रेस पैसिव आय × 100</td>
+                </tr>
+                <tr>
+                  <td><strong>प्रमुख जोखिम</strong></td>
+                  <td>Doodads (फिज़ूलखर्ची), Downsized (नौकरी छूटना), Baby (खर्च बढ़ना)</td>
+                  <td>Tax Audit (आधी नकदी), Lawsuit (आधी नकदी), Divorce (पूरी नकदी समाप्त)</td>
+                </tr>
+                <tr>
+                  <td><strong>जीत की रणनीति</strong></td>
+                  <td>कम खर्च में सकारात्मक कैशफ्लो वाले छोटे/बड़े सौदे जोड़ें</td>
+                  <td>नकदी को बैंक में न रखकर तुरंत सुरक्षित व्यवसायों (Businesses) में लगाएँ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5D: CASHFLOW QUADRANT (E / S / B / I) -->
+        <div class="tile section-spacer" id="quadrant-module">
+          <div class="asymmetric-split">
+            <div>
+              <span class="chip">4. कैशफ्लो क्वाड्रंट (CASHFLOW Quadrant — E / S / B / I)</span>
+              <h3 style="margin-top: var(--space-sm);">आप किस क्वाड्रंट से पैसा कमाते हैं? किसी एक को चुनें</h3>
+              <p style="color: var(--on-surface-variant);">
+                कियोसाकी के अनुसार हर व्यक्ति अपनी आय के स्रोत के आधार पर चार में से किसी एक (या अधिक) क्वाड्रंट में आता है। बायाँ पक्ष (E और S) समय के बदले पैसा देता है; दायाँ पक्ष (B और I) सिस्टम और संपत्तियों से आय पैदा करता है।
+              </p>
+
+              <div class="quadrant-grid" style="margin-top: var(--space-md);">
+                <button type="button" class="quad-btn active" id="q-btn-E" onclick="selectQuadrant('E')">
+                  <div class="quad-letter">E</div>
+                  <strong>Employee (कर्मचारी)</strong>
+                  <div style="font-size: var(--label-size); color: var(--on-surface-variant);">बायाँ पक्ष · वेतन व सुरक्षा</div>
+                </button>
+                <button type="button" class="quad-btn right-side" id="q-btn-B" onclick="selectQuadrant('B')">
+                  <div class="quad-letter">B</div>
+                  <strong>Business Owner (व्यवसाय मालिक)</strong>
+                  <div style="font-size: var(--label-size); color: var(--on-surface-variant);">दायाँ पक्ष · सिस्टम व टीम</div>
+                </button>
+                <button type="button" class="quad-btn" id="q-btn-S" onclick="selectQuadrant('S')">
+                  <div class="quad-letter">S</div>
+                  <strong>Self-Employed (स्वरोज़गार)</strong>
+                  <div style="font-size: var(--label-size); color: var(--on-surface-variant);">बायाँ पक्ष · स्वयं का कौशल</div>
+                </button>
+                <button type="button" class="quad-btn right-side" id="q-btn-I" onclick="selectQuadrant('I')">
+                  <div class="quad-letter">I</div>
+                  <strong>Investor (निवेशक)</strong>
+                  <div style="font-size: var(--label-size); color: var(--on-surface-variant);">दायाँ पक्ष · पैसे से पैसा</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="ledger-box" id="quadrant-detail" aria-live="polite">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+                <span class="chip" id="q-side-badge">बायाँ पक्ष · सक्रिय आय</span>
+                <span style="font-size: var(--label-size); color: var(--on-surface-variant);" id="q-tax-note">उच्चतम प्रभावी कर दर</span>
+              </div>
+              <h3 id="q-title">E क्वाड्रंट — कर्मचारी (Employee)</h3>
+              <p id="q-summary">
+                कर्मचारी के लिए सबसे बड़ी प्राथमिकता नौकरी की सुरक्षा और नियमित वेतन होता है। लेकिन यहाँ आय आपके काम करने के घंटों से बंधी होती है — जिस दिन काम या वेतन बंद, उस दिन आय बंद।
+              </p>
+              <div class="ledger-row"><span>आय का स्रोत</span><strong id="q-income">नियोक्ता से मिलने वाला वेतन</strong></div>
+              <div class="ledger-row"><span>काम रोकने पर</span><strong id="q-stop">आय तुरंत रुक जाती है</strong></div>
+              <div class="ledger-row"><span>आय बढ़ाने का तरीका</span><strong id="q-grow">नई नौकरी या प्रमोशन खोजना</strong></div>
+              <div class="ledger-row"><span>अगला व्यावहारिक कदम</span><strong id="q-next">वेतन का हिस्सा संपत्तियों (I) में निवेश करें</strong></div>
+            </div>
+          </div>
+
+          <details class="inline-note">
+            <summary>बायाँ पक्ष (E/S) से दाएँ पक्ष (B/I) में जाने के 5 व्यावहारिक कदम</summary>
+            <ol class="step-list">
+              <li><strong>अपनी आय का ऑडिट करें:</strong> जाँचें कि पिछले महीने की आपकी कमाई का कितना प्रतिशत नौकरी/मेहनत (Earned) से आया और कितना संपत्तियों (Passive) से।</li>
+              <li><strong>अगला लक्ष्य तय करें:</strong> कर्मचारी साइड बिज़नेस या निवेश शुरू कर सकते हैं; स्वरोज़गार वाले अपनी प्रक्रियाएँ लिखकर काम दूसरों को सौंपना (Delegate) सीखें।</li>
+              <li><strong>छोटे कैशफ्लो एसेट से शुरुआत करें:</strong> सीधे बड़ा जोखिम न लें; छोटे लाभदायक सौदों से आत्मविश्वास और समझ बढ़ाएँ।</li>
+              <li><strong>पहले कर्ज़ और टैक्स का ज्ञान लें:</strong> अच्छा कर्ज़ व संपत्ति संरक्षण की कानूनी/कर संरचना समझे बिना बड़ा लीवरेज न लें।</li>
+              <li><strong>आने वाले कैशफ्लो को पुनर्निवेश करें:</strong> पहली संपत्ति से मिलने वाले मुनाफ़े को खर्च न करके अगली संपत्ति खरीदने में लगाएँ।</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 6: CLOSING CTA & SOURCES -->
+    <section class="band alt">
+      <div class="container">
+        <div class="headline-stack" style="padding-block: var(--space-lg);">
+          <span class="eyebrow">आज ही अभ्यास शुरू करें</span>
+          <h2>अपनी वित्तीय कहानी का नियंत्रण अपने हाथ में लें</h2>
+          <p class="lede">
+            Cashflow India v1.0.3 डाउनलोड करें — अकेले या परिवार के साथ खेलें और हर मोड़ पर अपनी बैलेंस शीट को मज़बूत होते देखें।
+          </p>
+          <div class="action-row">
+            <a href="#download" class="btn btn-primary" onclick="selectDownloadPackage('apk')">Signed APK (v1.0.3) सेक्शन पर जाएँ</a>
+            <a href="#download" class="btn btn-secondary" onclick="selectDownloadPackage('zip')">ZIP Archive (v1.0.3) विवरण देखें</a>
+          </div>
+        </div>
+
+        <div class="tile measure" style="margin-top: var(--space-lg); font-size: var(--label-size); color: var(--on-surface-variant);">
+          <p style="margin-bottom: var(--space-xs);"><strong>स्रोत एवं संदर्भ:</strong></p>
+          <p style="margin-bottom: 0;">
+            यह शैक्षिक और प्रचारात्मक पृष्ठ <strong>Cashflow India (v1.0.3, रिपॉज़िटरी: <a href="https://github.com/kbulbul026-coder/cashflow_india" target="_blank" rel="noopener" style="color: var(--primary);">github.com/kbulbul026-coder/cashflow_india</a>)</strong>, रोबर्ट कियोसाकी के <em>Rich Dad Poor Dad</em> व <em>CASHFLOW Quadrant</em> ढाँचे, तथा <em>CASHFLOW 101</em> बोर्ड गेम के नियमों व रणनीतिक सिद्धांतों पर आधारित है। यह सामग्री केवल वित्तीय साक्षरता व शैक्षिक अभ्यास के लिए है, इसे व्यक्तिगत निवेश या कर सलाह के रूप में न लें।
+          </p>
+          <p style="margin-top: var(--space-sm); margin-bottom: 0;">
+            <a href="index.html" style="color: var(--primary); font-weight: 600;">मुख्य पोर्टल (Digital Office)</a> ·
+            <a href="financial_education_hindi.html" style="color: var(--primary);">वित्तीय साक्षरता महाग्रंथ</a> ·
+            <a href="https://github.com/kbulbul026-coder/cashflow_india/releases/tag/v1.0.3" target="_blank" rel="noopener" style="color: var(--primary);">GitHub Release v1.0.3</a> ·
+            <a href="about.html" style="color: var(--primary);">हमारे बारे में</a> ·
+            <a href="privacy-policy.html" style="color: var(--primary);">गोपनीयता नीति</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* Safe State Management & App State */
+    const APP_STATE = {
+      pkg: 'apk',
+      cardLang: 'hi',
+      cardIndex: 0,
+      pattern: 'poor',
+      debtIncome: 22000,
+      debtEmi: 14500,
+      prof: 'clerk',
+      sim: {
+        passive: 0,
+        cash: 45000,
+        extraExpense: 0,
+        assets: 0,
+        doodads: 0
+      },
+      quadrant: 'E'
+    };
+
+    const PROFESSIONS = {
+      clerk: {
+        name: `कार्यालय सहायक / क्लर्क`,
+        salary: 28000,
+        baseExpense: 18000,
+        startCash: 45000
+      },
+      engineer: {
+        name: `सॉफ़्टवेयर इंजीनियर`,
+        salary: 85000,
+        baseExpense: 56000,
+        startCash: 75000
+      },
+      doctor: {
+        name: `वरिष्ठ डॉक्टर`,
+        salary: 160000,
+        baseExpense: 122000,
+        startCash: 110000
+      }
+    };
+
+    const SAMPLE_CARDS = [
+      {
+        typeHi: `छोटा सौदा · झारखंड संदर्भ`,
+        typeEn: `Small Deal · Jharkhand Context`,
+        titleHi: `रांची (लालपुर) में 1BHK किराए का फ्लैट`,
+        titleEn: `1BHK Rental Flat in Lalpur, Ranchi`,
+        bodyHi: `छात्रों और नौकरीपेशा लोगों की लगातार माँग वाला इलाका। कम डाउन पेमेंट में सकारात्मक मासिक कैशफ्लो का अवसर।`,
+        bodyEn: `High-demand student and working-professional hub. Low down payment entry with steady positive monthly cash flow.`,
+        cost: `₹18,00,000`,
+        down: `₹2,50,000`,
+        cfHi: `+₹6,500 / माह`,
+        cfEn: `+₹6,500 / month`
+      },
+      {
+        typeHi: `व्यवसाय अवसर · भारतीय संदर्भ`,
+        typeEn: `Business Deal · Indian Context`,
+        titleHi: `जमशेदपुर इंडस्ट्रियल टिफिन व कैटरिंग यूनिट`,
+        titleEn: `Jamshedpur Industrial Tiffin & Catering Unit`,
+        bodyHi: `स्थानीय फैक्ट्री और कार्यालयों के साथ मासिक अनुबंध। प्रबंधक की नियुक्ति से यह सिस्टम बिना आपकी रोज़ मौजूदगी के चलता है।`,
+        bodyEn: `Monthly corporate contracts with nearby offices. Managed by a supervisor so cash flow continues passively.`,
+        cost: `₹6,50,000`,
+        down: `₹1,50,000`,
+        cfHi: `+₹14,000 / माह`,
+        cfEn: `+₹14,000 / month`
+      },
+      {
+        typeHi: `डूडैड कार्ड · जीवनशैली खर्च`,
+        typeEn: `Doodad Card · Impulse Spending`,
+        titleHi: `फेस्टिव सेल में नया फ्लैगशिप स्मार्टफोन (EMI पर)`,
+        titleEn: `New Flagship Smartphone on Festive EMI`,
+        bodyHi: `दिखावे और तुरंत खुशी के लिए लिया गया खर्च। यह कोई आय नहीं देता, बल्कि हर महीने आपकी जेब से नकदी निकालता है।`,
+        bodyEn: `Impulsive lifestyle expense. Generates zero income while draining cash flow every month.`,
+        cost: `₹95,000`,
+        down: `₹15,000`,
+        cfHi: `-₹4,200 / माह`,
+        cfEn: `-₹4,200 / month`
+      }
+    ];
+
+    const PATTERNS = {
+      poor: {
+        title: `गरीब वर्ग का कैशफ्लो पैटर्न`,
+        desc: `वेतन (Earned Income) आता है और तुरंत रोज़मर्रा के खर्चों (किराया, भोजन, बिल) में बाहर निकल जाता है। न कोई संपत्ति बनती है, न सुरक्षा बचत। नौकरी जाने पर पूरा ढाँचा ढह जाता है।`,
+        incomeSrc: `नौकरी का वेतन (Earned Income)`,
+        expenseSrc: `किराया, भोजन, बिजली, परिवहन`,
+        assetsTxt: `कोई आय देने वाली संपत्ति नहीं`,
+        assetsSub: ``,
+        liabTxt: `लगभग शून्य / छोटा कर्ज़`,
+        liabSub: ``
+      },
+      middle: {
+        title: `मध्यम वर्ग का कैशफ्लो पैटर्न (रैट रेस)`,
+        desc: `अच्छी सैलरी आती है, लेकिन बड़ा हिस्सा होम लोन, कार EMI, क्रेडिट कार्ड और डूडैड्स जैसी देनदारियों में चला जाता है। वेतन बढ़ने के साथ जीवनशैली का खर्च भी बढ़ता रहता है और व्यक्ति रैट रेस में फँसा रहता है।`,
+        incomeSrc: `उच्च वेतन (केवल सक्रिय आय)`,
+        expenseSrc: `टैक्स + देनदारियों की मासिक किस्तें`,
+        assetsTxt: `बहुत कम या निष्क्रिय बचत`,
+        assetsSub: ``,
+        liabTxt: `होम लोन, कार लोन, क्रेडिट कार्ड`,
+        liabSub: `जेब से हर माह पैसा निकालती हैं`
+      },
+      rich: {
+        title: `अमीर वर्ग का कैशफ्लो पैटर्न`,
+        desc: `संपत्ति कॉलम (किराए के घर, व्यवसाय, डिविडेंड शेयर) सीधे इनकम कॉलम में पैसा भेजता है। इसी निष्क्रिय आय से खर्च पूरे होते हैं और बचा हुआ पैसा फिर से नई संपत्तियाँ खरीदने (Velocity of Money) में लगता है।`,
+        incomeSrc: `किराया, डिविडेंड, बिज़नेस प्रॉफिट (Passive)`,
+        expenseSrc: `नियंत्रित खर्च + टैक्स नियोजन`,
+        assetsTxt: `रियल एस्टेट, व्यवसाय, शेयर`,
+        assetsSub: `हर माह जेब में पैसा डालती हैं`,
+        liabTxt: `केवल अच्छा व नियंत्रित लीवरेज`,
+        liabSub: ``
+      }
+    };
+
+    const QUADRANTS = {
+      E: {
+        sideBadge: `बायाँ पक्ष · सक्रिय आय`,
+        taxNote: `उच्चतम प्रभावी कर दर`,
+        title: `E क्वाड्रंट — कर्मचारी (Employee)`,
+        summary: `कर्मचारी के लिए सबसे बड़ी प्राथमिकता नौकरी की सुरक्षा और नियमित वेतन होता है। लेकिन यहाँ आय आपके काम करने के घंटों से बंधी होती है — जिस दिन काम या वेतन बंद, उस दिन आय बंद।`,
+        income: `नियोक्ता से मिलने वाला वेतन`,
+        stop: `आय तुरंत रुक जाती है`,
+        grow: `नई नौकरी, ओवरटाइम या प्रमोशन खोजना`,
+        next: `वेतन का हिस्सा संपत्तियों (I) में निवेश करें`,
+        isRight: false
+      },
+      S: {
+        sideBadge: `बायाँ पक्ष · सक्रिय आय`,
+        taxNote: `स्व-रोज़गार कर व सीमित समय`,
+        title: `S क्वाड्रंट — स्वरोज़गार / विशेषज्ञ (Self-Employed)`,
+        summary: `डॉक्टर, वकील, सलाहकार या छोटे दुकानदार — जो मानते हैं कि "मुझसे बेहतर यह काम कोई नहीं कर सकता।" वे किसी व्यवसाय के मालिक नहीं, बल्कि अपनी ही एक नौकरी के मालिक होते हैं।`,
+        income: `स्वयं के काम या प्रैक्टिस से मिलने वाली फ़ीस`,
+        stop: `काम या दुकान बंद होते ही कमाई बंद`,
+        grow: `अधिक घंटे काम करना या फ़ीस बढ़ाना`,
+        next: `प्रक्रियाएँ बनाएँ और काम टीम को सौंपना (B) सीखें`,
+        isRight: false
+      },
+      B: {
+        sideBadge: `दायाँ पक्ष · सिस्टम से आय`,
+        taxNote: `व्यवसाय व्यय व कॉर्पोरेट कर लाभ`,
+        title: `B क्वाड्रंट — व्यवसाय मालिक (Business Owner)`,
+        summary: `ये लोग ऐसा सिस्टम और कुशल लोगों की टीम बनाते हैं जो उनकी रोज़ाना मौजूदगी के बिना भी मुनाफ़ा कमाती है। वे खुद सारा काम करने के बजाय प्रतिभाशाली लोगों को नेतृत्व देते हैं।`,
+        income: `व्यवसाय सिस्टम या उत्पाद से होने वाला मुनाफ़ा`,
+        stop: `सही सिस्टम होने पर आय जारी रहती है`,
+        grow: `नया सिस्टम, फ्रेंचाइज़ या नया उत्पाद बनाना`,
+        next: `व्यवसाय के मुनाफ़े को आय देने वाली संपत्तियों (I) में लगाएँ`,
+        isRight: true
+      },
+      I: {
+        sideBadge: `दायाँ पक्ष · निष्क्रिय आय`,
+        taxNote: `पूँजीगत लाभ व डेप्रिसिएशन लाभ`,
+        title: `I क्वाड्रंट — निवेशक (Investor)`,
+        summary: `निवेशक के पास सबसे मज़बूत वित्तीय शिक्षा होती है। वे ऐसी संपत्तियाँ खरीदते हैं जो नियमित कैशफ्लो देती हैं और उसी कैशफ्लो को फिर से नई संपत्तियों में लगाते हैं (Velocity of Money)।`,
+        income: `संपत्तियों से मिलने वाला किराया, डिविडेंड व ब्याज`,
+        stop: `नियमित पैसिव इनकम लगातार आती रहती है`,
+        grow: `एक और कैशफ्लो देने वाली संपत्ति खरीदना`,
+        next: `पोर्टफोलियो विविध बनाएँ व संपत्ति सुरक्षा (Asset Protection) करें`,
+        isRight: true
+      }
+    };
+
+    let debtChartInstance = null;
+
+    function getThemeToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function formatINR(num) {
+      const sign = num < 0 ? '-' : '';
+      const abs = Math.abs(Math.round(num));
+      return sign + '₹' + abs.toLocaleString('en-IN');
+    }
+
+    function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          window.notebookAppApi.setAppState(APP_STATE);
+        }
+      } catch (e) {
+        /* Ignore storage errors outside host */
+      }
+    }
+
+    /* 1. Download Package Switcher */
+    function selectDownloadPackage(pkg) {
+      APP_STATE.pkg = pkg;
+      const badge = document.getElementById('pkg-badge');
+      const title = document.getElementById('pkg-title');
+      const desc = document.getElementById('pkg-desc');
+      const steps = document.getElementById('pkg-steps');
+      const tabApk = document.getElementById('tab-apk');
+      const tabZip = document.getElementById('tab-zip');
+      const statusMsg = document.getElementById('download-status-msg');
+
+      if (tabApk && tabZip) {
+        tabApk.classList.toggle('active', pkg === 'apk');
+        tabZip.classList.toggle('active', pkg === 'zip');
+      }
+
+      const dlLink = document.getElementById('direct-dl-link');
+      if (pkg === 'apk') {
+        if (badge) badge.textContent = `चयनित पैकेज: Signed Android APK`;
+        if (title) title.textContent = `app-release.apk (49.2 MB)`;
+        if (desc) desc.textContent = `सीधे एंड्रॉइड फ़ोन पर इंस्टॉल करने के लिए तैयार, डिजिटल रूप से हस्ताक्षरित (Signed) APK फ़ाइल। इसमें हिंदी और अंग्रेज़ी दोनों भाषाओं के कार्ड, साउंड इफेक्ट्स और ऑफ़लाइन AI बॉट्स शामिल हैं।`;
+        if (dlLink) {
+          dlLink.href = `https://github.com/kbulbul026-coder/cashflow_india/releases/download/v1.0.3/app-release.apk`;
+          dlLink.textContent = `सीधे APK डाउनलोड करें`;
+        }
+        if (steps) {
+          steps.innerHTML = `
+            <li>ऊपर दिए गए बटन या <a href="https://github.com/kbulbul026-coder/cashflow_india/releases/tag/v1.0.3" target="_blank" rel="noopener" style="color: var(--primary);"><strong>kbulbul026-coder/cashflow_india (v1.0.3)</strong></a> रिलीज़ पेज से <code>app-release.apk</code> डाउनलोड करें।</li>
+            <li>अपने एंड्रॉइड फ़ोन की सेटिंग में ब्राउज़र या फ़ाइल मैनेजर के लिए "Install unknown apps" चालू करें।</li>
+            <li>APK पर टैप करके इंस्टॉल करें — सोलो, AI बॉट और पास-एंड-प्ले मोड बिना इंटरनेट के भी चलते हैं।</li>
+          `;
+        }
+      } else {
+        if (badge) badge.textContent = `चयनित पैकेज: Source Code ZIP Archive`;
+        if (title) title.textContent = `v1.0.3.zip (Source Archive)`;
+        if (desc) desc.textContent = `डेवलपर्स, छात्रों और योगदानकर्ताओं के लिए संपूर्ण v1.0.3 ZIP आर्काइव। इसमें प्रोजेक्ट का पूरा स्रोत कोड, हिंदी-अंग्रेज़ी कार्ड डेटाबेस, एसेट्स और बिल्ड कॉन्फ़िगरेशन शामिल है।`;
+        if (dlLink) {
+          dlLink.href = `https://github.com/kbulbul026-coder/cashflow_india/archive/refs/tags/v1.0.3.zip`;
+          dlLink.textContent = `सीधे ZIP डाउनलोड करें`;
+        }
+        if (steps) {
+          steps.innerHTML = `
+            <li>ऊपर दिए गए बटन या <a href="https://github.com/kbulbul026-coder/cashflow_india/releases/tag/v1.0.3" target="_blank" rel="noopener" style="color: var(--primary);"><strong>kbulbul026-coder/cashflow_india (v1.0.3)</strong></a> टैग से <code>v1.0.3.zip</code> डाउनलोड करें।</li>
+            <li>ZIP फ़ाइल को अनज़िप करें और अपनी Flutter / डेवलपमेंट निर्देशिका में खोलें।</li>
+            <li><code>flutter pub get</code> तथा <code>flutter build apk --release</code> चलाकर स्वयं का कस्टम बिल्ड तैयार करें या कोड का अध्ययन करें।</li>
+          `;
+        }
+      }
+
+      if (statusMsg) statusMsg.textContent = ``;
+      persistState();
+    }
+
+    function copyRepoPath() {
+      const textEl = document.getElementById('repo-path-text');
+      const statusMsg = document.getElementById('download-status-msg');
+      const rawPath = textEl ? textEl.textContent.trim() : `github.com/kbulbul026-coder/cashflow_india/releases/tag/v1.0.3`;
+      const pathStr = rawPath.startsWith('http') ? rawPath : 'https://' + rawPath;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pathStr).then(function() {
+          if (statusMsg) statusMsg.textContent = `रिपॉज़िटरी पथ क्लिपबोर्ड में कॉपी हो गया: ` + pathStr;
+        }).catch(function() {
+          if (statusMsg) statusMsg.textContent = `रिपॉज़िटरी पथ: ` + pathStr;
+        });
+      } else if (statusMsg) {
+        statusMsg.textContent = `रिपॉज़िटरी पथ: ` + pathStr;
+      }
+    }
+
+    function downloadReleaseGuide() {
+      const statusMsg = document.getElementById('download-status-msg');
+      const pkgLabel = APP_STATE.pkg === 'apk' ? `app-release.apk (https://github.com/kbulbul026-coder/cashflow_india/releases/download/v1.0.3/app-release.apk)` : `v1.0.3.zip (https://github.com/kbulbul026-coder/cashflow_india/archive/refs/tags/v1.0.3.zip)`;
+      const guideText = [
+        `Cashflow India Mobile Game - Release Guide (v1.0.3)`,
+        `===================================================`,
+        `GitHub Repository: github.com/kbulbul026-coder/cashflow_india`,
+        `Release Tag: v1.0.3`,
+        `Selected Package: ` + pkgLabel,
+        ``,
+        `मुख्य विशेषताएँ (Features):`,
+        `- Solo (1 खिलाड़ी) एवं Pass & Play (2-6 खिलाड़ी)`,
+        `- स्मार्ट AI बॉट प्रतिद्वंद्वी`,
+        `- हिंदी व अंग्रेज़ी द्विभाषी समर्थन`,
+        `- झारखंड व भारतीय संदर्भ वाले कार्ड`,
+        `- कम खर्च व उच्च वेतन वाले पेशे`,
+        `- साउंड इफेक्ट्स और लाइव फाइनेंशियल स्टेटमेंट`,
+        ``,
+        `APK इंस्टॉलेशन (Android):`,
+        `1. github.com/kbulbul026-coder/cashflow_india के Releases -> v1.0.3 पर जाएँ।`,
+        `2. Signed APK या ZIP Archive डाउनलोड करें।`,
+        `3. Android पर Unknown Apps अनुमति देकर इंस्टॉल करें।`
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: guideText,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'cashflow-india-v1.0.3-guide.txt'
+        });
+        if (statusMsg) statusMsg.textContent = `cashflow-india-v1.0.3-guide.txt डाउनलोड शुरू हो गया है।`;
+      } else {
+        try {
+          const blob = new Blob([guideText], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'cashflow-india-v1.0.3-guide.txt';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          if (statusMsg) statusMsg.textContent = `रिलीज़ गाइड (.txt) सेव की गई।`;
+        } catch (err) {
+          if (statusMsg) statusMsg.textContent = `रिपॉज़िटरी: github.com/kbulbul026-coder/cashflow_india (v1.0.3)`;
+        }
+      }
+    }
+
+    /* 2. Bilingual Card & Sound Preview */
+    function setCardPreviewLang(lang) {
+      APP_STATE.cardLang = lang;
+      renderCardPreview();
+      persistState();
+    }
+
+    function nextSampleCard() {
+      APP_STATE.cardIndex = (APP_STATE.cardIndex + 1) % SAMPLE_CARDS.length;
+      renderCardPreview();
+      playGameSound('flip');
+      persistState();
+    }
+
+    function renderCardPreview() {
+      const card = SAMPLE_CARDS[APP_STATE.cardIndex] || SAMPLE_CARDS[0];
+      const isHi = APP_STATE.cardLang === 'hi';
+
+      const btnHi = document.getElementById('lang-hi-btn');
+      const btnEn = document.getElementById('lang-en-btn');
+      if (btnHi && btnEn) {
+        btnHi.classList.toggle('active', isHi);
+        btnEn.classList.toggle('active', !isHi);
+      }
+
+      const typeEl = document.getElementById('preview-card-type');
+      const idxEl = document.getElementById('preview-card-index');
+      const titleEl = document.getElementById('preview-card-title');
+      const bodyEl = document.getElementById('preview-card-body');
+      const lblCost = document.getElementById('lbl-cost');
+      const lblDown = document.getElementById('lbl-down');
+      const lblCf = document.getElementById('lbl-cf');
+      const valCost = document.getElementById('val-cost');
+      const valDown = document.getElementById('val-down');
+      const valCf = document.getElementById('val-cf');
+
+      if (typeEl) typeEl.textContent = isHi ? card.typeHi : card.typeEn;
+      if (idxEl) idxEl.textContent = (isHi ? `कार्ड ` : `Card `) + (APP_STATE.cardIndex + 1) + ` / ` + SAMPLE_CARDS.length;
+      if (titleEl) titleEl.textContent = isHi ? card.titleHi : card.titleEn;
+      if (bodyEl) bodyEl.textContent = isHi ? card.bodyHi : card.bodyEn;
+      if (lblCost) lblCost.textContent = isHi ? `कुल कीमत` : `Total Price`;
+      if (lblDown) lblDown.textContent = isHi ? `डाउन पेमेंट` : `Down Payment`;
+      if (lblCf) lblCf.textContent = isHi ? `मासिक शुद्ध कैशफ्लो` : `Monthly Net Cash Flow`;
+      if (valCost) valCost.textContent = card.cost;
+      if (valDown) valDown.textContent = card.down;
+      if (valCf) {
+        valCf.textContent = isHi ? card.cfHi : card.cfEn;
+        valCf.style.color = card.cfHi.startsWith('-') ? getThemeToken('--error') : getThemeToken('--positive');
+      }
+    }
+
+    function playGameSound(kind) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const freqs = kind === 'flip' ? [380, 520] : [523.25, 659.25, 783.99];
+        freqs.forEach(function(freq, idx) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.08, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.16);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.18);
+        });
+      } catch (e) {
+        /* Audio blocked or unavailable */
+      }
+    }
+
+    /* 5A. Cash Flow Pattern Visualizer */
+    function setCashFlowPattern(key) {
+      APP_STATE.pattern = key;
+      const p = PATTERNS[key] || PATTERNS.poor;
+
+      ['poor', 'middle', 'rich'].forEach(function(k) {
+        const btn = document.getElementById('pat-' + k);
+        if (btn) btn.classList.toggle('active', k === key);
+      });
+
+      const titleEl = document.getElementById('pattern-title');
+      const descEl = document.getElementById('pattern-desc');
+      const incEl = document.getElementById('svg-income-src');
+      const expEl = document.getElementById('svg-expense-src');
+      const assEl = document.getElementById('svg-assets-txt');
+      const assSub = document.getElementById('svg-assets-sub');
+      const liabEl = document.getElementById('svg-liab-txt');
+      const liabSub = document.getElementById('svg-liab-sub');
+
+      if (titleEl) titleEl.textContent = p.title;
+      if (descEl) descEl.textContent = p.desc;
+      if (incEl) incEl.textContent = p.incomeSrc;
+      if (expEl) expEl.textContent = p.expenseSrc;
+      if (assEl) assEl.textContent = p.assetsTxt;
+      if (assSub) assSub.textContent = p.assetsSub;
+      if (liabEl) liabEl.textContent = p.liabTxt;
+      if (liabSub) liabSub.textContent = p.liabSub;
+
+      const fPoor = document.getElementById('flow-poor');
+      const fMid1 = document.getElementById('flow-middle-1');
+      const fMid2 = document.getElementById('flow-middle-2');
+      const fRich1 = document.getElementById('flow-rich-1');
+      const fRich2 = document.getElementById('flow-rich-2');
+      const fRich3 = document.getElementById('flow-rich-3');
+
+      if (fPoor) fPoor.setAttribute('opacity', key === 'poor' ? '1' : '0');
+      if (fMid1) fMid1.setAttribute('opacity', key === 'middle' ? '1' : '0');
+      if (fMid2) fMid2.setAttribute('opacity', key === 'middle' ? '1' : '0');
+      if (fRich1) fRich1.setAttribute('opacity', key === 'rich' ? '1' : '0');
+      if (fRich2) fRich2.setAttribute('opacity', key === 'rich' ? '1' : '0');
+      if (fRich3) fRich3.setAttribute('opacity', key === 'rich' ? '1' : '0');
+
+      persistState();
+    }
+
+    /* 5B. Good Debt vs Bad Debt Analyzer & Chart.js */
+    function applyDebtPreset(preset) {
+      const presets = {
+        flat: { inc: 22000, emi: 14500 },
+        car: { inc: 0, emi: 18500 },
+        shop: { inc: 34000, emi: 21000 }
+      };
+      const chosen = presets[preset] || presets.flat;
+      APP_STATE.debtIncome = chosen.inc;
+      APP_STATE.debtEmi = chosen.emi;
+
+      ['flat', 'car', 'shop'].forEach(function(k) {
+        const b = document.getElementById('debt-preset-' + k);
+        if (b) b.classList.toggle('active', k === preset);
+      });
+
+      const incNum = document.getElementById('debt-income-num');
+      const incSld = document.getElementById('debt-income-slider');
+      const emiNum = document.getElementById('debt-emi-num');
+      const emiSld = document.getElementById('debt-emi-slider');
+
+      if (incNum) incNum.value = chosen.inc;
+      if (incSld) incSld.value = Math.min(100000, chosen.inc);
+      if (emiNum) emiNum.value = chosen.emi;
+      if (emiSld) emiSld.value = Math.min(100000, chosen.emi);
+
+      updateDebtAnalysis();
+      persistState();
+    }
+
+    function syncDebtIncomeFromSlider(val) {
+      const numVal = Number(val) || 0;
+      APP_STATE.debtIncome = numVal;
+      const numEl = document.getElementById('debt-income-num');
+      if (numEl) numEl.value = numVal;
+      clearDebtPresetActive();
+      updateDebtAnalysis();
+      persistState();
+    }
+
+    function syncDebtIncomeFromNum(val) {
+      const numVal = Math.max(0, Number(val) || 0);
+      APP_STATE.debtIncome = numVal;
+      const sldEl = document.getElementById('debt-income-slider');
+      if (sldEl) sldEl.value = Math.min(100000, numVal);
+      clearDebtPresetActive();
+      updateDebtAnalysis();
+      persistState();
+    }
+
+    function syncDebtEmiFromSlider(val) {
+      const numVal = Number(val) || 0;
+      APP_STATE.debtEmi = numVal;
+      const numEl = document.getElementById('debt-emi-num');
+      if (numEl) numEl.value = numVal;
+      clearDebtPresetActive();
+      updateDebtAnalysis();
+      persistState();
+    }
+
+    function syncDebtEmiFromNum(val) {
+      const numVal = Math.max(0, Number(val) || 0);
+      APP_STATE.debtEmi = numVal;
+      const sldEl = document.getElementById('debt-emi-slider');
+      if (sldEl) sldEl.value = Math.min(100000, numVal);
+      clearDebtPresetActive();
+      updateDebtAnalysis();
+      persistState();
+    }
+
+    function clearDebtPresetActive() {
+      ['flat', 'car', 'shop'].forEach(function(k) {
+        const b = document.getElementById('debt-preset-' + k);
+        if (b) b.classList.remove('active');
+      });
+    }
+
+    function updateDebtAnalysis() {
+      const net = APP_STATE.debtIncome - APP_STATE.debtEmi;
+      const yearly = net * 12;
+
+      const chip = document.getElementById('debt-verdict-chip');
+      const netMoEl = document.getElementById('debt-net-monthly');
+      const netYrEl = document.getElementById('debt-net-yearly');
+
+      const posColor = getThemeToken('--positive');
+      const errColor = getThemeToken('--error');
+      const warnColor = getThemeToken('--warning');
+
+      if (chip) {
+        chip.className = 'chip ' + (net > 0 ? 'chip-positive' : (net === 0 ? 'chip-warning' : 'chip-error'));
+        chip.textContent = net > 0
+          ? `अच्छा कर्ज़ (सकारात्मक कैशफ्लो)`
+          : (net === 0 ? `ब्रेक-ईवन (शून्य शुद्ध लाभ)` : `बुरा कर्ज़ (जेब से पैसा निकलता है)`);
+      }
+
+      const prefix = net > 0 ? '+' : '';
+      if (netMoEl) {
+        netMoEl.textContent = prefix + formatINR(net) + ` / माह`;
+        netMoEl.style.color = net > 0 ? posColor : (net === 0 ? warnColor : errColor);
+      }
+      if (netYrEl) {
+        netYrEl.textContent = prefix + formatINR(yearly);
+        netYrEl.style.color = net > 0 ? posColor : (net === 0 ? warnColor : errColor);
+      }
+
+      renderDebtChart(net);
+    }
+
+    function renderDebtChart(monthlyNet) {
+      const canvas = document.getElementById('debtChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const labels = [];
+      const values = [];
+      for (let m = 1; m <= 12; m++) {
+        labels.push(`माह ` + m);
+        values.push(monthlyNet * m);
+      }
+
+      const seriesColor = monthlyNet >= 0 ? getThemeToken('--data-3') : getThemeToken('--error');
+      const gridColor = getThemeToken('--outline-variant');
+      const textColor = getThemeToken('--on-surface-variant');
+
+      if (debtChartInstance) {
+        debtChartInstance.data.datasets[0].data = values;
+        debtChartInstance.data.datasets[0].backgroundColor = seriesColor;
+        debtChartInstance.data.datasets[0].borderColor = seriesColor;
+        debtChartInstance.update();
+        return;
+      }
+
+      debtChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: `संचयी शुद्ध नकदी (₹)`,
+            data: values,
+            backgroundColor: seriesColor,
+            borderColor: seriesColor,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return `संचयी प्रभाव: ` + formatINR(ctx.parsed.y);
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: textColor, font: { size: 11 } }
+            },
+            y: {
+              grid: { color: gridColor },
+              ticks: {
+                color: textColor,
+                font: { size: 11 },
+                callback: function(v) { return formatINR(v); }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* 5C. Rat Race vs Fast Track Live Simulator */
+    function selectProfession(profKey) {
+      const p = PROFESSIONS[profKey] || PROFESSIONS.clerk;
+      APP_STATE.prof = profKey;
+      APP_STATE.sim = {
+        passive: 0,
+        cash: p.startCash,
+        extraExpense: 0,
+        assets: 0,
+        doodads: 0
+      };
+      const msg = document.getElementById('sim-action-msg');
+      if (msg) msg.textContent = p.name + ` चुना गया। अब सौदे जोड़कर देखें कि रैट रेस से बाहर निकलने में कितना समय लगता है।`;
+      renderSimulator();
+      persistState();
+    }
+
+    function resetSimulator() {
+      selectProfession(APP_STATE.prof);
+    }
+
+    function simAction(type) {
+      const p = PROFESSIONS[APP_STATE.prof] || PROFESSIONS.clerk;
+      const totalExp = p.baseExpense + APP_STATE.sim.extraExpense;
+      const totalInc = p.salary + APP_STATE.sim.passive;
+      const payday = totalInc - totalExp;
+      const msg = document.getElementById('sim-action-msg');
+
+      if (type === 'small') {
+        if (APP_STATE.sim.cash < 25000) {
+          if (msg) msg.textContent = `पर्याप्त नकदी (₹25,000) नहीं है! पहले "पे-डे प्राप्त करें" पर क्लिक करें।`;
+          return;
+        }
+        APP_STATE.sim.cash -= 25000;
+        APP_STATE.sim.passive += 4500;
+        APP_STATE.sim.assets += 1;
+        if (msg) msg.textContent = `छोटा सौदा खरीदा गया: ₹25,000 निवेश से +₹4,500 मासिक पैसिव इनकम जुड़ी।`;
+        playGameSound('chime');
+      } else if (type === 'big') {
+        if (APP_STATE.sim.cash < 120000) {
+          if (msg) msg.textContent = `बड़े सौदे के लिए ₹1,20,000 नकदी चाहिए। पे-डे लेकर पूँजी इकट्ठा करें!`;
+          return;
+        }
+        APP_STATE.sim.cash -= 120000;
+        APP_STATE.sim.passive += 18000;
+        APP_STATE.sim.assets += 1;
+        if (msg) msg.textContent = `बड़ा सौदा खरीदा गया: +₹18,000 मासिक पैसिव इनकम जुड़ी!`;
+        playGameSound('chime');
+      } else if (type === 'doodad') {
+        APP_STATE.sim.cash = Math.max(0, APP_STATE.sim.cash - 20000);
+        APP_STATE.sim.extraExpense += 2500;
+        APP_STATE.sim.doodads += 1;
+        if (msg) msg.textContent = `डूडैड खर्च! नकदी ₹20,000 कम हुई और मासिक खर्च ₹2,500 बढ़ गया (बाहर निकलने का लक्ष्य और कठिन हुआ)।`;
+        playGameSound('flip');
+      } else if (type === 'payday') {
+        APP_STATE.sim.cash += payday;
+        if (msg) msg.textContent = `पे-डे मिला! आपकी हाथ की नकदी में ` + formatINR(payday) + ` जुड़े।`;
+        playGameSound('chime');
+      }
+
+      renderSimulator();
+      persistState();
+    }
+
+    function renderSimulator() {
+      const p = PROFESSIONS[APP_STATE.prof] || PROFESSIONS.clerk;
+      const totalExp = p.baseExpense + APP_STATE.sim.extraExpense;
+      const totalInc = p.salary + APP_STATE.sim.passive;
+      const payday = totalInc - totalExp;
+      const pct = totalExp > 0 ? Math.min(100, Math.round((APP_STATE.sim.passive / totalExp) * 100)) : 0;
+      const escaped = APP_STATE.sim.passive > totalExp;
+
+      const profSel = document.getElementById('prof-select');
+      if (profSel) profSel.value = APP_STATE.prof;
+
+      const setTxt = function(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setTxt('st-salary', formatINR(p.salary));
+      setTxt('st-passive', formatINR(APP_STATE.sim.passive));
+      setTxt('st-total-inc', formatINR(totalInc));
+      setTxt('st-expenses', formatINR(totalExp));
+      setTxt('st-cashflow', formatINR(payday));
+      setTxt('st-cash', formatINR(APP_STATE.sim.cash));
+      setTxt('st-assets-count', APP_STATE.sim.assets + ` सौदे`);
+      setTxt('st-doodads-count', APP_STATE.sim.doodads + ` बार`);
+      setTxt('st-track', escaped ? `फास्ट ट्रैक (आज़ाद!)` : `रैट रेस`);
+      setTxt('st-fasttrack', escaped ? formatINR(APP_STATE.sim.passive * 100) + ` / माह` : `लॉक`);
+      setTxt('sim-progress-pct', pct + `%`);
+
+      const bar = document.getElementById('sim-progress-bar');
+      if (bar) {
+        bar.style.width = pct + `%`;
+        bar.classList.toggle('escaped', escaped);
+      }
+
+      const banner = document.getElementById('sim-escape-banner');
+      if (banner) {
+        if (escaped) {
+          banner.textContent = `बधाई हो! आपकी पैसिव इनकम (${formatINR(APP_STATE.sim.passive)}) आपके कुल खर्चों (${formatINR(totalExp)}) से अधिक हो गई है। आप रैट रेस से निकलकर फास्ट ट्रैक में पहुँच गए हैं!`;
+          banner.style.color = getThemeToken('--positive');
+          banner.style.fontWeight = '600';
+        } else {
+          const remaining = Math.max(0, totalExp - APP_STATE.sim.passive + 1);
+          banner.textContent = `रैट रेस से बाहर निकलने के लिए अभी ${formatINR(remaining)} मासिक पैसिव इनकम और जोड़नी होगी।`;
+          banner.style.color = getThemeToken('--on-surface-variant');
+          banner.style.fontWeight = '400';
+        }
+      }
+    }
+
+    /* 5D. ESBI Quadrant Explorer */
+    function selectQuadrant(q) {
+      APP_STATE.quadrant = q;
+      const info = QUADRANTS[q] || QUADRANTS.E;
+
+      ['E', 'S', 'B', 'I'].forEach(function(k) {
+        const btn = document.getElementById('q-btn-' + k);
+        if (btn) btn.classList.toggle('active', k === q);
+      });
+
+      const badge = document.getElementById('q-side-badge');
+      const taxNote = document.getElementById('q-tax-note');
+      const title = document.getElementById('q-title');
+      const summary = document.getElementById('q-summary');
+      const income = document.getElementById('q-income');
+      const stop = document.getElementById('q-stop');
+      const grow = document.getElementById('q-grow');
+      const next = document.getElementById('q-next');
+
+      if (badge) {
+        badge.className = 'chip ' + (info.isRight ? 'chip-positive' : '');
+        badge.textContent = info.sideBadge;
+      }
+      if (taxNote) taxNote.textContent = info.taxNote;
+      if (title) title.textContent = info.title;
+      if (summary) summary.textContent = info.summary;
+      if (income) income.textContent = info.income;
+      if (stop) stop.textContent = info.stop;
+      if (grow) grow.textContent = info.grow;
+      if (next) next.textContent = info.next;
+
+      persistState();
+    }
+
+    /* Scroll Reveal Observer */
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(function(el) { observer.observe(el); });
+    }
+
+    /* Boot & Restore App State */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.pkg) APP_STATE.pkg = saved.pkg;
+            if (saved.cardLang) APP_STATE.cardLang = saved.cardLang;
+            if (typeof saved.cardIndex === 'number') APP_STATE.cardIndex = saved.cardIndex;
+            if (saved.pattern) APP_STATE.pattern = saved.pattern;
+            if (typeof saved.debtIncome === 'number') APP_STATE.debtIncome = saved.debtIncome;
+            if (typeof saved.debtEmi === 'number') APP_STATE.debtEmi = saved.debtEmi;
+            if (saved.prof && PROFESSIONS[saved.prof]) APP_STATE.prof = saved.prof;
+            if (saved.sim && typeof saved.sim === 'object') APP_STATE.sim = saved.sim;
+            if (saved.quadrant && QUADRANTS[saved.quadrant]) APP_STATE.quadrant = saved.quadrant;
+          }
+        }
+      } catch (e) {
+        /* Fallback to defaults */
+      }
+
+      selectDownloadPackage(APP_STATE.pkg);
+      renderCardPreview();
+      setCashFlowPattern(APP_STATE.pattern);
+
+      const incNum = document.getElementById('debt-income-num');
+      const incSld = document.getElementById('debt-income-slider');
+      const emiNum = document.getElementById('debt-emi-num');
+      const emiSld = document.getElementById('debt-emi-slider');
+      if (incNum) incNum.value = APP_STATE.debtIncome;
+      if (incSld) incSld.value = Math.min(100000, APP_STATE.debtIncome);
+      if (emiNum) emiNum.value = APP_STATE.debtEmi;
+      if (emiSld) emiSld.value = Math.min(100000, APP_STATE.debtEmi);
+      updateDebtAnalysis();
+
+      renderSimulator();
+      selectQuadrant(APP_STATE.quadrant);
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
