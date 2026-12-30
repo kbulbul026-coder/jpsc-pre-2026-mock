@@ -1,0 +1,2960 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="charter">
+  <title>व्यक्तिगत वित्तीय विवरण — रिच डैड / CASHFLOW 101</title>
+  <meta name="description" content="रॉबर्ट कियोसाकी के Rich Dad Poor Dad और CASHFLOW 101 पर आधारित संपादन योग्य व्यक्तिगत वित्तीय विवरण — आय विवरण, बैलेंस शीट, रैट रेस से निकास प्रगति, E-S-B-I क्वाड्रंट ऑडिट और डील एनालाइज़र।">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Digital Office — Paresh Kumar Hansda">
+  <meta property="og:title" content="व्यक्तिगत वित्तीय विवरण — रिच डैड / CASHFLOW 101">
+  <meta property="og:description" content="अपनी मासिक आय, व्यय, संपत्तियों और देयताओं का ऑडिट करें — जानें आप रैट रेस से बाहर निकलने के कितने करीब हैं।">
+  <meta property="og:url" content="https://kbulbul026-coder.github.io/jpsc-pre-2026-mock/cashflow-financial-statement.html">
+  <meta property="og:locale" content="hi_IN">
+  <meta name="twitter:card" content="summary">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Semantic */
+      --positive: #2d5a4a;
+      --positive-bg: #e8f0ec;
+      --warning: #8a6a35;
+      --warning-bg: #f4ecdc;
+      --error-bg: #f7e8e8;
+      --focus: #14213d;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts (Devanagari first, Charter serif/sans fallback for Latin & numerals) */
+      --font-headline: 'Noto Serif Devanagari', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Inter', sans-serif;
+
+      /* Shape (strict 2px Charter corners) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --title-rule: 3px solid var(--outline);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1.025rem, 0.98rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Focus ring (accessibility) */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title Band (Charter Treatment #1) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--title-rule);
+      padding: var(--space-lg) var(--space-lg) var(--space-lg);
+    }
+    .title-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .title-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      margin: 0;
+      color: var(--on-primary);
+    }
+    .title-band .lede {
+      font-size: var(--body-size);
+      color: color-mix(in srgb, var(--on-primary) 80%, var(--primary));
+      margin: var(--space-xs) 0 0 0;
+      max-width: 68ch;
+    }
+    .save-status {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid color-mix(in srgb, var(--outline) 65%, var(--primary));
+      border-radius: var(--rounded);
+      color: color-mix(in srgb, var(--outline) 80%, var(--on-primary));
+      background: color-mix(in srgb, var(--primary) 85%, var(--on-primary));
+      white-space: nowrap;
+    }
+
+    /* Toolbar inside title band */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, var(--primary));
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .field-control {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-control label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: color-mix(in srgb, var(--on-primary) 85%, var(--primary));
+    }
+    .title-band select,
+    .title-band .profile-input {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.65rem;
+      min-height: 40px;
+      font-size: 0.875rem;
+    }
+    .title-band select {
+      padding-right: 1.75rem;
+    }
+
+    /* Buttons (Charter: 2px corners, no shadows) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 40px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 82%, var(--on-surface));
+    }
+    .btn-outline-light {
+      background: transparent;
+      color: var(--on-primary);
+      border-color: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+    }
+    .btn-outline-light:hover {
+      background: color-mix(in srgb, var(--on-primary) 12%, var(--primary));
+    }
+    .btn-accent-light {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--surface-container-low);
+      font-weight: 600;
+    }
+    .btn-accent-light:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-bg);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.8125rem;
+    }
+    .btn-icon {
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0.25rem;
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-icon:hover {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Feedback banner */
+    .inline-notice {
+      display: none;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--secondary);
+      background: var(--positive-bg);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+    }
+    .inline-notice.visible { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+    .inline-notice.is-warning { border-left-color: var(--warning); background: var(--warning-bg); }
+
+    /* 1. Headline KPI Cards (Charter Treatment #3 & #4) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums lining-nums;
+      margin: var(--space-xs) 0 0 0;
+    }
+    .figure-value.is-positive { color: var(--positive); }
+    .figure-value.is-negative { color: var(--error); }
+    .figure-delta {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+    .figure-delta.is-positive { color: var(--secondary); }
+    .figure-delta.is-negative { color: var(--error); }
+
+    /* Section Headings (Charter Treatment #5) */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--primary);
+    }
+    .section-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* 2. Rat Race & Pattern Overview Split Grid (Asymmetry: 7fr / 5fr) */
+    .overview-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .panel-leaf {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .panel-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .panel-title-row h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--primary);
+    }
+
+    /* Stamp tags (Charter: 1px brass outline, squared corners, dark-brass text) */
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      background: transparent;
+      white-space: nowrap;
+    }
+    .stamp-tag.is-green {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--positive-bg);
+    }
+    .stamp-tag.is-navy {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+    .stamp-tag.is-red {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-bg);
+    }
+
+    /* Progress Bar for Rat Race Escape */
+    .escape-meter-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .escape-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .escape-pct {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 18px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.is-escaped {
+      background: var(--primary);
+    }
+    .escape-verdict {
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+    }
+    .escape-verdict.is-escaped {
+      background: var(--positive-bg);
+      border-left-color: var(--secondary);
+    }
+    .fast-track-box {
+      display: none;
+      margin-top: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--primary-container);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+    }
+    .fast-track-box.visible { display: block; }
+    .fast-track-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    /* Cash Flow Pattern SVG Diagnostic */
+    .pattern-svg-wrap {
+      width: 100%;
+      min-height: 170px;
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+    }
+    .pattern-legend {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* 3. ESBI Quadrant Audit Section */
+    .quadrant-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .esbi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      position: relative;
+    }
+    .esbi-cell {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .esbi-cell.is-right-side {
+      border-top-color: var(--secondary);
+      background: color-mix(in srgb, var(--positive-bg) 35%, var(--surface-container-low));
+    }
+    .esbi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .esbi-letter {
+      font-family: 'Libre Caslon Text', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+    .esbi-cell.is-right-side .esbi-letter {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .esbi-amount {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .esbi-desc {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Left vs Right Summary Bar */
+    .lr-bar-track {
+      display: flex;
+      width: 100%;
+      height: 26px;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container);
+    }
+    .lr-bar-left {
+      background: var(--data-1);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: width var(--dur-short) var(--ease-out);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .lr-bar-right {
+      background: var(--data-3);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: width var(--dur-short) var(--ease-out);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    /* 4. Interactive Ledger: Income Statement & Balance Sheet */
+    .ledger-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+    .statement-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .ledger-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .ledger-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    table.ledger-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-align: left;
+      padding: 0.55rem 0.5rem;
+      border-bottom: 1px solid var(--outline);
+    }
+    table.ledger-table thead th.num-col,
+    table.ledger-table tbody td.num-col,
+    table.ledger-table tfoot td.num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    table.ledger-table tbody tr {
+      border-bottom: var(--hairline);
+    }
+    table.ledger-table tbody tr:hover {
+      background: color-mix(in srgb, var(--surface-container) 45%, transparent);
+    }
+    table.ledger-table tbody td {
+      padding: 0.45rem 0.4rem;
+      vertical-align: middle;
+    }
+    table.ledger-table tfoot td {
+      border-top: var(--brass-rule);
+      padding: 0.65rem 0.5rem;
+      font-weight: 700;
+      background: color-mix(in srgb, var(--surface-container) 40%, var(--surface-container-low));
+    }
+
+    /* Inline inputs inside ledger table */
+    .cell-input {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.35rem 0.45rem;
+      font-size: 0.85rem;
+      min-height: 36px;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .cell-input:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary);
+      outline-offset: 0;
+    }
+    .cell-input.num-input {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      min-width: 96px;
+    }
+    .cell-select {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.35rem 0.4rem;
+      font-size: 0.8rem;
+      min-height: 36px;
+    }
+
+    /* Add row inline form */
+    .add-row-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .form-field label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .form-field input,
+    .form-field select {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.4rem 0.5rem;
+      min-height: 38px;
+      font-size: 0.85rem;
+    }
+
+    /* Income group badge */
+    .type-pill {
+      display: inline-block;
+      padding: 0.1rem 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .type-pill.is-passive {
+      border-color: var(--secondary);
+      background: var(--positive-bg);
+      color: var(--secondary);
+    }
+    .type-pill.is-portfolio {
+      border-color: var(--outline);
+      background: var(--warning-bg);
+      color: var(--tertiary);
+    }
+    .type-pill.is-earned {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--primary);
+    }
+
+    /* Dream Goal Strip */
+    .dream-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded);
+    }
+
+    /* 5. Deal & Good Debt Analyzer */
+    .deal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .deal-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .deal-verdict-box {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* 6. Glossary & Philosophy Footer */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .glossary-item {
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--outline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+    }
+    .glossary-item h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--primary);
+    }
+    .glossary-item p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .source-footer {
+      border-top: var(--brass-rule);
+      padding: var(--space-lg) 0 var(--space-xl);
+      font-size: 0.825rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .source-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .source-footer a:hover {
+      text-decoration: underline;
+    }
+    .source-footer-links {
+      width: 100%;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+    }
+
+    /* Charter Companion Navigation Strip */
+    .top-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+    }
+    .top-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .top-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.38rem 0.78rem;
+      border-radius: var(--rounded);
+      border: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+      color: var(--on-primary);
+      background: color-mix(in srgb, var(--on-primary) 8%, transparent);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .top-nav-link:hover {
+      background: color-mix(in srgb, var(--outline) 28%, transparent);
+      border-color: var(--outline);
+    }
+    .top-nav-link.primary-link {
+      background: var(--outline);
+      color: var(--primary);
+      border-color: var(--outline);
+      font-weight: 700;
+    }
+    .top-nav-link.primary-link:hover {
+      background: color-mix(in srgb, var(--outline) 86%, var(--on-primary));
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .overview-split,
+      .quadrant-layout,
+      .statement-two-col,
+      .deal-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .title-band { padding: var(--space-md); }
+      .esbi-grid { grid-template-columns: minmax(0, 1fr); }
+      .toolbar-group { width: 100%; }
+      .btn, .btn-sm, .btn-icon { min-height: 44px; min-width: 44px; }
+    }
+
+    /* Print Styles */
+    @media print {
+      body { background: var(--surface-container-low); }
+      .no-print, .add-row-form, .btn-icon, .toolbar { display: none !important; }
+      .title-band {
+        background: var(--surface-container-low) !important;
+        color: var(--on-surface) !important;
+        border-bottom: 2px solid var(--on-surface) !important;
+        padding: 0 0 var(--space-md) 0 !important;
+      }
+      .title-band h1, .title-band .lede, .title-kicker {
+        color: var(--on-surface) !important;
+      }
+      .page-grid { padding: var(--space-sm) 0; max-width: 100%; }
+      .figure-card, .panel-leaf, .ledger-card { box-shadow: none; border: 1px solid var(--outline-variant); break-inside: avoid; }
+      .cell-input, .cell-select { border: none; padding: 0; background: transparent; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Navy Title Band -->
+  <header class="title-band">
+    <div class="title-inner">
+      <nav class="top-nav-strip no-print" aria-label="संबद्ध पृष्ठ नेविगेशन">
+        <div class="top-nav-links">
+          <a href="cashflow-india.html" class="top-nav-link primary-link">← Cashflow India (v1.0.3)</a>
+          <a href="index.html" class="top-nav-link">मुख्य पोर्टल (Digital Office)</a>
+          <a href="financial_education_hindi.html" class="top-nav-link">वित्तीय साक्षरता महाग्रंथ</a>
+        </div>
+        <a href="https://github.com/kbulbul026-coder/cashflow_india/releases/download/v1.0.3/app-release.apk" target="_blank" rel="noopener" class="top-nav-link">मोबाइल गेम APK (v1.0.3) ↗</a>
+      </nav>
+      <div class="title-top-row">
+        <div>
+          <p class="title-kicker">रिच डैड / CASHFLOW 101 कार्यपत्रक</p>
+          <h1>व्यक्तिगत वित्तीय विवरण (Personal Financial Statement)</h1>
+          <p class="lede">अपनी आय (Earned, Portfolio, Passive), मासिक व्यय, संपत्तियों और देयताओं का ऑडिट करें — जानें कि आपका नकद प्रवाह किस क्वाड्रंट से आता है और आप रैट रेस से बाहर निकलने के कितने करीब हैं।</p>
+        </div>
+        <div class="save-status no-print" id="save-status" aria-live="polite">
+          <span>तैयार (Ready)</span>
+        </div>
+      </div>
+
+      <div class="toolbar no-print">
+        <div class="toolbar-group">
+          <div class="field-control">
+            <label for="preset-select">उदाहरण प्रोफ़ाइल लोड करें (Preset)</label>
+            <select id="preset-select" onchange="applyPreset(this.value)">
+              <option value="custom">-- वर्तमान प्रविष्टियाँ --</option>
+              <option value="employee">1. नौकरीपेशा — रैट रेस (Employee E)</option>
+              <option value="self_employed">2. स्व-रोज़गार / डॉक्टर (Self-Employed S)</option>
+              <option value="escaped">3. रैट रेस से आज़ाद — फ़ास्ट ट्रैक (B &amp; I)</option>
+              <option value="empty">4. शून्य से शुरू करें (खाली फ़ॉर्म)</option>
+            </select>
+          </div>
+          <div class="field-control">
+            <label for="currency-select">मुद्रा (Currency)</label>
+            <select id="currency-select" onchange="changeCurrency(this.value)">
+              <option value="INR">₹ भारतीय रुपया (INR)</option>
+              <option value="USD">$ यूएस डॉलर (USD)</option>
+            </select>
+          </div>
+          <div class="field-control">
+            <label for="profession-input">पेशा / प्रोफ़ाइल शीर्षक (Profession)</label>
+            <input type="text" id="profession-input" class="profile-input" oninput="updateProfileField('professionName', this.value)" placeholder="उदा. इंजीनियर / शिक्षक">
+          </div>
+        </div>
+
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-accent-light" onclick="manualSave()">सहेजें (Save)</button>
+          <button type="button" class="btn btn-outline-light" onclick="exportCsv()">CSV डाउनलोड</button>
+          <button type="button" class="btn btn-outline-light" onclick="exportReportText()">रिपोर्ट (.txt)</button>
+          <button type="button" class="btn btn-outline-light" onclick="printStatement()">प्रिंट / PDF</button>
+          <button type="button" class="btn btn-outline-light" id="reset-btn" onclick="handleResetClick(this)">रीसेट करें</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Inline status / feedback banner -->
+    <div id="inline-notice" class="inline-notice no-print" role="status" aria-live="polite">
+      <span id="inline-notice-text"></span>
+      <button type="button" class="btn btn-sm btn-secondary" onclick="hideNotice()">बंद करें</button>
+    </div>
+
+    <!-- Empty State Banner (shown when all numbers are 0) -->
+    <div id="empty-guide" class="escape-verdict" style="display:none;">
+      <strong>खाली वित्तीय विवरण (Empty Statement):</strong> शुरू करने के लिए नीचे आय विवरण (Income Statement) और बैलेंस शीट (Balance Sheet) में अपनी मासिक आय, व्यय, संपत्तियां और देयताएं जोड़ें — या ऊपर <em>"उदाहरण प्रोफ़ाइल लोड करें"</em> से किसी मॉडल प्रोफ़ाइल का अभ्यास करें।
+    </div>
+
+    <!-- Section 1: Headline Output Strip (Lead with the Result) -->
+    <section aria-labelledby="kpi-heading">
+      <div class="section-head">
+        <h2 id="kpi-heading">1. मुख्य वित्तीय सारांश (Key Financial Summary)</h2>
+        <p class="section-sub">प्रत्येक परिवर्तन के साथ सभी आँकड़े स्वतः अपडेट होते हैं</p>
+      </div>
+      <div class="kpi-grid">
+        <article class="figure-card">
+          <div class="figure-label">
+            <span>कुल मासिक आय (Total Income)</span>
+            <span class="stamp-tag is-navy">E + S + B + I</span>
+          </div>
+          <p class="figure-value tabular" id="kpi-total-income">₹0</p>
+          <p class="figure-delta" id="kpi-income-mix">सक्रिय: 0% · निष्क्रिय: 0%</p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-label">
+            <span>कुल निष्क्रिय आय (Passive Income)</span>
+            <span class="stamp-tag is-green">रैट रेस कुंजी</span>
+          </div>
+          <p class="figure-value tabular is-positive" id="kpi-passive-income">₹0</p>
+          <p class="figure-delta is-positive" id="kpi-passive-share">लक्ष्य का 0% पूरा</p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-label">
+            <span>कुल मासिक व्यय (Total Expenses)</span>
+            <span class="stamp-tag">निकास लक्ष्य</span>
+          </div>
+          <p class="figure-value tabular" id="kpi-total-expenses">₹0</p>
+          <p class="figure-delta" id="kpi-expense-ratio">आय का 0% खर्च</p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-label">
+            <span>मासिक नकद प्रवाह (Monthly Cash Flow / Payday)</span>
+            <span class="stamp-tag" id="kpi-payday-badge">Payday</span>
+          </div>
+          <p class="figure-value tabular" id="kpi-cashflow">₹0</p>
+          <p class="figure-delta" id="kpi-networth-sub">निवल मूल्य (Net Worth): ₹0</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Rat Race Escape & Cash Flow Pattern -->
+    <section aria-labelledby="escape-heading">
+      <div class="section-head">
+        <h2 id="escape-heading">2. रैट रेस से निकास प्रगति एवं नकद प्रवाह पैटर्न</h2>
+        <p class="section-sub">नियम: जब निष्क्रिय आय (Passive Income) &gt; कुल व्यय (Total Expenses), तब आप रैट रेस से बाहर निकलते हैं</p>
+      </div>
+
+      <div class="overview-split">
+        <!-- Rat Race Progress Card -->
+        <div class="panel-leaf">
+          <div class="panel-title-row">
+            <h3>रैट रेस निकास मीटर (Rat Race Escape Progress)</h3>
+            <span class="stamp-tag" id="escape-status-tag">प्रगति पर</span>
+          </div>
+
+          <div class="escape-meter-wrap">
+            <div class="escape-stats-row">
+              <div>
+                <span class="escape-pct tabular" id="escape-pct-text">0%</span>
+                <span style="font-size:0.85rem; color:var(--on-surface-variant);"> व्यय निष्क्रिय आय से कवर</span>
+              </div>
+              <div style="font-size:0.85rem; font-weight:600;" class="tabular" id="escape-fraction-text">₹0 / ₹0</div>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="escape-progressbar">
+              <div class="progress-fill" id="escape-progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="escape-verdict" id="escape-verdict-box">
+            अपना डेटा दर्ज करें ताकि रैट रेस से बाहर निकलने का सटीक अंतर देखा जा सके।
+          </div>
+
+          <!-- Fast Track Unlocked View -->
+          <div class="fast-track-box" id="fast-track-box">
+            <strong style="color:var(--primary);">फ़ास्ट ट्रैक (Fast Track) अनलॉक — CASHFLOW 101 नियम</strong>
+            <p style="margin:0.25rem 0 0; font-size:0.85rem; color:var(--on-surface-variant);">
+              रैट रेस से बाहर निकलने पर आपकी शुरुआती CASHFLOW Day आय आपकी निष्क्रिय आय का 100 गुना होती है। जीतने के लिए या तो अपना चुना हुआ <strong>सपना (Dream)</strong> खरीदें या फ़ास्ट ट्रैक व्यवसायों से अतिरिक्त नकद प्रवाह जोड़ें।
+            </p>
+            <div class="fast-track-grid">
+              <div>
+                <div style="font-size:0.75rem; color:var(--on-surface-variant);">शुरुआती CASHFLOW Day आय (100×)</div>
+                <div class="tabular" style="font-family:var(--font-headline); font-size:1.3rem; color:var(--primary);" id="ft-day-income">₹0</div>
+              </div>
+              <div>
+                <div style="font-size:0.75rem; color:var(--on-surface-variant);">फ़ास्ट ट्रैक जीत लक्ष्य (+अतिरिक्त)</div>
+                <div class="tabular" style="font-family:var(--font-headline); font-size:1.3rem; color:var(--secondary);" id="ft-goal-income">₹0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dream Selector -->
+          <div class="dream-strip">
+            <div class="form-field">
+              <label for="dream-name-input">आपका बड़ा सपना (Fast Track Dream)</label>
+              <input type="text" id="dream-name-input" oninput="updateProfileField('dreamName', this.value)" placeholder="उदा. विश्व भ्रमण / अपनी कंपनी">
+            </div>
+            <div class="form-field">
+              <label for="dream-cost-input">सपने की अनुमानित लागत (Dream Cost)</label>
+              <input type="number" min="0" step="1000" id="dream-cost-input" class="tabular" oninput="updateProfileNumber('dreamCost', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Cash Flow Pattern Visual Diagnostic -->
+        <div class="panel-leaf">
+          <div class="panel-title-row">
+            <h3>नकद प्रवाह पैटर्न (Cash Flow Pattern)</h3>
+            <span class="stamp-tag" id="pattern-badge">विश्लेषण</span>
+          </div>
+
+          <div class="pattern-svg-wrap" id="pattern-svg-wrap">
+            <!-- SVG updated dynamically -->
+          </div>
+
+          <p class="pattern-legend" id="pattern-diagnosis">
+            रिच डैड के अनुसार आपकी असली वित्तीय स्थिति आपकी वेतन पर्ची से नहीं, बल्कि इस बात से तय होती है कि पैसा आने के बाद किस दिशा में बहता है।
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: CASHFLOW Quadrant (ESBI) Audit -->
+    <section aria-labelledby="quadrant-heading">
+      <div class="section-head">
+        <h2 id="quadrant-heading">3. CASHFLOW क्वाड्रंट ऑडिट (बायाँ पक्ष E/S बनाम दायाँ पक्ष B/I)</h2>
+        <p class="section-sub">पहचानें कि आपकी आय सक्रिय समय (Left Side) से आ रही है या सिस्टम व संपत्तियों (Right Side) से</p>
+      </div>
+
+      <div class="quadrant-layout">
+        <!-- 2x2 Quadrant Matrix -->
+        <div class="esbi-grid" role="region" aria-label="ESBI क्वाड्रंट विभाजन">
+          <div class="esbi-cell">
+            <div class="esbi-header">
+              <span class="esbi-letter">E</span>
+              <span class="stamp-tag">बायाँ पक्ष · सक्रिय</span>
+            </div>
+            <strong>कर्मचारी (Employee)</strong>
+            <div class="esbi-amount tabular" id="q-e-amount">₹0</div>
+            <p class="esbi-desc" id="q-e-pct">कुल आय का 0% — नौकरी व वेतन (समय के बदले पैसा)</p>
+          </div>
+
+          <div class="esbi-cell is-right-side">
+            <div class="esbi-header">
+              <span class="esbi-letter">B</span>
+              <span class="stamp-tag is-green">दायाँ पक्ष · सिस्टम</span>
+            </div>
+            <strong>व्यवसाय स्वामी (Business Owner)</strong>
+            <div class="esbi-amount tabular" id="q-b-amount">₹0</div>
+            <p class="esbi-desc" id="q-b-pct">कुल आय का 0% — प्रणाली व टीम द्वारा संचालित आय</p>
+          </div>
+
+          <div class="esbi-cell">
+            <div class="esbi-header">
+              <span class="esbi-letter">S</span>
+              <span class="stamp-tag">बायाँ पक्ष · सक्रिय</span>
+            </div>
+            <strong>स्व-रोज़गार / विशेषज्ञ (Self-Employed)</strong>
+            <div class="esbi-amount tabular" id="q-s-amount">₹0</div>
+            <p class="esbi-desc" id="q-s-pct">कुल आय का 0% — फ़्रीलांस/निजी प्रैक्टिस (काम रुकने पर आय बंद)</p>
+          </div>
+
+          <div class="esbi-cell is-right-side">
+            <div class="esbi-header">
+              <span class="esbi-letter">I</span>
+              <span class="stamp-tag is-green">दायाँ पक्ष · संपत्ति</span>
+            </div>
+            <strong>निवेशक (Investor)</strong>
+            <div class="esbi-amount tabular" id="q-i-amount">₹0</div>
+            <p class="esbi-desc" id="q-i-pct">कुल आय का 0% — किराया, लाभांश व पूंजीगत लाभ</p>
+          </div>
+        </div>
+
+        <!-- Left vs Right Comparison Panel -->
+        <div class="panel-leaf">
+          <div class="panel-title-row">
+            <h3>बायाँ पक्ष (E + S) बनाम दायाँ पक्ष (B + I)</h3>
+            <span class="stamp-tag is-navy" id="lr-ratio-tag">0% : 0%</span>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.35rem;">
+              <span><strong>बायाँ पक्ष (E/S):</strong> <span class="tabular" id="left-total-text">₹0</span></span>
+              <span><strong>दायाँ पक्ष (B/I):</strong> <span class="tabular" id="right-total-text">₹0</span></span>
+            </div>
+            <div class="lr-bar-track" aria-label="बायाँ बनाम दायाँ क्वाड्रंट अनुपात">
+              <div class="lr-bar-left" id="lr-bar-left" style="width: 50%;">E/S</div>
+              <div class="lr-bar-right" id="lr-bar-right" style="width: 50%;">B/I</div>
+            </div>
+          </div>
+
+          <div style="border-top: var(--hairline); padding-top: var(--space-sm);">
+            <h4 style="margin:0 0 var(--space-xs); font-size:0.9rem; color:var(--primary);">आय के तीन प्रकार (3 Types of Income)</h4>
+            <table class="ledger-table">
+              <tbody>
+                <tr>
+                  <td><strong>1. अर्जित आय (Earned Income)</strong><br><span style="font-size:0.78rem; color:var(--on-surface-variant);">वेतन व स्व-रोज़गार (उच्चतम कर दर)</span></td>
+                  <td class="num-col tabular" id="type-earned-val">₹0</td>
+                  <td class="num-col tabular" id="type-earned-pct">0%</td>
+                </tr>
+                <tr>
+                  <td><strong>2. पोर्टफोलियो आय (Portfolio Income)</strong><br><span style="font-size:0.78rem; color:var(--on-surface-variant);">खरीदें सस्ता, बेचें महंगा (Capital Gains)</span></td>
+                  <td class="num-col tabular" id="type-portfolio-val">₹0</td>
+                  <td class="num-col tabular" id="type-portfolio-pct">0%</td>
+                </tr>
+                <tr>
+                  <td><strong>3. निष्क्रिय आय (Passive Income)</strong><br><span style="font-size:0.78rem; color:var(--on-surface-variant);">संपत्तियों से निरंतर मासिक नकद प्रवाह</span></td>
+                  <td class="num-col tabular" style="color:var(--secondary); font-weight:600;" id="type-passive-val">₹0</td>
+                  <td class="num-col tabular" style="color:var(--secondary); font-weight:600;" id="type-passive-pct">0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Income Statement & Balance Sheet (Editable Ledger) -->
+    <section aria-labelledby="ledger-heading">
+      <div class="section-head">
+        <h2 id="ledger-heading">4. संपादन योग्य वित्तीय विवरण (Interactive Financial Statement)</h2>
+        <p class="section-sub">हर प्रविष्टि को सीधे तालिका में बदलें या नई पंक्ति जोड़ें — ठीक CASHFLOW 101 वर्कशीट की तरह</p>
+      </div>
+
+      <div class="ledger-stack">
+        <!-- PART A: INCOME STATEMENT -->
+        <div class="statement-two-col">
+          <!-- INCOME TABLE -->
+          <div class="ledger-card">
+            <div class="panel-title-row">
+              <h3>आय विवरण: आय (Income)</h3>
+              <span class="stamp-tag is-navy">मासिक आवक</span>
+            </div>
+
+            <div class="ledger-table-wrap">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>स्रोत / विवरण (Source)</th>
+                    <th>क्वाड्रंट</th>
+                    <th>प्रकार (Type)</th>
+                    <th class="num-col">मासिक राशि</th>
+                    <th class="no-print" aria-label="हटाएं"></th>
+                  </tr>
+                </thead>
+                <tbody id="income-tbody"></tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="3">कुल मासिक आय (Total Income)</td>
+                    <td class="num-col tabular" id="table-total-income">₹0</td>
+                    <td class="no-print"></td>
+                  </tr>
+                  <tr>
+                    <td colspan="3" style="color:var(--secondary);">जिसमें कुल निष्क्रिय आय (Total Passive Income)</td>
+                    <td class="num-col tabular" style="color:var(--secondary);" id="table-total-passive">₹0</td>
+                    <td class="no-print"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <form class="add-row-form no-print" onsubmit="addIncomeRow(event)">
+              <div class="form-field">
+                <label for="new-inc-name">आय स्रोत का नाम</label>
+                <input type="text" id="new-inc-name" placeholder="उदा. किराया / वेतन" required>
+              </div>
+              <div class="form-field">
+                <label for="new-inc-quad">क्वाड्रंट</label>
+                <select id="new-inc-quad">
+                  <option value="E">E (कर्मचारी)</option>
+                  <option value="S">S (स्व-रोज़गार)</option>
+                  <option value="B">B (व्यवसाय)</option>
+                  <option value="I" selected>I (निवेशक)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="new-inc-type">आय प्रकार</label>
+                <select id="new-inc-type">
+                  <option value="earned">अर्जित (Earned)</option>
+                  <option value="portfolio">पोर्टफोलियो (Capital Gains)</option>
+                  <option value="passive" selected>निष्क्रिय (Passive)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="new-inc-amount">मासिक राशि</label>
+                <input type="number" id="new-inc-amount" min="0" step="100" placeholder="5000" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">+ आय जोड़ें</button>
+            </form>
+          </div>
+
+          <!-- EXPENSES TABLE -->
+          <div class="ledger-card">
+            <div class="panel-title-row">
+              <h3>आय विवरण: व्यय (Expenses)</h3>
+              <span class="stamp-tag">मासिक खर्च</span>
+            </div>
+
+            <div class="ledger-table-wrap">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>खर्च / देयता भुगतान (Expense)</th>
+                    <th>श्रेणी (Category)</th>
+                    <th class="num-col">मासिक राशि</th>
+                    <th class="no-print" aria-label="हटाएं"></th>
+                  </tr>
+                </thead>
+                <tbody id="expense-tbody"></tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="2">कुल मासिक व्यय (Total Expenses)</td>
+                    <td class="num-col tabular" id="table-total-expenses">₹0</td>
+                    <td class="no-print"></td>
+                  </tr>
+                  <tr>
+                    <td colspan="2">मासिक नकद प्रवाह (Monthly Cash Flow / Payday)</td>
+                    <td class="num-col tabular" id="table-monthly-cashflow">₹0</td>
+                    <td class="no-print"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <form class="add-row-form no-print" onsubmit="addExpenseRow(event)">
+              <div class="form-field">
+                <label for="new-exp-name">व्यय का नाम</label>
+                <input type="text" id="new-exp-name" placeholder="उदा. होम लोन EMI / कर" required>
+              </div>
+              <div class="form-field">
+                <label for="new-exp-cat">श्रेणी</label>
+                <select id="new-exp-cat">
+                  <option value="tax">कर (Taxes)</option>
+                  <option value="housing">आवास / किराया (Housing)</option>
+                  <option value="debt">ऋण EMI (Debt Payment)</option>
+                  <option value="living" selected>परिवार व जीवनयापन (Living)</option>
+                  <option value="doodad">डूडैड्स / विलासिता (Doodads)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="new-exp-amount">मासिक राशि</label>
+                <input type="number" id="new-exp-amount" min="0" step="100" placeholder="3000" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">+ व्यय जोड़ें</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- PART B: BALANCE SHEET -->
+        <div class="statement-two-col">
+          <!-- ASSETS TABLE -->
+          <div class="ledger-card">
+            <div class="panel-title-row">
+              <h3>बैलेंस शीट: संपत्तियां (Assets)</h3>
+              <span class="stamp-tag is-green">जेब में पैसा डालती हैं</span>
+            </div>
+
+            <div class="ledger-table-wrap">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>संपत्ति (Asset)</th>
+                    <th class="num-col">डाउन पेमेंट / लागत</th>
+                    <th class="num-col">वर्तमान मूल्य</th>
+                    <th class="num-col">मासिक कैश फ़्लो</th>
+                    <th class="num-col">CoC रिटर्न</th>
+                    <th class="no-print" aria-label="क्रियाएं"></th>
+                  </tr>
+                </thead>
+                <tbody id="asset-tbody"></tbody>
+                <tfoot>
+                  <tr>
+                    <td>कुल संपत्तियां (Total Assets)</td>
+                    <td class="num-col tabular" id="table-assets-cost">₹0</td>
+                    <td class="num-col tabular" id="table-assets-value">₹0</td>
+                    <td class="num-col tabular" style="color:var(--secondary);" id="table-assets-cf">₹0</td>
+                    <td class="num-col tabular" id="table-assets-roi">0%</td>
+                    <td class="no-print"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <p style="margin:0; font-size:0.78rem; color:var(--on-surface-variant);">
+              टिप: CASHFLOW 101 के अनुसार <strong>कैश-ऑन-कैश (CoC) रिटर्न = (मासिक कैश फ़्लो × 12) ÷ डाउन पेमेंट</strong>। 50% से अधिक अच्छा और 100%+ उत्कृष्ट माना जाता है। किसी संपत्ति का कैश फ़्लो सीधे आय विवरण में जोड़ने के लिए <strong>"+ आय"</strong> बटन दबाएं।
+            </p>
+
+            <form class="add-row-form no-print" onsubmit="addAssetRow(event)">
+              <div class="form-field">
+                <label for="new-ast-name">संपत्ति का नाम</label>
+                <input type="text" id="new-ast-name" placeholder="उदा. 2BHK किराया घर" required>
+              </div>
+              <div class="form-field">
+                <label for="new-ast-cost">लागत / डाउन पेमेंट</label>
+                <input type="number" id="new-ast-cost" min="0" step="1000" placeholder="200000" required>
+              </div>
+              <div class="form-field">
+                <label for="new-ast-val">वर्तमान मूल्य</label>
+                <input type="number" id="new-ast-val" min="0" step="1000" placeholder="1000000" required>
+              </div>
+              <div class="form-field">
+                <label for="new-ast-cf">मासिक कैश फ़्लो</label>
+                <input type="number" id="new-ast-cf" step="100" placeholder="8000" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">+ संपत्ति जोड़ें</button>
+            </form>
+          </div>
+
+          <!-- LIABILITIES TABLE -->
+          <div class="ledger-card">
+            <div class="panel-title-row">
+              <h3>बैलेंस शीट: देयताएं (Liabilities)</h3>
+              <span class="stamp-tag is-red">जेब से पैसा निकालती हैं</span>
+            </div>
+
+            <div class="ledger-table-wrap">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>देयता / ऋण (Liability)</th>
+                    <th class="num-col">कुल बकाया राशि</th>
+                    <th class="num-col">मासिक किश्त (EMI)</th>
+                    <th class="no-print" aria-label="क्रियाएं"></th>
+                  </tr>
+                </thead>
+                <tbody id="liability-tbody"></tbody>
+                <tfoot>
+                  <tr>
+                    <td>कुल देयताएं (Total Liabilities)</td>
+                    <td class="num-col tabular" style="color:var(--error);" id="table-liabilities-bal">₹0</td>
+                    <td class="num-col tabular" id="table-liabilities-pmt">₹0</td>
+                    <td class="no-print"></td>
+                  </tr>
+                  <tr>
+                    <td>निवल मूल्य (Net Worth = Assets − Liabilities)</td>
+                    <td colspan="2" class="num-col tabular" id="table-net-worth">₹0</td>
+                    <td class="no-print"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <p style="margin:0; font-size:0.78rem; color:var(--on-surface-variant);">
+              ध्यान दें: रिच डैड दर्शन में खुद के रहने का मॉर्गेज वाला घर भी <strong>देयता (Liability)</strong> माना जाता है क्योंकि वह हर महीने आपकी जेब से पैसे निकालता है। किसी किश्त को व्यय में जोड़ने के लिए <strong>"+ व्यय"</strong> दबाएं।
+            </p>
+
+            <form class="add-row-form no-print" onsubmit="addLiabilityRow(event)">
+              <div class="form-field">
+                <label for="new-lia-name">देयता / लोन का नाम</label>
+                <input type="text" id="new-lia-name" placeholder="उदा. पर्सनल लोन" required>
+              </div>
+              <div class="form-field">
+                <label for="new-lia-bal">बकाया राशि (Balance)</label>
+                <input type="number" id="new-lia-bal" min="0" step="1000" placeholder="150000" required>
+              </div>
+              <div class="form-field">
+                <label for="new-lia-pmt">मासिक किश्त (EMI)</label>
+                <input type="number" id="new-lia-pmt" min="0" step="100" placeholder="4500" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">+ देयता जोड़ें</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Deal & Good Debt Analyzer -->
+    <section aria-labelledby="deal-heading" class="no-print">
+      <div class="section-head">
+        <h2 id="deal-heading">5. नया सौदा व "अच्छा ऋण बनाम बुरा ऋण" विश्लेषक (Deal Analyzer)</h2>
+        <p class="section-sub">किसी नए निवेश या बैंक ऋण (Leverage) को लेने से पहले उसका कैश-ऑन-कैश रिटर्न और रैट रेस पर प्रभाव जांचें</p>
+      </div>
+
+      <div class="deal-grid">
+        <div class="panel-leaf">
+          <div class="panel-title-row">
+            <h3>प्रस्तावित सौदे का विवरण</h3>
+            <div style="display:flex; gap:0.35rem;">
+              <button type="button" class="btn btn-sm btn-secondary" onclick="setDealRatePreset(1.0)">वास्तविक दर (1%/माह)</button>
+              <button type="button" class="btn btn-sm btn-secondary" onclick="setDealRatePreset(10.0)">CASHFLOW 101 नियम (10%/माह)</button>
+            </div>
+          </div>
+          <div class="deal-inputs-grid">
+            <div class="form-field">
+              <label for="deal-down">नकद डाउन पेमेंट (Down Payment)</label>
+              <input type="number" id="deal-down" min="0" step="1000" class="tabular" oninput="updateDealSim('downPayment', this.value)">
+            </div>
+            <div class="form-field">
+              <label for="deal-loan">बैंक ऋण राशि (Bank Loan)</label>
+              <input type="number" id="deal-loan" min="0" step="1000" class="tabular" oninput="updateDealSim('loanAmount', this.value)">
+            </div>
+            <div class="form-field">
+              <label for="deal-rate">मासिक ऋण लागत (% प्रति माह)</label>
+              <input type="number" id="deal-rate" min="0" max="50" step="0.1" class="tabular" oninput="updateDealSim('monthlyInterestPct', this.value)">
+            </div>
+            <div class="form-field">
+              <label for="deal-gross">संपत्ति से सकल मासिक आय</label>
+              <input type="number" id="deal-gross" step="500" class="tabular" oninput="updateDealSim('grossCashFlow', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="deal-verdict-box" id="deal-verdict-box">
+          <div class="panel-title-row">
+            <h3>सौदे का परिणाम (Deal Verdict)</h3>
+            <span class="stamp-tag" id="deal-debt-tag">विश्लेषण</span>
+          </div>
+          <table class="ledger-table">
+            <tbody>
+              <tr>
+                <td>ऋण का मासिक ब्याज / किश्त खर्च</td>
+                <td class="num-col tabular" id="deal-loan-cost">₹0</td>
+              </tr>
+              <tr>
+                <td><strong>शुद्ध मासिक नकद प्रवाह (Net Cash Flow)</strong></td>
+                <td class="num-col tabular" style="font-weight:700;" id="deal-net-cf">₹0</td>
+              </tr>
+              <tr>
+                <td>वार्षिक कैश-ऑन-कैश रिटर्न (CoC Return)</td>
+                <td class="num-col tabular" style="font-weight:700;" id="deal-coc">0%</td>
+              </tr>
+              <tr>
+                <td>रैट रेस निकास प्रगति पर नया अनुमानित प्रभाव</td>
+                <td class="num-col tabular" id="deal-escape-impact">+0%</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="deal-explanation" style="margin:0; font-size:0.85rem; color:var(--on-surface-variant);"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Accessible Hindi-English Glossary -->
+    <section aria-labelledby="glossary-heading">
+      <div class="section-head">
+        <h2 id="glossary-heading">6. प्रमुख शब्दावली एवं सिद्धांत (Key Concepts)</h2>
+        <p class="section-sub">रिच डैड और CASHFLOW 101 के मूल नियम सरल भाषा में</p>
+      </div>
+      <div class="glossary-grid">
+        <div class="glossary-item">
+          <h4>संपत्ति बनाम देयता (Asset vs. Liability)</h4>
+          <p>संपत्ति वह है जो हर महीने आपकी जेब में पैसा डालती है (जैसे किराये का घर, लाभांश वाले शेयर, व्यवसाय)। देयता वह है जो आपकी जेब से पैसा निकालती है (जैसे कार लोन, क्रेडिट कार्ड, और स्वयं के रहने का होम लोन)।</p>
+        </div>
+        <div class="glossary-item">
+          <h4>रैट रेस एवं निकास (Rat Race &amp; Escape)</h4>
+          <p>वेतन पर निर्भर होकर बिल और किश्तें चुकाने का चक्र रैट रेस है। जिस क्षण आपकी <strong>निष्क्रिय आय (Passive Income)</strong> आपके <strong>कुल मासिक व्यय (Total Expenses)</strong> से अधिक हो जाती है, आप रैट रेस से आज़ाद हो जाते हैं।</p>
+        </div>
+        <div class="glossary-item">
+          <h4>अच्छा ऋण बनाम डूडैड्स (Good Debt vs. Doodads)</h4>
+          <p>डूडैड्स वे दिखावटी खर्च हैं जो केवल देयता बढ़ाते हैं। जब आप ऋण (Leverage) लेकर ऐसी संपत्ति खरीदते हैं जिसकी आय ऋण की किश्त से अधिक हो, तो वह <strong>अच्छा ऋण</strong> कहलाता है।</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <div>
+        <strong>स्रोत एवं संदर्भ:</strong> यह कार्यपत्रक रॉबर्ट कियोसाकी के <em>Rich Dad Poor Dad</em>, <em>CASHFLOW Quadrant (ESBI)</em> और <em>CASHFLOW 101</em> बोर्ड गेम के वित्तीय विवरण ढांचे पर आधारित है।
+      </div>
+      <div>
+        <strong>सूचना:</strong> केवल शैक्षिक एवं व्यक्तिगत वित्तीय नियोजन अभ्यास हेतु — यह पेशेवर वित्तीय या कर सलाह नहीं है।
+      </div>
+      <div class="source-footer-links no-print">
+        <a href="cashflow-india.html">← Cashflow India v1.0.3 (बोर्ड गेम और गाइड)</a>
+        <span>·</span>
+        <a href="index.html">मुख्य पोर्टल (Digital Office)</a>
+        <span>·</span>
+        <a href="financial_education_hindi.html">वित्तीय साक्षरता महाग्रंथ</a>
+        <span>·</span>
+        <a href="https://github.com/kbulbul026-coder/cashflow_india/releases/tag/v1.0.3" target="_blank" rel="noopener">GitHub Release v1.0.3</a>
+        <span>·</span>
+        <a href="about.html">हमारे बारे में</a>
+        <span>·</span>
+        <a href="privacy-policy.html">गोपनीयता नीति</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // Presets grounded in Rich Dad / CASHFLOW 101 archetypes
+    const PRESETS = {
+      employee: {
+        currency: 'INR',
+        professionName: `सॉफ्टवेयर इंजीनियर — रैट रेस उदाहरण (Employee)`,
+        dreamName: `समुद्री यात्रा और वित्तीय स्वतंत्रता`,
+        dreamCost: 5000000,
+        incomeItems: [
+          { id: `inc_1`, name: `मासिक वेतन (Salary)`, quadrant: `E`, type: `earned`, amount: 85000 },
+          { id: `inc_2`, name: `फ़्रीलांस कंसल्टिंग (Weekend Consulting)`, quadrant: `S`, type: `earned`, amount: 15000 },
+          { id: `inc_3`, name: `शेयर लाभांश व ब्याज (Dividends & Interest)`, quadrant: `I`, type: `passive`, amount: 6500 },
+          { id: `inc_4`, name: `1BHK किराया आय (Rental Property)`, quadrant: `I`, type: `passive`, amount: 14000 },
+          { id: `inc_5`, name: `डिजिटल कोर्स रॉयल्टी (Business / Royalty)`, quadrant: `B`, type: `passive`, amount: 4500 },
+          { id: `inc_6`, name: `शेयर स्विंग ट्रेड लाभ (Capital Gains)`, quadrant: `I`, type: `portfolio`, amount: 5000 }
+        ],
+        expenseItems: [
+          { id: `exp_1`, name: `आयकर एवं कर (Income Taxes)`, category: `tax`, amount: 12000 },
+          { id: `exp_2`, name: `घर का होम लोन EMI (Home Mortgage)`, category: `housing`, amount: 24000 },
+          { id: `exp_3`, name: `कार लोन किश्त (Car Loan)`, category: `debt`, amount: 11000 },
+          { id: `exp_4`, name: `क्रेडिट कार्ड भुगतान (Credit Card)`, category: `debt`, amount: 6000 },
+          { id: `exp_5`, name: `परिवार व बच्चों का खर्च (Living & Per-Child)`, category: `living`, amount: 22000 },
+          { id: `exp_6`, name: `डूडैड्स / शॉपिंग (Doodads)`, category: `doodad`, amount: 7000 }
+        ],
+        assetItems: [
+          { id: `ast_1`, name: `बचत और इमरजेंसी फंड (Cash & Savings)`, cost: 250000, value: 250000, cashFlow: 1000 },
+          { id: `ast_2`, name: `इंडेक्स म्यूचुअल फंड व शेयर (Stocks / MF)`, cost: 400000, value: 520000, cashFlow: 5500 },
+          { id: `ast_3`, name: `1BHK किराया फ़्लैट (Rental Real Estate)`, cost: 600000, value: 2800000, cashFlow: 14000 },
+          { id: `ast_4`, name: `डिजिटल सिस्टम / कोर्स (Business Asset)`, cost: 50000, value: 300000, cashFlow: 4500 }
+        ],
+        liabilityItems: [
+          { id: `lia_1`, name: `स्वयं का होम लोन (Home Mortgage)`, balance: 2200000, monthlyPayment: 24000 },
+          { id: `lia_2`, name: `कार लोन (Car Loan)`, balance: 380000, monthlyPayment: 11000 },
+          { id: `lia_3`, name: `क्रेडिट कार्ड बकाया (Credit Card Debt)`, balance: 85000, monthlyPayment: 6000 }
+        ],
+        dealSim: { downPayment: 300000, loanAmount: 500000, monthlyInterestPct: 1.0, grossCashFlow: 12000 }
+      },
+      self_employed: {
+        currency: 'INR',
+        professionName: `चिकित्सक / निजी प्रैक्टिस (Self-Employed S)`,
+        dreamName: `मेडिकल रिसर्च फाउंडेशन की स्थापना`,
+        dreamCost: 12000000,
+        incomeItems: [
+          { id: `inc_s1`, name: `निजी क्लिनिक परामर्श आय (Private Practice)`, quadrant: `S`, type: `earned`, amount: 190000 },
+          { id: `inc_s2`, name: `अस्पताल विज़िटिंग वेतन (Hospital Paycheck)`, quadrant: `E`, type: `earned`, amount: 40000 },
+          { id: `inc_s3`, name: `म्यूचुअल फंड लाभांश (Dividends)`, quadrant: `I`, type: `passive`, amount: 9000 },
+          { id: `inc_s4`, name: `कमर्शियल शॉप किराया (Commercial Rent)`, quadrant: `I`, type: `passive`, amount: 28000 }
+        ],
+        expenseItems: [
+          { id: `exp_s1`, name: `आयकर (Taxes)`, category: `tax`, amount: 48000 },
+          { id: `exp_s2`, name: `बंगला होम लोन EMI (Home Mortgage)`, category: `housing`, amount: 58000 },
+          { id: `exp_s3`, name: `शिक्षा ऋण (School / Medical Degree Loan)`, category: `debt`, amount: 18000 },
+          { id: `exp_s4`, name: `लग्ज़री कार लोन (Car Loan)`, category: `debt`, amount: 24000 },
+          { id: `exp_s5`, name: `परिवार व बच्चों की शिक्षा (Family & Child)`, category: `living`, amount: 42000 },
+          { id: `exp_s6`, name: `डूडैड्स / क्लब व यात्रा (Doodads)`, category: `doodad`, amount: 16000 }
+        ],
+        assetItems: [
+          { id: `ast_s1`, name: `बैंक बचत (Savings)`, cost: 400000, value: 400000, cashFlow: 1500 },
+          { id: `ast_s2`, name: `शेयर पोर्टफोलियो (Equities)`, cost: 750000, value: 920000, cashFlow: 7500 },
+          { id: `ast_s3`, name: `कमर्शियल दुकान (Commercial Property)`, cost: 1200000, value: 4500000, cashFlow: 28000 }
+        ],
+        liabilityItems: [
+          { id: `lia_s1`, name: `बंगला होम लोन (Home Mortgage)`, balance: 6200000, monthlyPayment: 58000 },
+          { id: `lia_s2`, name: `शिक्षा ऋण (School Loan)`, balance: 1100000, monthlyPayment: 18000 },
+          { id: `lia_s3`, name: `कार लोन (Car Loan)`, balance: 950000, monthlyPayment: 24000 }
+        ],
+        dealSim: { downPayment: 800000, loanAmount: 1500000, monthlyInterestPct: 1.0, grossCashFlow: 32000 }
+      },
+      escaped: {
+        currency: 'USD',
+        professionName: `रैट रेस से आज़ाद निवेशक (Fast Track B & I)`,
+        dreamName: `समुद्री द्वीप संरक्षण एवं विश्व यात्रा`,
+        dreamCost: 250000,
+        incomeItems: [
+          { id: `inc_f1`, name: `सलाहकार मानदेय (Part-time Advisory)`, quadrant: `E`, type: `earned`, amount: 1200 },
+          { id: `inc_f2`, name: `4-प्लेक्स अपार्टमेंट किराया (4-Plex Rental)`, quadrant: `I`, type: `passive`, amount: 2400 },
+          { id: `inc_f3`, name: `स्वचालित ई-कॉमर्स व्यवसाय (Automated Business)`, quadrant: `B`, type: `passive`, amount: 2100 },
+          { id: `inc_f4`, name: `डिविडेंड स्टॉक पोर्टफोलियो (Dividend Stocks)`, quadrant: `I`, type: `passive`, amount: 950 }
+        ],
+        expenseItems: [
+          { id: `exp_f1`, name: `कर (Taxes)`, category: `tax`, amount: 650 },
+          { id: `exp_f2`, name: `आवास खर्च (Housing)`, category: `housing`, amount: 1400 },
+          { id: `exp_f3`, name: `परिवार व जीवनयापन (Living Expenses)`, category: `living`, amount: 1850 },
+          { id: `exp_f4`, name: `दान व सामाजिक कार्य (Charity 10%)`, category: `doodad`, amount: 600 }
+        ],
+        assetItems: [
+          { id: `ast_f1`, name: `नकद रिज़र्व (Cash Cushion)`, cost: 25000, value: 25000, cashFlow: 100 },
+          { id: `ast_f2`, name: `4-प्लेक्स प्रॉपर्टी (Multi-unit Real Estate)`, cost: 22000, value: 240000, cashFlow: 2400 },
+          { id: `ast_f3`, name: `ऑनलाइन बिज़नेस सिस्टम (Business Equity)`, cost: 15000, value: 180000, cashFlow: 2100 },
+          { id: `ast_f4`, name: `डिविडेंड शेयर (Dividend Portfolio)`, cost: 80000, value: 115000, cashFlow: 850 }
+        ],
+        liabilityItems: [
+          { id: `lia_f1`, name: `आवास शेष मॉर्गेज (Home Balance)`, balance: 95000, monthlyPayment: 1400 }
+        ],
+        dealSim: { downPayment: 100000, loanAmount: 0, monthlyInterestPct: 10.0, grossCashFlow: 10000 }
+      },
+      empty: {
+        currency: 'INR',
+        professionName: `मेरा व्यक्तिगत वित्तीय विवरण`,
+        dreamName: `मेरा वित्तीय स्वतंत्रता लक्ष्य`,
+        dreamCost: 0,
+        incomeItems: [],
+        expenseItems: [],
+        assetItems: [],
+        liabilityItems: [],
+        dealSim: { downPayment: 0, loanAmount: 0, monthlyInterestPct: 1.0, grossCashFlow: 0 }
+      }
+    };
+
+    // Deep clone helper
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    // Active Application State
+    let appState = cloneData(PRESETS.employee);
+    let currentPresetKey = 'employee';
+    let saveTimer = null;
+
+    // Formatting utilities
+    function formatMoney(val) {
+      const num = Number(val) || 0;
+      const absNum = Math.abs(num);
+      const isINR = appState.currency === 'INR';
+      const symbol = isINR ? '₹' : '$';
+      const locale = isINR ? 'en-IN' : 'en-US';
+      const formatted = absNum.toLocaleString(locale, { maximumFractionDigits: 0 });
+      return num < 0 ? `-${symbol}${formatted}` : `${symbol}${formatted}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function setElText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function showNotice(msg, isWarning) {
+      const box = document.getElementById('inline-notice');
+      const txt = document.getElementById('inline-notice-text');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.toggle('is-warning', Boolean(isWarning));
+      box.classList.add('visible');
+    }
+
+    function hideNotice() {
+      const box = document.getElementById('inline-notice');
+      if (box) box.classList.remove('visible');
+    }
+
+    function updateSaveStatus(label) {
+      const el = document.getElementById('save-status');
+      if (el) el.innerHTML = `<span>${escapeHtml(label)}</span>`;
+    }
+
+    const LOCAL_STORAGE_KEY = 'cashflow_financial_statement_v1';
+
+    async function persistState(immediate) {
+      updateSaveStatus(`सहेजा जा रहा है…`);
+      const doSave = async () => {
+        const payload = {
+          version: 1,
+          presetKey: currentPresetKey,
+          data: appState
+        };
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+            await window.notebookAppApi.setAppState(payload);
+          } else if (typeof window.localStorage !== 'undefined') {
+            window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(payload));
+          }
+          updateSaveStatus(`सहेजा गया (Saved)`);
+        } catch (err) {
+          updateSaveStatus(`सहेजने में त्रुटि`);
+        }
+      };
+
+      if (saveTimer) clearTimeout(saveTimer);
+      if (immediate) {
+        await doSave();
+      } else {
+        saveTimer = setTimeout(doSave, 260);
+      }
+    }
+
+    // Computation engine
+    function computeMetrics() {
+      let totalIncome = 0;
+      let earnedIncome = 0;
+      let portfolioIncome = 0;
+      let passiveIncome = 0;
+
+      const quad = { E: 0, S: 0, B: 0, I: 0 };
+
+      for (let i = 0; i < appState.incomeItems.length; i++) {
+        const item = appState.incomeItems[i];
+        const amt = Math.max(0, Number(item.amount) || 0);
+        totalIncome += amt;
+        if (item.type === 'earned') earnedIncome += amt;
+        else if (item.type === 'portfolio') portfolioIncome += amt;
+        else passiveIncome += amt;
+
+        if (quad.hasOwnProperty(item.quadrant)) {
+          quad[item.quadrant] += amt;
+        }
+      }
+
+      let totalExpenses = 0;
+      let taxExpenses = 0;
+      let debtAndHousingExpenses = 0;
+      let doodadExpenses = 0;
+      for (let i = 0; i < appState.expenseItems.length; i++) {
+        const exp = appState.expenseItems[i];
+        const amt = Math.max(0, Number(exp.amount) || 0);
+        totalExpenses += amt;
+        if (exp.category === 'tax') taxExpenses += amt;
+        if (exp.category === 'debt' || exp.category === 'housing') debtAndHousingExpenses += amt;
+        if (exp.category === 'doodad') doodadExpenses += amt;
+      }
+
+      let assetsCost = 0;
+      let assetsValue = 0;
+      let assetsCashFlow = 0;
+      for (let i = 0; i < appState.assetItems.length; i++) {
+        const a = appState.assetItems[i];
+        assetsCost += Math.max(0, Number(a.cost) || 0);
+        assetsValue += Math.max(0, Number(a.value) || 0);
+        assetsCashFlow += Number(a.cashFlow) || 0;
+      }
+
+      let liabilitiesBalance = 0;
+      let liabilitiesPayment = 0;
+      for (let i = 0; i < appState.liabilityItems.length; i++) {
+        const l = appState.liabilityItems[i];
+        liabilitiesBalance += Math.max(0, Number(l.balance) || 0);
+        liabilitiesPayment += Math.max(0, Number(l.monthlyPayment) || 0);
+      }
+
+      const monthlyCashFlow = totalIncome - totalExpenses;
+      const netWorth = assetsValue - liabilitiesBalance;
+      const leftTotal = quad.E + quad.S;
+      const rightTotal = quad.B + quad.I;
+
+      let escapePct = 0;
+      if (totalExpenses > 0) {
+        escapePct = (passiveIncome / totalExpenses) * 100;
+      } else if (passiveIncome > 0) {
+        escapePct = 100;
+      }
+
+      const isEscaped = (totalExpenses > 0 && passiveIncome > totalExpenses) || (totalExpenses === 0 && passiveIncome > 0);
+      const escapeGap = Math.max(0, totalExpenses - passiveIncome);
+      const escapeSurplus = Math.max(0, passiveIncome - totalExpenses);
+
+      const fastTrackDayIncome = passiveIncome * 100;
+      const fastTrackIncrement = appState.currency === 'USD' ? 50000 : 5000000;
+      const fastTrackWinGoal = fastTrackDayIncome + fastTrackIncrement;
+
+      return {
+        totalIncome,
+        earnedIncome,
+        portfolioIncome,
+        passiveIncome,
+        totalExpenses,
+        taxExpenses,
+        debtAndHousingExpenses,
+        doodadExpenses,
+        monthlyCashFlow,
+        assetsCost,
+        assetsValue,
+        assetsCashFlow,
+        liabilitiesBalance,
+        liabilitiesPayment,
+        netWorth,
+        quad,
+        leftTotal,
+        rightTotal,
+        escapePct,
+        isEscaped,
+        escapeGap,
+        escapeSurplus,
+        fastTrackDayIncome,
+        fastTrackWinGoal,
+        fastTrackIncrement
+      };
+    }
+
+    // Render SVG Cash Flow Pattern (Poor / Middle Class / Rich)
+    function renderPatternVisual(m) {
+      const wrap = document.getElementById('pattern-svg-wrap');
+      const badge = document.getElementById('pattern-badge');
+      const diag = document.getElementById('pattern-diagnosis');
+      if (!wrap || !badge || !diag) return;
+
+      let patternType = 'empty';
+      if (m.totalIncome === 0 && m.totalExpenses === 0 && m.assetsValue === 0) {
+        patternType = 'empty';
+      } else if (m.isEscaped) {
+        patternType = 'rich';
+      } else if (m.liabilitiesBalance > 0 || m.debtAndHousingExpenses > 0) {
+        patternType = 'middle';
+      } else {
+        patternType = 'poor';
+      }
+
+      let statusLabel = `प्रारंभिक`;
+      let tagClass = `stamp-tag`;
+      let desc = `डेटा दर्ज करने पर आपका नकद प्रवाह पैटर्न (गरीब / मध्यम वर्ग / अमीर) यहाँ दिखेगा।`;
+      let activeFlowColor = `var(--data-1)`;
+      let assetFlowColor = `var(--data-context)`;
+      let liabilityFlowColor = `var(--data-context)`;
+
+      if (patternType === 'rich') {
+        statusLabel = `अमीर पैटर्न (Rich Pattern)`;
+        tagClass = `stamp-tag is-green`;
+        desc = `<strong>बधाई हो!</strong> आपकी संपत्तियां (Assets) इतना नकद प्रवाह उत्पन्न कर रही हैं कि वे आपके खर्चों से अधिक हैं। पैसा मुख्य रूप से संपत्ति स्तंभ से आय स्तंभ में आ रहा है।`;
+        activeFlowColor = `var(--data-context)`;
+        assetFlowColor = `var(--secondary)`;
+        liabilityFlowColor = `var(--data-context)`;
+      } else if (patternType === 'middle') {
+        statusLabel = `मध्यम वर्ग पैटर्न (Rat Race)`;
+        tagClass = `stamp-tag`;
+        desc = `<strong>रैट रेस चक्र:</strong> सक्रिय आय (वेतन/पेशा) सीधे देयताओं (लोन, मॉर्गेज, डूडैड्स) और खर्चों में जा रही है। बाहर निकलने के लिए नकद प्रवाह देने वाली संपत्तियां बढ़ाएं और बुरे ऋण घटाएं।`;
+        activeFlowColor = `var(--primary)`;
+        assetFlowColor = m.passiveIncome > 0 ? `var(--secondary)` : `var(--data-context)`;
+        liabilityFlowColor = `var(--error)`;
+      } else if (patternType === 'poor') {
+        statusLabel = `पेचेक-टू-पेचेक पैटर्न (Poor Pattern)`;
+        tagClass = `stamp-tag is-red`;
+        desc = `<strong>चेतावनी:</strong> लगभग पूरी सक्रिय आय सीधे दैनिक व्यय में जा रही है और नकद प्रवाह वाली संपत्तियां नगण्य हैं। सबसे पहले खर्च बचाकर छोटी सकारात्मक कैश-फ़्लो संपत्तियों से शुरुआत करें।`;
+        activeFlowColor = `var(--primary)`;
+        assetFlowColor = `var(--data-context)`;
+        liabilityFlowColor = `var(--error)`;
+      }
+
+      badge.className = tagClass;
+      badge.textContent = statusLabel;
+      diag.innerHTML = desc;
+
+      // Build clean Charter SVG diagram illustrating Income Statement & Balance Sheet money flow
+      const svgHtml = `
+        <svg viewBox="0 0 460 190" width="100%" height="185" aria-hidden="true" style="display:block;">
+          <defs>
+            <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+            </marker>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)"></path>
+            </marker>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)"></path>
+            </marker>
+          </defs>
+
+          <!-- Income Statement Box (Top) -->
+          <rect x="12" y="10" width="205" height="66" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+          <text x="22" y="29" font-size="11" font-weight="700" fill="var(--primary)">आय (INCOME): ${escapeHtml(formatMoney(m.totalIncome))}</text>
+          <text x="22" y="47" font-size="10" fill="var(--on-surface-variant)">सक्रिय (E/S): ${escapeHtml(formatMoney(m.earnedIncome))}</text>
+          <text x="22" y="63" font-size="10" fill="var(--secondary)" font-weight="600">निष्क्रिय (B/I): ${escapeHtml(formatMoney(m.passiveIncome))}</text>
+
+          <rect x="242" y="10" width="205" height="66" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+          <text x="252" y="29" font-size="11" font-weight="700" fill="var(--on-surface)">व्यय (EXPENSES): ${escapeHtml(formatMoney(m.totalExpenses))}</text>
+          <text x="252" y="47" font-size="10" fill="var(--on-surface-variant)">नकद प्रवाह (Payday): ${escapeHtml(formatMoney(m.monthlyCashFlow))}</text>
+          <text x="252" y="63" font-size="10" fill="${m.isEscaped ? 'var(--secondary)' : 'var(--tertiary)'}" font-weight="600">${m.isEscaped ? 'निष्क्रिय आय > व्यय (आज़ाद)' : 'लक्ष्य अंतर: ' + escapeHtml(formatMoney(m.escapeGap))}</text>
+
+          <!-- Balance Sheet Box (Bottom) -->
+          <rect x="12" y="114" width="205" height="66" rx="2" fill="var(--surface-container-low)" stroke="${m.passiveIncome > 0 ? 'var(--secondary)' : 'var(--outline-variant)'}" stroke-width="1.5"></rect>
+          <text x="22" y="134" font-size="11" font-weight="700" fill="var(--secondary)">संपत्तियां (ASSETS)</text>
+          <text x="22" y="152" font-size="10" fill="var(--on-surface)">मूल्य: ${escapeHtml(formatMoney(m.assetsValue))}</text>
+          <text x="22" y="168" font-size="10" fill="var(--secondary)">संपत्ति नकद प्रवाह: ${escapeHtml(formatMoney(m.assetsCashFlow))}/माह</text>
+
+          <rect x="242" y="114" width="205" height="66" rx="2" fill="var(--surface-container-low)" stroke="${m.liabilitiesBalance > 0 ? 'var(--error)' : 'var(--outline-variant)'}" stroke-width="1.5"></rect>
+          <text x="252" y="134" font-size="11" font-weight="700" fill="var(--error)">देयताएं (LIABILITIES)</text>
+          <text x="252" y="152" font-size="10" fill="var(--on-surface)">बकाया: ${escapeHtml(formatMoney(m.liabilitiesBalance))}</text>
+          <text x="252" y="168" font-size="10" fill="var(--error)">किश्त: ${escapeHtml(formatMoney(m.liabilitiesPayment))}/माह</text>
+
+          <!-- Arrows showing flow -->
+          <!-- Active Income to Expenses -->
+          <line x1="217" y1="36" x2="238" y2="36" stroke="${activeFlowColor}" stroke-width="2" marker-end="url(#arrow-navy)"></line>
+
+          <!-- Assets UP to Income (The Rich Pattern Flow) -->
+          <line x1="110" y1="114" x2="110" y2="80" stroke="${assetFlowColor}" stroke-width="${m.passiveIncome > 0 ? '2.5' : '1.5'}" marker-end="url(#arrow-green)"></line>
+
+          <!-- Liabilities UP to Expenses (The Rat Race Drain) -->
+          <line x1="345" y1="114" x2="345" y2="80" stroke="${liabilityFlowColor}" stroke-width="${m.liabilitiesBalance > 0 ? '2.2' : '1.2'}" marker-end="url(#arrow-red)"></line>
+        </svg>
+      `;
+      wrap.innerHTML = svgHtml;
+    }
+
+    // Render all dynamic tables and metrics
+    function renderAll() {
+      const m = computeMetrics();
+
+      // Profile fields
+      const profInput = document.getElementById('profession-input');
+      if (profInput && profInput.value !== appState.professionName) {
+        profInput.value = appState.professionName || '';
+      }
+      const dreamNameEl = document.getElementById('dream-name-input');
+      if (dreamNameEl && dreamNameEl.value !== appState.dreamName) {
+        dreamNameEl.value = appState.dreamName || '';
+      }
+      const dreamCostEl = document.getElementById('dream-cost-input');
+      if (dreamCostEl && Number(dreamCostEl.value) !== Number(appState.dreamCost)) {
+        dreamCostEl.value = appState.dreamCost || 0;
+      }
+      const currSel = document.getElementById('currency-select');
+      if (currSel) currSel.value = appState.currency;
+
+      // Empty guide visibility
+      const isEmpty = appState.incomeItems.length === 0 && appState.expenseItems.length === 0 && appState.assetItems.length === 0 && appState.liabilityItems.length === 0;
+      const emptyGuide = document.getElementById('empty-guide');
+      if (emptyGuide) emptyGuide.style.display = isEmpty ? 'block' : 'none';
+
+      // 1. Headline KPI Cards
+      setElText('kpi-total-income', formatMoney(m.totalIncome));
+      const earnedShare = m.totalIncome > 0 ? Math.round((m.earnedIncome / m.totalIncome) * 100) : 0;
+      const passiveShare = m.totalIncome > 0 ? Math.round((m.passiveIncome / m.totalIncome) * 100) : 0;
+      setElText('kpi-income-mix', `सक्रिय: ${earnedShare}% · निष्क्रिय: ${passiveShare}%`);
+
+      setElText('kpi-passive-income', formatMoney(m.passiveIncome));
+      setElText('kpi-passive-share', `निकास लक्ष्य का ${Math.min(999, Math.round(m.escapePct))}% पूरा`);
+
+      setElText('kpi-total-expenses', formatMoney(m.totalExpenses));
+      const expOfIncome = m.totalIncome > 0 ? Math.round((m.totalExpenses / m.totalIncome) * 100) : 0;
+      setElText('kpi-expense-ratio', `कुल आय का ${expOfIncome}% खर्च`);
+
+      const cfEl = document.getElementById('kpi-cashflow');
+      if (cfEl) {
+        cfEl.textContent = formatMoney(m.monthlyCashFlow);
+        cfEl.classList.toggle('is-positive', m.monthlyCashFlow > 0);
+        cfEl.classList.toggle('is-negative', m.monthlyCashFlow < 0);
+      }
+      const paydayBadge = document.getElementById('kpi-payday-badge');
+      if (paydayBadge) {
+        paydayBadge.className = m.monthlyCashFlow >= 0 ? 'stamp-tag is-green' : 'stamp-tag is-red';
+        paydayBadge.textContent = m.monthlyCashFlow >= 0 ? 'सकारात्मक Payday' : 'नकारात्मक नकद प्रवाह';
+      }
+      setElText('kpi-networth-sub', `निवल मूल्य (Net Worth): ${formatMoney(m.netWorth)}`);
+
+      // 2. Rat Race Escape Progress
+      const clampedPct = Math.max(0, Math.min(100, m.escapePct));
+      setElText('escape-pct-text', `${Math.round(m.escapePct)}%`);
+      setElText('escape-fraction-text', `${formatMoney(m.passiveIncome)} / ${formatMoney(m.totalExpenses)}`);
+
+      const progBar = document.getElementById('escape-progressbar');
+      const progFill = document.getElementById('escape-progress-fill');
+      if (progBar) progBar.setAttribute('aria-valuenow', String(Math.round(clampedPct)));
+      if (progFill) {
+        progFill.style.width = `${clampedPct}%`;
+        progFill.classList.toggle('is-escaped', m.isEscaped);
+      }
+
+      const escTag = document.getElementById('escape-status-tag');
+      const verdictBox = document.getElementById('escape-verdict-box');
+      const ftBox = document.getElementById('fast-track-box');
+
+      if (m.isEscaped) {
+        if (escTag) {
+          escTag.className = 'stamp-tag is-green';
+          escTag.textContent = `रैट रेस से बाहर (Escaped!)`;
+        }
+        if (verdictBox) {
+          verdictBox.className = 'escape-verdict is-escaped';
+          verdictBox.innerHTML = `<strong>बधाई हो!</strong> आपकी निष्क्रिय आय (${escapeHtml(formatMoney(m.passiveIncome))}) आपके कुल मासिक व्यय (${escapeHtml(formatMoney(m.totalExpenses))}) से <strong>${escapeHtml(formatMoney(m.escapeSurplus))}</strong> अधिक है। अब आप फ़ास्ट ट्रैक (Fast Track) पर जा सकते हैं!`;
+        }
+        if (ftBox) ftBox.classList.add('visible');
+        setElText('ft-day-income', formatMoney(m.fastTrackDayIncome));
+        setElText('ft-goal-income', `${formatMoney(m.fastTrackWinGoal)} (+${formatMoney(m.fastTrackIncrement)})`);
+      } else {
+        if (escTag) {
+          escTag.className = 'stamp-tag';
+          escTag.textContent = m.totalExpenses > 0 ? `रैट रेस जारी` : `डेटा प्रतीक्षित`;
+        }
+        if (verdictBox) {
+          verdictBox.className = 'escape-verdict';
+          if (m.totalExpenses === 0) {
+            verdictBox.innerHTML = `रैट रेस लक्ष्य की गणना के लिए अपने मासिक व्यय और निष्क्रिय आय दर्ज करें।`;
+          } else {
+            verdictBox.innerHTML = `रैट रेस से बाहर निकलने के लिए आपको प्रति माह <strong>${escapeHtml(formatMoney(m.escapeGap))}</strong> की अतिरिक्त निष्क्रिय आय (Passive Income) बनानी होगी — या अनावश्यक देयताओं और डूडैड्स को कम करके अपने कुल खर्च को <strong>${escapeHtml(formatMoney(m.passiveIncome))}</strong> से नीचे लाना होगा।`;
+          }
+        }
+        if (ftBox) ftBox.classList.remove('visible');
+      }
+
+      // Pattern SVG
+      renderPatternVisual(m);
+
+      // 3. ESBI Quadrant Audit
+      const pctOf = (v) => m.totalIncome > 0 ? Math.round((v / m.totalIncome) * 100) : 0;
+      setElText('q-e-amount', formatMoney(m.quad.E));
+      setElText('q-e-pct', `कुल आय का ${pctOf(m.quad.E)}% — नौकरी व वेतन (समय के बदले पैसा)`);
+      setElText('q-s-amount', formatMoney(m.quad.S));
+      setElText('q-s-pct', `कुल आय का ${pctOf(m.quad.S)}% — स्व-रोज़गार/प्रैक्टिस (काम रुकने पर आय बंद)`);
+      setElText('q-b-amount', formatMoney(m.quad.B));
+      setElText('q-b-pct', `कुल आय का ${pctOf(m.quad.B)}% — व्यवसाय प्रणाली व टीम से आय`);
+      setElText('q-i-amount', formatMoney(m.quad.I));
+      setElText('q-i-pct', `कुल आय का ${pctOf(m.quad.I)}% — किराया, लाभांश व निवेश से आय`);
+
+      const leftPct = m.totalIncome > 0 ? Math.round((m.leftTotal / m.totalIncome) * 100) : 0;
+      const rightPct = m.totalIncome > 0 ? (100 - leftPct) : 0;
+      setElText('lr-ratio-tag', `${leftPct}% : ${rightPct}%`);
+      setElText('left-total-text', `${formatMoney(m.leftTotal)} (${leftPct}%)`);
+      setElText('right-total-text', `${formatMoney(m.rightTotal)} (${rightPct}%)`);
+
+      const barL = document.getElementById('lr-bar-left');
+      const barR = document.getElementById('lr-bar-right');
+      if (barL && barR) {
+        if (m.totalIncome === 0) {
+          barL.style.width = `50%`;
+          barR.style.width = `50%`;
+          barL.textContent = `E/S: 0%`;
+          barR.textContent = `B/I: 0%`;
+        } else {
+          barL.style.width = `${leftPct}%`;
+          barR.style.width = `${rightPct}%`;
+          barL.textContent = leftPct >= 14 ? `बायाँ E/S ${leftPct}%` : ``;
+          barR.textContent = rightPct >= 14 ? `दायाँ B/I ${rightPct}%` : ``;
+        }
+      }
+
+      setElText('type-earned-val', formatMoney(m.earnedIncome));
+      setElText('type-earned-pct', `${pctOf(m.earnedIncome)}%`);
+      setElText('type-portfolio-val', formatMoney(m.portfolioIncome));
+      setElText('type-portfolio-pct', `${pctOf(m.portfolioIncome)}%`);
+      setElText('type-passive-val', formatMoney(m.passiveIncome));
+      setElText('type-passive-pct', `${pctOf(m.passiveIncome)}%`);
+
+      // 4. Ledger Tables
+      renderIncomeTable(m);
+      renderExpenseTable(m);
+      renderAssetTable(m);
+      renderLiabilityTable(m);
+
+      // 5. Deal Analyzer
+      renderDealAnalyzer(m);
+    }
+
+    function renderIncomeTable(m) {
+      const tbody = document.getElementById('income-tbody');
+      if (!tbody) return;
+      if (appState.incomeItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--on-surface-variant); padding:1rem;">कोई आय प्रविष्टि नहीं है। नीचे से पहली आय जोड़ें।</td></tr>`;
+      } else {
+        let html = ``;
+        for (let i = 0; i < appState.incomeItems.length; i++) {
+          const item = appState.incomeItems[i];
+          html += `
+            <tr>
+              <td><input type="text" class="cell-input" aria-label="आय का नाम" value="${escapeHtml(item.name)}" oninput="updateIncomeField(${i}, 'name', this.value)"></td>
+              <td>
+                <select class="cell-select" aria-label="क्वाड्रंट" onchange="updateIncomeField(${i}, 'quadrant', this.value)">
+                  <option value="E" ${item.quadrant === 'E' ? 'selected' : ''}>E (कर्मचारी)</option>
+                  <option value="S" ${item.quadrant === 'S' ? 'selected' : ''}>S (स्व-रोज़गार)</option>
+                  <option value="B" ${item.quadrant === 'B' ? 'selected' : ''}>B (व्यवसाय)</option>
+                  <option value="I" ${item.quadrant === 'I' ? 'selected' : ''}>I (निवेशक)</option>
+                </select>
+              </td>
+              <td>
+                <select class="cell-select" aria-label="आय का प्रकार" onchange="updateIncomeField(${i}, 'type', this.value)">
+                  <option value="earned" ${item.type === 'earned' ? 'selected' : ''}>अर्जित (Earned)</option>
+                  <option value="portfolio" ${item.type === 'portfolio' ? 'selected' : ''}>पोर्टफोलियो</option>
+                  <option value="passive" ${item.type === 'passive' ? 'selected' : ''}>निष्क्रिय (Passive)</option>
+                </select>
+              </td>
+              <td class="num-col"><input type="number" min="0" step="100" class="cell-input num-input" aria-label="मासिक राशि" value="${Number(item.amount) || 0}" oninput="updateIncomeAmount(${i}, this.value)"></td>
+              <td class="no-print"><button type="button" class="btn-icon" title="हटाएं" aria-label="${escapeHtml(item.name)} हटाएं" onclick="removeIncomeRow(${i})">✕</button></td>
+            </tr>
+          `;
+        }
+        tbody.innerHTML = html;
+      }
+      setElText('table-total-income', formatMoney(m.totalIncome));
+      setElText('table-total-passive', formatMoney(m.passiveIncome));
+    }
+
+    function renderExpenseTable(m) {
+      const tbody = document.getElementById('expense-tbody');
+      if (!tbody) return;
+      if (appState.expenseItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--on-surface-variant); padding:1rem;">कोई व्यय प्रविष्टि नहीं है। नीचे से मासिक खर्च जोड़ें।</td></tr>`;
+      } else {
+        let html = ``;
+        for (let i = 0; i < appState.expenseItems.length; i++) {
+          const item = appState.expenseItems[i];
+          html += `
+            <tr>
+              <td><input type="text" class="cell-input" aria-label="व्यय का नाम" value="${escapeHtml(item.name)}" oninput="updateExpenseField(${i}, 'name', this.value)"></td>
+              <td>
+                <select class="cell-select" aria-label="व्यय श्रेणी" onchange="updateExpenseField(${i}, 'category', this.value)">
+                  <option value="tax" ${item.category === 'tax' ? 'selected' : ''}>कर (Tax)</option>
+                  <option value="housing" ${item.category === 'housing' ? 'selected' : ''}>आवास / EMI</option>
+                  <option value="debt" ${item.category === 'debt' ? 'selected' : ''}>ऋण किश्त</option>
+                  <option value="living" ${item.category === 'living' ? 'selected' : ''}>परिवार व जीवनयापन</option>
+                  <option value="doodad" ${item.category === 'doodad' ? 'selected' : ''}>डूडैड्स / विलासिता</option>
+                </select>
+              </td>
+              <td class="num-col"><input type="number" min="0" step="100" class="cell-input num-input" aria-label="मासिक व्यय राशि" value="${Number(item.amount) || 0}" oninput="updateExpenseAmount(${i}, this.value)"></td>
+              <td class="no-print"><button type="button" class="btn-icon" title="हटाएं" aria-label="${escapeHtml(item.name)} हटाएं" onclick="removeExpenseRow(${i})">✕</button></td>
+            </tr>
+          `;
+        }
+        tbody.innerHTML = html;
+      }
+      setElText('table-total-expenses', formatMoney(m.totalExpenses));
+      const cfTd = document.getElementById('table-monthly-cashflow');
+      if (cfTd) {
+        cfTd.textContent = formatMoney(m.monthlyCashFlow);
+        cfTd.style.color = m.monthlyCashFlow >= 0 ? 'var(--secondary)' : 'var(--error)';
+      }
+    }
+
+    function renderAssetTable(m) {
+      const tbody = document.getElementById('asset-tbody');
+      if (!tbody) return;
+      if (appState.assetItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--on-surface-variant); padding:1rem;">कोई संपत्ति प्रविष्टि नहीं है। नीचे से संपत्ति जोड़ें।</td></tr>`;
+      } else {
+        let html = ``;
+        for (let i = 0; i < appState.assetItems.length; i++) {
+          const item = appState.assetItems[i];
+          const cost = Number(item.cost) || 0;
+          const cf = Number(item.cashFlow) || 0;
+          const coc = cost > 0 ? Math.round(((cf * 12) / cost) * 100) : 0;
+          html += `
+            <tr>
+              <td><input type="text" class="cell-input" aria-label="संपत्ति का नाम" value="${escapeHtml(item.name)}" oninput="updateAssetField(${i}, 'name', this.value)"></td>
+              <td class="num-col"><input type="number" min="0" step="1000" class="cell-input num-input" aria-label="डाउन पेमेंट या लागत" value="${cost}" oninput="updateAssetNum(${i}, 'cost', this.value)"></td>
+              <td class="num-col"><input type="number" min="0" step="1000" class="cell-input num-input" aria-label="वर्तमान मूल्य" value="${Number(item.value) || 0}" oninput="updateAssetNum(${i}, 'value', this.value)"></td>
+              <td class="num-col"><input type="number" step="100" class="cell-input num-input" aria-label="मासिक कैश फ़्लो" value="${cf}" oninput="updateAssetNum(${i}, 'cashFlow', this.value)"></td>
+              <td class="num-col tabular" style="font-weight:600; color:${coc >= 50 ? 'var(--secondary)' : 'var(--on-surface-variant)'};">${cost > 0 ? coc + '%' : '—'}</td>
+              <td class="no-print" style="white-space:nowrap;">
+                <button type="button" class="btn btn-sm btn-secondary" title="इसे निष्क्रिय आय में जोड़ें" onclick="syncAssetToIncome(${i})">+ आय</button>
+                <button type="button" class="btn-icon" title="हटाएं" aria-label="${escapeHtml(item.name)} हटाएं" onclick="removeAssetRow(${i})">✕</button>
+              </td>
+            </tr>
+          `;
+        }
+        tbody.innerHTML = html;
+      }
+      setElText('table-assets-cost', formatMoney(m.assetsCost));
+      setElText('table-assets-value', formatMoney(m.assetsValue));
+      setElText('table-assets-cf', formatMoney(m.assetsCashFlow));
+      const overallCoc = m.assetsCost > 0 ? Math.round(((m.assetsCashFlow * 12) / m.assetsCost) * 100) : 0;
+      setElText('table-assets-roi', m.assetsCost > 0 ? `${overallCoc}%` : `—`);
+    }
+
+    function renderLiabilityTable(m) {
+      const tbody = document.getElementById('liability-tbody');
+      if (!tbody) return;
+      if (appState.liabilityItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--on-surface-variant); padding:1rem;">कोई देयता प्रविष्टि नहीं है — ऋण-मुक्त स्थिति!</td></tr>`;
+      } else {
+        let html = ``;
+        for (let i = 0; i < appState.liabilityItems.length; i++) {
+          const item = appState.liabilityItems[i];
+          html += `
+            <tr>
+              <td><input type="text" class="cell-input" aria-label="देयता का नाम" value="${escapeHtml(item.name)}" oninput="updateLiabilityField(${i}, 'name', this.value)"></td>
+              <td class="num-col"><input type="number" min="0" step="1000" class="cell-input num-input" aria-label="बकाया राशि" value="${Number(item.balance) || 0}" oninput="updateLiabilityNum(${i}, 'balance', this.value)"></td>
+              <td class="num-col"><input type="number" min="0" step="100" class="cell-input num-input" aria-label="मासिक किश्त" value="${Number(item.monthlyPayment) || 0}" oninput="updateLiabilityNum(${i}, 'monthlyPayment', this.value)"></td>
+              <td class="no-print" style="white-space:nowrap;">
+                <button type="button" class="btn btn-sm btn-secondary" title="इसे व्यय में जोड़ें" onclick="syncLiabilityToExpense(${i})">+ व्यय</button>
+                <button type="button" class="btn-icon" title="हटाएं" aria-label="${escapeHtml(item.name)} हटाएं" onclick="removeLiabilityRow(${i})">✕</button>
+              </td>
+            </tr>
+          `;
+        }
+        tbody.innerHTML = html;
+      }
+      setElText('table-liabilities-bal', formatMoney(m.liabilitiesBalance));
+      setElText('table-liabilities-pmt', formatMoney(m.liabilitiesPayment));
+      const nwEl = document.getElementById('table-net-worth');
+      if (nwEl) {
+        nwEl.textContent = formatMoney(m.netWorth);
+        nwEl.style.color = m.netWorth >= 0 ? 'var(--secondary)' : 'var(--error)';
+      }
+    }
+
+    function renderDealAnalyzer(m) {
+      const ds = appState.dealSim || { downPayment: 0, loanAmount: 0, monthlyInterestPct: 1, grossCashFlow: 0 };
+      const downEl = document.getElementById('deal-down');
+      const loanEl = document.getElementById('deal-loan');
+      const rateEl = document.getElementById('deal-rate');
+      const grossEl = document.getElementById('deal-gross');
+
+      if (downEl && document.activeElement !== downEl) downEl.value = ds.downPayment;
+      if (loanEl && document.activeElement !== loanEl) loanEl.value = ds.loanAmount;
+      if (rateEl && document.activeElement !== rateEl) rateEl.value = ds.monthlyInterestPct;
+      if (grossEl && document.activeElement !== grossEl) grossEl.value = ds.grossCashFlow;
+
+      const loanCost = (Number(ds.loanAmount) || 0) * ((Number(ds.monthlyInterestPct) || 0) / 100);
+      const netCf = (Number(ds.grossCashFlow) || 0) - loanCost;
+      const down = Number(ds.downPayment) || 0;
+      const coc = down > 0 ? ((netCf * 12) / down) * 100 : (netCf > 0 ? 999 : 0);
+
+      setElText('deal-loan-cost', formatMoney(loanCost));
+      const netEl = document.getElementById('deal-net-cf');
+      if (netEl) {
+        netEl.textContent = formatMoney(netCf);
+        netEl.style.color = netCf >= 0 ? 'var(--secondary)' : 'var(--error)';
+      }
+      setElText('deal-coc', down > 0 ? `${Math.round(coc)}%` : (netCf > 0 ? `अनंत (0 डाउन पेमेंट)` : `0%`));
+
+      const impactPct = m.totalExpenses > 0 ? ((netCf / m.totalExpenses) * 100) : 0;
+      setElText('deal-escape-impact', `${impactPct >= 0 ? '+' : ''}${impactPct.toFixed(1)}% रैट रेस प्रगति`);
+
+      const tag = document.getElementById('deal-debt-tag');
+      const expEl = document.getElementById('deal-explanation');
+      if (tag && expEl) {
+        if (down === 0 && ds.loanAmount === 0 && ds.grossCashFlow === 0) {
+          tag.className = 'stamp-tag';
+          tag.textContent = `विवरण दर्ज करें`;
+          expEl.textContent = `डाउन पेमेंट, ऋण और अपेक्षित मासिक आय दर्ज कर जांचें कि यह सौदा आपके Payday को बढ़ाता है या घटाता है।`;
+        } else if (netCf > 0) {
+          tag.className = 'stamp-tag is-green';
+          tag.textContent = ds.loanAmount > 0 ? `अच्छा ऋण (Good Debt)` : `सकारात्मक सौदा`;
+          expEl.textContent = `यह सौदा ऋण की किश्त चुकाने के बाद भी हर महीने ${formatMoney(netCf)} का शुद्ध नकद प्रवाह जोड़ता है${coc >= 50 ? ' — और 50%+ CoC रिटर्न इसे एक मजबूत CASHFLOW सौदा बनाता है।' : '।'}`;
+        } else {
+          tag.className = 'stamp-tag is-red';
+          tag.textContent = `बुरा ऋण / नकारात्मक नकद प्रवाह`;
+          expEl.textContent = `चेतावनी: यह सौदा हर महीने आपकी जेब से ${formatMoney(Math.abs(netCf))} निकालेगा और आपके रैट रेस से बाहर निकलने के लक्ष्य को और कठिन बना देगा।`;
+        }
+      }
+    }
+
+    // Hoisted Event Handlers (called from inline HTML)
+    function applyPreset(key) {
+      if (!PRESETS[key]) return;
+      currentPresetKey = key;
+      appState = cloneData(PRESETS[key]);
+      renderAll();
+      persistState(true);
+      showNotice(`प्रोफ़ाइल लोड की गई: ${appState.professionName}`, false);
+    }
+
+    function changeCurrency(curr) {
+      appState.currency = curr === 'USD' ? 'USD' : 'INR';
+      currentPresetKey = 'custom';
+      renderAll();
+      persistState(true);
+    }
+
+    function updateProfileField(field, value) {
+      appState[field] = value;
+      persistState(false);
+    }
+
+    function updateProfileNumber(field, value) {
+      appState[field] = Math.max(0, Number(value) || 0);
+      persistState(false);
+    }
+
+    function markCustomPreset() {
+      currentPresetKey = 'custom';
+      const sel = document.getElementById('preset-select');
+      if (sel && sel.value !== 'custom') sel.value = 'custom';
+    }
+
+    // Income CRUD
+    function updateIncomeField(idx, field, value) {
+      if (!appState.incomeItems[idx]) return;
+      appState.incomeItems[idx][field] = value;
+      markCustomPreset();
+      if (field === 'quadrant' || field === 'type') {
+        updateComputedSummariesOnly();
+      }
+      persistState(false);
+    }
+
+    function updateIncomeAmount(idx, value) {
+      if (!appState.incomeItems[idx]) return;
+      appState.incomeItems[idx].amount = Math.max(0, Number(value) || 0);
+      markCustomPreset();
+      // Update computed summary without destroying focused input DOM
+      updateComputedSummariesOnly();
+      persistState(false);
+    }
+
+    function addIncomeRow(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('new-inc-name');
+      const quadEl = document.getElementById('new-inc-quad');
+      const typeEl = document.getElementById('new-inc-type');
+      const amtEl = document.getElementById('new-inc-amount');
+      if (!nameEl || !quadEl || !typeEl || !amtEl) return;
+
+      const name = nameEl.value.trim();
+      const amount = Math.max(0, Number(amtEl.value) || 0);
+      if (!name) return;
+
+      appState.incomeItems.push({
+        id: `inc_${Date.now()}`,
+        name,
+        quadrant: quadEl.value,
+        type: typeEl.value,
+        amount
+      });
+      nameEl.value = '';
+      amtEl.value = '';
+      currentPresetKey = 'custom';
+      renderAll();
+      persistState(true);
+    }
+
+    function removeIncomeRow(idx) {
+      appState.incomeItems.splice(idx, 1);
+      currentPresetKey = 'custom';
+      renderAll();
+      persistState(true);
+    }
+
+    // Expense CRUD
+    function updateExpenseField(idx, field, value) {
+      if (!appState.expenseItems[idx]) return;
+      appState.expenseItems[idx][field] = value;
+      currentPresetKey = 'custom';
+      if (field === 'category') updateComputedSummariesOnly();
+      persistState(false);
+    }
+
+    function updateExpenseAmount(idx, value) {
+      if (!appState.expenseItems[idx]) return;
+      appState.expenseItems[idx].amount = Math.max(0, Number(value) || 0);
+      currentPresetKey = 'custom';
+      updateComputedSummariesOnly();
+      persistState(false);
+    }
+
+    function addExpenseRow(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('new-exp-name');
+      const catEl = document.getElementById('new-exp-cat');
+      const amtEl = document.getElementById('new-exp-amount');
+      if (!nameEl || !catEl || !amtEl) return;
+
+      const name = nameEl.value.trim();
+      const amount = Math.max(0, Number(amtEl.value) || 0);
+      if (!name) return;
+
+      appState.expenseItems.push({
+        id: `exp_${Date.now()}`,
+        name,
+        category: catEl.value,
+        amount
+      });
+      nameEl.value = '';
+      amtEl.value = '';
+      currentPresetKey = 'custom';
+      renderAll();
+      persistState(true);
+    }
+
+    function removeExpenseRow(idx) {
+      appState.expenseItems.splice(idx, 1);
+      currentPresetKey = 'custom';
+      renderAll();
+      persistState(true);
+    }
+
+    // Asset CRUD
+    function updateAssetField(idx, field, value) {
+      if (!appState.assetItems[idx]) return;
+      appState.assetItems[idx][field] = value;
+      currentPresetKey = 'custom';
+      persistState(false);
+    }
+
+    function updateAssetNum(idx, field, value) {
+      if (!appState.assetItems[idx]) return;
+      const num = field === 'cashFlow' ? (Number(value) || 0) : Math.max(0, Number(value) || 0);
+      appState.assetItems[idx][field] = num;
+      currentPresetKey = 'custom';
+      updateComputedSummariesOnly();
+      // Update row's CoC cell in place
+      const row = document.querySelectorAll('#asset-tbody tr')[idx];
+      if (row) {
+        const cocCell = row.cells[4];
+        const cost = Number(appState.assetItems[idx].cost) || 0;
+        const cf = Number(appState.assetItems[idx].cashFlow) || 0;
+        const coc = cost > 0 ? Math.round(((cf * 12) / cost) * 100) : 0;
+        if (cocCell) {
+          cocCell.textContent = cost > 0 ? `${coc}%` : `—`;
+          cocCell.style.color = coc >= 50 ? `var(--secondary)` : `var(--on-surface-variant)`;
+        }
+      }
+      persistState(false);
+    }
+
+    function addAssetRow(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('new-ast-name');
+      const costEl = document.getElementById('new-ast-cost');
+      const valEl = document.getElementById('new-ast-val');
+      const cfEl = document.getElementById('new-ast-cf');
+      if (!nameEl || !costEl || !valEl || !cfEl) return;
+
+      const name = nameEl.value.trim();
+      if (!name) return;
+
+      appState.assetItems.push({
+        id: `ast_${Date.now()}`,
+        name,
+        cost: Math.max(0, Number(costEl.value) || 0),
+        value: Math.max(0, Number(valEl.value) || 0),
+        cashFlow: Number(cfEl.value) || 0
+      });
+      nameEl.value = '';
+      costEl.value = '';
+      valEl.value = '';
+      cfEl.value = '';
+      currentPresetKey = 'custom';
+      renderAll();
+      persistState(true);
+    }
+
+    function removeAssetRow(idx) {
+      appState.assetItems.splice(idx, 1);
+      currentPresetKey = 'custom';
+      renderAll();
+      persistState(true);
+    }
+
+    function syncAssetToIncome(idx) {
+      const asset = appState.assetItems[idx];
+      if (!asset) return;
+      const cf = Math.max(0, Number(asset.cashFlow) || 0);
+      if (cf <= 0) {
+        showNotice(`इस संपत्ति का मासिक कैश फ़्लो 0 या नकारात्मक है — आय में केवल सकारात्मक कैश फ़्लो जोड़ा जाता है।`, true);
+        return;
+      }
+      const existing = appState.incomeItems.find(x => x.linkedAssetId === asset.id || x.name === asset.name);
+      if (existing) {
+        existing.amount = cf;
+        showNotice(`"${asset.name}" की निष्क्रिय आय (${formatMoney(cf)}) अपडेट कर दी गई।`, false);
+      } else {
+        appState.incomeItems.push({
+          id: `inc_${Date.now()}`,
+          linkedAssetId: asset.id,
+          name: asset.name,
+          quadrant: `I`,
+          type: `passive`,
+          amount: cf
+        });
+        showNotice(`"${asset.name}" को निष्क्रिय आय (Investor I) में जोड़ दिया गया है।`, false);
+      }
+      renderAll();
+      persistState(true);
+    }
+
+    // Liability CRUD
+    function updateLiabilityField(idx, field, value) {
+      if (!appState.liabilityItems[idx]) return;
+      appState.liabilityItems[idx][field] = value;
+      currentPresetKey = 'custom';
+      persistState(false);
+    }
+
+    function updateLiabilityNum(idx, field, value) {
+      if (!appState.liabilityItems[idx]) return;
+      appState.liabilityItems[idx][field] = Math.max(0, Number(value) || 0);
+      currentPresetKey = 'custom';
+      updateComputedSummariesOnly();
+      persistState(false);
+    }
+
+    function addLiabilityRow(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('new-lia-name');
+      const balEl = document.getElementById('new-lia-bal');
+      const pmtEl = document.getElementById('new-lia-pmt');
+      if (!nameEl || !balEl || !pmtEl) return;
+
+      const name = nameEl.value.trim();
+      if (!name) return;
+
+      appState.liabilityItems.push({
+        id: `lia_${Date.now()}`,
+        name,
+        balance: Math.max(0, Number(balEl.value) || 0),
+        monthlyPayment: Math.max(0, Number(pmtEl.value) || 0)
+      });
+      nameEl.value = '';
+      balEl.value = '';
+      pmtEl.value = '';
+      currentPresetKey = 'custom';
+      renderAll();
+      persistState(true);
+    }
+
+    function removeLiabilityRow(idx) {
+      appState.liabilityItems.splice(idx, 1);
+      currentPresetKey = 'custom';
+      renderAll();
+      persistState(true);
+    }
+
+    function syncLiabilityToExpense(idx) {
+      const lia = appState.liabilityItems[idx];
+      if (!lia) return;
+      const pmt = Math.max(0, Number(lia.monthlyPayment) || 0);
+      const existing = appState.expenseItems.find(x => x.linkedLiabilityId === lia.id || x.name === lia.name);
+      if (existing) {
+        existing.amount = pmt;
+        showNotice(`"${lia.name}" की मासिक किश्त (${formatMoney(pmt)}) व्यय तालिका में अपडेट कर दी गई।`, false);
+      } else {
+        appState.expenseItems.push({
+          id: `exp_${Date.now()}`,
+          linkedLiabilityId: lia.id,
+          name: lia.name,
+          category: `debt`,
+          amount: pmt
+        });
+        showNotice(`"${lia.name}" की मासिक किश्त को व्यय विवरण में जोड़ दिया गया है।`, false);
+      }
+      renderAll();
+      persistState(true);
+    }
+
+    // Update numeric summaries without re-creating input elements (preserves cursor focus during typing)
+    function updateComputedSummariesOnly() {
+      const m = computeMetrics();
+      setElText('kpi-total-income', formatMoney(m.totalIncome));
+      const earnedShare = m.totalIncome > 0 ? Math.round((m.earnedIncome / m.totalIncome) * 100) : 0;
+      const passiveShare = m.totalIncome > 0 ? Math.round((m.passiveIncome / m.totalIncome) * 100) : 0;
+      setElText('kpi-income-mix', `सक्रिय: ${earnedShare}% · निष्क्रिय: ${passiveShare}%`);
+      setElText('kpi-passive-income', formatMoney(m.passiveIncome));
+      setElText('kpi-passive-share', `निकास लक्ष्य का ${Math.min(999, Math.round(m.escapePct))}% पूरा`);
+      setElText('kpi-total-expenses', formatMoney(m.totalExpenses));
+      const expOfIncome = m.totalIncome > 0 ? Math.round((m.totalExpenses / m.totalIncome) * 100) : 0;
+      setElText('kpi-expense-ratio', `कुल आय का ${expOfIncome}% खर्च`);
+
+      const cfEl = document.getElementById('kpi-cashflow');
+      if (cfEl) {
+        cfEl.textContent = formatMoney(m.monthlyCashFlow);
+        cfEl.classList.toggle('is-positive', m.monthlyCashFlow > 0);
+        cfEl.classList.toggle('is-negative', m.monthlyCashFlow < 0);
+      }
+      const paydayBadge = document.getElementById('kpi-payday-badge');
+      if (paydayBadge) {
+        paydayBadge.className = m.monthlyCashFlow >= 0 ? 'stamp-tag is-green' : 'stamp-tag is-red';
+        paydayBadge.textContent = m.monthlyCashFlow >= 0 ? 'सकारात्मक Payday' : 'नकारात्मक नकद प्रवाह';
+      }
+      setElText('kpi-networth-sub', `निवल मूल्य (Net Worth): ${formatMoney(m.netWorth)}`);
+
+      // Rat Race Progress
+      const clampedPct = Math.max(0, Math.min(100, m.escapePct));
+      setElText('escape-pct-text', `${Math.round(m.escapePct)}%`);
+      setElText('escape-fraction-text', `${formatMoney(m.passiveIncome)} / ${formatMoney(m.totalExpenses)}`);
+      const progBar = document.getElementById('escape-progressbar');
+      const progFill = document.getElementById('escape-progress-fill');
+      if (progBar) progBar.setAttribute('aria-valuenow', String(Math.round(clampedPct)));
+      if (progFill) {
+        progFill.style.width = `${clampedPct}%`;
+        progFill.classList.toggle('is-escaped', m.isEscaped);
+      }
+      const escTag = document.getElementById('escape-status-tag');
+      const verdictBox = document.getElementById('escape-verdict-box');
+      const ftBox = document.getElementById('fast-track-box');
+      if (m.isEscaped) {
+        if (escTag) { escTag.className = 'stamp-tag is-green'; escTag.textContent = `रैट रेस से बाहर (Escaped!)`; }
+        if (verdictBox) {
+          verdictBox.className = 'escape-verdict is-escaped';
+          verdictBox.innerHTML = `<strong>बधाई हो!</strong> आपकी निष्क्रिय आय (${escapeHtml(formatMoney(m.passiveIncome))}) आपके कुल मासिक व्यय (${escapeHtml(formatMoney(m.totalExpenses))}) से <strong>${escapeHtml(formatMoney(m.escapeSurplus))}</strong> अधिक है। अब आप फ़ास्ट ट्रैक पर जा सकते हैं!`;
+        }
+        if (ftBox) ftBox.classList.add('visible');
+        setElText('ft-day-income', formatMoney(m.fastTrackDayIncome));
+        setElText('ft-goal-income', `${formatMoney(m.fastTrackWinGoal)} (+${formatMoney(m.fastTrackIncrement)})`);
+      } else {
+        if (escTag) { escTag.className = 'stamp-tag'; escTag.textContent = m.totalExpenses > 0 ? `रैट रेस जारी` : `डेटा प्रतीक्षित`; }
+        if (verdictBox) {
+          verdictBox.className = 'escape-verdict';
+          verdictBox.innerHTML = m.totalExpenses === 0
+            ? `रैट रेस लक्ष्य की गणना के लिए अपने मासिक व्यय और निष्क्रिय आय दर्ज करें।`
+            : `रैट रेस से बाहर निकलने के लिए प्रति माह <strong>${escapeHtml(formatMoney(m.escapeGap))}</strong> की अतिरिक्त निष्क्रिय आय बनानी होगी — या खर्च कम करके <strong>${escapeHtml(formatMoney(m.passiveIncome))}</strong> से नीचे लाना होगा।`;
+        }
+        if (ftBox) ftBox.classList.remove('visible');
+      }
+
+      renderPatternVisual(m);
+
+      // ESBI updates
+      const pctOf = (v) => m.totalIncome > 0 ? Math.round((v / m.totalIncome) * 100) : 0;
+      setElText('q-e-amount', formatMoney(m.quad.E));
+      setElText('q-e-pct', `कुल आय का ${pctOf(m.quad.E)}% — नौकरी व वेतन (समय के बदले पैसा)`);
+      setElText('q-s-amount', formatMoney(m.quad.S));
+      setElText('q-s-pct', `कुल आय का ${pctOf(m.quad.S)}% — स्व-रोज़गार/प्रैक्टिस (काम रुकने पर आय बंद)`);
+      setElText('q-b-amount', formatMoney(m.quad.B));
+      setElText('q-b-pct', `कुल आय का ${pctOf(m.quad.B)}% — व्यवसाय प्रणाली व टीम से आय`);
+      setElText('q-i-amount', formatMoney(m.quad.I));
+      setElText('q-i-pct', `कुल आय का ${pctOf(m.quad.I)}% — किराया, लाभांश व निवेश से आय`);
+
+      const leftPct = m.totalIncome > 0 ? Math.round((m.leftTotal / m.totalIncome) * 100) : 0;
+      const rightPct = m.totalIncome > 0 ? (100 - leftPct) : 0;
+      setElText('lr-ratio-tag', `${leftPct}% : ${rightPct}%`);
+      setElText('left-total-text', `${formatMoney(m.leftTotal)} (${leftPct}%)`);
+      setElText('right-total-text', `${formatMoney(m.rightTotal)} (${rightPct}%)`);
+      const barL = document.getElementById('lr-bar-left');
+      const barR = document.getElementById('lr-bar-right');
+      if (barL && barR) {
+        if (m.totalIncome === 0) {
+          barL.style.width = `50%`; barR.style.width = `50%`;
+          barL.textContent = `E/S: 0%`; barR.textContent = `B/I: 0%`;
+        } else {
+          barL.style.width = `${leftPct}%`; barR.style.width = `${rightPct}%`;
+          barL.textContent = leftPct >= 14 ? `बायाँ E/S ${leftPct}%` : ``;
+          barR.textContent = rightPct >= 14 ? `दायाँ B/I ${rightPct}%` : ``;
+        }
+      }
+
+      setElText('type-earned-val', formatMoney(m.earnedIncome));
+      setElText('type-earned-pct', `${pctOf(m.earnedIncome)}%`);
+      setElText('type-portfolio-val', formatMoney(m.portfolioIncome));
+      setElText('type-portfolio-pct', `${pctOf(m.portfolioIncome)}%`);
+      setElText('type-passive-val', formatMoney(m.passiveIncome));
+      setElText('type-passive-pct', `${pctOf(m.passiveIncome)}%`);
+
+      // Table footer totals
+      setElText('table-total-income', formatMoney(m.totalIncome));
+      setElText('table-total-passive', formatMoney(m.passiveIncome));
+      setElText('table-total-expenses', formatMoney(m.totalExpenses));
+      const cfTd = document.getElementById('table-monthly-cashflow');
+      if (cfTd) {
+        cfTd.textContent = formatMoney(m.monthlyCashFlow);
+        cfTd.style.color = m.monthlyCashFlow >= 0 ? 'var(--secondary)' : 'var(--error)';
+      }
+      setElText('table-assets-cost', formatMoney(m.assetsCost));
+      setElText('table-assets-value', formatMoney(m.assetsValue));
+      setElText('table-assets-cf', formatMoney(m.assetsCashFlow));
+      const overallCoc = m.assetsCost > 0 ? Math.round(((m.assetsCashFlow * 12) / m.assetsCost) * 100) : 0;
+      setElText('table-assets-roi', m.assetsCost > 0 ? `${overallCoc}%` : `—`);
+      setElText('table-liabilities-bal', formatMoney(m.liabilitiesBalance));
+      setElText('table-liabilities-pmt', formatMoney(m.liabilitiesPayment));
+      const nwEl = document.getElementById('table-net-worth');
+      if (nwEl) {
+        nwEl.textContent = formatMoney(m.netWorth);
+        nwEl.style.color = m.netWorth >= 0 ? 'var(--secondary)' : 'var(--error)';
+      }
+
+      renderDealAnalyzer(m);
+    }
+
+    // Deal Sim Handlers
+    function updateDealSim(field, value) {
+      if (!appState.dealSim) appState.dealSim = { downPayment: 0, loanAmount: 0, monthlyInterestPct: 1, grossCashFlow: 0 };
+      const num = field === 'grossCashFlow' ? (Number(value) || 0) : Math.max(0, Number(value) || 0);
+      appState.dealSim[field] = num;
+      renderDealAnalyzer(computeMetrics());
+      persistState(false);
+    }
+
+    function setDealRatePreset(pct) {
+      if (!appState.dealSim) appState.dealSim = { downPayment: 0, loanAmount: 0, monthlyInterestPct: 1, grossCashFlow: 0 };
+      appState.dealSim.monthlyInterestPct = pct;
+      const rateEl = document.getElementById('deal-rate');
+      if (rateEl) rateEl.value = pct;
+      renderDealAnalyzer(computeMetrics());
+      persistState(false);
+    }
+
+    // Actions: Save, Reset (Two-step inline), Print, Export CSV, Export TXT
+    async function manualSave() {
+      await persistState(true);
+      showNotice(`आपका वित्तीय विवरण सफलतापूर्वक सहेजा गया।`, false);
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.remove('btn-outline-light');
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = `पुष्टि करें: साफ़ करें?`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            btn.classList.add('btn-outline-light');
+            btn.textContent = `रीसेट करें`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.classList.add('btn-outline-light');
+      btn.textContent = `रीसेट करें`;
+
+      currentPresetKey = 'empty';
+      appState = cloneData(PRESETS.empty);
+      const sel = document.getElementById('preset-select');
+      if (sel) sel.value = 'empty';
+      renderAll();
+      persistState(true);
+      showNotice(`सभी प्रविष्टियाँ रीसेट कर दी गईं। अब आप अपनी नई संख्याएं भर सकते हैं।`, true);
+    }
+
+    function printStatement() {
+      window.print();
+    }
+
+    function exportCsv() {
+      const m = computeMetrics();
+      const rows = [
+        [`Section`, `Item`, `Quadrant_Or_Category`, `Amount_Or_Value`, `Monthly_CashFlow_Or_Payment`]
+      ];
+      appState.incomeItems.forEach(i => rows.push([`Income`, i.name, `${i.quadrant}-${i.type}`, i.amount, i.amount]));
+      appState.expenseItems.forEach(e => rows.push([`Expense`, e.name, e.category, e.amount, -e.amount]));
+      appState.assetItems.forEach(a => rows.push([`Asset`, a.name, `Cost:${a.cost}`, a.value, a.cashFlow]));
+      appState.liabilityItems.forEach(l => rows.push([`Liability`, l.name, `Debt`, l.balance, l.monthlyPayment]));
+      rows.push([`Summary`, `Total Income`, ``, m.totalIncome, ``]);
+      rows.push([`Summary`, `Total Passive Income`, `B+I`, m.passiveIncome, ``]);
+      rows.push([`Summary`, `Total Expenses`, ``, m.totalExpenses, ``]);
+      rows.push([`Summary`, `Monthly Cash Flow (Payday)`, ``, m.monthlyCashFlow, ``]);
+      rows.push([`Summary`, `Rat Race Escape %`, ``, `${m.escapePct.toFixed(1)}%`, ``]);
+      rows.push([`Summary`, `Net Worth`, ``, m.netWorth, ``]);
+
+      const csvContent = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: `\uFEFF${csvContent}`,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: `financial_statement_cashflow101.csv`
+        });
+        showNotice(`CSV फ़ाइल डाउनलोड शुरू हो गई है।`, false);
+      } else {
+        const blob = new Blob([`\uFEFF${csvContent}`], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `financial_statement_cashflow101.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showNotice(`CSV फ़ाइल डाउनलोड शुरू हो गई है।`, false);
+      }
+    }
+
+    function exportReportText() {
+      const m = computeMetrics();
+      const lines = [
+        `====================================================`,
+        `व्यक्तिगत वित्तीय विवरण (Rich Dad / CASHFLOW 101)`,
+        `प्रोफ़ाइल: ${appState.professionName}`,
+        `मुद्रा: ${appState.currency}`,
+        `====================================================`,
+        ``,
+        `[1] मुख्य सारांश:`,
+        `- कुल मासिक आय (Total Income): ${formatMoney(m.totalIncome)}`,
+        `  * अर्जित आय (Earned): ${formatMoney(m.earnedIncome)}`,
+        `  * पोर्टफोलियो आय (Portfolio): ${formatMoney(m.portfolioIncome)}`,
+        `  * निष्क्रिय आय (Passive): ${formatMoney(m.passiveIncome)}`,
+        `- कुल मासिक व्यय (Total Expenses): ${formatMoney(m.totalExpenses)}`,
+        `- मासिक नकद प्रवाह (Monthly Cash Flow / Payday): ${formatMoney(m.monthlyCashFlow)}`,
+        `- रैट रेस से निकास प्रगति: ${m.escapePct.toFixed(1)}% (${m.isEscaped ? 'ESCAPED - FAST TRACK' : 'शेष अंतर: ' + formatMoney(m.escapeGap)})`,
+        ``,
+        `[2] CASHFLOW क्वाड्रंट ऑडिट:`,
+        `- बायाँ पक्ष (E + S): ${formatMoney(m.leftTotal)} (E: ${formatMoney(m.quad.E)}, S: ${formatMoney(m.quad.S)})`,
+        `- दायाँ पक्ष (B + I): ${formatMoney(m.rightTotal)} (B: ${formatMoney(m.quad.B)}, I: ${formatMoney(m.quad.I)})`,
+        ``,
+        `[3] बैलेंस शीट:`,
+        `- कुल संपत्तियां (Total Assets): ${formatMoney(m.assetsValue)}`,
+        `- कुल देयताएं (Total Liabilities): ${formatMoney(m.liabilitiesBalance)}`,
+        `- निवल मूल्य (Net Worth): ${formatMoney(m.netWorth)}`,
+        `- सपना (Dream): ${appState.dreamName} (${formatMoney(appState.dreamCost)})`
+      ];
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join('\n'),
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: `financial_statement_summary.txt`
+        });
+        showNotice(`सारांश रिपोर्ट (.txt) डाउनलोड शुरू हो गई है।`, false);
+      } else {
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `financial_statement_summary.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showNotice(`सारांश रिपोर्ट (.txt) डाउनलोड शुरू हो गई है।`, false);
+      }
+    }
+
+    // Startup initialization with Gemini Notebook Shim API + localStorage fallback
+    async function initApp() {
+      try {
+        let saved = null;
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          saved = await window.notebookAppApi.getAppState();
+        } else if (typeof window.localStorage !== 'undefined') {
+          const raw = window.localStorage.getItem(LOCAL_STORAGE_KEY);
+          if (raw) saved = JSON.parse(raw);
+        }
+        if (saved && saved.data) {
+          appState = saved.data;
+          currentPresetKey = saved.presetKey || 'custom';
+          const sel = document.getElementById('preset-select');
+          if (sel) sel.value = PRESETS[currentPresetKey] ? currentPresetKey : 'custom';
+        }
+      } catch (e) {
+        // Fallback to default preset gracefully
+      }
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
