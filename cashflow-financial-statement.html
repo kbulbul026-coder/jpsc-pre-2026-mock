@@ -983,11 +983,11 @@
     <div class="title-inner">
       <nav class="top-nav-strip no-print" aria-label="संबद्ध पृष्ठ नेविगेशन">
         <div class="top-nav-links">
-          <a href="cashflow-india.html" class="top-nav-link primary-link">← Cashflow India (v1.0.3)</a>
+          <a id="cf-nav-home" href="cashflow-india.html" class="top-nav-link primary-link">← Cashflow India</a>
           <a href="index.html" class="top-nav-link">मुख्य पोर्टल (Digital Office)</a>
           <a href="financial_education_hindi.html" class="top-nav-link">वित्तीय साक्षरता महाग्रंथ</a>
         </div>
-        <a href="https://github.com/kbulbul026-coder/cashflow_india/releases/download/v1.0.3/app-release.apk" target="_blank" rel="noopener" class="top-nav-link">मोबाइल गेम APK (v1.0.3) ↗</a>
+        <a id="cf-nav-apk" href="https://github.com/kbulbul026-coder/cashflow_india/releases/latest/download/app-release.apk" target="_blank" rel="noopener" class="top-nav-link">मोबाइल गेम APK (Latest) ↗</a>
       </nav>
       <div class="title-top-row">
         <div>
@@ -1613,13 +1613,13 @@
         <strong>सूचना:</strong> केवल शैक्षिक एवं व्यक्तिगत वित्तीय नियोजन अभ्यास हेतु — यह पेशेवर वित्तीय या कर सलाह नहीं है।
       </div>
       <div class="source-footer-links no-print">
-        <a href="cashflow-india.html">← Cashflow India v1.0.3 (बोर्ड गेम और गाइड)</a>
+        <a id="cf-footer-home" href="cashflow-india.html">← Cashflow India (बोर्ड गेम और गाइड)</a>
         <span>·</span>
         <a href="index.html">मुख्य पोर्टल (Digital Office)</a>
         <span>·</span>
         <a href="financial_education_hindi.html">वित्तीय साक्षरता महाग्रंथ</a>
         <span>·</span>
-        <a href="https://github.com/kbulbul026-coder/cashflow_india/releases/tag/v1.0.3" target="_blank" rel="noopener">GitHub Release v1.0.3</a>
+        <a id="cf-footer-release" href="https://github.com/kbulbul026-coder/cashflow_india/releases/latest" target="_blank" rel="noopener">GitHub Releases (Latest)</a>
         <span>·</span>
         <a href="about.html">हमारे बारे में</a>
         <span>·</span>
@@ -2949,6 +2949,33 @@
         // Fallback to default preset gracefully
       }
       renderAll();
+      fetch('https://api.github.com/repos/kbulbul026-coder/cashflow_india/releases/latest', {
+        headers: { Accept: 'application/vnd.github+json' }
+      })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !data.tag_name) return;
+          const tag = String(data.tag_name).trim();
+          const assets = Array.isArray(data.assets) ? data.assets : [];
+          const apk = assets.find(function (a) {
+            return a && typeof a.name === 'string' && a.name.toLowerCase().endsWith('.apk');
+          });
+          const navHome = document.getElementById('cf-nav-home');
+          const navApk = document.getElementById('cf-nav-apk');
+          const footerHome = document.getElementById('cf-footer-home');
+          const footerRel = document.getElementById('cf-footer-release');
+          if (navHome) navHome.textContent = '← Cashflow India (' + tag + ')';
+          if (navApk) {
+            navApk.textContent = 'मोबाइल गेम APK (' + tag + ') ↗';
+            if (apk && apk.browser_download_url) navApk.href = apk.browser_download_url;
+          }
+          if (footerHome) footerHome.textContent = '← Cashflow India ' + tag + ' (बोर्ड गेम और गाइड)';
+          if (footerRel) {
+            footerRel.textContent = 'GitHub Release ' + tag;
+            if (data.html_url) footerRel.href = data.html_url;
+          }
+        })
+        .catch(function () {});
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
         window.notebookAppApi.notifyAppReady();
       }

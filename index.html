@@ -1588,13 +1588,13 @@
     <div class="grid" data-category="finance">
         <div class="card" style="border-color: #006bd6; box-shadow: 0 6px 20px rgba(0, 107, 214, 0.16); background: linear-gradient(155deg, #f0f7ff 0%, #ffffff 60%, #fef5e4 100%);">
             <div>
-                <div class="badge" style="color: #0050a3; background: #e8f1fd; border: 1px solid #bfdbfe; font-weight: bold;">🎲 नया • बोर्ड गेम व वित्तीय ज्ञान (v1.0.3)</div>
+                <div id="cf-card-badge" class="badge" style="color: #0050a3; background: #e8f1fd; border: 1px solid #bfdbfe; font-weight: bold;">🎲 नया • बोर्ड गेम व वित्तीय ज्ञान (Latest)</div>
                 <h2 style="color: #0f172a;">Cashflow India<br><span style="font-size: 1.05rem; color: #006bd6;">(वित्तीय साक्षरता और मोबाइल गेम)</span></h2>
-                <p style="color: #334155;">रोबर्ट कियोसाकी के सिद्धांतों पर आधारित हिंदी-अंग्रेज़ी एंड्रॉइड बोर्ड गेम! सोलो, AI बॉट और पास-एंड-प्ले मोड, इंटरएक्टिव कैशफ्लो सिम्युलेटर, E-S-B-I क्वाड्रेंट और सीधा APK डाउनलोड (v1.0.3)।</p>
+                <p style="color: #334155;">रोबर्ट कियोसाकी के सिद्धांतों पर आधारित हिंदी-अंग्रेज़ी एंड्रॉइड बोर्ड गेम! सोलो, AI बॉट और पास-एंड-प्ले मोड, इंटरएक्टिव कैशफ्लो सिम्युलेटर, E-S-B-I क्वाड्रेंट और सीधा नवीनतम APK डाउनलोड।</p>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <a href="cashflow-india.html" class="btn" style="flex: 1; min-width: 145px; background: linear-gradient(135deg, #006bd6, #0050a3); color: #ffffff; border: none; font-weight: bold;">वेबसाइट खोलें ➔</a>
-                <a href="https://github.com/kbulbul026-coder/cashflow_india/releases/download/v1.0.3/app-release.apk" target="_blank" rel="noopener" class="btn" style="background: #fdf0e6; color: #bf4800; border: 1.5px solid #f5b98e; font-weight: bold;">APK (v1.0.3)</a>
+                <a id="cf-card-apk-btn" href="https://github.com/kbulbul026-coder/cashflow_india/releases/latest/download/app-release.apk" target="_blank" rel="noopener" class="btn" style="background: #fdf0e6; color: #bf4800; border: 1.5px solid #f5b98e; font-weight: bold;">APK (Latest)</a>
             </div>
         </div>
 
@@ -2719,6 +2719,26 @@
             const savedView = localStorage.getItem(VIEW_STORAGE_KEY);
             if (savedView === "compact") applyViewMode("compact");
         } catch (e) {}
+        fetch("https://api.github.com/repos/kbulbul026-coder/cashflow_india/releases/latest", {
+            headers: { Accept: "application/vnd.github+json" }
+        })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+                if (!data || !data.tag_name) return;
+                const tag = String(data.tag_name).trim();
+                const assets = Array.isArray(data.assets) ? data.assets : [];
+                const apk = assets.find(function (a) {
+                    return a && typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk");
+                });
+                const badge = document.getElementById("cf-card-badge");
+                const btn = document.getElementById("cf-card-apk-btn");
+                if (badge) badge.textContent = "🎲 नया • बोर्ड गेम व वित्तीय ज्ञान (" + tag + ")";
+                if (btn) {
+                    btn.textContent = "APK (" + tag + ")";
+                    if (apk && apk.browser_download_url) btn.href = apk.browser_download_url;
+                }
+            })
+            .catch(function () {});
     })();
 </script>
 </body>
